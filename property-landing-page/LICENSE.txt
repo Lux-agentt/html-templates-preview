@@ -1,0 +1,47 @@
+HAVEN ESTATES — PROPERTY LANDING PAGE TEMPLATE
+SINGLE-PROJECT LICENSE
+
+Copyright (c) 2026 Luxtradee. All rights reserved.
+
+This license governs your use of the "Haven Estates — Property Landing
+Page Template" (the "Template"), including all HTML, CSS, JavaScript,
+SVG illustrations, documentation and screenshots included in the package.
+
+1. GRANT
+   One purchase of the Template grants you, the buyer, a non-exclusive,
+   non-transferable license to use the Template in ONE (1) end product —
+   one website, web application, or client project.
+
+2. PERMITTED USES
+   - Use the Template to build and publish one website or web application.
+   - Modify, adapt and restyle the Template freely for that one project.
+   - Use the Template for a client's project (counts as your one end
+     product for that purchase).
+   - Replace the placeholder SVG illustrations with your own photos.
+
+3. PROHIBITED USES
+   - You may NOT redistribute, resell, sublicense, rent, lease, lend or
+     give away the Template files, in whole or in part, in their original
+     or modified form.
+   - You may NOT share the Template files publicly or privately (including
+     file-sharing sites, code repositories, team drives, or "free download"
+     pages).
+   - You may NOT use the Template to create a competing template, theme,
+     UI kit or other product for sale or distribution.
+   - You may NOT claim authorship of the Template or remove copyright
+     notices from the source files.
+
+4. MULTIPLE PROJECTS
+   Each additional end product requires an additional license purchase.
+
+5. NO WARRANTY
+   The Template is provided "AS IS", without warranty of any kind, express
+   or implied, including fitness for a particular purpose. The licensor is
+   not liable for any damages arising from use of the Template.
+
+6. OWNERSHIP
+   The Template and all rights in it remain the property of the licensor.
+   This license grants use rights only; it does not transfer ownership.
+
+Questions about licensing: contact the seller through the Gumroad store
+where you purchased the Template.

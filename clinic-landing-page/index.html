@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carewell Clinic — Quality Care for the Whole Family</title>
+<meta name="description" content="Carewell Clinic offers general checkups, dental care, pediatrics, lab tests, vaccinations, and telemedicine — with same-day appointments and transparent pricing. Book your visit today.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="Carewell Clinic home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.6" opacity="0.45"/></svg>
+      </span>
+      Carewell<span class="logo-light"> Clinic</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#hours">Hours</a>
+      <a href="#pricing">Checkup Plans</a>
+      <a href="#testimonials">Patients</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:+15550142800" class="header-phone">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.63a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.45-1.22a2 2 0 0 1 2.11-.45c.85.31 1.73.53 2.63.65A2 2 0 0 1 22 16.92z"/></svg>
+        (555) 014-2800
+      </a>
+      <a href="#booking" class="btn btn-primary btn-sm">Book a visit</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="eyebrow reveal">Same-day appointments &middot; Walk-ins welcome</p>
+    <h1 class="reveal">Good health starts with a doctor <span class="accent">who listens.</span></h1>
+    <p class="hero-sub reveal">Carewell Clinic brings general care, dental, pediatrics, lab tests, and telemedicine under one roof — with clear prices, short waits, and doctors who remember your name.</p>
+    <div class="hero-cta reveal">
+      <a href="#booking" class="btn btn-primary btn-lg">Book an appointment</a>
+      <a href="#services" class="btn btn-secondary btn-lg">Explore services</a>
+    </div>
+    <p class="hero-note reveal">No referral needed &middot; Most insurance accepted &middot; Open Monday to Saturday</p>
+
+    <div class="hero-stats reveal" role="list" aria-label="Clinic at a glance">
+      <div class="hero-stat" role="listitem"><strong>18</strong><span>Years serving the community</span></div>
+      <div class="hero-stat" role="listitem"><strong>12,400+</strong><span>Patients cared for</span></div>
+      <div class="hero-stat" role="listitem"><strong>4.9 / 5</strong><span>Average patient rating</span></div>
+      <div class="hero-stat" role="listitem"><strong>Same day</strong><span>Appointments available</span></div>
+    </div>
+
+    <!-- Appointment card mockup — pure CSS/SVG, replace with a real photo -->
+    <div class="mockup reveal" role="img" aria-label="Preview of the online appointment booking card">
+      <div class="mockup-bar">
+        <span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span>
+        <span class="mockup-url">carewellclinic.example/book</span>
+      </div>
+      <div class="mockup-body">
+        <div class="mockup-main">
+          <p class="mockup-kicker">Your next visit</p>
+          <div class="mockup-visit">
+            <span class="mockup-avatar" aria-hidden="true">AH</span>
+            <div class="mockup-visit-text">
+              <strong>Dr. Amelia Hart</strong>
+              <span>General Medicine &middot; Room 2</span>
+            </div>
+            <span class="mockup-badge">Confirmed</span>
+          </div>
+          <div class="mockup-slots" aria-label="Available time slots">
+            <span class="mockup-slot">09:00</span>
+            <span class="mockup-slot picked">09:30</span>
+            <span class="mockup-slot">10:00</span>
+            <span class="mockup-slot">10:30</span>
+            <span class="mockup-slot">11:00</span>
+            <span class="mockup-slot">11:30</span>
+          </div>
+          <div class="mockup-steps">
+            <div class="mockup-step done"><span class="mockup-step-num">1</span>Choose a service</div>
+            <div class="mockup-step done"><span class="mockup-step-num">2</span>Pick a doctor &amp; time</div>
+            <div class="mockup-step current"><span class="mockup-step-num">3</span>Confirm — done in 2 minutes</div>
+          </div>
+        </div>
+        <aside class="mockup-side">
+          <p class="mockup-side-title">Today at the clinic</p>
+          <ul class="mockup-side-list">
+            <li><strong>08:00</strong> Doors open</li>
+            <li><strong>09:30</strong> Lab results ready</li>
+            <li><strong>12:00</strong> Walk-in hour</li>
+            <li><strong>15:00</strong> Vaccination clinic</li>
+            <li><strong>18:00</strong> Last appointment</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Services</p>
+      <h2>Care for every stage of life</h2>
+      <p class="section-sub">Six services, one team, one medical record — so nothing about your health gets lost between visits.</p>
+    </div>
+    <div class="filter-row reveal" role="group" aria-label="Filter services">
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">All services</button>
+      <button class="filter-btn" data-filter="general" aria-pressed="false">General care</button>
+      <button class="filter-btn" data-filter="family" aria-pressed="false">Family &amp; kids</button>
+      <button class="filter-btn" data-filter="diagnostics" aria-pressed="false">Diagnostics</button>
+      <button class="filter-btn" data-filter="prevention" aria-pressed="false">Prevention</button>
+    </div>
+    <div class="features-grid" id="servicesGrid">
+      <article class="card service-card reveal" data-category="general">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>General Checkup</h3>
+        <p>A full health review: blood pressure, heart and lungs, weight, and a conversation about what has changed since your last visit.</p>
+        <p class="service-meta"><span>From <strong>$49</strong></span><span>30 minutes</span></p>
+        <a href="#booking" class="service-link" data-service="General Checkup">Book this service &rarr;</a>
+      </article>
+      <article class="card service-card reveal" data-category="general">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8 2 5 4.5 5 8c0 2.5 1 4 1.5 6 .4 1.6.5 4 .9 6 .2 1.1 1.7 1.2 2-.1.3-1.2.6-2.7 1-3.4.3-.6 1.9-.6 2.2 0 .4.7.7 2.2 1 3.4.3 1.3 1.8 1.2 2 .1.4-2 .5-4.4.9-6 .5-2 1.5-3.5 1.5-6 0-3.5-3-6-7-6z"/></svg></div>
+        <h3>Dental Care</h3>
+        <p>Cleaning, fillings, checkups, and gentle care for nervous patients — with honest advice and no surprise add-ons.</p>
+        <p class="service-meta"><span>From <strong>$59</strong></span><span>45 minutes</span></p>
+        <a href="#booking" class="service-link" data-service="Dental Care">Book this service &rarr;</a>
+      </article>
+      <article class="card service-card reveal" data-category="family">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.6c2.3.3 4.2 1.7 4.9 4.4"/></svg></div>
+        <h3>Pediatric Care</h3>
+        <p>Checkups, growth tracking, and sick visits for newborns to teenagers — in a room designed so kids actually relax.</p>
+        <p class="service-meta"><span>From <strong>$45</strong></span><span>30 minutes</span></p>
+        <a href="#booking" class="service-link" data-service="Pediatric Care">Book this service &rarr;</a>
+      </article>
+      <article class="card service-card reveal" data-category="diagnostics">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9.5V3"/><path d="M7.5 15h9"/></svg></div>
+        <h3>Lab &amp; Diagnostics</h3>
+        <p>Blood tests, urine tests, ECG, and rapid screening — most results the same day, explained in plain language.</p>
+        <p class="service-meta"><span>From <strong>$29</strong></span><span>15 minutes</span></p>
+        <a href="#booking" class="service-link" data-service="Lab &amp; Diagnostics">Book this service &rarr;</a>
+      </article>
+      <article class="card service-card reveal" data-category="prevention">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Vaccination</h3>
+        <p>Flu, travel, childhood, and adult booster vaccines — with a personal schedule so you never miss a dose.</p>
+        <p class="service-meta"><span>From <strong>$25</strong></span><span>15 minutes</span></p>
+        <a href="#booking" class="service-link" data-service="Vaccination">Book this service &rarr;</a>
+      </article>
+      <article class="card service-card reveal" data-category="general">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l2 2 4-4"/></svg></div>
+        <h3>Telemedicine</h3>
+        <p>Video visits from home for follow-ups, prescriptions, and everyday questions — evenings and weekends included.</p>
+        <p class="service-meta"><span>From <strong>$39</strong></span><span>20 minutes</span></p>
+        <a href="#booking" class="service-link" data-service="Telemedicine">Book this service &rarr;</a>
+      </article>
+    </div>
+    <p class="filter-empty" id="servicesEmpty" hidden>No services match this filter.</p>
+  </div>
+</section>
+
+<!-- ============ DOCTORS ============ -->
+<section class="section section-alt" id="doctors">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Our doctors</p>
+      <h2>Meet the people who will look after you</h2>
+      <p class="section-sub">Four physicians, one shared record — so any doctor on the team can pick up exactly where the last one left off.</p>
+    </div>
+    <div class="filter-row reveal" role="group" aria-label="Filter doctors by specialty">
+      <button class="filter-btn doc-filter active" data-filter="all" aria-pressed="true">All doctors</button>
+      <button class="filter-btn doc-filter" data-filter="general" aria-pressed="false">General medicine</button>
+      <button class="filter-btn doc-filter" data-filter="dental" aria-pressed="false">Dentistry</button>
+      <button class="filter-btn doc-filter" data-filter="pediatric" aria-pressed="false">Pediatrics</button>
+      <button class="filter-btn doc-filter" data-filter="internal" aria-pressed="false">Internal medicine</button>
+    </div>
+    <div class="doctors-grid" id="doctorsGrid">
+      <article class="card doctor-card reveal" data-specialty="general">
+        <div class="doctor-top">
+          <span class="avatar avatar-teal" aria-hidden="true">AH</span>
+          <div>
+            <h3>Dr. Amelia Hart, MD</h3>
+            <p class="doctor-spec">General Medicine</p>
+          </div>
+        </div>
+        <p class="doctor-rating" aria-label="Rated 4.9 out of 5"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 &middot; 312 reviews</p>
+        <p class="doctor-bio">Fourteen years in family practice. Special interest in preventive care, diabetes, and helping patients actually understand their results.</p>
+        <dl class="doctor-meta">
+          <div><dt>Experience</dt><dd>14 years</dd></div>
+          <div><dt>Schedule</dt><dd>Mon, Wed, Fri &middot; 09:00–15:00</dd></div>
+          <div><dt>Languages</dt><dd>English, Spanish</dd></div>
+        </dl>
+        <button class="btn btn-secondary btn-block book-doctor" data-doctor="Dr. Amelia Hart" data-service="General Checkup">Book with Dr. Hart</button>
+      </article>
+      <article class="card doctor-card reveal" data-specialty="dental">
+        <div class="doctor-top">
+          <span class="avatar avatar-blue" aria-hidden="true">DR</span>
+          <div>
+            <h3>Dr. Daniel Reyes, DDS</h3>
+            <p class="doctor-spec">Dentistry</p>
+          </div>
+        </div>
+        <p class="doctor-rating" aria-label="Rated 4.8 out of 5"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.8 &middot; 208 reviews</p>
+        <p class="doctor-bio">Eleven years of calm, pain-free dentistry. Known for taking extra time with anxious patients and explaining every option before starting.</p>
+        <dl class="doctor-meta">
+          <div><dt>Experience</dt><dd>11 years</dd></div>
+          <div><dt>Schedule</dt><dd>Tue, Thu, Sat &middot; 10:00–17:00</dd></div>
+          <div><dt>Languages</dt><dd>English, Portuguese</dd></div>
+        </dl>
+        <button class="btn btn-secondary btn-block book-doctor" data-doctor="Dr. Daniel Reyes" data-service="Dental Care">Book with Dr. Reyes</button>
+      </article>
+      <article class="card doctor-card reveal" data-specialty="pediatric">
+        <div class="doctor-top">
+          <span class="avatar avatar-rose" aria-hidden="true">SN</span>
+          <div>
+            <h3>Dr. Sofia Nguyen, MD</h3>
+            <p class="doctor-spec">Pediatrics</p>
+          </div>
+        </div>
+        <p class="doctor-rating" aria-label="Rated 5.0 out of 5"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 &middot; 264 reviews</p>
+        <p class="doctor-bio">Nine years caring for newborns to teenagers. Growth tracking, sick visits, and honest guidance for first-time parents.</p>
+        <dl class="doctor-meta">
+          <div><dt>Experience</dt><dd>9 years</dd></div>
+          <div><dt>Schedule</dt><dd>Mon–Fri &middot; 08:00–14:00</dd></div>
+          <div><dt>Languages</dt><dd>English, Vietnamese</dd></div>
+        </dl>
+        <button class="btn btn-secondary btn-block book-doctor" data-doctor="Dr. Sofia Nguyen" data-service="Pediatric Care">Book with Dr. Nguyen</button>
+      </article>
+      <article class="card doctor-card reveal" data-specialty="internal">
+        <div class="doctor-top">
+          <span class="avatar avatar-amber" aria-hidden="true">MC</span>
+          <div>
+            <h3>Dr. Marcus Chen, MD</h3>
+            <p class="doctor-spec">Internal Medicine &amp; Telemedicine</p>
+          </div>
+        </div>
+        <p class="doctor-rating" aria-label="Rated 4.9 out of 5"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 &middot; 187 reviews</p>
+        <p class="doctor-bio">Sixteen years in internal medicine, now leading our video visits. Ideal for follow-ups, chronic care, and second opinions from home.</p>
+        <dl class="doctor-meta">
+          <div><dt>Experience</dt><dd>16 years</dd></div>
+          <div><dt>Schedule</dt><dd>Mon–Sat &middot; 12:00–18:00</dd></div>
+          <div><dt>Languages</dt><dd>English, Mandarin</dd></div>
+        </dl>
+        <button class="btn btn-secondary btn-block book-doctor" data-doctor="Dr. Marcus Chen" data-service="Telemedicine">Book with Dr. Chen</button>
+      </article>
+    </div>
+    <p class="filter-empty" id="doctorsEmpty" hidden>No doctors match this filter.</p>
+  </div>
+</section>
+
+<!-- ============ HOURS / WEEKLY SCHEDULE ============ -->
+<section class="section" id="hours">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Opening hours</p>
+      <h2>When we are here</h2>
+      <p class="section-sub">Walk-ins are welcome during opening hours. For lab tests, arrive at least 30 minutes before closing.</p>
+    </div>
+    <div class="hours-wrap reveal">
+      <table class="hours-table">
+        <caption class="visually-hidden">Weekly opening hours for Carewell Clinic</caption>
+        <thead>
+          <tr><th scope="col">Day</th><th scope="col">Opening hours</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Monday</th><td>08:00 – 18:00</td><td>Full service</td></tr>
+          <tr><th scope="row">Tuesday</th><td>08:00 – 18:00</td><td>Dental clinic day</td></tr>
+          <tr><th scope="row">Wednesday</th><td>08:00 – 18:00</td><td>Full service</td></tr>
+          <tr><th scope="row">Thursday</th><td>08:00 – 18:00</td><td>Dental clinic day</td></tr>
+          <tr><th scope="row">Friday</th><td>08:00 – 18:00</td><td>Vaccination clinic, 15:00–17:00</td></tr>
+          <tr><th scope="row">Saturday</th><td>09:00 – 15:00</td><td>Dental &amp; telemedicine only</td></tr>
+          <tr class="closed"><th scope="row">Sunday</th><td>Closed</td><td>Telemedicine by appointment</td></tr>
+        </tbody>
+      </table>
+      <aside class="hours-note">
+        <h3>Need urgent care?</h3>
+        <p>For emergencies, call <strong>911</strong> or go to your nearest emergency department. Carewell is a primary-care clinic and does not handle life-threatening emergencies.</p>
+        <p>For same-day concerns, call <a href="tel:+15550142800">(555) 014-2800</a> before 12:00 and we will fit you in the same day whenever possible.</p>
+        <p class="hours-badge">Open now — until 18:00 today</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING FORM ============ -->
+<section class="section section-alt" id="booking">
+  <div class="container container-narrow">
+    <div class="section-head reveal">
+      <p class="eyebrow">Book a visit</p>
+      <h2>Book your appointment</h2>
+      <p class="section-sub">Two minutes, no account needed. We will call or email to confirm within one working hour.</p>
+    </div>
+
+    <form class="booking-form card reveal" id="bookingForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="patientName">Full name <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="patientName" name="patientName" placeholder="e.g. Jordan Miller" autocomplete="name" required>
+          <p class="field-error" id="err-patientName" hidden></p>
+        </div>
+        <div class="field">
+          <label for="patientPhone">Phone <span class="required" aria-hidden="true">*</span></label>
+          <input type="tel" id="patientPhone" name="patientPhone" placeholder="e.g. (555) 123-4567" autocomplete="tel" required>
+          <p class="field-error" id="err-patientPhone" hidden></p>
+        </div>
+        <div class="field">
+          <label for="patientEmail">Email <span class="required" aria-hidden="true">*</span></label>
+          <input type="email" id="patientEmail" name="patientEmail" placeholder="you@example.com" autocomplete="email" required>
+          <p class="field-error" id="err-patientEmail" hidden></p>
+        </div>
+        <div class="field">
+          <label for="serviceSelect">Service <span class="required" aria-hidden="true">*</span></label>
+          <select id="serviceSelect" name="serviceSelect" required>
+            <option value="">Choose a service…</option>
+            <option value="General Checkup">General Checkup — from $49</option>
+            <option value="Dental Care">Dental Care — from $59</option>
+            <option value="Pediatric Care">Pediatric Care — from $45</option>
+            <option value="Lab &amp; Diagnostics">Lab &amp; Diagnostics — from $29</option>
+            <option value="Vaccination">Vaccination — from $25</option>
+            <option value="Telemedicine">Telemedicine — from $39</option>
+          </select>
+          <p class="field-error" id="err-serviceSelect" hidden></p>
+        </div>
+        <div class="field">
+          <label for="doctorSelect">Doctor <span class="required" aria-hidden="true">*</span></label>
+          <select id="doctorSelect" name="doctorSelect" required>
+            <option value="">Choose a doctor…</option>
+            <option value="Dr. Amelia Hart" data-services="General Checkup,Lab &amp; Diagnostics,Vaccination">Dr. Amelia Hart — General Medicine</option>
+            <option value="Dr. Daniel Reyes" data-services="Dental Care">Dr. Daniel Reyes — Dentistry</option>
+            <option value="Dr. Sofia Nguyen" data-services="Pediatric Care,Vaccination">Dr. Sofia Nguyen — Pediatrics</option>
+            <option value="Dr. Marcus Chen" data-services="General Checkup,Telemedicine,Lab &amp; Diagnostics">Dr. Marcus Chen — Internal Medicine</option>
+            <option value="First available" data-services="General Checkup,Dental Care,Pediatric Care,Lab &amp; Diagnostics,Vaccination,Telemedicine">First available doctor</option>
+          </select>
+          <p class="field-hint">Doctor options update to match the service you choose.</p>
+          <p class="field-error" id="err-doctorSelect" hidden></p>
+        </div>
+        <div class="field">
+          <label for="visitDate">Preferred date <span class="required" aria-hidden="true">*</span></label>
+          <input type="date" id="visitDate" name="visitDate" required>
+          <p class="field-error" id="err-visitDate" hidden></p>
+        </div>
+        <div class="field">
+          <label for="visitTime">Preferred time <span class="required" aria-hidden="true">*</span></label>
+          <select id="visitTime" name="visitTime" required>
+            <option value="">Choose a time…</option>
+            <option value="08:00">08:00</option>
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00">11:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+            <option value="16:00">16:00</option>
+            <option value="17:00">17:00</option>
+          </select>
+          <p class="field-error" id="err-visitTime" hidden></p>
+        </div>
+        <div class="field field-full">
+          <label for="visitNotes">Anything we should know? <span class="optional">(optional)</span></label>
+          <textarea id="visitNotes" name="visitNotes" rows="3" placeholder="Symptoms, allergies, or questions for the doctor…"></textarea>
+        </div>
+      </div>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-lg btn-block">Request appointment</button>
+      <p class="form-note">Demo form: no real appointment is booked and nothing is sent to a server. Connect it to your own booking system or form backend.</p>
+    </form>
+
+    <div class="booking-success card reveal" id="bookingSuccess" hidden>
+      <div class="success-check" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h3>Request received — thank you</h3>
+      <p>Your appointment request has been recorded. We will confirm it by phone or email within one working hour.</p>
+      <dl class="success-summary" id="successSummary"></dl>
+      <p class="success-ref">Booking reference: <strong id="bookingRef"></strong></p>
+      <button class="btn btn-secondary" id="bookAnother" type="button">Book another appointment</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING / CHECKUP PLANS ============ -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Checkup plans</p>
+      <h2>Transparent prices, no surprises</h2>
+      <p class="section-sub">One-time checkup packages with everything included. No membership, no hidden fees.</p>
+    </div>
+    <div class="pricing-grid">
+      <article class="price-card reveal">
+        <h3>Essential</h3>
+        <p class="price-desc">A quick annual health check for healthy adults.</p>
+        <p class="price"><span class="currency">$</span><span class="amount">49</span><span class="period">/ visit</span></p>
+        <p class="price-note">One visit, 30 minutes</p>
+        <ul class="price-features">
+          <li>Blood pressure &amp; heart check</li>
+          <li>Weight &amp; BMI review</li>
+          <li>Basic blood panel</li>
+          <li>Written health summary</li>
+        </ul>
+        <a href="#booking" class="btn btn-secondary btn-block" data-plan-service="General Checkup">Book Essential</a>
+      </article>
+      <article class="price-card featured reveal">
+        <p class="featured-badge">Most popular</p>
+        <h3>Comprehensive</h3>
+        <p class="price-desc">Our full checkup — the one most patients choose.</p>
+        <p class="price"><span class="currency">$</span><span class="amount">99</span><span class="period">/ visit</span></p>
+        <p class="price-note">One visit, 60 minutes</p>
+        <ul class="price-features">
+          <li>Everything in Essential</li>
+          <li>Full blood panel &amp; ECG</li>
+          <li>Vision &amp; hearing screening</li>
+          <li>Personal health plan for 12 months</li>
+          <li>Priority booking for follow-ups</li>
+        </ul>
+        <a href="#booking" class="btn btn-primary btn-block" data-plan-service="General Checkup">Book Comprehensive</a>
+      </article>
+      <article class="price-card reveal">
+        <h3>Family</h3>
+        <p class="price-desc">Checkups for two adults and up to two children.</p>
+        <p class="price"><span class="currency">$</span><span class="amount">179</span><span class="period">/ family</span></p>
+        <p class="price-note">Up to 4 people, same day</p>
+        <ul class="price-features">
+          <li>Everything in Comprehensive, per person</li>
+          <li>Pediatric growth check included</li>
+          <li>Shared family health record</li>
+          <li>Flu vaccines at member price</li>
+        </ul>
+        <a href="#booking" class="btn btn-secondary btn-block" data-plan-service="General Checkup">Book Family</a>
+      </article>
+    </div>
+    <p class="pricing-footnote reveal">Prices shown are self-pay rates. Most insurance plans cover annual checkups in full — call us and we will check your coverage before you visit.</p>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section section-alt" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Patients</p>
+      <h2>What our patients say</h2>
+      <p class="section-sub">Real words from people who visit us — and keep coming back.</p>
+    </div>
+    <div class="testimonials-grid">
+      <figure class="card testimonial reveal">
+        <p class="testimonial-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></p>
+        <blockquote>&ldquo;I booked online at 9 in the morning and was seen the same afternoon. Dr. Hart explained my blood results line by line — the first time a doctor has ever done that for me.&rdquo;</blockquote>
+        <figcaption>
+          <span class="avatar avatar-teal" aria-hidden="true">JM</span>
+          <span><strong>Jordan Miller</strong><br>Patient since 2021</span>
+        </figcaption>
+      </figure>
+      <figure class="card testimonial reveal">
+        <p class="testimonial-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></p>
+        <blockquote>&ldquo;My daughter used to cry at every clinic visit. Dr. Nguyen lets her listen to her own heartbeat first. Now she asks when we are going back.&rdquo;</blockquote>
+        <figcaption>
+          <span class="avatar avatar-rose" aria-hidden="true">PT</span>
+          <span><strong>Priya Thompson</strong><br>Mother of two</span>
+        </figcaption>
+      </figure>
+      <figure class="card testimonial reveal">
+        <p class="testimonial-stars" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></p>
+        <blockquote>&ldquo;The Family plan paid for itself in one visit. One appointment, four checkups, one bill — and they called us with the lab results the next morning.&rdquo;</blockquote>
+        <figcaption>
+          <span class="avatar avatar-blue" aria-hidden="true">RG</span>
+          <span><strong>Robert Garcia</strong><br>Family plan patient</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container container-narrow">
+    <div class="section-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Do I need an appointment, or can I walk in?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Both. Walk-ins are welcome during opening hours and are seen in order of arrival. Booking ahead guarantees your time slot and is the fastest option — most online bookings are confirmed within one working hour.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Do you accept my insurance?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>We accept most major insurance plans, and most plans cover an annual checkup in full. Call us at (555) 014-2800 with your plan details and we will verify your coverage before your visit, so there are no surprises at the desk.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">What should I bring to my first visit?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Please bring a photo ID, your insurance card, and a list of any medicines you take, including doses. If you have recent lab results or records from another clinic, bring those too — or arrive 10 minutes early and we will help you fill in the intake form.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">How do telemedicine visits work?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Choose Telemedicine in the booking form and pick a time. We email you a secure video link before the visit — no app to install. Video visits work best for follow-ups, prescription renewals, and everyday questions. If the doctor needs to examine you in person, we will book you into the clinic at no extra consultation fee.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">When will I get my lab results?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Most routine results are ready the same day; more detailed panels take 1–2 working days. We call you with every result — normal or not — and explain what it means in plain language. Results are also added to your Carewell record for your next visit.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Can I cancel or reschedule my appointment?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Yes, free of charge up to 4 hours before your appointment. Reply to your confirmation email or call (555) 014-2800 and we will move your visit to a time that suits you.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <div class="container reveal">
+    <h2>Your health cannot wait. Neither should you.</h2>
+    <p>Book today — most patients are seen within 24 hours.</p>
+    <a href="#booking" class="btn btn-white btn-lg">Book an appointment</a>
+    <p class="final-note">Same-day appointments &middot; No referral needed &middot; (555) 014-2800</p>
+  </div>
+</section>
+
+<!-- ============ CONTACT / LOCATION ============ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Visit us</p>
+      <h2>Find the clinic</h2>
+      <p class="section-sub">Two minutes from Willow Park, with free parking behind the building.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <h3>Carewell Clinic</h3>
+        <address>
+          128 Willow Street<br>
+          Springfield, IL 62704<br>
+          United States
+        </address>
+        <ul class="contact-list">
+          <li><strong>Phone:</strong> <a href="tel:+15550142800">(555) 014-2800</a></li>
+          <li><strong>Email:</strong> <a href="mailto:hello@carewellclinic.example">hello@carewellclinic.example</a></li>
+          <li><strong>Hours:</strong> Mon–Fri 08:00–18:00, Sat 09:00–15:00</li>
+        </ul>
+        <a href="#booking" class="btn btn-primary">Book a visit</a>
+      </div>
+      <div class="map-mock" role="img" aria-label="Stylized map showing Carewell Clinic at 128 Willow Street, near Willow Park">
+        <svg viewBox="0 0 560 320" aria-hidden="true">
+          <rect width="560" height="320" fill="#e6f4f1"/>
+          <path d="M0 90 H560 M0 200 H560 M120 0 V320 M300 0 V320 M460 0 V320" stroke="#ffffff" stroke-width="14"/>
+          <path d="M0 90 H560 M0 200 H560 M120 0 V320 M300 0 V320 M460 0 V320" stroke="#cbd5e1" stroke-width="1.5"/>
+          <rect x="330" y="110" width="110" height="70" rx="8" fill="#bbf7d0"/>
+          <text x="385" y="150" text-anchor="middle" font-size="13" fill="#166534" font-family="sans-serif">Willow Park</text>
+          <rect x="140" y="215" width="130" height="60" rx="8" fill="#dbeafe"/>
+          <text x="205" y="250" text-anchor="middle" font-size="13" fill="#1e40af" font-family="sans-serif">Parking</text>
+          <path d="M150 110 L450 110 L450 240" fill="none" stroke="#0d9488" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"/>
+          <g transform="translate(300,105)">
+            <path d="M0 0 C-16 -18 -26 -26 -26 -40 A26 26 0 1 1 26 -40 C26 -26 16 -18 0 0 Z" fill="#0d9488"/>
+            <circle cx="0" cy="-40" r="10" fill="#fff"/>
+            <path d="M0 -46 v12 M-6 -40 h12" stroke="#0d9488" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <text x="300" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" font-family="sans-serif">Carewell Clinic</text>
+          <text x="300" y="292" text-anchor="middle" font-size="12" fill="#5b6b82" font-family="sans-serif">Willow Street &middot; 2 min walk from Willow Park</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.6" opacity="0.45"/></svg></span>Carewell<span class="logo-light"> Clinic</span></a>
+        <p>Quality care for the whole family — general medicine, dental, pediatrics, lab, and telemedicine under one roof.</p>
+      </div>
+      <nav aria-label="Services links">
+        <h4>Services</h4>
+        <a href="#services">General Checkup</a>
+        <a href="#services">Dental Care</a>
+        <a href="#services">Pediatric Care</a>
+        <a href="#services">Telemedicine</a>
+      </nav>
+      <nav aria-label="Clinic links">
+        <h4>Clinic</h4>
+        <a href="#doctors">Our doctors</a>
+        <a href="#hours">Opening hours</a>
+        <a href="#pricing">Checkup plans</a>
+        <a href="#booking">Book a visit</a>
+      </nav>
+      <nav aria-label="Contact links">
+        <h4>Contact</h4>
+        <a href="#contact">128 Willow Street</a>
+        <a href="tel:+15550142800">(555) 014-2800</a>
+        <a href="mailto:hello@carewellclinic.example">Email us</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Carewell Clinic (fictional demo clinic). All rights reserved.</p>
+      <p><a href="#top">Privacy</a> &middot; <a href="#top">Terms</a> &middot; <a href="#top">Accessibility</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

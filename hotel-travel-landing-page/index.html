@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azure Stay — Seaside Hotel &amp; Travel in Costa Azul</title>
+<meta name="description" content="Azure Stay is a boutique seaside hotel on the Costa Azul coast. Book sea-view rooms and suites from $109 a night, with free cancellation up to 48 hours before check-in.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="Azure Stay home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M2 16c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-.8" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".65"/><circle cx="17" cy="6" r="3.2" stroke="#fff" stroke-width="2"/></svg>
+      </span>
+      Azure&nbsp;Stay
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#rooms">Rooms</a>
+      <a href="#featured">Featured suite</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#contact" class="btn btn-ghost">Contact</a>
+      <a href="#booking" class="btn btn-primary btn-sm">Book now</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO + SEARCH ============ -->
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="eyebrow reveal">Costa Azul &middot; Rated 4.8 by 1,240 guests</p>
+    <h1 class="reveal">Wake up to the sea.<br><span class="accent">Stay a little longer.</span></h1>
+    <p class="hero-sub reveal">Azure Stay is a 48-room boutique hotel on the Costa Azul waterfront — sea-view balconies, a rooftop pool, and breakfast served until noon. No resort fees, no surprises.</p>
+
+    <!-- Search panel -->
+    <form class="search-panel reveal" id="searchForm" novalidate>
+      <div class="search-field">
+        <label for="searchDestination">Destination</label>
+        <select id="searchDestination" name="destination">
+          <option value="beachfront">Beachfront — Costa Azul</option>
+          <option value="oldtown">Old Town — Costa Azul</option>
+          <option value="marina">Marina District</option>
+          <option value="island">Palm Island</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label for="searchCheckin">Check-in</label>
+        <input type="date" id="searchCheckin" name="checkin">
+      </div>
+      <div class="search-field">
+        <label for="searchCheckout">Check-out</label>
+        <input type="date" id="searchCheckout" name="checkout">
+      </div>
+      <div class="search-field">
+        <label for="searchGuests">Guests</label>
+        <select id="searchGuests" name="guests">
+          <option value="1">1 guest</option>
+          <option value="2" selected>2 guests</option>
+          <option value="3">3 guests</option>
+          <option value="4">4 guests</option>
+          <option value="5">5 guests</option>
+          <option value="6">6 guests</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg search-btn">Search rooms</button>
+      <p class="search-note" id="searchNote" role="status"></p>
+    </form>
+
+    <!-- Hero visual — pure CSS/SVG seascape -->
+    <div class="hero-visual reveal" role="img" aria-label="Illustration of the Azure Stay beachfront at sunset">
+      <svg viewBox="0 0 920 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0b2545"/><stop offset=".55" stop-color="#155e75"/><stop offset="1" stop-color="#f59e0b"/>
+          </linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#155e75"/>
+          </linearGradient>
+        </defs>
+        <rect width="920" height="300" fill="url(#sky)"/>
+        <circle cx="700" cy="86" r="42" fill="#fde68a"/>
+        <circle cx="700" cy="86" r="62" fill="#fde68a" opacity=".25"/>
+        <path d="M0 168 Q115 138 230 168 T460 168 T690 168 T920 168 V300 H0 Z" fill="#0e7490" opacity=".55"/>
+        <rect y="182" width="920" height="118" fill="url(#sea)"/>
+        <path d="M0 208 Q57 196 115 208 T230 208 T345 208 T460 208 T575 208 T690 208 T805 208 T920 208" fill="none" stroke="#fff" stroke-width="2" opacity=".35"/>
+        <path d="M0 238 Q57 226 115 238 T230 238 T345 238 T460 238 T575 238 T690 238 T805 238 T920 238" fill="none" stroke="#fff" stroke-width="2" opacity=".22"/>
+        <path d="M0 268 Q57 256 115 268 T230 268 T345 268 T460 268 T575 268 T690 268 T805 268 T920 268" fill="none" stroke="#fff" stroke-width="2" opacity=".14"/>
+        <g fill="#0b2545">
+          <rect x="90" y="120" width="120" height="66" rx="4"/>
+          <rect x="222" y="96" width="140" height="90" rx="4"/>
+          <rect x="374" y="132" width="104" height="54" rx="4"/>
+        </g>
+        <g fill="#fde68a">
+          <rect x="102" y="132" width="14" height="12"/><rect x="128" y="132" width="14" height="12"/><rect x="154" y="132" width="14" height="12"/><rect x="102" y="156" width="14" height="12"/><rect x="128" y="156" width="14" height="12"/>
+          <rect x="236" y="108" width="14" height="12"/><rect x="262" y="108" width="14" height="12"/><rect x="288" y="108" width="14" height="12"/><rect x="314" y="108" width="14" height="12"/><rect x="236" y="132" width="14" height="12"/><rect x="262" y="132" width="14" height="12"/><rect x="288" y="132" width="14" height="12"/><rect x="236" y="156" width="14" height="12"/><rect x="262" y="156" width="14" height="12"/>
+          <rect x="386" y="144" width="14" height="12"/><rect x="412" y="144" width="14" height="12"/><rect x="438" y="144" width="14" height="12"/>
+        </g>
+        <path d="M150 300 Q300 252 460 282 T760 272 T920 286 V300 H0 Z" fill="#e7c98f"/>
+        <path d="M560 300 Q640 262 730 284 T920 280 V300 H560 Z" fill="#d9b878"/>
+      </svg>
+      <div class="hero-stats">
+        <div><strong>4.8 / 5</strong><span>1,240 verified reviews</span></div>
+        <div><strong>48 rooms</strong><span>Beachfront &amp; garden wings</span></div>
+        <div><strong>Free cancel</strong><span>Up to 48h before check-in</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="trust" aria-label="Why guests choose Azure Stay">
+  <div class="container">
+    <ul class="trust-list">
+      <li><strong>Best rate promise</strong><span>Book direct, pay less</span></li>
+      <li><strong>No resort fees</strong><span>The price you see is the price</span></li>
+      <li><strong>Free cancellation</strong><span>Up to 48 hours before arrival</span></li>
+      <li><strong>Breakfast included</strong><span>Served daily until noon</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ROOMS ============ -->
+<section class="section" id="rooms">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Rooms &amp; suites</p>
+      <h2>Find the room that fits your trip</h2>
+      <p class="section-sub">Every room includes breakfast, fast Wi-Fi, and a 48-hour free cancellation window. Prices are per night, taxes included in the booking summary.</p>
+    </div>
+
+    <div class="filters reveal" id="roomFilters">
+      <div class="filter-group" role="group" aria-label="Filter by room type">
+        <span class="filter-label">Type:</span>
+        <button class="filter-btn active" data-type="all" aria-pressed="true">All rooms</button>
+        <button class="filter-btn" data-type="standard" aria-pressed="false">Standard</button>
+        <button class="filter-btn" data-type="deluxe" aria-pressed="false">Deluxe</button>
+        <button class="filter-btn" data-type="suite" aria-pressed="false">Suites</button>
+        <button class="filter-btn" data-type="family" aria-pressed="false">Family</button>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label" for="maxPrice">Max price / night:</label>
+        <select id="maxPrice">
+          <option value="9999" selected>Any price</option>
+          <option value="150">Up to $150</option>
+          <option value="200">Up to $200</option>
+          <option value="300">Up to $300</option>
+          <option value="500">Up to $500</option>
+        </select>
+      </div>
+      <p class="filter-count" id="filterCount" role="status"></p>
+    </div>
+
+    <div class="rooms-grid" id="roomsGrid">
+      <article class="card room-card reveal" data-type="standard" data-price="109" data-capacity="2" data-name="Courtyard Twin Room">
+        <div class="room-photo ph-1" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M2 17h20"/><path d="M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/></svg>
+          <span class="room-tag">Garden view</span>
+        </div>
+        <div class="room-body">
+          <div class="room-top"><h3>Courtyard Twin Room</h3><span class="rating"><span aria-hidden="true">★</span> 4.6 <em>(214)</em></span></div>
+          <p class="room-meta">2 guests &middot; 26 m&sup2; &middot; 2 twin beds</p>
+          <p class="room-desc">A calm garden-facing room with a shaded patio — the quietest corner of the hotel, two minutes from the pool.</p>
+          <ul class="room-perks"><li>Breakfast included</li><li>Fast Wi-Fi</li><li>Rain shower</li></ul>
+          <div class="room-foot"><p class="room-price"><strong>$109</strong><span> / night</span></p><a href="#booking" class="btn btn-secondary btn-sm book-room" data-room="Courtyard Twin Room">Book this room</a></div>
+        </div>
+      </article>
+
+      <article class="card room-card reveal" data-type="standard" data-price="129" data-capacity="2" data-name="Garden Standard Room">
+        <div class="room-photo ph-2" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M2 17h20"/><path d="M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/></svg>
+          <span class="room-tag">Garden view</span>
+        </div>
+        <div class="room-body">
+          <div class="room-top"><h3>Garden Standard Room</h3><span class="rating"><span aria-hidden="true">★</span> 4.7 <em>(318)</em></span></div>
+          <p class="room-meta">2 guests &middot; 29 m&sup2; &middot; 1 queen bed</p>
+          <p class="room-desc">Our most-booked room: a queen bed, a reading nook by the window, and a private terrace facing the courtyard garden.</p>
+          <ul class="room-perks"><li>Breakfast included</li><li>Fast Wi-Fi</li><li>Private terrace</li></ul>
+          <div class="room-foot"><p class="room-price"><strong>$129</strong><span> / night</span></p><a href="#booking" class="btn btn-secondary btn-sm book-room" data-room="Garden Standard Room">Book this room</a></div>
+        </div>
+      </article>
+
+      <article class="card room-card reveal" data-type="deluxe" data-price="189" data-capacity="2" data-name="Azure Deluxe King">
+        <div class="room-photo ph-3" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-.8"/><path d="M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-.8"/><circle cx="17" cy="6" r="3" /></svg>
+          <span class="room-tag">Sea view</span>
+        </div>
+        <div class="room-body">
+          <div class="room-top"><h3>Azure Deluxe King</h3><span class="rating"><span aria-hidden="true">★</span> 4.9 <em>(402)</em></span></div>
+          <p class="room-meta">2 guests &middot; 38 m&sup2; &middot; 1 king bed</p>
+          <p class="room-desc">Floor-to-ceiling windows over the bay, a king bed with blackout curtains, and a balcony made for slow mornings.</p>
+          <ul class="room-perks"><li>Breakfast included</li><li>Sea-view balcony</li><li>Espresso machine</li></ul>
+          <div class="room-foot"><p class="room-price"><strong>$189</strong><span> / night</span></p><a href="#booking" class="btn btn-secondary btn-sm book-room" data-room="Azure Deluxe King">Book this room</a></div>
+        </div>
+      </article>
+
+      <article class="card room-card reveal" data-type="family" data-price="229" data-capacity="4" data-name="Family Terrace Room">
+        <div class="room-photo ph-4" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="room-tag">Best for families</span>
+        </div>
+        <div class="room-body">
+          <div class="room-top"><h3>Family Terrace Room</h3><span class="rating"><span aria-hidden="true">★</span> 4.8 <em>(176)</em></span></div>
+          <p class="room-meta">4 guests &middot; 46 m&sup2; &middot; 1 king + 2 twin beds</p>
+          <p class="room-desc">Two connected sleeping areas, a kids&rsquo; corner with games, and the largest terrace in the hotel — room for the whole crew.</p>
+          <ul class="room-perks"><li>Breakfast included</li><li>Kids stay free</li><li>Large terrace</li></ul>
+          <div class="room-foot"><p class="room-price"><strong>$229</strong><span> / night</span></p><a href="#booking" class="btn btn-secondary btn-sm book-room" data-room="Family Terrace Room">Book this room</a></div>
+        </div>
+      </article>
+
+      <article class="card room-card reveal" data-type="suite" data-price="289" data-capacity="3" data-name="Ocean View Suite">
+        <div class="room-photo ph-5" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-.8"/><path d="M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-.8"/><circle cx="17" cy="6" r="3" /></svg>
+          <span class="room-tag">Most popular</span>
+        </div>
+        <div class="room-body">
+          <div class="room-top"><h3>Ocean View Suite</h3><span class="rating"><span aria-hidden="true">★</span> 4.9 <em>(261)</em></span></div>
+          <p class="room-meta">3 guests &middot; 54 m&sup2; &middot; 1 king bed + sofa bed</p>
+          <p class="room-desc">A separate living room, a deep soaking tub, and a wraparound balcony above the water. Our signature suite — see it in detail below.</p>
+          <ul class="room-perks"><li>Breakfast included</li><li>Soaking tub</li><li>Wraparound balcony</li></ul>
+          <div class="room-foot"><p class="room-price"><strong>$289</strong><span> / night</span></p><a href="#booking" class="btn btn-secondary btn-sm book-room" data-room="Ocean View Suite">Book this room</a></div>
+        </div>
+      </article>
+
+      <article class="card room-card reveal" data-type="suite" data-price="459" data-capacity="4" data-name="Sunset Penthouse">
+        <div class="room-photo ph-6" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.2"/></svg>
+          <span class="room-tag">Top floor</span>
+        </div>
+        <div class="room-body">
+          <div class="room-top"><h3>Sunset Penthouse</h3><span class="rating"><span aria-hidden="true">★</span> 5.0 <em>(94)</em></span></div>
+          <p class="room-meta">4 guests &middot; 82 m&sup2; &middot; 2 bedrooms</p>
+          <p class="room-desc">The whole top floor: two bedrooms, a private plunge pool, and a sunset terrace with a 270&deg; view of the bay. Limited to one booking at a time.</p>
+          <ul class="room-perks"><li>Breakfast included</li><li>Private plunge pool</li><li>Sunset terrace</li></ul>
+          <div class="room-foot"><p class="room-price"><strong>$459</strong><span> / night</span></p><a href="#booking" class="btn btn-secondary btn-sm book-room" data-room="Sunset Penthouse">Book this room</a></div>
+        </div>
+      </article>
+    </div>
+    <p class="no-results" id="noResults" hidden>No rooms match those filters. Try raising the max price or choosing a different room type.</p>
+  </div>
+</section>
+
+<!-- ============ FEATURED ROOM ============ -->
+<section class="section section-alt" id="featured">
+  <div class="container">
+    <div class="featured-grid">
+      <div class="featured-visual reveal" role="img" aria-label="Illustration of the Ocean View Suite balcony above the water">
+        <svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="featSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>
+            <linearGradient id="featSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+          </defs>
+          <rect width="560" height="420" fill="url(#featSky)"/>
+          <circle cx="430" cy="70" r="34" fill="#fde68a"/>
+          <rect y="230" width="560" height="190" fill="url(#featSea)"/>
+          <path d="M0 260 Q70 248 140 260 T280 260 T420 260 T560 260" fill="none" stroke="#fff" stroke-width="2.5" opacity=".5"/>
+          <path d="M0 300 Q70 288 140 300 T280 300 T420 300 T560 300" fill="none" stroke="#fff" stroke-width="2.5" opacity=".3"/>
+          <path d="M0 340 Q70 328 140 340 T280 340 T420 340 T560 340" fill="none" stroke="#fff" stroke-width="2.5" opacity=".2"/>
+          <rect x="60" y="150" width="440" height="150" rx="10" fill="#fff" stroke="#e2e8f0"/>
+          <rect x="84" y="174" width="392" height="104" rx="6" fill="#0e7490"/>
+          <path d="M84 240 Q160 224 236 240 T392 240 T476 240 V278 H84 Z" fill="#155e75"/>
+          <path d="M84 252 Q160 240 236 252 T392 252 T476 252" fill="none" stroke="#fff" stroke-width="2" opacity=".4"/>
+          <circle cx="420" cy="196" r="14" fill="#fde68a"/>
+          <rect x="60" y="300" width="440" height="14" rx="7" fill="#78350f"/>
+          <rect x="76" y="314" width="10" height="46" fill="#78350f"/><rect x="474" y="314" width="10" height="46" fill="#78350f"/>
+          <rect x="60" y="150" width="440" height="150" rx="10" fill="none" stroke="#0f172a" stroke-opacity=".08"/>
+        </svg>
+        <span class="featured-badge">Featured suite</span>
+      </div>
+      <div class="featured-copy reveal">
+        <p class="eyebrow">Featured suite</p>
+        <h2>Ocean View Suite — the room guests rebook</h2>
+        <p class="featured-lead">54 m&sup2; on the third floor, directly above the water. A separate living room with a reading corner, a deep soaking tub with a bay window, and a wraparound balcony where breakfast arrives at 8 AM.</p>
+        <ul class="check-list">
+          <li>King bed with premium linen, blackout curtains, and a choice of pillows</li>
+          <li>Living room with sofa bed — sleeps a third guest comfortably</li>
+          <li>Deep soaking tub and walk-in rain shower</li>
+          <li>Wraparound balcony with sun loungers and a sunset view</li>
+          <li>Espresso machine, minibar, and 55&Prime; smart TV</li>
+          <li>Early check-in and late check-out, subject to availability</li>
+        </ul>
+        <div class="featured-price">
+          <p><strong>$289</strong> / night <span>&middot; taxes shown at booking</span></p>
+          <p class="featured-rating"><span aria-hidden="true">★</span> 4.9 — 261 verified reviews</p>
+        </div>
+        <div class="featured-cta">
+          <a href="#booking" class="btn btn-primary btn-lg book-room" data-room="Ocean View Suite">Book the Ocean View Suite</a>
+          <a href="#gallery" class="btn btn-secondary btn-lg">See the gallery</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Gallery</p>
+      <h2>A look around Azure Stay</h2>
+      <p class="section-sub">Rooftop pool, beach access, the restaurant terrace — everything is on site, everything is a short walk.</p>
+    </div>
+    <div class="gallery-grid">
+      <figure class="gallery-item reveal"><div class="gallery-tile gt-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M2 16c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-.8"/><path d="M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-.8"/></svg></div><figcaption><strong>Rooftop pool</strong><span>Open 7 AM – 10 PM, heated in winter</span></figcaption></figure>
+      <figure class="gallery-item reveal"><div class="gallery-tile gt-2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M2 17h20"/></svg></div><figcaption><strong>Deluxe King room</strong><span>Sea-view balcony, king bed</span></figcaption></figure>
+      <figure class="gallery-item reveal"><div class="gallery-tile gt-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.2"/></svg></div><figcaption><strong>Sunset terrace</strong><span>Best seat for the 7 PM sunset</span></figcaption></figure>
+      <figure class="gallery-item reveal"><div class="gallery-tile gt-4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 19V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2"/></svg></div><figcaption><strong>Restaurant Azul</strong><span>Coastal kitchen, terrace seating</span></figcaption></figure>
+      <figure class="gallery-item reveal"><div class="gallery-tile gt-5" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/></svg></div><figcaption><strong>Spa &amp; sauna</strong><span>Two treatment rooms, open daily</span></figcaption></figure>
+      <figure class="gallery-item reveal"><div class="gallery-tile gt-6" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9C.9 8.9 2.6 5 6 5c2 0 3.5 1 4.5 2.5L12 9l1.5-1.5C14.5 6 16 5 18 5c3.4 0 5.1 3.9 3.5 7-2.5 4.5-9.5 9-9.5 9z"/></svg></div><figcaption><strong>Private beach</strong><span>Loungers and towels included</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AMENITIES ============ -->
+<section class="section section-alt" id="amenities">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Amenities</p>
+      <h2>Everything included in your stay</h2>
+      <p class="section-sub">No add-on fees for the things that should be standard. If it is listed here, it is included.</p>
+    </div>
+    <div class="features-grid">
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-.8"/><path d="M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-.8"/></svg></div>
+        <h3>Rooftop pool</h3>
+        <p>Heated, 25 meters, with a sunset deck and a poolside bar that serves lunch until 4 PM.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></div>
+        <h3>Fast Wi-Fi everywhere</h3>
+        <p>200 Mbps in every room and public space. Streaming, video calls, and remote work just work.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 19V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2"/></svg></div>
+        <h3>Restaurant Azul</h3>
+        <p>Coastal kitchen with a terrace over the water. Breakfast is included; dinner is walk-in, no booking needed.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Spa &amp; sauna</h3>
+        <p>Two treatment rooms, a sauna, and a small gym. Treatments are bookable at reception the same day.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>24-hour front desk</h3>
+        <p>Real people, around the clock. Late check-in, early breakfast boxes, and local tips at any hour.</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9C.9 8.9 2.6 5 6 5c2 0 3.5 1 4.5 2.5L12 9l1.5-1.5C14.5 6 16 5 18 5c3.4 0 5.1 3.9 3.5 7-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
+        <h3>Private beach</h3>
+        <p>Direct beach access from the garden gate. Loungers, umbrellas, and towels are included for every guest.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Guest reviews</p>
+      <h2>What guests say after checkout</h2>
+      <p class="section-sub">4.8 out of 5 from 1,240 verified stays. Every review below is from a confirmed booking.</p>
+    </div>
+    <div class="testimonials-grid">
+      <figure class="card testimonial reveal">
+        <p class="stars" aria-label="Rated 5 out of 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote>&ldquo;We booked the Ocean View Suite for our anniversary and ended up extending two nights. The balcony breakfast alone is worth the price — the staff remembered our names by day two.&rdquo;</blockquote>
+        <figcaption>
+          <span class="avatar" aria-hidden="true">EM</span>
+          <span><strong>Elena Marsh</strong><br>Stayed Sep 2026 &middot; Ocean View Suite</span>
+        </figcaption>
+      </figure>
+      <figure class="card testimonial reveal">
+        <p class="stars" aria-label="Rated 5 out of 5"><span aria-hidden="true">★★★★★</span></p>
+        <blockquote>&ldquo;Travelled with two kids and the Family Terrace Room was perfect — separate sleeping areas, a terrace big enough for breakfast, and the beach is literally through the garden gate.&rdquo;</blockquote>
+        <figcaption>
+          <span class="avatar" aria-hidden="true">JO</span>
+          <span><strong>James Okafor</strong><br>Stayed Aug 2026 &middot; Family Terrace Room</span>
+        </figcaption>
+      </figure>
+      <figure class="card testimonial reveal">
+        <p class="stars" aria-label="Rated 4 out of 5"><span aria-hidden="true">★★★★</span></p>
+        <blockquote>&ldquo;Clean, quiet, and the Wi-Fi actually held up for my video calls — I worked from the rooftop for a week. Dinner at Restaurant Azul is excellent; book a terrace table before sunset.&rdquo;</blockquote>
+        <figcaption>
+          <span class="avatar" aria-hidden="true">SK</span>
+          <span><strong>Sofia Keller</strong><br>Stayed Oct 2026 &middot; Azure Deluxe King</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section class="section section-alt" id="booking">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Book your stay</p>
+      <h2>Reserve in under two minutes</h2>
+      <p class="section-sub">No payment taken now — pay at the hotel. Free cancellation up to 48 hours before check-in.</p>
+    </div>
+    <div class="booking-grid">
+      <form class="card booking-form reveal" id="bookingForm" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="guestName">Full name</label>
+            <input type="text" id="guestName" name="name" placeholder="e.g. Alex Rivera" autocomplete="name">
+            <p class="field-error" id="errName" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="guestEmail">Email</label>
+            <input type="email" id="guestEmail" name="email" placeholder="you@example.com" autocomplete="email">
+            <p class="field-error" id="errEmail" hidden></p>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="bookRoom">Room</label>
+          <select id="bookRoom" name="room">
+            <option value="Courtyard Twin Room" data-price="109" data-capacity="2">Courtyard Twin Room — $109 / night</option>
+            <option value="Garden Standard Room" data-price="129" data-capacity="2">Garden Standard Room — $129 / night</option>
+            <option value="Azure Deluxe King" data-price="189" data-capacity="2" selected>Azure Deluxe King — $189 / night</option>
+            <option value="Family Terrace Room" data-price="229" data-capacity="4">Family Terrace Room — $229 / night</option>
+            <option value="Ocean View Suite" data-price="289" data-capacity="3">Ocean View Suite — $289 / night</option>
+            <option value="Sunset Penthouse" data-price="459" data-capacity="4">Sunset Penthouse — $459 / night</option>
+          </select>
+          <p class="field-error" id="errRoom" hidden></p>
+        </div>
+        <div class="form-row three">
+          <div class="form-field">
+            <label for="bookCheckin">Check-in</label>
+            <input type="date" id="bookCheckin" name="checkin">
+            <p class="field-error" id="errCheckin" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="bookCheckout">Check-out</label>
+            <input type="date" id="bookCheckout" name="checkout">
+            <p class="field-error" id="errCheckout" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="bookGuests">Guests</label>
+            <select id="bookGuests" name="guests">
+              <option value="1">1 guest</option>
+              <option value="2" selected>2 guests</option>
+              <option value="3">3 guests</option>
+              <option value="4">4 guests</option>
+              <option value="5">5 guests</option>
+              <option value="6">6 guests</option>
+            </select>
+            <p class="field-error" id="errGuests" hidden></p>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="bookRequests">Special requests <span class="optional">(optional)</span></label>
+          <textarea id="bookRequests" name="requests" rows="3" placeholder="Early check-in, extra bed, anniversary setup…"></textarea>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Request booking</button>
+        <p class="form-note">No payment taken now. We confirm by email within 2 hours, 8 AM – 10 PM.</p>
+      </form>
+
+      <aside class="card booking-summary reveal" aria-live="polite">
+        <h3>Your stay</h3>
+        <dl class="summary-lines" id="summaryLines">
+          <dt>Room</dt><dd id="sumRoom">Azure Deluxe King</dd>
+          <dt>Dates</dt><dd id="sumDates">Pick your dates</dd>
+          <dt>Nights</dt><dd id="sumNights">—</dd>
+          <dt>Guests</dt><dd id="sumGuests">2 guests</dd>
+        </dl>
+        <div class="summary-breakdown" id="summaryBreakdown" hidden>
+          <div><span id="sumRateLabel">$189 &times; 0 nights</span><span id="sumSubtotal">$0</span></div>
+          <div><span>Taxes (12%)</span><span id="sumTax">$0</span></div>
+          <div><span>Service fee</span><span id="sumFee">$25</span></div>
+        </div>
+        <p class="summary-total"><span>Total</span><strong id="sumTotal">—</strong></p>
+        <p class="summary-note">Pay at the hotel. Free cancellation up to 48 hours before check-in.</p>
+        <div class="booking-success" id="bookingSuccess" hidden>
+          <p class="success-title"><span aria-hidden="true">✓</span> Booking request received</p>
+          <p>Thank you, <span id="successName"></span>. Your reference is <strong id="successRef"></strong>. We sent a confirmation to <strong id="successEmail"></strong> — please reply to it to finalize your stay.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container container-narrow">
+    <div class="section-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Good to know before you book</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">What are the check-in and check-out times?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Check-in is from 3 PM and check-out is until 11 AM. Early check-in and late check-out are free when the room is available — ask at booking or at the front desk on the day.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">What is the cancellation policy?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Every direct booking cancels free of charge up to 48 hours before check-in. Inside 48 hours we charge the first night only. No payment is taken at booking time — you pay at the hotel.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Is breakfast really included?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Yes. A full buffet breakfast is included in every room rate, served daily from 7 AM to noon at Restaurant Azul or on your balcony for sea-view rooms. Dietary options (vegetarian, gluten-free) are available on request.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Can I bring children or pets?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Children are welcome — kids under 12 stay free in the Family Terrace Room, and cots are free in all rooms on request. Pets are welcome in garden-wing rooms for a $15 per night cleaning fee; please mention it in the special requests field.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">How do I get there from the airport?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Costa Azul International Airport is 25 minutes away by car. We offer a shared shuttle four times a day ($12 per person) and a private transfer ($45 per car) — add it in the special requests field and we will confirm by email.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Is there parking?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Yes — secure underground parking is free for all guests, with two EV charging bays. Tell us your plate number in the special requests field and we will reserve a space.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / LOCATION ============ -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Find us</p>
+      <h2>On the waterfront, five minutes from Old Town</h2>
+      <p class="section-sub">Walk the promenade to the Old Town in five minutes, or take the beach path south to Palm Island in twenty.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Azure Stay</h3>
+        <address>
+          14 Promenade Lane, Marina Bay<br>
+          Costa Azul 21000, Seaside Coast
+        </address>
+        <ul class="contact-list">
+          <li><strong>Phone</strong> <a href="tel:+15550142014">+1 (555) 014-2014</a></li>
+          <li><strong>Email</strong> <a href="mailto:stay@azurestay.example">stay@azurestay.example</a></li>
+          <li><strong>Front desk</strong> 24 hours, every day</li>
+          <li><strong>Restaurant Azul</strong> 7 AM – 11 PM</li>
+        </ul>
+        <a href="#booking" class="btn btn-primary">Book your stay</a>
+      </div>
+      <div class="map-visual reveal" role="img" aria-label="Stylized map showing Azure Stay on the Marina Bay waterfront, five minutes from Old Town">
+        <svg viewBox="0 0 560 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="560" height="380" fill="#e8f3f8"/>
+          <path d="M0 250 Q140 210 280 240 T560 220 V380 H0 Z" fill="#7dd3fc"/>
+          <path d="M0 262 Q140 224 280 252 T560 232" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>
+          <path d="M60 0 V380 M180 0 V380 M320 0 V380 M460 0 V380" stroke="#fff" stroke-width="14"/>
+          <path d="M0 90 H560 M0 170 H560 M0 330 H560" stroke="#fff" stroke-width="14"/>
+          <path d="M60 90 H500 M60 170 H500 M180 330 H500" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 6"/>
+          <rect x="360" y="110" width="110" height="46" rx="6" fill="#dbeafe"/>
+          <text x="415" y="139" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#155e75">Old Town</text>
+          <rect x="80" y="190" width="120" height="46" rx="6" fill="#dcfce7"/>
+          <text x="140" y="219" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#166534">Palm Park</text>
+          <circle cx="280" cy="130" r="16" fill="#0e7490"/>
+          <circle cx="280" cy="130" r="7" fill="#fff"/>
+          <text x="280" y="100" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#0b2545">Azure Stay</text>
+          <text x="280" y="300" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0369a1">Marina Bay</text>
+          <path d="M280 146 L280 210" stroke="#0e7490" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="292" y="185" font-family="sans-serif" font-size="12" fill="#155e75">Beach access</text>
+        </svg>
+        <p class="map-caption">14 Promenade Lane — 5 min walk to Old Town, 25 min from the airport.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <div class="container reveal">
+    <h2>The sea is waiting.</h2>
+    <p>Book direct for the best rate — and cancel free up to 48 hours before you arrive.</p>
+    <a href="#booking" class="btn btn-white btn-lg">Check availability</a>
+    <p class="final-note">Free cancellation &middot; Breakfast included &middot; No resort fees</p>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M2 16c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-.8" stroke="#fff" stroke-width="2" opacity=".65"/><circle cx="17" cy="6" r="3.2" stroke="#fff" stroke-width="2"/></svg></span>Azure&nbsp;Stay</a>
+        <p>A boutique seaside hotel on the Costa Azul waterfront. Sea-view rooms, a rooftop pool, and breakfast until noon.</p>
+      </div>
+      <nav aria-label="Explore links">
+        <h4>Explore</h4>
+        <a href="#rooms">Rooms</a>
+        <a href="#featured">Featured suite</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#amenities">Amenities</a>
+      </nav>
+      <nav aria-label="Booking links">
+        <h4>Booking</h4>
+        <a href="#booking">Book your stay</a>
+        <a href="#faq">FAQ</a>
+        <a href="#reviews">Guest reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <nav aria-label="Hotel links">
+        <h4>Hotel</h4>
+        <a href="#contact">Location</a>
+        <a href="#top">About</a>
+        <a href="#top">Careers</a>
+        <a href="#top">Press</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Azure Stay. All rights reserved. A fictional demo hotel — prices and availability are illustrative.</p>
+      <p><a href="#top">Privacy</a> &middot; <a href="#top">Terms</a> &middot; <a href="#top">Accessibility</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

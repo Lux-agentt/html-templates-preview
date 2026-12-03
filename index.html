@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Templates — Live Previews</title>
+<style>
+  :root { --ink: #1a1a2e; --muted: #5b5b6e; --accent: #2563eb; --card: #ffffff; --bg: #f6f7f9; --line: #e5e7eb; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { max-width: 960px; margin: 0 auto; padding: 48px 20px 8px; }
+  header h1 { font-size: 28px; letter-spacing: -0.5px; }
+  header p { color: var(--muted); margin-top: 8px; max-width: 640px; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 20px 64px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .card .tag { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  .card h2 { font-size: 18px; }
+  .card h2 a { color: inherit; text-decoration: none; }
+  .card h2 a:hover { color: var(--accent); text-decoration: underline; }
+  .card p { color: var(--muted); font-size: 14px; flex: 1; }
+  .card .row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+  .card .price { font-weight: 700; font-size: 18px; }
+  .card .btn { display: inline-block; background: var(--accent); color: #fff; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 8px; text-decoration: none; }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 20px 48px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>HTML Templates — Live Previews</h1>
+  <p>Ten production-ready HTML templates: admin dashboards and landing pages. Zero build step — open any demo below and it runs as-is. Each template is $20 on Gumroad.</p>
+</header>
+<main>
+  <div class="card">
+    <span class="tag">Admin Dashboard</span>
+    <h2><a href="resto-admin-dashboard/index.html">Ember &amp; Oak</a></h2>
+    <p>Restaurant &amp; cafe admin dashboard — orders, menu, tables, live kitchen flow, dark + light mode.</p>
+    <div class="row"><span class="price">$20</span><a class="btn" href="resto-admin-dashboard/index.html">Live demo</a></div>
+  </div>
+  <div class="card">
+    <span class="tag">Admin Dashboard</span>
+    <h2><a href="ecommerce-admin-dashboard/index.html">ShopNest</a></h2>
+    <p>Online store admin dashboard — revenue, orders, products, customers, 7/30-day sales chart.</p>
+    <div class="row"><span class="price">$20</span><a class="btn" href="ecommerce-admin-dashboard/index.html">Live demo</a></div>
+  </div>
+  <div class="card">
+    <span class="tag">Landing Page</span>
+    <h2><a href="saas-landing-page/index.html">Clarity</a></h2>
+    <p>SaaS landing page — hero with dashboard mockup, features, pricing toggle, FAQ, testimonials.</p>
+    <div class="row"><span class="price">$20</span><a class="btn" href="saas-landing-page/index.html">Live demo</a></div>
+  </div>
+  <div class="card">
+    <span class="tag">Landing Page</span>
+    <h2><a href="property-landing-page/index.html">Haven Estates</a></h2>
+    <p>Real estate landing page — live search &amp; filters, 6 listings, full listing detail page.</p>
+    <div class="row"><span class="price">$20</span><a class="btn" href="property-landing-page/index.html">Live demo</a></div>
+  </div>
+  <div class="card">
+    <span class="tag">Landing Page</span>
+    <h2><a href="coffee-shop-landing-page/index.html">Ember Roast</a></h2>
+    <p>Coffee shop landing page — menu filter, gallery lightbox, reservation form, visit info.</p>
+    <div class="row"><span class="price">$20</span><a class="btn" href="coffee-shop-landing-page/index.html">Live demo</a></div>
+  </div>
+  <div class="card">
+    <span class="tag">Landing Page</span>
+    <h2><a href="fitness-gym-landing-page/index.html">Forge Fitness</a></h2>
+    <p>Gym landing page — class schedule filter, BMI calculator, membership pricing, trainers.</p>
+    <div class="row"><span class="price">$20</span><a class="btn" href="fitness-gym-landing-page/index.html">Live demo</a></div>
+  </div>
+  <div class="card">
+    <span class="tag">Landing Page</span>
+    <h2><a href="digital-agency-landing-page/index.html">Northlight</a></h2>
+    <p>Digital agency landing page — portfolio filter, services, process, team, pricing.</p>
+    <div class="row"><span class="price">$20</span><a class="btn" href="digital-agency-landing-page/index.html">Live demo</a></div>
+  </div>
+  <div class="card">
+    <span class="tag">Landing Page</span>
+    <h2><a href="online-course-landing-page/index.html">Skillpath</a></h2>
+    <p>Online course landing page — live course search, mentors, pricing, course detail page.</p>
+    <div class="row"><span class="price">$20</span><a class="btn" href="online-course-landing-page/index.html">Live demo</a></div>
+  </div>
+  <div class="card">
+    <span class="tag">Landing Page</span>
+    <h2><a href="clinic-landing-page/index.html">Carewell</a></h2>
+    <p>Clinic landing page — working booking form, doctors, services, checkup packages.</p>
+    <div class="row"><span class="price">$20</span><a class="btn" href="clinic-landing-page/index.html">Live demo</a></div>
+  </div>
+  <div class="card">
+    <span class="tag">Landing Page</span>
+    <h2><a href="hotel-travel-landing-page/index.html">Azure Stay</a></h2>
+    <p>Hotel &amp; travel landing page — room search &amp; filters, booking price calculator, gallery.</p>
+    <div class="row"><span class="price">$20</span><a class="btn" href="hotel-travel-landing-page/index.html">Live demo</a></div>
+  </div>
+</main>
+<footer>
+  All templates are static HTML/CSS/JS — no build step, no external requests. Each template is sold separately for $20 on Gumroad (single-project license).
+</footer>
+</body>
+</html>

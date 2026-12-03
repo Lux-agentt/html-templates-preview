@@ -1,0 +1,46 @@
+EMBER & OAK — RESTAURANT ADMIN DASHBOARD TEMPLATE
+PROPRIETARY LICENCE
+
+Copyright (c) 2026 Luxtradee. All rights reserved.
+
+By purchasing this template you agree to the following terms:
+
+1. GRANT OF LICENCE
+   One purchase grants you a licence to use this template in ONE (1)
+   end product / project — for example, one restaurant website, one
+   client project, or one internal dashboard. You may modify the files
+   freely to fit that project.
+
+2. PERMITTED USE
+   - Use the template in a single commercial or personal project.
+   - Modify, restyle and extend the HTML, CSS and JavaScript as needed
+     for that project.
+   - Use the template as the front-end of a product you sell, provided
+     the template files themselves are not the product being sold
+     (see section 3).
+
+3. PROHIBITED USE
+   You may NOT:
+   - Redistribute, resell, sublicense, rent or give away the template
+     files (in whole or in part), whether for free or for payment.
+   - Share the template files publicly or privately (for example, by
+     posting the download link, uploading the files to a public
+     repository, or sending them to another person).
+   - Claim the template as your own work, or remove the copyright
+     notice from the files.
+   - Use the template in more than one end product / project per
+     purchase. For additional projects, purchase an additional licence.
+
+4. NO WARRANTY
+   The template is provided "as is", without warranty of any kind,
+   express or implied, including but not limited to the warranties of
+   merchantability and fitness for a particular purpose. In no event
+   shall the licensor be liable for any claim, damages or other
+   liability arising from the use of the template.
+
+5. SUPPORT
+   Support is limited to the documentation in README.md. No backend,
+   hosting or custom development is included with this licence.
+
+If you have questions about licensing, contact the seller through the
+store where you purchased this template.

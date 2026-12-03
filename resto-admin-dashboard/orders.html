@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember &amp; Oak — Orders</title>
+<meta name="description" content="Manage restaurant orders: filter by status, update progress, and track every table.">
+<script>
+(function(){try{var t=localStorage.getItem("eo-theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">E</div>
+      <div>
+        <div class="brand-name">Ember &amp; Oak</div>
+        <div class="brand-sub">Restaurant Admin</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">Main Menu</div>
+      <a class="nav-item" href="index.html"><span class="ico">&#8962;</span> Overview</a>
+      <a class="nav-item active" href="orders.html"><span class="ico">&#9776;</span> Orders <span class="count" id="ordersCount">7</span></a>
+      <a class="nav-item" href="menu.html"><span class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v4M8 3v4M11 3v4"/><path d="M5 7a3 3 0 0 1 6 0"/><path d="M8 10v11"/><path d="M17 3c-2 2-3 4-3 7v2h3v9"/></svg></span> Menu</a>
+      <a class="nav-item" href="orders.html"><span class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span> Tables <span class="count">12</span></a>
+      <div class="nav-label">Manage</div>
+      <a class="nav-item" href="menu.html"><span class="ico">&#9733;</span> Reviews</a>
+      <a class="nav-item" href="orders.html"><span class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Reports</a>
+      <a class="nav-item" href="index.html"><span class="ico">&#9881;</span> Settings</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="manager">
+        <div class="avatar">MR</div>
+        <div>
+          <div class="manager-name">Maya Rodriguez</div>
+          <div class="manager-role">Restaurant Manager</div>
+        </div>
+      </div>
+      <div class="open-badge"><span class="dot"></span> Open now &middot; closes 10:00 PM</div>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ============ Main ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+      <div class="title-block">
+        <div class="page-title">Orders</div>
+        <div class="page-sub">Track every order from the kitchen to the table.</div>
+      </div>
+      <label class="search"><span class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input type="search" placeholder="Search orders, customers&hellip;" aria-label="Search"></label>
+      <div class="clock">
+        <div class="clock-time" id="clockTime">--:--</div>
+        <div class="clock-date" id="clockDate">&nbsp;</div>
+      </div>
+      <div class="top-actions">
+<button class="icon-btn theme-btn" id="themeBtn" aria-label="Switch to dark mode" title="Dark mode">&#263E;</button>
+                <button class="icon-btn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="ping"></span></button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter orders by status">
+          <button class="chip active" data-filter="all">All <span class="n">10</span></button>
+          <button class="chip" data-filter="new">New <span class="n">2</span></button>
+          <button class="chip" data-filter="preparing">Preparing <span class="n">3</span></button>
+          <button class="chip" data-filter="ready">Ready <span class="n">2</span></button>
+          <button class="chip" data-filter="served">Served <span class="n">3</span></button>
+        </div>
+        <span class="muted" id="resultCount" style="font-size:13.5px;">10 orders</span>
+        <button class="btn btn-primary" data-demo>&#43; New Order</button>
+      </div>
+
+      <section class="panel" aria-label="All orders">
+        <div class="table-wrap">
+          <table id="ordersTable">
+            <thead>
+              <tr><th>Order</th><th>Customer</th><th>Items</th><th class="hide-m">Time</th><th>Table</th><th>Status</th><th class="num">Total</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr data-status="new"><td class="order-id">#1843</td><td class="order-customer">Priya Nair<div class="order-sub">Delivery &middot; 12 min away</div></td><td class="wrap">Charred Ribeye, Garden Salad</td><td class="hide-m">2:41 PM</td><td>—</td><td><span class="badge badge-new">New</span></td><td class="num">$41.00</td><td><button class="btn btn-sm js-advance">Start</button></td></tr>
+              <tr data-status="new"><td class="order-id">#1839</td><td class="order-customer">Amara Osei<div class="order-sub">Delivery</div></td><td class="wrap">Smoked Brisket, Garden Salad</td><td class="hide-m">2:28 PM</td><td>—</td><td><span class="badge badge-new">New</span></td><td class="num">$33.00</td><td><button class="btn btn-sm js-advance">Start</button></td></tr>
+              <tr data-status="preparing"><td class="order-id">#1842</td><td class="order-customer">Daniel Kim<div class="order-sub">Dine-in &middot; 2 guests</div></td><td class="wrap">Smoked Brisket, Espresso Martini</td><td class="hide-m">2:35 PM</td><td>Table 7</td><td><span class="badge badge-preparing">Preparing</span></td><td class="num">$48.50</td><td><button class="btn btn-sm js-advance">Mark Ready</button></td></tr>
+              <tr data-status="preparing"><td class="order-id">#1837</td><td class="order-customer">Elena Petrova<div class="order-sub">Dine-in &middot; 3 guests</div></td><td class="wrap">Truffle Pasta &times;2, Bruschetta</td><td class="hide-m">2:19 PM</td><td>Table 9</td><td><span class="badge badge-preparing">Preparing</span></td><td class="num">$46.00</td><td><button class="btn btn-sm js-advance">Mark Ready</button></td></tr>
+              <tr data-status="preparing"><td class="order-id">#1836</td><td class="order-customer">Tom Becker<div class="order-sub">Takeaway</div></td><td class="wrap">Smoked Brisket &times;2, Cola &times;2</td><td class="hide-m">2:14 PM</td><td>—</td><td><span class="badge badge-preparing">Preparing</span></td><td class="num">$54.00</td><td><button class="btn btn-sm js-advance">Mark Ready</button></td></tr>
+              <tr data-status="ready"><td class="order-id">#1841</td><td class="order-customer">Sofia Marchetti<div class="order-sub">Takeaway</div></td><td class="wrap">Truffle Pasta, Basque Cheesecake</td><td class="hide-m">2:31 PM</td><td>—</td><td><span class="badge badge-ready">Ready</span></td><td class="num">$27.50</td><td><button class="btn btn-sm js-advance">Serve</button></td></tr>
+              <tr data-status="ready"><td class="order-id">#1835</td><td class="order-customer">Hannah Lee<div class="order-sub">Dine-in &middot; 2 guests</div></td><td class="wrap">Ribeye Steak, Espresso Martini</td><td class="hide-m">2:09 PM</td><td>Table 3</td><td><span class="badge badge-ready">Ready</span></td><td class="num">$44.00</td><td><button class="btn btn-sm js-advance">Serve</button></td></tr>
+              <tr data-status="served"><td class="order-id">#1840</td><td class="order-customer">James Whitfield<div class="order-sub">Dine-in &middot; 4 guests</div></td><td class="wrap">Ribeye Steak &times;2, House Salad</td><td class="hide-m">2:26 PM</td><td>Table 12</td><td><span class="badge badge-served">Served</span></td><td class="num">$86.00</td><td><button class="btn btn-sm btn-ghost" data-demo data-demo-text="Receipt sent">Receipt</button></td></tr>
+              <tr data-status="served"><td class="order-id">#1838</td><td class="order-customer">Lucas Meyer<div class="order-sub">Dine-in &middot; 2 guests</div></td><td class="wrap">Truffle Pasta, Espresso Martini &times;2</td><td class="hide-m">2:17 PM</td><td>Table 4</td><td><span class="badge badge-served">Served</span></td><td class="num">$42.50</td><td><button class="btn btn-sm btn-ghost" data-demo data-demo-text="Receipt sent">Receipt</button></td></tr>
+              <tr data-status="served"><td class="order-id">#1834</td><td class="order-customer">Nadia Haddad<div class="order-sub">Dine-in &middot; 5 guests</div></td><td class="wrap">Brisket, Pasta, Cheesecake &times;2</td><td class="hide-m">1:58 PM</td><td>Table 15</td><td><span class="badge badge-served">Served</span></td><td class="num">$79.50</td><td><button class="btn btn-sm btn-ghost" data-demo data-demo-text="Receipt sent">Receipt</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-foot">Showing <strong>10 orders</strong> &middot; use the status filters above to narrow the list. Click an action button to move an order one step along the kitchen flow — New &rarr; Preparing &rarr; Ready &rarr; Served — and the badges, filter counts and sidebar counter update live. (Front-end demo: state resets on reload. Connect your own backend to persist it.)</div>
+      </section>
+
+      <p class="footer">Ember &amp; Oak &middot; Restaurant Admin Dashboard Template &middot; Demo data only — replace with your own menu and orders.</p>
+    </main>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

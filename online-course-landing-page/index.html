@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skillpath — Learn Skills That Get You Hired</title>
+<meta name="description" content="Skillpath offers practical online courses in design, development, business, marketing, and data — taught by working professionals, with projects, certificates, and lifetime access.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="Skillpath home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 10v6"/></svg>
+      </span>
+      Skillpath
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#courses">Courses</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#mentors">Mentors</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#pricing" class="btn btn-ghost">Sign in</a>
+      <a href="#courses" class="btn btn-primary btn-sm">Browse courses</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="eyebrow reveal">New — 6 new courses for 2026</p>
+    <h1 class="reveal">Learn skills that<br><span class="accent">get you hired.</span></h1>
+    <p class="hero-sub reveal">Practical online courses taught by people who do the work every day. Short video lessons, real projects, honest feedback — and a certificate you can actually show a hiring manager.</p>
+    <div class="hero-cta reveal">
+      <a href="#courses" class="btn btn-primary btn-lg">Browse all courses</a>
+      <a href="#how-it-works" class="btn btn-secondary btn-lg">How it works</a>
+    </div>
+    <p class="hero-note reveal">7-day free trial &middot; No credit card required &middot; Cancel anytime</p>
+
+    <!-- Stats band -->
+    <div class="stats-band reveal" role="group" aria-label="Skillpath in numbers">
+      <div class="stat"><strong>12,400+</strong><span>Students learning</span></div>
+      <div class="stat"><strong>48</strong><span>Courses &amp; paths</span></div>
+      <div class="stat"><strong>4.8 ★</strong><span>Average course rating</span></div>
+      <div class="stat"><strong>96%</strong><span>Finish their first course</span></div>
+    </div>
+
+    <!-- Hero visual — pure CSS/SVG course player mockup -->
+    <div class="mockup reveal" role="img" aria-label="Preview of a Skillpath course lesson">
+      <div class="mockup-bar">
+        <span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span>
+        <span class="mockup-url">skillpath.io/learn/web-development</span>
+      </div>
+      <div class="mockup-body">
+        <div class="mockup-player">
+          <div class="player-screen">
+            <svg viewBox="0 0 560 260" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="560" height="260" fill="#0f2140"/>
+              <path d="M0,210 L80,180 L160,190 L240,140 L320,150 L400,100 L480,110 L560,60" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/>
+              <path d="M0,230 L80,215 L160,220 L240,190 L320,195 L400,165 L480,170 L560,140" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+              <circle cx="400" cy="100" r="5" fill="#6366f1" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <button class="play-btn" type="button" aria-label="Play lesson preview">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <span class="player-time">12:47 / 18:20</span>
+          </div>
+          <div class="player-progress"><i style="width:68%"></i></div>
+          <div class="player-meta">
+            <div><strong>Lesson 4 — Build your first responsive layout</strong><span>Complete Web Development Bootcamp &middot; Maya Chen</span></div>
+            <span class="player-badge">68% complete</span>
+          </div>
+        </div>
+        <aside class="mockup-side">
+          <p class="mockup-side-title">Up next</p>
+          <span class="mockup-side-item active">4. Responsive layout</span>
+          <span class="mockup-side-item">5. Flexbox in practice</span>
+          <span class="mockup-side-item">6. CSS Grid deep dive</span>
+          <span class="mockup-side-item">7. Project: landing page</span>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUSTED BY ============ -->
+<section class="logos" aria-label="Where our students work">
+  <div class="container">
+    <p class="logos-label">Our students now work at</p>
+    <ul class="logos-list">
+      <li>Northwind</li>
+      <li>Helios</li>
+      <li>Brightline</li>
+      <li>Fieldset</li>
+      <li>Corelink</li>
+      <li>Marble&nbsp;&amp;&nbsp;Co</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ COURSES ============ -->
+<section class="section" id="courses">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Courses</p>
+      <h2>Pick a skill. Finish a project. Show the work.</h2>
+      <p class="section-sub">Every course ends with a portfolio-ready project and a certificate. Search or filter to find your next one.</p>
+    </div>
+
+    <div class="course-toolbar reveal">
+      <label class="search-box">
+        <span class="sr-only">Search courses</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="courseSearch" placeholder="Search courses, topics, mentors…" autocomplete="off">
+      </label>
+      <div class="filter-group" role="group" aria-label="Filter by category">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-filter="design" aria-pressed="false">Design</button>
+        <button class="filter-btn" data-filter="development" aria-pressed="false">Development</button>
+        <button class="filter-btn" data-filter="business" aria-pressed="false">Business</button>
+        <button class="filter-btn" data-filter="marketing" aria-pressed="false">Marketing</button>
+        <button class="filter-btn" data-filter="data" aria-pressed="false">Data</button>
+      </div>
+    </div>
+    <p class="course-count reveal" id="courseCount" aria-live="polite">Showing 6 of 6 courses</p>
+
+    <div class="courses-grid" id="coursesGrid">
+      <article class="card course-card reveal" data-category="development" data-title="Complete Web Development Bootcamp" data-keywords="html css javascript react node web frontend backend maya chen">
+        <div class="course-cover cover-dev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13 4l-2 16"/></svg>
+          <span class="course-cat">Development</span>
+        </div>
+        <div class="course-body">
+          <h3><a href="course.html?course=web-development">Complete Web Development Bootcamp</a></h3>
+          <p class="course-desc">From your first HTML tag to a deployed full-stack app. Build 8 real projects, including a storefront and a dashboard.</p>
+          <p class="course-meta"><span>42 hrs</span><span>Beginner</span><span>128 lessons</span></p>
+          <p class="course-mentor">Maya Chen &middot; Senior Engineer, Corelink</p>
+          <div class="course-foot">
+            <span class="rating" aria-label="Rated 4.9 out of 5"><span class="stars">★★★★★</span> 4.9 (2,140)</span>
+            <span class="course-price">$89</span>
+          </div>
+          <a href="course.html?course=web-development" class="btn btn-primary btn-block">View course</a>
+        </div>
+      </article>
+
+      <article class="card course-card reveal" data-category="design" data-title="UI Design Foundations" data-keywords="ui ux figma design interface prototype sara mendez">
+        <div class="course-cover cover-design" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          <span class="course-cat">Design</span>
+        </div>
+        <div class="course-body">
+          <h3><a href="course.html?course=ui-design">UI Design Foundations</a></h3>
+          <p class="course-desc">Learn layout, type, color, and components in Figma — then redesign a real app screen by screen, with weekly critiques.</p>
+          <p class="course-meta"><span>18 hrs</span><span>Beginner</span><span>64 lessons</span></p>
+          <p class="course-mentor">Sara Mendez &middot; Product Designer, Brightline</p>
+          <div class="course-foot">
+            <span class="rating" aria-label="Rated 4.8 out of 5"><span class="stars">★★★★★</span> 4.8 (1,620)</span>
+            <span class="course-price">$59</span>
+          </div>
+          <a href="course.html?course=ui-design" class="btn btn-primary btn-block">View course</a>
+        </div>
+      </article>
+
+      <article class="card course-card reveal" data-category="data" data-title="Data Analysis with Python" data-keywords="python pandas data analysis sql statistics charts daniel kim">
+        <div class="course-cover cover-data" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg>
+          <span class="course-cat">Data</span>
+        </div>
+        <div class="course-body">
+          <h3><a href="course.html?course=data-python">Data Analysis with Python</a></h3>
+          <p class="course-desc">Clean messy datasets, find the story in the numbers, and present it clearly with pandas, SQL, and charts that persuade.</p>
+          <p class="course-meta"><span>26 hrs</span><span>Intermediate</span><span>92 lessons</span></p>
+          <p class="course-mentor">Daniel Kim &middot; Data Lead, Fieldset</p>
+          <div class="course-foot">
+            <span class="rating" aria-label="Rated 4.9 out of 5"><span class="stars">★★★★★</span> 4.9 (1,305)</span>
+            <span class="course-price">$79</span>
+          </div>
+          <a href="course.html?course=data-python" class="btn btn-primary btn-block">View course</a>
+        </div>
+      </article>
+
+      <article class="card course-card reveal" data-category="marketing" data-title="Content Marketing That Converts" data-keywords="content marketing seo writing funnel copy amara okafor">
+        <div class="course-cover cover-marketing" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z"/></svg>
+          <span class="course-cat">Marketing</span>
+        </div>
+        <div class="course-body">
+          <h3><a href="course.html?course=content-marketing">Content Marketing That Converts</a></h3>
+          <p class="course-desc">A repeatable system for articles, email, and social that bring in customers — not just clicks. Includes 12 proven templates.</p>
+          <p class="course-meta"><span>14 hrs</span><span>All levels</span><span>48 lessons</span></p>
+          <p class="course-mentor">Amara Okafor &middot; Growth Lead, Corelink</p>
+          <div class="course-foot">
+            <span class="rating" aria-label="Rated 4.7 out of 5"><span class="stars">★★★★★</span> 4.7 (980)</span>
+            <span class="course-price">$49</span>
+          </div>
+          <a href="course.html?course=content-marketing" class="btn btn-primary btn-block">View course</a>
+        </div>
+      </article>
+
+      <article class="card course-card reveal" data-category="business" data-title="Freelancing: From First Client to Full Calendar" data-keywords="freelance business clients pricing proposals contracts maya chen sara mendez">
+        <div class="course-cover cover-business" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          <span class="course-cat">Business</span>
+        </div>
+        <div class="course-body">
+          <h3><a href="course.html?course=freelancing">Freelancing: From First Client to Full Calendar</a></h3>
+          <p class="course-desc">Price your work, write proposals that get answered, and build a pipeline that keeps you booked three months ahead.</p>
+          <p class="course-meta"><span>11 hrs</span><span>All levels</span><span>39 lessons</span></p>
+          <p class="course-mentor">Sara Mendez &middot; Independent Designer</p>
+          <div class="course-foot">
+            <span class="rating" aria-label="Rated 4.8 out of 5"><span class="stars">★★★★★</span> 4.8 (1,120)</span>
+            <span class="course-price">$69</span>
+          </div>
+          <a href="course.html?course=freelancing" class="btn btn-primary btn-block">View course</a>
+        </div>
+      </article>
+
+      <article class="card course-card reveal" data-category="development" data-title="React in Practice: Ship Real Apps" data-keywords="react javascript hooks api frontend web development daniel kim">
+        <div class="course-cover cover-dev2" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/><path d="M2 12a15 15 0 0 0 20 0 15 15 0 0 0-20 0z"/></svg>
+          <span class="course-cat">Development</span>
+        </div>
+        <div class="course-body">
+          <h3><a href="course.html?course=react-practice">React in Practice: Ship Real Apps</a></h3>
+          <p class="course-desc">Hooks, state, routing, and data fetching — taught by building and deploying three production-style apps, not toy examples.</p>
+          <p class="course-meta"><span>22 hrs</span><span>Intermediate</span><span>76 lessons</span></p>
+          <p class="course-mentor">Daniel Kim &middot; Frontend Lead, Fieldset</p>
+          <div class="course-foot">
+            <span class="rating" aria-label="Rated 4.8 out of 5"><span class="stars">★★★★★</span> 4.8 (1,540)</span>
+            <span class="course-price">$79</span>
+          </div>
+          <a href="course.html?course=react-practice" class="btn btn-primary btn-block">View course</a>
+        </div>
+      </article>
+    </div>
+    <p class="no-results" id="noResults" hidden>No courses match your search. Try a different keyword or clear the category filter.</p>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section section-alt" id="how-it-works">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>From sign-up to certificate in three steps</h2>
+      <p class="section-sub">No entrance exams, no fixed schedule. Learn at your own pace, on any device.</p>
+    </div>
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step-num">1</span>
+        <h3>Choose your path</h3>
+        <p>Pick a single course or a guided learning path. Every course shows its level, length, and exactly what you will build.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num">2</span>
+        <h3>Learn by doing</h3>
+        <p>Watch short lessons, then apply each one in a hands-on exercise. Mentors review your project and give feedback within 48 hours.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num">3</span>
+        <h3>Prove it and move on</h3>
+        <p>Finish the capstone project, earn a verified certificate, and add the work to a portfolio employers can actually open.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ MENTORS ============ -->
+<section class="section" id="mentors">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Mentors</p>
+      <h2>Taught by people who do the work</h2>
+      <p class="section-sub">No career academics reading slides. Every mentor works in the field they teach.</p>
+    </div>
+    <div class="mentors-grid">
+      <article class="card mentor reveal">
+        <span class="avatar avatar-lg" aria-hidden="true">MC</span>
+        <h3>Maya Chen</h3>
+        <p class="mentor-role">Senior Engineer, Corelink</p>
+        <p class="mentor-bio">9 years building web products. Teaches the Web Development Bootcamp and reviews every capstone project herself.</p>
+        <p class="mentor-meta"><span class="stars">★★★★★</span> 4.9 &middot; 2 courses &middot; 3,680 students</p>
+      </article>
+      <article class="card mentor reveal">
+        <span class="avatar avatar-lg" aria-hidden="true">SM</span>
+        <h3>Sara Mendez</h3>
+        <p class="mentor-role">Product Designer, Brightline</p>
+        <p class="mentor-bio">Former agency lead turned in-house designer. Runs the UI Design Foundations course and the weekly design critique.</p>
+        <p class="mentor-meta"><span class="stars">★★★★★</span> 4.8 &middot; 2 courses &middot; 2,740 students</p>
+      </article>
+      <article class="card mentor reveal">
+        <span class="avatar avatar-lg" aria-hidden="true">DK</span>
+        <h3>Daniel Kim</h3>
+        <p class="mentor-role">Data Lead, Fieldset</p>
+        <p class="mentor-bio">Turned a support job into a data career in two years. Teaches Python, SQL, and the React in Practice course.</p>
+        <p class="mentor-meta"><span class="stars">★★★★★</span> 4.9 &middot; 2 courses &middot; 2,845 students</p>
+      </article>
+      <article class="card mentor reveal">
+        <span class="avatar avatar-lg" aria-hidden="true">AO</span>
+        <h3>Amara Okafor</h3>
+        <p class="mentor-role">Growth Lead, Corelink</p>
+        <p class="mentor-bio">Grew a newsletter from zero to 40,000 readers. Teaches content marketing with templates she still uses today.</p>
+        <p class="mentor-meta"><span class="stars">★★★★★</span> 4.7 &middot; 1 course &middot; 980 students</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section section-alt" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Pricing</p>
+      <h2>One subscription, every course</h2>
+      <p class="section-sub">Or buy a single course outright. Either way: lifetime access, free updates, and a 14-day money-back guarantee.</p>
+    </div>
+    <div class="billing-toggle reveal" role="group" aria-label="Billing period">
+      <button class="toggle-btn active" data-billing="monthly" aria-pressed="true">Monthly</button>
+      <button class="toggle-btn" data-billing="yearly" aria-pressed="false">Yearly <span class="save-badge">Save 20%</span></button>
+    </div>
+    <div class="pricing-grid">
+      <article class="price-card reveal">
+        <h3>Learner</h3>
+        <p class="price-desc">For trying things out and learning one skill at a time.</p>
+        <p class="price"><span class="currency">$</span><span class="amount" data-monthly="0" data-yearly="0">0</span><span class="period">/mo</span></p>
+        <p class="price-note">Free forever</p>
+        <ul class="price-features">
+          <li>5 free introductory lessons</li>
+          <li>1 course at a time</li>
+          <li>Community forum access</li>
+          <li>Mobile &amp; desktop apps</li>
+        </ul>
+        <a href="#signup" class="btn btn-secondary btn-block">Start free</a>
+      </article>
+      <article class="price-card featured reveal">
+        <p class="featured-badge">Most popular</p>
+        <h3>Pro</h3>
+        <p class="price-desc">For learners finishing a skill and building a portfolio.</p>
+        <p class="price"><span class="currency">$</span><span class="amount" data-monthly="19" data-yearly="15">19</span><span class="period">/mo</span></p>
+        <p class="price-note" data-note-monthly="Billed monthly" data-note-yearly="Billed yearly — $180/yr">Billed monthly</p>
+        <ul class="price-features">
+          <li>All 48 courses, unlimited</li>
+          <li>Certificates on completion</li>
+          <li>Mentor feedback within 48 hrs</li>
+          <li>Download lessons for offline</li>
+          <li>Career-path roadmaps</li>
+        </ul>
+        <a href="#signup" class="btn btn-primary btn-block">Start 7-day free trial</a>
+      </article>
+      <article class="price-card reveal">
+        <h3>Team</h3>
+        <p class="price-desc">For companies upskilling a whole team at once.</p>
+        <p class="price"><span class="currency">$</span><span class="amount" data-monthly="99" data-yearly="79">99</span><span class="period">/mo</span></p>
+        <p class="price-note" data-note-monthly="Billed monthly, up to 10 seats" data-note-yearly="Billed yearly — $948/yr, up to 10 seats">Billed monthly, up to 10 seats</p>
+        <ul class="price-features">
+          <li>Everything in Pro</li>
+          <li>Up to 10 seats included</li>
+          <li>Team progress dashboard</li>
+          <li>Custom learning paths</li>
+          <li>Priority support</li>
+        </ul>
+        <a href="#signup" class="btn btn-secondary btn-block">Talk to sales</a>
+      </article>
+    </div>
+    <p class="pricing-footnote reveal">All paid plans include a 14-day money-back guarantee and lifetime access to courses you buy outright.</p>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Students</p>
+      <h2>They came to learn. They stayed for the results.</h2>
+      <p class="section-sub">Career changers, freelancers, and first-time builders.</p>
+    </div>
+    <div class="testimonials-grid">
+      <figure class="card testimonial reveal">
+        <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+        <blockquote>&ldquo;I finished the Web Development Bootcamp in four months, evenings only. Three weeks later I had my first junior developer job. The capstone project was what got me the interview.&rdquo;</blockquote>
+        <figcaption>
+          <span class="avatar" aria-hidden="true">JP</span>
+          <span><strong>Jonas Park</strong><br>Junior Developer, Helios</span>
+        </figcaption>
+      </figure>
+      <figure class="card testimonial reveal">
+        <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+        <blockquote>&ldquo;The mentor feedback is the difference. Sara tore my first redesign apart — kindly — and the second version is now the top piece in my portfolio. I got two freelance clients from it.&rdquo;</blockquote>
+        <figcaption>
+          <span class="avatar" aria-hidden="true">LR</span>
+          <span><strong>Lena Rossi</strong><br>Freelance UI Designer</span>
+        </figcaption>
+      </figure>
+      <figure class="card testimonial reveal">
+        <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+        <blockquote>&ldquo;We put our whole support team on the Team plan. Six months in, four of them moved into data roles internally. The progress dashboard made it easy to show leadership it was working.&rdquo;</blockquote>
+        <figcaption>
+          <span class="avatar" aria-hidden="true">TO</span>
+          <span><strong>Tunde Osei</strong><br>Operations Manager, Northwind</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section-alt" id="faq">
+  <div class="container container-narrow">
+    <div class="section-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Do I keep access after I finish a course?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Yes. Courses you buy outright come with lifetime access, including every future update. On a subscription, you keep access to everything while your plan is active, and certificates you earned stay valid forever.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Are the certificates recognized by employers?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Each certificate links to a public verification page showing the course, the capstone project, and the skills covered. Employers can open it without an account. The portfolio project behind the certificate usually matters more — and that is exactly what the courses are built around.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">How much time do I need each week?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Most students finish a course in 4–8 weeks at 3–5 hours a week. Lessons average 8–12 minutes, so a lunch break is enough to make progress. There are no deadlines and no fixed schedule.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">What if a course is not right for me?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Every paid plan and single-course purchase comes with a 14-day money-back guarantee. Write to support within 14 days and you get a full refund — no forms, no exit interview.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Can I learn on my phone?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Yes. The site works on any modern phone browser, and Pro members can download lessons to watch offline. Projects and coding exercises are easiest on a laptop, but every lesson video plays fine on mobile.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIGNUP / FINAL CTA ============ -->
+<section class="final-cta" id="signup">
+  <div class="container container-narrow reveal">
+    <h2>Your first lesson is free.</h2>
+    <p>Create a free account and watch the first five lessons of any course — no card required.</p>
+    <form class="signup-form" id="signupForm" novalidate>
+      <label class="sr-only" for="signupName">Your name</label>
+      <input type="text" id="signupName" name="name" placeholder="Your name" autocomplete="name">
+      <label class="sr-only" for="signupEmail">Email address</label>
+      <input type="email" id="signupEmail" name="email" placeholder="Email address" autocomplete="email">
+      <button type="submit" class="btn btn-white btn-lg">Create free account</button>
+      <p class="form-message" id="signupMessage" role="status" aria-live="polite"></p>
+    </form>
+    <p class="final-note">Free 7-day Pro trial &middot; 14-day money-back guarantee</p>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 10v6"/></svg></span>Skillpath</a>
+        <p>Learn skills that get you hired. Practical courses, real projects, honest feedback.</p>
+      </div>
+      <nav aria-label="Learn links">
+        <h4>Learn</h4>
+        <a href="#courses">All courses</a>
+        <a href="#mentors">Mentors</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <nav aria-label="Courses links">
+        <h4>Popular courses</h4>
+        <a href="course.html?course=web-development">Web Development</a>
+        <a href="course.html?course=ui-design">UI Design</a>
+        <a href="course.html?course=data-python">Data Analysis</a>
+        <a href="course.html?course=react-practice">React in Practice</a>
+      </nav>
+      <nav aria-label="Company links">
+        <h4>Company</h4>
+        <a href="#top">About</a>
+        <a href="#testimonials">Students</a>
+        <a href="#top">Careers</a>
+        <a href="#top">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Skillpath Learning, Inc. All rights reserved.</p>
+      <p><a href="#top">Privacy</a> &middot; <a href="#top">Terms</a> &middot; <a href="#top">Refund policy</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

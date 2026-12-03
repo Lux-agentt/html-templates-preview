@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forge Fitness — Strength, Conditioning &amp; Boxing Gym</title>
+<meta name="description" content="Forge Fitness is a strength and conditioning gym with expert coaches, 40+ classes a week, and memberships from $29/month. First week free — no contract, cancel anytime.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="Forge Fitness home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="M3 9v6M21 9v6M6.5 6.5v11M17.5 6.5v11"/></svg>
+      </span>
+      Forge&nbsp;Fitness
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#programs">Programs</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#pricing" class="btn btn-ghost">Sign in</a>
+      <a href="#pricing" class="btn btn-primary btn-sm">Join now</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="eyebrow reveal">First week free &middot; No contract &middot; All levels welcome</p>
+    <h1 class="reveal">Get stronger.<br><span class="accent">Stay consistent.</span></h1>
+    <p class="hero-sub reveal">Forge Fitness is a strength and conditioning gym built around coaching, not machines. Small classes, real programming, and coaches who know your name — so you actually show up and keep progressing.</p>
+    <div class="hero-cta reveal">
+      <a href="#pricing" class="btn btn-primary btn-lg">Claim your free week</a>
+      <a href="#schedule" class="btn btn-secondary btn-lg">See this week&rsquo;s classes</a>
+    </div>
+    <p class="hero-note reveal">No credit card for the free week &middot; Open 05:30&ndash;22:00 weekdays &middot; Cancel anytime</p>
+
+    <!-- Hero visual — pure CSS/SVG: weekly training snapshot -->
+    <div class="mockup reveal" role="img" aria-label="Preview of a Forge Fitness member training week">
+      <div class="mockup-bar">
+        <span class="dot dot-red"></span><span class="dot dot-amber"></span><span class="dot dot-green"></span>
+        <span class="mockup-url">forgefitness.example/member/week</span>
+      </div>
+      <div class="mockup-body">
+        <aside class="mockup-side">
+          <span class="mockup-side-item active">This week</span>
+          <span class="mockup-side-item">Programs</span>
+          <span class="mockup-side-item">Progress</span>
+          <span class="mockup-side-item">Bookings</span>
+          <span class="mockup-side-item">Settings</span>
+        </aside>
+        <div class="mockup-main">
+          <div class="mockup-stats">
+            <div class="mockup-stat"><span class="mockup-label">Sessions this week</span><strong>4 of 5</strong><em class="up">On track</em></div>
+            <div class="mockup-stat"><span class="mockup-label">Deadlift PR</span><strong>140 kg</strong><em class="up">+10 kg in 8 weeks</em></div>
+            <div class="mockup-stat"><span class="mockup-label">Next class</span><strong>HIIT &middot; 18:00</strong><em>Coach Maya &middot; 3 spots left</em></div>
+          </div>
+          <div class="mockup-chart">
+            <svg viewBox="0 0 560 180" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ea580c" stop-opacity="0.25"/>
+                  <stop offset="1" stop-color="#ea580c" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,150 L70,138 L140,142 L210,108 L280,116 L350,78 L420,86 L490,46 L560,32 L560,180 L0,180 Z" fill="url(#chartFill)"/>
+              <path d="M0,150 L70,138 L140,142 L210,108 L280,116 L350,78 L420,86 L490,46 L560,32" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="490" cy="46" r="5" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+              <path d="M0,168 L70,160 L140,164 L210,148 L280,152 L350,132 L420,138 L490,118 L560,106" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+            </svg>
+            <div class="mockup-legend"><span><i class="swatch swatch-orange"></i>Training volume — this block</span><span><i class="swatch swatch-grey"></i>Previous block</span></div>
+          </div>
+          <div class="mockup-rows">
+            <div class="mockup-row"><span>Strength &middot; Mon</span><span class="mockup-bar-track"><i style="width:92%"></i></span><strong>Done</strong></div>
+            <div class="mockup-row"><span>HIIT &middot; Tue</span><span class="mockup-bar-track"><i style="width:88%"></i></span><strong>Done</strong></div>
+            <div class="mockup-row"><span>Boxing &middot; Thu</span><span class="mockup-bar-track"><i style="width:64%"></i></span><strong>Booked</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gym stats strip -->
+    <ul class="hero-stats reveal" aria-label="Forge Fitness at a glance">
+      <li><strong>1,200+</strong><span>Active members</span></li>
+      <li><strong>40+</strong><span>Classes per week</span></li>
+      <li><strong>12</strong><span>Certified coaches</span></li>
+      <li><strong>4.9 ★</strong><span>Member rating</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PROGRAMS ============ -->
+<section class="section" id="programs">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Programs</p>
+      <h2>Four ways to train. One goal: progress you can measure.</h2>
+      <p class="section-sub">Every program runs on a 12-week block with clear progressions. Pick one, or mix them — your membership covers them all.</p>
+    </div>
+    <div class="features-grid">
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="M3 9v6M21 9v6M6.5 6.5v11M17.5 6.5v11"/></svg></div>
+        <h3>Strength</h3>
+        <p>Barbell-first training built around the squat, bench, deadlift, and press. Small groups of six, a coach on the floor for every set, and a program that adds weight on a schedule — not on a guess.</p>
+        <p class="card-meta">60 min &middot; All levels &middot; Max 6 per group</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>
+        <h3>HIIT</h3>
+        <p>Forty-five minutes of intervals on sleds, bikes, rowers, and kettlebells. Heart-rate tracked, work-to-rest timed, and scaled to your fitness — hard for everyone, impossible for no one.</p>
+        <p class="card-meta">45 min &middot; All levels &middot; Max 16 per class</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg></div>
+        <h3>Yoga &amp; Mobility</h3>
+        <p>Slow, coached sessions that rebuild the range of motion heavy training takes away. Better hips, shoulders, and breathing — and a lower injury risk for everything else you do.</p>
+        <p class="card-meta">50 min &middot; All levels &middot; Mats provided</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V7a5 5 0 0 1 10 0v4"/><path d="M5 11h14a2 2 0 0 1 2 2v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-4a2 2 0 0 1 2-2z"/><path d="M12 13v3"/></svg></div>
+        <h3>Boxing</h3>
+        <p>Bag work, pads, footwork, and conditioning — no sparring unless you ask for it. The fastest way to learn a skill, burn through a bad day, and build real coordination.</p>
+        <p class="card-meta">60 min &middot; Beginners welcome &middot; Gloves provided</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRAINERS ============ -->
+<section class="section section-alt" id="trainers">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Trainers</p>
+      <h2>Coaches who actually coach</h2>
+      <p class="section-sub">Every coach on the floor is certified and capped at a small group — so your form gets corrected in the session, not in a video a week later.</p>
+    </div>
+    <div class="trainers-grid">
+      <article class="card trainer reveal">
+        <span class="avatar" aria-hidden="true">MR</span>
+        <h3>Marcus Reed</h3>
+        <p class="trainer-role">Head Coach &middot; Strength</p>
+        <p>12 years coaching powerlifting and barbell training. Former competitive lifter, 240&nbsp;kg deadlift, and the coach behind 40+ members&rsquo; first 100&nbsp;kg squat.</p>
+        <p class="card-meta">Certified: NSCA-CSCS &middot; Teaches: Strength, Open Gym</p>
+      </article>
+      <article class="card trainer reveal">
+        <span class="avatar" aria-hidden="true">MT</span>
+        <h3>Maya Torres</h3>
+        <p class="trainer-role">HIIT &amp; Conditioning</p>
+        <p>Ex-track sprinter who builds conditioning programs that respect your knees. Known for intervals that feel impossible at minute 10 and doable by week 6.</p>
+        <p class="card-meta">Certified: ACE, Precision Nutrition &middot; Teaches: HIIT, Conditioning</p>
+      </article>
+      <article class="card trainer reveal">
+        <span class="avatar" aria-hidden="true">DK</span>
+        <h3>Daniel Kim</h3>
+        <p class="trainer-role">Boxing</p>
+        <p>Ten years in amateur boxing, 32 bouts, now coaching beginners full-time. Patient with first-timers, relentless with regulars — and nobody spars before they&rsquo;re ready.</p>
+        <p class="card-meta">Certified: USA Boxing L2 &middot; Teaches: Boxing, Footwork</p>
+      </article>
+      <article class="card trainer reveal">
+        <span class="avatar" aria-hidden="true">AS</span>
+        <h3>Amara Silva</h3>
+        <p class="trainer-role">Yoga &amp; Mobility</p>
+        <p>Physiotherapy background, 500-hour yoga certification, and the person lifters thank when their shoulders stop hurting. Runs the mobility block every Sunday.</p>
+        <p class="card-meta">Certified: RYT-500, DPT &middot; Teaches: Yoga, Mobility</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHEDULE ============ -->
+<section class="section" id="schedule">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Class schedule</p>
+      <h2>This week at Forge</h2>
+      <p class="section-sub">Filter by day to plan your week. Book in the member app or at the front desk — classes open for booking 7 days ahead.</p>
+    </div>
+    <div class="day-filter reveal" role="group" aria-label="Filter classes by day">
+      <button class="day-btn active" data-day="all" aria-pressed="true">All days</button>
+      <button class="day-btn" data-day="mon" aria-pressed="false">Mon</button>
+      <button class="day-btn" data-day="tue" aria-pressed="false">Tue</button>
+      <button class="day-btn" data-day="wed" aria-pressed="false">Wed</button>
+      <button class="day-btn" data-day="thu" aria-pressed="false">Thu</button>
+      <button class="day-btn" data-day="fri" aria-pressed="false">Fri</button>
+      <button class="day-btn" data-day="sat" aria-pressed="false">Sat</button>
+      <button class="day-btn" data-day="sun" aria-pressed="false">Sun</button>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="schedule-table">
+        <thead>
+          <tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Coach</th><th scope="col">Level</th><th scope="col">Spots</th></tr>
+        </thead>
+        <tbody id="scheduleBody">
+          <tr data-day="mon"><td>Mon</td><td>06:30</td><td>Strength — Lower Body</td><td>Marcus</td><td>All levels</td><td>4 left</td></tr>
+          <tr data-day="mon"><td>Mon</td><td>12:15</td><td>HIIT Express</td><td>Maya</td><td>All levels</td><td>7 left</td></tr>
+          <tr data-day="mon"><td>Mon</td><td>18:00</td><td>Boxing Fundamentals</td><td>Daniel</td><td>Beginner</td><td>2 left</td></tr>
+          <tr data-day="tue"><td>Tue</td><td>07:00</td><td>Yoga &amp; Mobility</td><td>Amara</td><td>All levels</td><td>9 left</td></tr>
+          <tr data-day="tue"><td>Tue</td><td>12:15</td><td>Strength — Upper Body</td><td>Marcus</td><td>Intermediate</td><td>3 left</td></tr>
+          <tr data-day="tue"><td>Tue</td><td>18:00</td><td>HIIT</td><td>Maya</td><td>All levels</td><td>5 left</td></tr>
+          <tr data-day="wed"><td>Wed</td><td>06:30</td><td>Strength — Full Body</td><td>Marcus</td><td>All levels</td><td>6 left</td></tr>
+          <tr data-day="wed"><td>Wed</td><td>17:30</td><td>Boxing — Bag Work</td><td>Daniel</td><td>Intermediate</td><td>4 left</td></tr>
+          <tr data-day="wed"><td>Wed</td><td>19:00</td><td>Yoga &amp; Mobility</td><td>Amara</td><td>All levels</td><td>11 left</td></tr>
+          <tr data-day="thu"><td>Thu</td><td>07:00</td><td>HIIT</td><td>Maya</td><td>All levels</td><td>3 left</td></tr>
+          <tr data-day="thu"><td>Thu</td><td>12:15</td><td>Strength — Lower Body</td><td>Marcus</td><td>Intermediate</td><td>5 left</td></tr>
+          <tr data-day="thu"><td>Thu</td><td>18:00</td><td>Boxing Fundamentals</td><td>Daniel</td><td>Beginner</td><td>6 left</td></tr>
+          <tr data-day="fri"><td>Fri</td><td>06:30</td><td>Strength — Upper Body</td><td>Marcus</td><td>All levels</td><td>2 left</td></tr>
+          <tr data-day="fri"><td>Fri</td><td>12:15</td><td>HIIT Express</td><td>Maya</td><td>All levels</td><td>8 left</td></tr>
+          <tr data-day="fri"><td>Fri</td><td>17:30</td><td>Boxing — Pad Work</td><td>Daniel</td><td>Intermediate</td><td>1 left</td></tr>
+          <tr data-day="sat"><td>Sat</td><td>09:00</td><td>Strength — Open Coaching</td><td>Marcus</td><td>All levels</td><td>10 left</td></tr>
+          <tr data-day="sat"><td>Sat</td><td>10:30</td><td>HIIT — Team Saturday</td><td>Maya</td><td>All levels</td><td>12 left</td></tr>
+          <tr data-day="sat"><td>Sat</td><td>12:00</td><td>Boxing — Sparring Prep</td><td>Daniel</td><td>Advanced</td><td>5 left</td></tr>
+          <tr data-day="sun"><td>Sun</td><td>09:00</td><td>Yoga &amp; Mobility — Long Session</td><td>Amara</td><td>All levels</td><td>14 left</td></tr>
+          <tr data-day="sun"><td>Sun</td><td>11:00</td><td>Open Gym — Coached</td><td>Marcus</td><td>All levels</td><td>Open</td></tr>
+        </tbody>
+      </table>
+      <p class="schedule-empty" id="scheduleEmpty" hidden>No classes on this day — the gym is still open for open-gym training.</p>
+    </div>
+    <p class="schedule-note reveal">Open gym hours: Mon&ndash;Fri 05:30&ndash;22:00, Sat 07:00&ndash;20:00, Sun 08:00&ndash;18:00. Holiday hours are posted at the front desk and in the member app.</p>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section section-alt" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Membership</p>
+      <h2>Simple pricing. No joining fee, no lock-in.</h2>
+      <p class="section-sub">Start with a free week on any plan. Pay monthly or save 20% by paying yearly — switch or cancel anytime.</p>
+    </div>
+    <div class="billing-toggle reveal" role="group" aria-label="Billing period">
+      <button class="toggle-btn active" data-billing="monthly" aria-pressed="true">Monthly</button>
+      <button class="toggle-btn" data-billing="yearly" aria-pressed="false">Yearly <span class="save-badge">Save 20%</span></button>
+    </div>
+    <div class="pricing-grid">
+      <article class="price-card reveal">
+        <h3>Starter</h3>
+        <p class="price-desc">For getting into a routine — open gym plus two classes a week.</p>
+        <p class="price"><span class="currency">$</span><span class="amount" data-monthly="29" data-yearly="23">29</span><span class="period">/mo</span></p>
+        <p class="price-note" data-note-monthly="Billed monthly" data-note-yearly="Billed yearly — $276/yr">Billed monthly</p>
+        <ul class="price-features">
+          <li>Open gym access, all hours</li>
+          <li>2 coached classes per week</li>
+          <li>Locker room &amp; showers</li>
+          <li>Member app with bookings</li>
+        </ul>
+        <a href="#contact" class="btn btn-secondary btn-block">Start free week</a>
+      </article>
+      <article class="price-card featured reveal">
+        <p class="featured-badge">Most popular</p>
+        <h3>Pro</h3>
+        <p class="price-desc">For training 3&ndash;4 times a week across every program.</p>
+        <p class="price"><span class="currency">$</span><span class="amount" data-monthly="49" data-yearly="39">49</span><span class="period">/mo</span></p>
+        <p class="price-note" data-note-monthly="Billed monthly" data-note-yearly="Billed yearly — $468/yr">Billed monthly</p>
+        <ul class="price-features">
+          <li>Everything in Starter</li>
+          <li>Unlimited classes, all programs</li>
+          <li>12-week training program, updated quarterly</li>
+          <li>Quarterly body-composition check</li>
+          <li>1 guest pass per month</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary btn-block">Start free week</a>
+      </article>
+      <article class="price-card reveal">
+        <h3>Elite</h3>
+        <p class="price-desc">For members who want a coach in their corner every week.</p>
+        <p class="price"><span class="currency">$</span><span class="amount" data-monthly="79" data-yearly="63">79</span><span class="period">/mo</span></p>
+        <p class="price-note" data-note-monthly="Billed monthly" data-note-yearly="Billed yearly — $756/yr">Billed monthly</p>
+        <ul class="price-features">
+          <li>Everything in Pro</li>
+          <li>2 personal training sessions per month</li>
+          <li>Nutrition starter plan with a coach</li>
+          <li>Priority class booking</li>
+          <li>Sauna access</li>
+        </ul>
+        <a href="#contact" class="btn btn-secondary btn-block">Start free week</a>
+      </article>
+    </div>
+    <p class="pricing-footnote reveal">Students and couples get 10% off any plan — ask at the front desk. All plans: no joining fee, freeze up to 4 weeks a year, cancel in the app in two taps.</p>
+  </div>
+</section>
+
+<!-- ============ BMI CALCULATOR ============ -->
+<section class="section" id="bmi">
+  <div class="container container-narrow">
+    <div class="section-head reveal">
+      <p class="eyebrow">BMI calculator</p>
+      <h2>Know your starting point</h2>
+      <p class="section-sub">Body Mass Index is a rough screening tool, not a verdict — muscle weighs more than fat, and it says nothing about strength or fitness. Use it as one data point, then talk to a coach about the rest.</p>
+    </div>
+    <form class="bmi-card card reveal" id="bmiForm" novalidate>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="bmiHeight">Height (cm)</label>
+          <input type="number" id="bmiHeight" name="height" min="120" max="230" step="1" placeholder="e.g. 178" inputmode="decimal" required>
+        </div>
+        <div class="form-field">
+          <label for="bmiWeight">Weight (kg)</label>
+          <input type="number" id="bmiWeight" name="weight" min="30" max="300" step="0.1" placeholder="e.g. 82" inputmode="decimal" required>
+        </div>
+      </div>
+      <p class="form-error" id="bmiError" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block">Calculate my BMI</button>
+      <div class="bmi-result" id="bmiResult" aria-live="polite" hidden>
+        <p class="bmi-value">Your BMI: <strong id="bmiValue">&mdash;</strong></p>
+        <p class="bmi-category" id="bmiCategory"></p>
+        <p class="bmi-advice" id="bmiAdvice"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section section-alt" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Members</p>
+      <h2>What members say after the first 12 weeks</h2>
+      <p class="section-sub">Real members, real numbers — no before-and-after photos required.</p>
+    </div>
+    <div class="testimonials-grid">
+      <figure class="card testimonial reveal">
+        <p class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</p>
+        <blockquote>&ldquo;I joined for the free week and stayed for the coaching. My squat went from 60 to 100 kilos in three months, and for the first time in my life I actually look forward to training.&rdquo;</blockquote>
+        <figcaption>
+          <span class="avatar" aria-hidden="true">JT</span>
+          <span><strong>James Turner</strong><br>Member since 2024 &middot; Pro plan</span>
+        </figcaption>
+      </figure>
+      <figure class="card testimonial reveal">
+        <p class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</p>
+        <blockquote>&ldquo;As a complete beginner I expected to feel out of place. Instead a coach corrected my deadlift in my very first class and checked in on me the next week. That has never happened at any gym I tried before.&rdquo;</blockquote>
+        <figcaption>
+          <span class="avatar" aria-hidden="true">PN</span>
+          <span><strong>Priya Nair</strong><br>Member since 2025 &middot; Starter plan</span>
+        </figcaption>
+      </figure>
+      <figure class="card testimonial reveal">
+        <p class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</p>
+        <blockquote>&ldquo;Boxing at Forge is the best hour of my week. The coaches scale everything, the class is genuinely fun, and I have lost 9 kilos without ever counting a calorie.&rdquo;</blockquote>
+        <figcaption>
+          <span class="avatar" aria-hidden="true">LO</span>
+          <span><strong>Liam O&rsquo;Connor</strong><br>Member since 2023 &middot; Elite plan</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container container-narrow">
+    <div class="section-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions, answered</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">I have never trained before. Is Forge right for me?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Yes — about a third of our members had never trained when they joined. Your free week starts with a 30-minute intro session: a coach shows you the equipment, checks how you move, and places you in the right classes. No one is expected to know anything on day one.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">How does the free week work?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Fill in the contact form or walk in — you get 7 days of unlimited classes and open gym on the Pro plan, with no card details taken. If you do nothing, the free week simply ends. If you join, your membership starts the day you choose.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Do I need to book classes in advance?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Yes, classes are booked in the member app or at the front desk, up to 7 days ahead. Strength groups cap at 6 people and HIIT at 16, so booking guarantees your spot. Open gym never needs a booking.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Can I freeze or cancel my membership?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Yes. Every plan can be frozen for up to 4 weeks a year (holidays, injury, travel) from the member app, and you can cancel in two taps — no emails, no retention calls. You keep access until the end of your paid period.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">What should I bring to my first class?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Training shoes, a water bottle, and a towel. Everything else is provided: mats for yoga, gloves for boxing, and lockers with showers. Arrive 10 minutes early so a coach can walk you through the session.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">Is there parking and are kids welcome?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Free parking is available behind the building, and bike racks are at the front door. Members must be 16 or older to train; under-18s train with a parent&rsquo;s written consent. There is no childcare on site.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / LOCATION ============ -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Visit us</p>
+      <h2>Come in for a tour — or just say hello</h2>
+      <p class="section-sub">The front desk is staffed during all open hours. Send a message and a coach will reply within one business day.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Forge Fitness</h3>
+        <address>
+          214 Ironworks Avenue<br>
+          Riverside District<br>
+          Portland, OR 97209
+        </address>
+        <ul class="contact-list">
+          <li><strong>Phone:</strong> <a href="tel:+15035550194">(503) 555-0194</a></li>
+          <li><strong>Email:</strong> <a href="mailto:hello@forgefitness.example">hello@forgefitness.example</a></li>
+          <li><strong>Hours:</strong> Mon&ndash;Fri 05:30&ndash;22:00, Sat 07:00&ndash;20:00, Sun 08:00&ndash;18:00</li>
+        </ul>
+        <p class="contact-note">Two minutes from the Riverside tram stop. Free parking behind the building — look for the orange Forge sign.</p>
+      </div>
+      <form class="contact-form card reveal" id="contactForm" novalidate>
+        <div class="form-field">
+          <label for="contactName">Full name</label>
+          <input type="text" id="contactName" name="name" placeholder="Your name" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="contactEmail">Email</label>
+          <input type="email" id="contactEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="contactGoal">What is your main goal?</label>
+          <select id="contactGoal" name="goal">
+            <option value="general">Get stronger and fitter</option>
+            <option value="weight-loss">Lose weight</option>
+            <option value="boxing">Learn boxing</option>
+            <option value="flexibility">Mobility and flexibility</option>
+            <option value="other">Something else</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="message" rows="4" placeholder="Tell us about your training background, injuries, or questions." required></textarea>
+        </div>
+        <p class="form-error" id="contactError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">Send message</button>
+        <p class="form-success" id="contactSuccess" role="status" hidden>Thanks — your message is on its way. A coach will reply within one business day.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <div class="container reveal">
+    <h2>Your first week is free. Your excuses are not.</h2>
+    <p>Join 1,200+ members training at Forge Fitness this week.</p>
+    <a href="#pricing" class="btn btn-white btn-lg">Claim your free week</a>
+    <p class="final-note">No credit card &middot; No contract &middot; Cancel anytime</p>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="M3 9v6M21 9v6M6.5 6.5v11M17.5 6.5v11"/></svg></span>Forge&nbsp;Fitness</a>
+        <p>Strength, conditioning, and boxing — coached properly, in a gym that knows your name.</p>
+      </div>
+      <nav aria-label="Programs links">
+        <h4>Programs</h4>
+        <a href="#programs">Strength</a>
+        <a href="#programs">HIIT</a>
+        <a href="#programs">Yoga &amp; Mobility</a>
+        <a href="#programs">Boxing</a>
+      </nav>
+      <nav aria-label="Gym links">
+        <h4>Gym</h4>
+        <a href="#trainers">Trainers</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#bmi">BMI calculator</a>
+      </nav>
+      <nav aria-label="Help links">
+        <h4>Help</h4>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="#top">Privacy</a>
+        <a href="#top">Terms</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Forge Fitness. All rights reserved. Fictional demo content — replace with your gym&rsquo;s details.</p>
+      <p><a href="#top">Privacy</a> &middot; <a href="#top">Terms</a> &middot; <a href="#top">Back to top</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

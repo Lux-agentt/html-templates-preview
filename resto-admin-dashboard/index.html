@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember &amp; Oak — Dashboard Overview</title>
+<meta name="description" content="Restaurant admin dashboard: today's revenue, live orders, sales chart and best sellers.">
+<script>
+(function(){try{var t=localStorage.getItem("eo-theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">E</div>
+      <div>
+        <div class="brand-name">Ember &amp; Oak</div>
+        <div class="brand-sub">Restaurant Admin</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">Main Menu</div>
+      <a class="nav-item active" href="index.html"><span class="ico">&#8962;</span> Overview</a>
+      <a class="nav-item" href="orders.html"><span class="ico">&#9776;</span> Orders <span class="count" id="ordersCount">7</span></a>
+      <a class="nav-item" href="menu.html"><span class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v4M8 3v4M11 3v4"/><path d="M5 7a3 3 0 0 1 6 0"/><path d="M8 10v11"/><path d="M17 3c-2 2-3 4-3 7v2h3v9"/></svg></span> Menu</a>
+      <a class="nav-item" href="orders.html"><span class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span> Tables <span class="count">12</span></a>
+      <div class="nav-label">Manage</div>
+      <a class="nav-item" href="menu.html"><span class="ico">&#9733;</span> Reviews</a>
+      <a class="nav-item" href="orders.html"><span class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Reports</a>
+      <a class="nav-item" href="index.html"><span class="ico">&#9881;</span> Settings</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="manager">
+        <div class="avatar">MR</div>
+        <div>
+          <div class="manager-name">Maya Rodriguez</div>
+          <div class="manager-role">Restaurant Manager</div>
+        </div>
+      </div>
+      <div class="open-badge"><span class="dot"></span> Open now &middot; closes 10:00 PM</div>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ============ Main ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+      <div class="title-block">
+        <div class="page-title">Good afternoon, Maya</div>
+        <div class="page-sub">Here is what is happening at Ember &amp; Oak today.</div>
+      </div>
+      <label class="search"><span class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input type="search" placeholder="Search orders, dishes, tables&hellip;" aria-label="Search"></label>
+      <div class="clock">
+        <div class="clock-time" id="clockTime">--:--</div>
+        <div class="clock-date" id="clockDate">&nbsp;</div>
+      </div>
+      <div class="top-actions">
+<button class="icon-btn theme-btn" id="themeBtn" aria-label="Switch to dark mode" title="Dark mode">&#263E;</button>
+                <button class="icon-btn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="ping"></span></button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Stat cards -->
+      <section class="stats" aria-label="Today at a glance">
+        <div class="stat">
+          <div class="stat-top"><span class="stat-label">Revenue Today</span><span class="stat-ico orange">&#36;</span></div>
+          <div class="stat-value">$1,735.40</div>
+          <div class="stat-note"><span class="up">&#9650; 12.4%</span> vs yesterday</div>
+        </div>
+        <div class="stat">
+          <div class="stat-top"><span class="stat-label">Orders</span><span class="stat-ico gold">&#9776;</span></div>
+          <div class="stat-value">121</div>
+          <div class="stat-note"><span class="up">&#9650; 8.1%</span> vs yesterday &middot; 7 in progress</div>
+        </div>
+        <div class="stat">
+          <div class="stat-top"><span class="stat-label">Avg. Order Value</span><span class="stat-ico brown"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span></div>
+          <div class="stat-value">$14.34</div>
+          <div class="stat-note"><span class="up">&#9650; $0.62</span> vs 7-day average</div>
+        </div>
+        <div class="stat">
+          <div class="stat-top"><span class="stat-label">Active Tables</span><span class="stat-ico green"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18"/><path d="M5 9v11M19 9v11"/><path d="M5 14.5h14"/></svg></span></div>
+          <div class="stat-value">12 / 18</div>
+          <div class="stat-note">6 tables free &middot; next booking 6:30 PM</div>
+        </div>
+      </section>
+
+      <!-- Chart + best sellers -->
+      <div class="grid-2" style="margin-top:16px;">
+        <section class="panel" aria-label="Sales last 7 days">
+          <div class="panel-head">
+            <h3>Sales — Last 7 Days</h3>
+            <span>Bars: revenue &middot; Line: orders</span>
+          </div>
+          <div class="chart-total">
+            <div>7-day revenue<strong>$12,135.00</strong></div>
+            <div>7-day orders<strong>853 orders</strong></div>
+            <div>Best day<strong>Saturday &middot; $2,410</strong></div>
+          </div>
+          <div class="panel-body">
+            <div class="chart-wrap"><canvas id="salesChart" aria-label="Bar chart of daily sales for the last 7 days"></canvas></div>
+          </div>
+          <div class="legend">
+            <span><i style="background:#c75b2b"></i>Revenue (today)</span>
+            <span><i style="background:#d9a441"></i>Revenue (past days)</span>
+            <span><i style="background:#4a3223"></i>Orders</span>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Best sellers">
+          <div class="panel-head">
+            <h3>Best Sellers Today</h3>
+            <a class="link" href="menu.html" style="color:#c75b2b;font-weight:700;font-size:13px;">View menu &rarr;</a>
+          </div>
+          <div class="panel-body">
+            <div class="dish"><span class="rank">1</span><span class="dish-thumb t1"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v4M8 3v4M11 3v4"/><path d="M5 7a3 3 0 0 1 6 0"/><path d="M8 10v11"/><path d="M17 3c-2 2-3 4-3 7v2h3v9"/></svg></span><div><div class="dish-name">Smoked Brisket Plate</div><div class="dish-cat">Mains &middot; 34 sold</div></div><div class="dish-right"><div class="dish-price">$24.00</div><div class="dish-sold">$816.00</div></div></div>
+            <div class="dish"><span class="rank">2</span><span class="dish-thumb t2"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9 8.5c0-1.4.9-1.6.9-3M13.5 8.5c0-1.4.9-1.6.9-3"/></svg></span><div><div class="dish-name">Truffle Mushroom Pasta</div><div class="dish-cat">Mains &middot; 28 sold</div></div><div class="dish-right"><div class="dish-price">$18.50</div><div class="dish-sold">$518.00</div></div></div>
+            <div class="dish"><span class="rank">3</span><span class="dish-thumb t3"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5c-4.2 0-7-3.2-7-7.2 0-3 1.8-5 3.2-6.6.3 1.3 1.1 2.1 2.1 2.5C9.8 8 10.6 5.6 12 3c1.9 2.4 3.6 4.8 3.6 7.7 1-.5 1.8-1.4 2.2-2.7 1.1 1.5 1.9 3.1 1.9 5 0 4.4-2.7 8.5-7.7 8.5z"/></svg></span><div><div class="dish-name">Charred Ribeye Steak</div><div class="dish-cat">Mains &middot; 19 sold</div></div><div class="dish-right"><div class="dish-price">$32.00</div><div class="dish-sold">$608.00</div></div></div>
+            <div class="dish"><span class="rank">4</span><span class="dish-thumb t4"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18"/><path d="M4 19v-5.5h16V19"/><path d="M6 13.5C8 10.5 10 9 12 9s4 1.5 6 4.5"/><circle cx="12" cy="6" r="1.1"/></svg></span><div><div class="dish-name">Burnt Basque Cheesecake</div><div class="dish-cat">Desserts &middot; 22 sold</div></div><div class="dish-right"><div class="dish-price">$9.00</div><div class="dish-sold">$198.00</div></div></div>
+            <div class="dish"><span class="rank">5</span><span class="dish-thumb t5"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></span><div><div class="dish-name">Espresso Martini</div><div class="dish-cat">Drinks &middot; 26 sold</div></div><div class="dish-right"><div class="dish-price">$12.00</div><div class="dish-sold">$312.00</div></div></div>
+          </div>
+          <div class="panel-foot">Top 5 dishes make up <strong>61% of today&rsquo;s revenue</strong>.</div>
+        </section>
+      </div>
+
+      <!-- Recent orders -->
+      <div class="section-head">
+        <h2>Recent Orders</h2>
+        <a class="link" href="orders.html">View all orders &rarr;</a>
+      </div>
+      <section class="panel" aria-label="Recent orders">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Order</th><th>Customer</th><th>Items</th><th>Table</th><th>Status</th><th class="num">Total</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="order-id">#1842</td><td class="order-customer">Daniel Kim<div class="order-sub">Dine-in &middot; 2 guests</div></td><td>Smoked Brisket, Espresso Martini</td><td>Table 7</td><td><span class="badge badge-preparing">Preparing</span></td><td class="num">$48.50</td></tr>
+              <tr><td class="order-id">#1841</td><td class="order-customer">Sofia Marchetti<div class="order-sub">Takeaway</div></td><td>Truffle Pasta, Basque Cheesecake</td><td>—</td><td><span class="badge badge-ready">Ready</span></td><td class="num">$27.50</td></tr>
+              <tr><td class="order-id">#1840</td><td class="order-customer">James Whitfield<div class="order-sub">Dine-in &middot; 4 guests</div></td><td>Ribeye Steak &times;2, House Salad</td><td>Table 12</td><td><span class="badge badge-served">Served</span></td><td class="num">$86.00</td></tr>
+              <tr><td class="order-id">#1839</td><td class="order-customer">Amara Osei<div class="order-sub">Delivery</div></td><td>Smoked Brisket, Garden Salad</td><td>—</td><td><span class="badge badge-new">New</span></td><td class="num">$33.00</td></tr>
+              <tr><td class="order-id">#1838</td><td class="order-customer">Lucas Meyer<div class="order-sub">Dine-in &middot; 2 guests</div></td><td>Truffle Pasta, Espresso Martini &times;2</td><td>Table 4</td><td><span class="badge badge-served">Served</span></td><td class="num">$42.50</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-foot">Showing <strong>5 of 121</strong> orders today. <a href="orders.html" style="color:#c75b2b;font-weight:700;">Manage all orders &rarr;</a></div>
+      </section>
+
+      <p class="footer">Ember &amp; Oak &middot; Restaurant Admin Dashboard Template &middot; Demo data only — replace with your own menu and orders.</p>
+    </main>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

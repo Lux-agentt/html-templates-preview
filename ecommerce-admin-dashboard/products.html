@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopNest — Products</title>
+<meta name="description" content="ShopNest admin: product catalog with prices, stock levels and categories.">
+<script>
+(function(){try{var t=localStorage.getItem("sn-theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 12.2a1.5 1.5 0 0 1-1.5 1.8H6.3a1.5 1.5 0 0 1-1.5-1.8L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">ShopNest</div>
+        <div class="brand-sub">Store Admin</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <div class="nav-label">Main Menu</div>
+      <a class="nav-item" href="index.html"><span class="ico">&#8962;</span> Overview</a>
+      <a class="nav-item" href="orders.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span> Orders <span class="count" id="ordersCount">7</span></a>
+      <a class="nav-item active" href="products.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span> Products <span class="count dim">12</span></a>
+      <a class="nav-item" href="customers.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Customers</a>
+      <div class="nav-label">Manage</div>
+      <a class="nav-item" href="products.html"><span class="ico">&#9733;</span> Reviews</a>
+      <a class="nav-item" href="index.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Reports</a>
+      <a class="nav-item" href="index.html"><span class="ico">&#9881;</span> Settings</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="manager">
+        <div class="avatar">AR</div>
+        <div>
+          <div class="manager-name">Alex Rivera</div>
+          <div class="manager-role">Store Owner</div>
+        </div>
+      </div>
+      <div class="store-badge"><span class="dot"></span> Store open &middot; 2,418 visitors today</div>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ============ Main ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+      <div class="title-block">
+        <div class="page-title">Products</div>
+        <div class="page-sub">Your catalog, prices, and stock at a glance.</div>
+      </div>
+      <label class="search"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input type="search" placeholder="Search orders, products, customers&hellip;" aria-label="Search"></label>
+      <div class="date-block">
+        <div class="date-time" id="clockTime">--:--</div>
+        <div class="date-day" id="clockDate">&nbsp;</div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn theme-btn" id="themeBtn" aria-label="Switch to dark mode" title="Dark mode">
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Notifications" data-demo data-demo-text="3 new notifications — wire this to your backend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="ping"></span></button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Filter by category">
+          <button class="chip active" data-category="all">All</button>
+          <button class="chip" data-category="audio">Audio</button>
+          <button class="chip" data-category="wearables">Wearables</button>
+          <button class="chip" data-category="home">Home &amp; Living</button>
+          <button class="chip" data-category="accessories">Accessories</button>
+        </div>
+        <label class="search"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input type="search" id="productSearch" placeholder="Search products&hellip;" aria-label="Search products"></label>
+        <button class="btn btn-primary" data-demo data-demo-text="Add product form — wire this to your backend">+ Add Product</button>
+      </div>
+      <p class="result-count" id="productCount">12 products</p>
+
+      <div class="product-grid" id="productGrid">
+
+        <article class="product-card" data-category="audio">
+          <div class="product-visual v-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3v6H4a1 1 0 0 1-1-1v-5z"/><path d="M21 14h-3v6h2a1 1 0 0 0 1-1v-5z"/></svg></div>
+          <div class="product-body">
+            <span class="product-cat">Audio</span>
+            <h3 class="product-name">Aurora Wireless Headphones</h3>
+            <p class="product-meta">SKU SN-AU-001 &middot; 1,240 sold</p>
+            <span><span class="badge badge-instock">In stock</span></span>
+            <div class="product-foot"><span class="product-price">$129.00</span><span class="stock-note ok">84 left</span></div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="audio">
+          <div class="product-visual v-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M8 3v2M16 3v2M8 19v2M16 19v2"/></svg></div>
+          <div class="product-body">
+            <span class="product-cat">Audio</span>
+            <h3 class="product-name">Echo Smart Speaker</h3>
+            <p class="product-meta">SKU SN-AU-002 &middot; 986 sold</p>
+            <span><span class="badge badge-instock">In stock</span></span>
+            <div class="product-foot"><span class="product-price">$79.00</span><span class="stock-note ok">56 left</span></div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="audio">
+          <div class="product-visual v-violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4M8 21h8"/></svg></div>
+          <div class="product-body">
+            <span class="product-cat">Audio</span>
+            <h3 class="product-name">Cast USB Microphone</h3>
+            <p class="product-meta">SKU SN-AU-003 &middot; 512 sold</p>
+            <span><span class="badge badge-instock">In stock</span></span>
+            <div class="product-foot"><span class="product-price">$99.00</span><span class="stock-note ok">41 left</span></div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="wearables">
+          <div class="product-visual v-slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="10" height="12" rx="2"/><path d="M9 6V3h6v3M9 18v3h6v-3"/><path d="M12 10v2l1.5 1"/></svg></div>
+          <div class="product-body">
+            <span class="product-cat">Wearables</span>
+            <h3 class="product-name">Halo Smartwatch Series 5</h3>
+            <p class="product-meta">SKU SN-WE-001 &middot; 874 sold</p>
+            <span><span class="badge badge-lowstock">Low stock</span></span>
+            <div class="product-foot"><span class="product-price">$199.00</span><span class="stock-note low">32 left</span></div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="wearables">
+          <div class="product-visual v-rose" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <div class="product-body">
+            <span class="product-cat">Wearables</span>
+            <h3 class="product-name">Pulse Fitness Band</h3>
+            <p class="product-meta">SKU SN-WE-002 &middot; 438 sold</p>
+            <span><span class="badge badge-instock">In stock</span></span>
+            <div class="product-foot"><span class="product-price">$59.00</span><span class="stock-note ok">67 left</span></div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="home">
+          <div class="product-visual v-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></div>
+          <div class="product-body">
+            <span class="product-cat">Home &amp; Living</span>
+            <h3 class="product-name">Lumen Desk Lamp</h3>
+            <p class="product-meta">SKU SN-HO-001 &middot; 763 sold</p>
+            <span><span class="badge badge-instock">In stock</span></span>
+            <div class="product-foot"><span class="product-price">$49.00</span><span class="stock-note ok">120 left</span></div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="home">
+          <div class="product-visual v-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M12.59 19.41A2 2 0 1 0 14 16H2"/><path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"/></svg></div>
+          <div class="product-body">
+            <span class="product-cat">Home &amp; Living</span>
+            <h3 class="product-name">Nimbus Air Purifier</h3>
+            <p class="product-meta">SKU SN-HO-002 &middot; 588 sold</p>
+            <span><span class="badge badge-lowstock">Low stock</span></span>
+            <div class="product-foot"><span class="product-price">$149.00</span><span class="stock-note low">27 left</span></div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="home">
+          <div class="product-visual v-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg></div>
+          <div class="product-body">
+            <span class="product-cat">Home &amp; Living</span>
+            <h3 class="product-name">Solstice Ceramic Mug Set</h3>
+            <p class="product-meta">SKU SN-HO-003 &middot; 431 sold</p>
+            <span><span class="badge badge-instock">In stock</span></span>
+            <div class="product-foot"><span class="product-price">$34.00</span><span class="stock-note ok">210 left</span></div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="accessories">
+          <div class="product-visual v-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 12.2a1.5 1.5 0 0 1-1.5 1.8H6.3a1.5 1.5 0 0 1-1.5-1.8L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></div>
+          <div class="product-body">
+            <span class="product-cat">Accessories</span>
+            <h3 class="product-name">Trail Canvas Backpack</h3>
+            <p class="product-meta">SKU SN-AC-001 &middot; 692 sold</p>
+            <span><span class="badge badge-lowstock">Low stock</span></span>
+            <div class="product-foot"><span class="product-price">$89.00</span><span class="stock-note low">18 left</span></div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="accessories">
+          <div class="product-visual v-slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
+          <div class="product-body">
+            <span class="product-cat">Accessories</span>
+            <h3 class="product-name">Pulse Mechanical Keyboard</h3>
+            <p class="product-meta">SKU SN-AC-002 &middot; 641 sold</p>
+            <span><span class="badge badge-instock">In stock</span></span>
+            <div class="product-foot"><span class="product-price">$119.00</span><span class="stock-note ok">45 left</span></div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="accessories">
+          <div class="product-visual v-violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+          <div class="product-body">
+            <span class="product-cat">Accessories</span>
+            <h3 class="product-name">Orbit Wireless Charger</h3>
+            <p class="product-meta">SKU SN-AC-003 &middot; 522 sold</p>
+            <span><span class="badge badge-outstock">Out of stock</span></span>
+            <div class="product-foot"><span class="product-price">$39.00</span><span class="stock-note out">0 left</span></div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="accessories">
+          <div class="product-visual v-rose" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/></svg></div>
+          <div class="product-body">
+            <span class="product-cat">Accessories</span>
+            <h3 class="product-name">Drift Ergonomic Mouse</h3>
+            <p class="product-meta">SKU SN-AC-004 &middot; 469 sold</p>
+            <span><span class="badge badge-instock">In stock</span></span>
+            <div class="product-foot"><span class="product-price">$59.00</span><span class="stock-note ok">73 left</span></div>
+          </div>
+        </article>
+
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

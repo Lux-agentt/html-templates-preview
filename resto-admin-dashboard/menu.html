@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember &amp; Oak — Menu</title>
+<meta name="description" content="Manage the restaurant menu: mains, drinks and desserts, prices and availability.">
+<script>
+(function(){try{var t=localStorage.getItem("eo-theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">E</div>
+      <div>
+        <div class="brand-name">Ember &amp; Oak</div>
+        <div class="brand-sub">Restaurant Admin</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">Main Menu</div>
+      <a class="nav-item" href="index.html"><span class="ico">&#8962;</span> Overview</a>
+      <a class="nav-item" href="orders.html"><span class="ico">&#9776;</span> Orders <span class="count" id="ordersCount">7</span></a>
+      <a class="nav-item active" href="menu.html"><span class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v4M8 3v4M11 3v4"/><path d="M5 7a3 3 0 0 1 6 0"/><path d="M8 10v11"/><path d="M17 3c-2 2-3 4-3 7v2h3v9"/></svg></span> Menu</a>
+      <a class="nav-item" href="orders.html"><span class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span> Tables <span class="count">12</span></a>
+      <div class="nav-label">Manage</div>
+      <a class="nav-item" href="menu.html"><span class="ico">&#9733;</span> Reviews</a>
+      <a class="nav-item" href="orders.html"><span class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Reports</a>
+      <a class="nav-item" href="index.html"><span class="ico">&#9881;</span> Settings</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="manager">
+        <div class="avatar">MR</div>
+        <div>
+          <div class="manager-name">Maya Rodriguez</div>
+          <div class="manager-role">Restaurant Manager</div>
+        </div>
+      </div>
+      <div class="open-badge"><span class="dot"></span> Open now &middot; closes 10:00 PM</div>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ============ Main ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+      <div class="title-block">
+        <div class="page-title">Menu</div>
+        <div class="page-sub">Prices, availability and best sellers at a glance.</div>
+      </div>
+      <label class="search"><span class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input type="search" placeholder="Search dishes&hellip;" aria-label="Search"></label>
+      <div class="clock">
+        <div class="clock-time" id="clockTime">--:--</div>
+        <div class="clock-date" id="clockDate">&nbsp;</div>
+      </div>
+      <div class="top-actions">
+<button class="icon-btn theme-btn" id="themeBtn" aria-label="Switch to dark mode" title="Dark mode">&#263E;</button>
+                <button class="icon-btn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="ping"></span></button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="Menu categories">
+          <button class="tab active" data-category="all">All <span class="n">9</span></button>
+          <button class="tab" data-category="mains">Mains <span class="n">4</span></button>
+          <button class="tab" data-category="drinks">Drinks <span class="n">3</span></button>
+          <button class="tab" data-category="desserts">Desserts <span class="n">2</span></button>
+        </div>
+        <span class="muted" id="menuCount" style="font-size:13.5px;">9 items</span>
+        <button class="btn btn-primary" data-demo>&#43; Add Item</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Mains -->
+        <article class="menu-card" data-category="mains">
+          <div class="menu-cover c1"><span class="tag">Best Seller</span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v4M8 3v4M11 3v4"/><path d="M5 7a3 3 0 0 1 6 0"/><path d="M8 10v11"/><path d="M17 3c-2 2-3 4-3 7v2h3v9"/></svg></div>
+          <div class="menu-body">
+            <div class="menu-name">Smoked Brisket Plate</div>
+            <div class="menu-desc">12-hour smoked brisket, charred corn, pickled onion, house BBQ sauce.</div>
+            <div class="menu-meta"><span class="menu-price">$24.00</span><span class="badge badge-in">Available</span></div>
+            <div class="menu-foot"><button class="btn btn-sm" data-demo>Edit</button><button class="btn btn-sm" data-demo>Mark Sold Out</button></div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="mains">
+          <div class="menu-cover c2"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9 8.5c0-1.4.9-1.6.9-3M13.5 8.5c0-1.4.9-1.6.9-3"/></svg></div>
+          <div class="menu-body">
+            <div class="menu-name">Truffle Mushroom Pasta</div>
+            <div class="menu-desc">Fresh tagliatelle, wild mushrooms, truffle cream, aged parmesan.</div>
+            <div class="menu-meta"><span class="menu-price">$18.50</span><span class="badge badge-in">Available</span></div>
+            <div class="menu-foot"><button class="btn btn-sm" data-demo>Edit</button><button class="btn btn-sm" data-demo>Mark Sold Out</button></div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="mains">
+          <div class="menu-cover c3"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5c-4.2 0-7-3.2-7-7.2 0-3 1.8-5 3.2-6.6.3 1.3 1.1 2.1 2.1 2.5C9.8 8 10.6 5.6 12 3c1.9 2.4 3.6 4.8 3.6 7.7 1-.5 1.8-1.4 2.2-2.7 1.1 1.5 1.9 3.1 1.9 5 0 4.4-2.7 8.5-7.7 8.5z"/></svg></div>
+          <div class="menu-body">
+            <div class="menu-name">Charred Ribeye Steak</div>
+            <div class="menu-desc">300 g ribeye, ember-grilled, garlic butter, roasted potatoes.</div>
+            <div class="menu-meta"><span class="menu-price">$32.00</span><span class="badge badge-in">Available</span></div>
+            <div class="menu-foot"><button class="btn btn-sm" data-demo>Edit</button><button class="btn btn-sm" data-demo>Mark Sold Out</button></div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="mains">
+          <div class="menu-cover c4"><span class="tag">New</span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M12 12V6"/><path d="M12 8.5C10.5 7.5 9.8 6 9.8 4.5M12 8.5c1.5-1 2.2-2.5 2.2-4"/></svg></div>
+          <div class="menu-body">
+            <div class="menu-name">Garden Harvest Salad</div>
+            <div class="menu-desc">Heirloom tomato, burrata, basil oil, sourdough crisp, balsamic glaze.</div>
+            <div class="menu-meta"><span class="menu-price">$13.00</span><span class="badge badge-out">Sold Out</span></div>
+            <div class="menu-foot"><button class="btn btn-sm" data-demo>Edit</button><button class="btn btn-sm" data-demo>Restock</button></div>
+          </div>
+        </article>
+        <!-- Drinks -->
+        <article class="menu-card" data-category="drinks">
+          <div class="menu-cover c5"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+          <div class="menu-body">
+            <div class="menu-name">Espresso Martini</div>
+            <div class="menu-desc">Double espresso, vodka, coffee liqueur, cocoa nib dust.</div>
+            <div class="menu-meta"><span class="menu-price">$12.00</span><span class="badge badge-in">Available</span></div>
+            <div class="menu-foot"><button class="btn btn-sm" data-demo>Edit</button><button class="btn btn-sm" data-demo>Mark Sold Out</button></div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="drinks">
+          <div class="menu-cover c6"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16l-8 8.5z"/><path d="M12 12.5V20"/><path d="M8 20h8"/><circle cx="15.5" cy="5.5" r="1"/></svg></div>
+          <div class="menu-body">
+            <div class="menu-name">Smoked Old Fashioned</div>
+            <div class="menu-desc">Bourbon, demerara, bitters, applewood smoke, orange peel.</div>
+            <div class="menu-meta"><span class="menu-price">$14.00</span><span class="badge badge-in">Available</span></div>
+            <div class="menu-foot"><button class="btn btn-sm" data-demo>Edit</button><button class="btn btn-sm" data-demo>Mark Sold Out</button></div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="drinks">
+          <div class="menu-cover c1"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1.2 13a1.5 1.5 0 0 1-1.5 1.3H8.7A1.5 1.5 0 0 1 7.2 20z"/><path d="M7 11.5h10"/><path d="M12.5 7L15 2.5"/></svg></div>
+          <div class="menu-body">
+            <div class="menu-name">Citrus Cooler</div>
+            <div class="menu-desc">Yuzu, orange, soda, mint. Zero-proof, served over crushed ice.</div>
+            <div class="menu-meta"><span class="menu-price">$7.50</span><span class="badge badge-in">Available</span></div>
+            <div class="menu-foot"><button class="btn btn-sm" data-demo>Edit</button><button class="btn btn-sm" data-demo>Mark Sold Out</button></div>
+          </div>
+        </article>
+        <!-- Desserts -->
+        <article class="menu-card" data-category="desserts">
+          <div class="menu-cover c3"><span class="tag">Best Seller</span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18"/><path d="M4 19v-5.5h16V19"/><path d="M6 13.5C8 10.5 10 9 12 9s4 1.5 6 4.5"/><circle cx="12" cy="6" r="1.1"/></svg></div>
+          <div class="menu-body">
+            <div class="menu-name">Burnt Basque Cheesecake</div>
+            <div class="menu-desc">Caramelised top, molten centre, macerated berries, cream.</div>
+            <div class="menu-meta"><span class="menu-price">$9.00</span><span class="badge badge-in">Available</span></div>
+            <div class="menu-foot"><button class="btn btn-sm" data-demo>Edit</button><button class="btn btn-sm" data-demo>Mark Sold Out</button></div>
+          </div>
+        </article>
+        <article class="menu-card" data-category="desserts">
+          <div class="menu-cover c4"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M5 20v-3.5h14V20"/><path d="M7.5 16.5v-4h9v4"/><path d="M10 12.5V9h4v3.5"/><path d="M12 9V6.5"/><circle cx="12" cy="5" r="1"/></svg></div>
+          <div class="menu-body">
+            <div class="menu-name">Chocolate Ember Cake</div>
+            <div class="menu-desc">Dark chocolate sponge, smoked salt caramel, vanilla ice cream.</div>
+            <div class="menu-meta"><span class="menu-price">$10.50</span><span class="badge badge-out">Sold Out</span></div>
+            <div class="menu-foot"><button class="btn btn-sm" data-demo>Edit</button><button class="btn btn-sm" data-demo>Restock</button></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-note"><strong>Tip:</strong> food photos are CSS gradient + SVG icon placeholders on purpose — swap any <span style="font-family:monospace;">.menu-cover</span> block for a real photo of the dish and the card layout stays the same. See README.md for how.</div>
+
+      <p class="footer" style="margin-top:20px;">Ember &amp; Oak &middot; Restaurant Admin Dashboard Template &middot; Demo data only — replace with your own menu and orders.</p>
+    </main>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

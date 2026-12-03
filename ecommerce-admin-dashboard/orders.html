@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopNest — Orders</title>
+<meta name="description" content="ShopNest admin: filter, search and fulfil store orders — pending to delivered.">
+<script>
+(function(){try{var t=localStorage.getItem("sn-theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 12.2a1.5 1.5 0 0 1-1.5 1.8H6.3a1.5 1.5 0 0 1-1.5-1.8L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">ShopNest</div>
+        <div class="brand-sub">Store Admin</div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <div class="nav-label">Main Menu</div>
+      <a class="nav-item" href="index.html"><span class="ico">&#8962;</span> Overview</a>
+      <a class="nav-item active" href="orders.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span> Orders <span class="count" id="ordersCount">7</span></a>
+      <a class="nav-item" href="products.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span> Products <span class="count dim">12</span></a>
+      <a class="nav-item" href="customers.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Customers</a>
+      <div class="nav-label">Manage</div>
+      <a class="nav-item" href="products.html"><span class="ico">&#9733;</span> Reviews</a>
+      <a class="nav-item" href="index.html"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Reports</a>
+      <a class="nav-item" href="index.html"><span class="ico">&#9881;</span> Settings</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="manager">
+        <div class="avatar">AR</div>
+        <div>
+          <div class="manager-name">Alex Rivera</div>
+          <div class="manager-role">Store Owner</div>
+        </div>
+      </div>
+      <div class="store-badge"><span class="dot"></span> Store open &middot; 2,418 visitors today</div>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ============ Main ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+      <div class="title-block">
+        <div class="page-title">Orders</div>
+        <div class="page-sub">Track every order from checkout to delivery.</div>
+      </div>
+      <label class="search"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input type="search" placeholder="Search orders, products, customers&hellip;" aria-label="Search"></label>
+      <div class="date-block">
+        <div class="date-time" id="clockTime">--:--</div>
+        <div class="date-day" id="clockDate">&nbsp;</div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn theme-btn" id="themeBtn" aria-label="Switch to dark mode" title="Dark mode">
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Notifications" data-demo data-demo-text="3 new notifications — wire this to your backend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="ping"></span></button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <section class="panel" aria-label="All orders">
+        <div class="panel-head">
+          <h2>All Orders</h2>
+          <button class="btn btn-primary" data-demo data-demo-text="New order form — wire this to your backend">+ New Order</button>
+        </div>
+        <div class="panel-body">
+          <div class="toolbar" style="margin-bottom:16px;">
+            <div class="chips" role="group" aria-label="Filter by status">
+              <button class="chip active" data-filter="all">All <span class="n">12</span></button>
+              <button class="chip" data-filter="pending">Pending <span class="n">2</span></button>
+              <button class="chip" data-filter="processing">Processing <span class="n">2</span></button>
+              <button class="chip" data-filter="shipped">Shipped <span class="n">3</span></button>
+              <button class="chip" data-filter="delivered">Delivered <span class="n">3</span></button>
+              <button class="chip" data-filter="cancelled">Cancelled <span class="n">1</span></button>
+              <button class="chip" data-filter="refunded">Refunded <span class="n">1</span></button>
+            </div>
+            <label class="search"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><input type="search" id="orderSearch" placeholder="Search by order, customer, or item&hellip;" aria-label="Search orders"></label>
+          </div>
+          <p class="result-count" id="resultCount">12 orders</p>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table id="ordersTable">
+              <thead>
+                <tr><th>Order</th><th>Customer</th><th>Items</th><th>Date</th><th>Status</th><th class="num">Total</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                <tr data-status="pending">
+                  <td class="mono cell-main">#SN-1052</td>
+                  <td><span class="cell-main">Maya Chen</span><br><span class="cell-sub">maya.chen@mail.com</span></td>
+                  <td>Aurora Headphones &times; 1</td>
+                  <td>Dec 3, 2026</td>
+                  <td><span class="badge badge-pending">Pending</span></td>
+                  <td class="num cell-main">$129.00</td>
+                  <td><button class="btn btn-primary btn-sm js-advance">Start packing</button> <button class="btn btn-outline btn-sm js-cancel">Cancel</button></td>
+                </tr>
+                <tr data-status="processing">
+                  <td class="mono cell-main">#SN-1051</td>
+                  <td><span class="cell-main">Daniel Kim</span><br><span class="cell-sub">daniel.kim@mail.com</span></td>
+                  <td>Halo Smartwatch &times; 1, Orbit Charger &times; 1</td>
+                  <td>Dec 3, 2026</td>
+                  <td><span class="badge badge-processing">Processing</span></td>
+                  <td class="num cell-main">$238.00</td>
+                  <td><button class="btn btn-primary btn-sm js-advance">Mark shipped</button> <button class="btn btn-outline btn-sm js-cancel">Cancel</button></td>
+                </tr>
+                <tr data-status="shipped">
+                  <td class="mono cell-main">#SN-1050</td>
+                  <td><span class="cell-main">Sara Mendez</span><br><span class="cell-sub">sara.mendez@mail.com</span></td>
+                  <td>Echo Smart Speaker &times; 2</td>
+                  <td>Dec 2, 2026</td>
+                  <td><span class="badge badge-shipped">Shipped</span></td>
+                  <td class="num cell-main">$158.00</td>
+                  <td><button class="btn btn-primary btn-sm js-advance">Mark delivered</button></td>
+                </tr>
+                <tr data-status="delivered">
+                  <td class="mono cell-main">#SN-1049</td>
+                  <td><span class="cell-main">James Wilson</span><br><span class="cell-sub">james.wilson@mail.com</span></td>
+                  <td>Lumen Desk Lamp &times; 1, Solstice Mug Set &times; 1</td>
+                  <td>Dec 2, 2026</td>
+                  <td><span class="badge badge-delivered">Delivered</span></td>
+                  <td class="num cell-main">$83.00</td>
+                  <td><button class="btn btn-outline btn-sm" data-demo data-demo-text="Receipt sent to the customer">Receipt</button></td>
+                </tr>
+                <tr data-status="pending">
+                  <td class="mono cell-main">#SN-1048</td>
+                  <td><span class="cell-main">Amara Okafor</span><br><span class="cell-sub">amara.okafor@mail.com</span></td>
+                  <td>Pulse Mechanical Keyboard &times; 1</td>
+                  <td>Dec 2, 2026</td>
+                  <td><span class="badge badge-pending">Pending</span></td>
+                  <td class="num cell-main">$119.00</td>
+                  <td><button class="btn btn-primary btn-sm js-advance">Start packing</button> <button class="btn btn-outline btn-sm js-cancel">Cancel</button></td>
+                </tr>
+                <tr data-status="processing">
+                  <td class="mono cell-main">#SN-1047</td>
+                  <td><span class="cell-main">Liam Carter</span><br><span class="cell-sub">liam.carter@mail.com</span></td>
+                  <td>Trail Canvas Backpack &times; 1, Drift Mouse &times; 1</td>
+                  <td>Dec 1, 2026</td>
+                  <td><span class="badge badge-processing">Processing</span></td>
+                  <td class="num cell-main">$148.00</td>
+                  <td><button class="btn btn-primary btn-sm js-advance">Mark shipped</button> <button class="btn btn-outline btn-sm js-cancel">Cancel</button></td>
+                </tr>
+                <tr data-status="shipped">
+                  <td class="mono cell-main">#SN-1046</td>
+                  <td><span class="cell-main">Priya Sharma</span><br><span class="cell-sub">priya.sharma@mail.com</span></td>
+                  <td>Cast USB Microphone &times; 1</td>
+                  <td>Dec 1, 2026</td>
+                  <td><span class="badge badge-shipped">Shipped</span></td>
+                  <td class="num cell-main">$99.00</td>
+                  <td><button class="btn btn-primary btn-sm js-advance">Mark delivered</button></td>
+                </tr>
+                <tr data-status="delivered">
+                  <td class="mono cell-main">#SN-1045</td>
+                  <td><span class="cell-main">Tom Becker</span><br><span class="cell-sub">tom.becker@mail.com</span></td>
+                  <td>Nimbus Air Purifier &times; 1</td>
+                  <td>Nov 30, 2026</td>
+                  <td><span class="badge badge-delivered">Delivered</span></td>
+                  <td class="num cell-main">$149.00</td>
+                  <td><button class="btn btn-outline btn-sm" data-demo data-demo-text="Receipt sent to the customer">Receipt</button></td>
+                </tr>
+                <tr data-status="cancelled">
+                  <td class="mono cell-main">#SN-1044</td>
+                  <td><span class="cell-main">Elena Petrova</span><br><span class="cell-sub">elena.petrova@mail.com</span></td>
+                  <td>Pulse Fitness Band &times; 1</td>
+                  <td>Nov 30, 2026</td>
+                  <td><span class="badge badge-cancelled">Cancelled</span></td>
+                  <td class="num cell-main">$59.00</td>
+                  <td><span class="cell-sub">No actions</span></td>
+                </tr>
+                <tr data-status="refunded">
+                  <td class="mono cell-main">#SN-1043</td>
+                  <td><span class="cell-main">Noah Bennett</span><br><span class="cell-sub">noah.bennett@mail.com</span></td>
+                  <td>Drift Ergonomic Mouse &times; 1</td>
+                  <td>Nov 29, 2026</td>
+                  <td><span class="badge badge-refunded">Refunded</span></td>
+                  <td class="num cell-main">$59.00</td>
+                  <td><span class="cell-sub">No actions</span></td>
+                </tr>
+                <tr data-status="shipped">
+                  <td class="mono cell-main">#SN-1042</td>
+                  <td><span class="cell-main">Grace Liu</span><br><span class="cell-sub">grace.liu@mail.com</span></td>
+                  <td>Aurora Headphones &times; 1, Echo Speaker &times; 1</td>
+                  <td>Nov 29, 2026</td>
+                  <td><span class="badge badge-shipped">Shipped</span></td>
+                  <td class="num cell-main">$208.00</td>
+                  <td><button class="btn btn-primary btn-sm js-advance">Mark delivered</button></td>
+                </tr>
+                <tr data-status="delivered">
+                  <td class="mono cell-main">#SN-1041</td>
+                  <td><span class="cell-main">Omar Haddad</span><br><span class="cell-sub">omar.haddad@mail.com</span></td>
+                  <td>Solstice Mug Set &times; 2</td>
+                  <td>Nov 28, 2026</td>
+                  <td><span class="badge badge-delivered">Delivered</span></td>
+                  <td class="num cell-main">$68.00</td>
+                  <td><button class="btn btn-outline btn-sm" data-demo data-demo-text="Receipt sent to the customer">Receipt</button></td>
+                </tr>
+                <tr class="empty-row" id="ordersEmpty" style="display:none;">
+                  <td colspan="7">No orders match your filter. Try a different status or search term.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

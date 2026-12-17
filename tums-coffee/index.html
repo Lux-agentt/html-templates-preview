@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tums Coffee &amp; Toast — Nongkrong Tengah Kota Semarang, Buka Sampai Jam 3 Pagi</title>
+<meta name="description" content="Tums Coffee & Toast, tempat ngopi, roti bakar & jagung bakar di pusat Kota Semarang. All menu under 25K. Coffee 11.30-03.00, Food 18.00-03.00. Jl. Mayjen D.I. Panjaitan No.37 Semarang.">
+<meta property="og:title" content="Tums Coffee & Toast Semarang">
+<meta property="og:description" content="Less spending, more hanging. All menu under 25K, buka sampai jam 3 pagi di tengah Kota Semarang.">
+<meta property="og:image" content="https://www.instagram.com/p/DgwfmQ3hxgi/media/?size=l">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--teal:#14524e;--teal-dark:#0d3b38;--pink:#f6b8d0;--pink-soft:#fdeef4;--cream:#fdf6e9;--ink:#173b38;--wa:#25d366}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  h1,h2,h3,.logo{font-family:'Fredoka',sans-serif}
+  .demo-bar{background:#111;color:#fff;text-align:center;font-size:.78rem;padding:.45rem 1rem;letter-spacing:.04em}
+  .demo-bar b{color:var(--pink)}
+  header{position:sticky;top:0;z-index:50;background:var(--teal);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.2rem;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+  .logo{font-size:1.7rem;font-weight:700;color:var(--pink);line-height:1}
+  .logo small{display:block;font-size:.62rem;letter-spacing:.28em;color:var(--cream);font-weight:500}
+  nav{display:flex;gap:1.1rem;align-items:center}
+  nav a{color:var(--cream);text-decoration:none;font-weight:700;font-size:.92rem}
+  nav a:hover{color:var(--pink)}
+  .btn{display:inline-block;padding:.8rem 1.5rem;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-pink{background:var(--pink);color:var(--teal-dark)}
+  .btn-outline{border:2px solid var(--cream);color:var(--cream)}
+  .btn-sm{padding:.5rem 1.1rem;font-size:.88rem}
+  .hero{background:var(--teal);color:var(--cream);padding:3.2rem 1.2rem 3.6rem;text-align:center;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:repeating-conic-gradient(var(--pink) 0% 25%,var(--teal-dark) 0% 50%) 0 0/36px 36px}
+  .badge{display:inline-block;background:var(--pink);color:var(--teal-dark);font-weight:800;padding:.35rem 1rem;border-radius:999px;font-size:.85rem;margin-bottom:1.1rem}
+  .hero h1{font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.12;font-weight:700}
+  .hero h1 .pink{color:var(--pink)}
+  .hero p{max-width:560px;margin:1.1rem auto 1.8rem;font-size:1.05rem;opacity:.94}
+  .hero-cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+  .hero-img{max-width:420px;width:88%;margin:2.2rem auto 0;border-radius:22px;border:5px solid var(--pink);box-shadow:0 18px 40px rgba(0,0,0,.35);display:block}
+  section{padding:3.4rem 1.2rem;max-width:1020px;margin:0 auto}
+  .sec-tag{text-align:center;color:#c25e8a;font-weight:800;letter-spacing:.18em;font-size:.8rem;text-transform:uppercase}
+  h2{text-align:center;font-size:clamp(1.7rem,5vw,2.4rem);color:var(--teal);margin:.4rem 0 .6rem}
+  .sec-sub{text-align:center;max-width:600px;margin:0 auto 2.2rem;opacity:.85}
+  .promo{background:var(--pink-soft);border:3px dashed var(--pink);border-radius:24px;padding:2rem 1.4rem;text-align:center}
+  .promo .big{font-family:'Fredoka',sans-serif;font-size:clamp(1.8rem,6vw,2.8rem);color:var(--teal);font-weight:700}
+  .promo .big span{color:#c25e8a}
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.1rem}
+  .card{background:#fff;border-radius:20px;padding:1.6rem 1.3rem;text-align:center;box-shadow:0 6px 20px rgba(20,82,78,.10);border-top:6px solid var(--pink)}
+  .card .emoji{font-size:2.4rem}
+  .card h3{color:var(--teal);font-size:1.25rem;margin:.5rem 0 .3rem}
+  .card p{font-size:.93rem;opacity:.85}
+  .card .price{display:inline-block;margin-top:.8rem;background:var(--teal);color:var(--cream);font-weight:800;padding:.3rem .9rem;border-radius:999px;font-size:.85rem}
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem;text-align:center}
+  .why div{background:#fff;border-radius:20px;padding:1.5rem 1.1rem;box-shadow:0 6px 20px rgba(20,82,78,.10)}
+  .why .num{font-family:'Fredoka',sans-serif;font-size:2rem;font-weight:700;color:#c25e8a}
+  .info{background:var(--teal);color:var(--cream);border-radius:26px;padding:2.4rem 1.6rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.8rem}
+  .info h3{color:var(--pink);margin-bottom:.5rem;font-size:1.15rem}
+  .info a{color:var(--pink);font-weight:800}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+  .gallery img{width:100%;height:260px;object-fit:cover;border-radius:18px;display:block}
+  footer{background:var(--teal-dark);color:var(--cream);text-align:center;padding:2.2rem 1.2rem 2.6rem}
+  footer .logo{margin-bottom:.4rem}
+  footer a{color:var(--pink);text-decoration:none;font-weight:700}
+  .float-wa{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--wa);color:#fff;font-weight:800;text-decoration:none;padding:.85rem 1.3rem;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+  @media(max-width:640px){nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<div class="demo-bar">DEMO — contoh tampilan website resmi <b>Tums Coffee &amp; Toast</b>. Konten dari Instagram @tums.idn.</div>
+<header>
+  <div class="logo">Tums.<small>COFFEE &amp; TOAST</small></div>
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#promo">Promo</a>
+    <a href="#lokasi">Lokasi</a>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/6281992945587" target="_blank" rel="noopener">Chat WhatsApp</a>
+  </nav>
+</header>
+<div class="hero">
+  <span class="badge">✦ Baru buka di tengah Kota Semarang ✦</span>
+  <h1>Less spending,<br><span class="pink">more hanging.</span></h1>
+  <p>Tempat ngopi, roti bakar &amp; jagung bakar buat nongkrong santai bareng teman — semua menu di bawah 25 ribu, dan kami buka sampai jam 3 pagi.</p>
+  <div class="hero-cta">
+    <a class="btn btn-wa" href="https://wa.me/6281992945587" target="_blank" rel="noopener">Chat WhatsApp</a>
+    <a class="btn btn-outline" href="#menu">Lihat Menu</a>
+  </div>
+  <img class="hero-img" src="https://www.instagram.com/p/DgwfmQ3hxgi/media/?size=l" alt="Grand Opening Tums Coffee &amp; Toast Semarang">
+</div>
+<section id="promo">
+  <div class="promo">
+    <div class="sec-tag">Promo Grand Opening</div>
+    <div class="big">Kopi Susu cuma <span>Rp1</span></div>
+    <p>Untuk 150 cup pertama, periode <b>12–19 Desember 2026</b>. Syarat: follow Instagram &amp; TikTok Tums, upload Story dan tag @tums.idn, lalu beri review di Google. S&amp;K berlaku.</p>
+  </div>
+</section>
+<section id="menu">
+  <div class="sec-tag">Menu Andalan</div>
+  <h2>All Menu Under 25K</h2>
+  <p class="sec-sub">Comfort food dan minuman favorit yang ramah di kantong. Good times don't have to be expensive.</p>
+  <div class="menu-grid">
+    <div class="card"><div class="emoji">☕</div><h3>Kopi &amp; Minuman</h3><p>Kopi susu dan aneka minuman segar buat nemenin ngobrol sampai dini hari.</p><span class="price">Di bawah Rp25.000</span></div>
+    <div class="card"><div class="emoji">🍞</div><h3>Roti Bakar</h3><p>Roti bakar hangat, menu wajib buat teman ngopi di Tums.</p><span class="price">Di bawah Rp25.000</span></div>
+    <div class="card"><div class="emoji">🌽</div><h3>Jagung Bakar</h3><p>Jagung bakar yang siap menemani waktu nongkrongmu.</p><span class="price">Di bawah Rp25.000</span></div>
+    <div class="card"><div class="emoji">🍜</div><h3>Indomie</h3><p>Andalan tengah malam, selalu jadi penyelamat perut lapar.</p><span class="price">Di bawah Rp25.000</span></div>
+  </div>
+  <p style="text-align:center;margin-top:1.6rem">
+    <a class="btn btn-pink" href="https://drive.google.com/file/d/1gEAOXtL7ouQZy5AUakawOwcRnuyQiAx7/view?usp=drivesdk" target="_blank" rel="noopener">Lihat Menu Lengkap</a>
+    <a class="btn btn-wa" href="https://app.grab.com/s/ZcEEX66y" target="_blank" rel="noopener">Pesan di GrabFood</a>
+  </p>
+</section>
+<section>
+  <div class="sec-tag">Kenapa Tums</div>
+  <h2>Nongkrong Enak, Dompet Aman</h2>
+  <p class="sec-sub">Di pusat kota, buka sampai dini hari, harga bersahabat.</p>
+  <div class="why">
+    <div><div class="num">03.00</div><p>Buka sampai jam 3 pagi, setiap hari</p></div>
+    <div><div class="num">&lt;25K</div><p>Semua menu di bawah 25 ribu</p></div>
+    <div><div class="num">Wi-Fi</div><p>Wi-Fi gratis, enak buat nugas</p></div>
+    <div><div class="num">Pusat Kota</div><p>Di tengah Semarang, gampang dijangkau</p></div>
+  </div>
+</section>
+<section>
+  <div class="sec-tag">Galeri</div>
+  <h2>Suasana di Tums</h2>
+  <p class="sec-sub">Foto dari Instagram @tums.idn dan pengunjung.</p>
+  <div class="gallery">
+    <img src="https://www.instagram.com/p/DhA8Y_7PhWL/media/?size=l" alt="Papan nama Tums Coffee &amp; Toast" loading="lazy">
+    <img src="https://www.instagram.com/p/DgqwY2NB1Ms/media/?size=l" alt="Grand opening Tums 12.12" loading="lazy">
+    <img src="https://www.instagram.com/p/Dgu23mhvvjb/media/?size=l" alt="Countdown grand opening Tums" loading="lazy">
+    <img src="https://www.instagram.com/p/Dghtww6AGY8/media/?size=l" alt="Tums Coffee &amp; Toast Semarang" loading="lazy">
+  </div>
+</section>
+<section id="lokasi">
+  <div class="info">
+    <div>
+      <h3>📍 Alamat</h3>
+      <p>Jl. Mayjen D.I. Panjaitan No.37,<br>Miroto, Semarang Tengah,<br>Kota Semarang<br>(samping Asem-Asem Koh Liem)</p>
+      <p style="margin-top:.6rem"><a href="https://maps.app.goo.gl/xSEAZuLgaEXkywkh8" target="_blank" rel="noopener">Buka di Google Maps →</a></p>
+    </div>
+    <div>
+      <h3>⏰ Jam Buka</h3>
+      <p>Coffee: 11.30 – 03.00 WIB<br>Food: 18.00 – 03.00 WIB<br>Setiap hari</p>
+    </div>
+    <div>
+      <h3>💬 Hubungi Kami</h3>
+      <p>WhatsApp: <a href="https://wa.me/6281992945587" target="_blank" rel="noopener">0819-9294-5587</a><br>
+      Instagram: <a href="https://www.instagram.com/tums.idn" target="_blank" rel="noopener">@tums.idn</a><br>
+      Email: tums.idn@gmail.com</p>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="logo">Tums.</div>
+  <p>Coffee &amp; Toast — Jl. Mayjen D.I. Panjaitan No.37 Semarang</p>
+  <p style="margin-top:.5rem"><a href="https://www.instagram.com/tums.idn" target="_blank" rel="noopener">Instagram</a> ·
+  <a href="https://wa.me/6281992945587" target="_blank" rel="noopener">WhatsApp</a> ·
+  <a href="https://maps.app.goo.gl/xSEAZuLgaEXkywkh8" target="_blank" rel="noopener">Google Maps</a></p>
+  <p style="margin-top:1rem;font-size:.8rem;opacity:.7">Halaman demo — bukan situs resmi Tums Coffee &amp; Toast.</p>
+</footer>
+<a class="float-wa" href="https://wa.me/6281992945587" target="_blank" rel="noopener">💬 Chat WA</a>
+</body>
+</html>

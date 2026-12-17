@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rizqi — Jasa Website Cafe & UMKM | Portofolio</title>
+<meta name="description" content="Portofolio jasa pembuatan website cafe dan UMKM. Website resmi, menu digital, QR meja. Rp250.000, hosting gratis selamanya.">
+<meta property="og:title" content="Rizqi — Jasa Website Cafe & UMKM">
+<meta property="og:description" content="5 contoh website cafe yang kubuat. Menu digital + QR meja, Rp250.000, hosting gratis selamanya.">
+<meta property="og:image" content="https://www.instagram.com/p/DgcvGkazt-L/media/?size=l">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#14100c;--panel:#1f1913;--accent:#f59e0b;--cream:#faf3e7}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--dark);color:var(--cream);line-height:1.6}
+h1,h2,h3,.logo{font-family:'Fredoka',sans-serif}
+header{position:sticky;top:0;z-index:50;background:rgba(20,16,12,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.2rem;border-bottom:1px solid #33291d}
+.logo{font-size:1.4rem;font-weight:700;color:var(--accent);line-height:1}.logo small{display:block;font-size:.58rem;letter-spacing:.32em;color:var(--cream);font-weight:500}
+.btn{display:inline-block;padding:.85rem 1.6rem;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .15s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px)}.btn-main{background:var(--accent);color:#1a1206}
+.btn-main::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);animation:shimmer 2.6s infinite}
+@keyframes shimmer{60%,100%{transform:translateX(120%)}}
+.btn-outline{border:2px solid var(--cream);color:var(--cream)}.btn-sm{padding:.5rem 1.15rem;font-size:.88rem}
+.hero{padding:4.6rem 1.2rem 4rem;text-align:center;background:radial-gradient(760px 440px at 85% 0%,rgba(245,158,11,.28),transparent 60%),radial-gradient(600px 400px at 10% 100%,rgba(245,158,11,.14),transparent 60%)}
+.badge{display:inline-block;background:var(--accent);color:#1a1206;font-weight:800;padding:.35rem 1.05rem;border-radius:999px;font-size:.85rem;margin-bottom:1.15rem;animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero h1{font-size:clamp(2.5rem,9.5vw,4.6rem);line-height:1.05;font-weight:700;text-transform:uppercase}
+.hero h1 .acc{color:var(--accent)}
+.hero p{max-width:600px;margin:1.15rem auto 1.9rem;font-size:1.09rem;opacity:.93}
+.hero-cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;gap:2.2rem;justify-content:center;flex-wrap:wrap;margin-top:2.6rem}
+.stat b{font-family:'Fredoka',sans-serif;font-size:1.9rem;color:var(--accent);display:block;line-height:1}
+.stat span{font-size:.85rem;opacity:.8}
+.marquee{background:var(--accent);color:#1a1206;overflow:hidden;white-space:nowrap;padding:.65rem 0;font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:.05em}
+.marquee-track{display:inline-block;animation:scroll 26s linear infinite}@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:3.4rem 1.2rem;max-width:1080px;margin:0 auto}
+.sec-tag{text-align:center;color:var(--accent);font-weight:800;letter-spacing:.18em;font-size:.8rem;text-transform:uppercase}
+h2{text-align:center;font-size:clamp(1.9rem,6vw,2.8rem);margin:.4rem 0 .6rem}
+.sec-sub{text-align:center;max-width:620px;margin:0 auto 2.3rem;opacity:.87}
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.3rem}
+.work{background:var(--panel);border:1px solid #33291d;border-radius:24px;overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.work:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.work img{width:100%;height:220px;object-fit:cover;display:block}
+.work-body{padding:1.4rem 1.4rem 1.6rem;display:flex;flex-direction:column;flex:1}
+.work .city{color:var(--accent);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.work h3{font-size:1.45rem;margin:.25rem 0 .45rem}
+.work p{font-size:.94rem;opacity:.86;flex:1}
+.work .tags{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0 1.2rem}
+.tag{background:#2c2318;color:var(--cream);font-size:.74rem;font-weight:700;padding:.28rem .7rem;border-radius:999px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem}
+.card{background:var(--panel);border:1px solid #33291d;border-radius:20px;padding:1.7rem 1.4rem;text-align:center;transition:transform .25s}
+.card:hover{transform:translateY(-6px)}
+.card h3{color:var(--accent);font-size:1.25rem;margin-bottom:.4rem}.card p{font-size:.94rem;opacity:.87}
+.price{background:linear-gradient(160deg,#2c1e08,#1f1913);border:1px solid var(--accent);border-radius:28px;padding:2.8rem 1.8rem;text-align:center}
+.price .amount{font-family:'Fredoka',sans-serif;font-size:clamp(2.6rem,9vw,4rem);font-weight:700;color:var(--accent);line-height:1.05}
+.price ul{list-style:none;margin:1.5rem auto;max-width:440px;text-align:left}
+.price li{padding:.42rem 0 .42rem 1.7rem;position:relative}
+.price li::before{content:"";position:absolute;left:0;top:.85rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--accent)}
+footer{text-align:center;padding:2.4rem 1.2rem 2.8rem;border-top:1px solid #33291d}
+footer a{color:var(--accent);text-decoration:none;font-weight:700}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+</style></head><body>
+<header><div class="logo">Rizqi<small>JASA WEBSITE CAFE &amp; UMKM</small></div>
+<a class="btn btn-main btn-sm" href="https://wa.me/6285712054394?text=Halo%20Rizqi%2C%20saya%20mau%20tanya%20jasa%20website" target="_blank" rel="noopener">Chat WhatsApp</a></header>
+
+<div class="hero"><span class="badge">Portofolio — 5 website cafe</span>
+<h1>Cafe kamu<br>masih pakai <span class="acc">Linktree?</span></h1>
+<p>Saya Rizqi, saya bikin website resmi buat cafe dan UMKM: menu digital, QR code buat meja, tombol WhatsApp dan Google Maps. Ini contoh-contohnya, klik buat lihat langsung.</p>
+<div class="hero-cta"><a class="btn btn-main" href="#portofolio">Lihat Portofolio</a><a class="btn btn-outline" href="#harga">Cek Harga</a></div>
+<div class="stats">
+<div class="stat"><b>5</b><span>contoh website cafe</span></div>
+<div class="stat"><b>Rp250rb</b><span>sekali bayar</span></div>
+<div class="stat"><b>0</b><span>biaya hosting / bulan</span></div>
+<div class="stat"><b>QR</b><span>menu di setiap meja</span></div>
+</div></div>
+
+<div class="marquee"><div class="marquee-track">WEBSITE CAFE &nbsp;•&nbsp; MENU DIGITAL &nbsp;•&nbsp; QR MEJA &nbsp;•&nbsp; HOSTING GRATIS SELAMANYA &nbsp;•&nbsp; WEBSITE CAFE &nbsp;•&nbsp; MENU DIGITAL &nbsp;•&nbsp; QR MEJA &nbsp;•&nbsp; HOSTING GRATIS SELAMANYA &nbsp;•&nbsp; WEBSITE CAFE &nbsp;•&nbsp; MENU DIGITAL &nbsp;•&nbsp; QR MEJA &nbsp;•&nbsp; HOSTING GRATIS SELAMANYA &nbsp;•&nbsp; WEBSITE CAFE &nbsp;•&nbsp; MENU DIGITAL &nbsp;•&nbsp; QR MEJA &nbsp;•&nbsp; HOSTING GRATIS SELAMANYA &nbsp;•&nbsp; </div></div>
+
+<section id="portofolio"><div class="sec-tag">Portofolio</div><h2>Contoh Website Cafe</h2>
+<p class="sec-sub">Semua contoh ini dibuat dari foto dan info asli Instagram masing-masing cafe. Klik untuk membuka websitenya.</p>
+<div class="works">
+
+<div class="work"><img src="https://www.instagram.com/p/DgcvGkazt-L/media/?size=l" alt="Mitts Cafe">
+<div class="work-body"><span class="city">Yogyakarta</span><h3>Mitts Cafe</h3>
+<p>Tiny pink cafe di Tirtodipuran, konsep munch-sip-sniff: roti, kopi, dan wewangian Atsiri dalam satu tempat.</p>
+<div class="tags"><span class="tag">Menu digital</span><span class="tag">QR meja</span><span class="tag">Google Maps</span></div>
+<a class="btn btn-main" href="https://lux-agentt.github.io/html-templates-preview/mitts-cafe/" target="_blank" rel="noopener">Buka Website</a></div></div>
+
+<div class="work"><img src="https://www.instagram.com/p/Dg1-Vb_hmKT/media/?size=l" alt="Oh Brew">
+<div class="work-body"><span class="city">Kotabaru, Yogyakarta</span><h3>Oh Brew</h3>
+<p>Specialty coffee dan signature brown rye donuts, buka sampai tengah malam. Pengganti Linktree di bio.</p>
+<div class="tags"><span class="tag">Menu digital</span><span class="tag">QR meja</span><span class="tag">Google Maps</span></div>
+<a class="btn btn-main" href="https://lux-agentt.github.io/html-templates-preview/oh-brew/" target="_blank" rel="noopener">Buka Website</a></div></div>
+
+<div class="work"><img src="https://www.instagram.com/p/DgoE_xZk_4z/media/?size=l" alt="Roemah Paman">
+<div class="work-body"><span class="city">Gentan, Sukoharjo</span><h3>Roemah Paman</h3>
+<p>Paman's Coffee, slow bar yang berasa rumah Paman. Alon-alon asal kelakon, ponakan.</p>
+<div class="tags"><span class="tag">Menu digital</span><span class="tag">QR meja</span><span class="tag">Google Maps</span></div>
+<a class="btn btn-main" href="https://lux-agentt.github.io/html-templates-preview/roemah-paman/" target="_blank" rel="noopener">Buka Website</a></div></div>
+
+<div class="work"><img src="https://www.instagram.com/p/DgZcK1aEuYw/media/?size=l" alt="Tums Coffee">
+<div class="work-body"><span class="city">Semarang</span><h3>Tums Coffee &amp; Toast</h3>
+<p>Kopi dan roti bakar sampai jam 3 pagi, semua menu di bawah 25 ribu. Menu digital pengganti link Drive.</p>
+<div class="tags"><span class="tag">Menu digital</span><span class="tag">QR meja</span><span class="tag">WhatsApp</span><span class="tag">GrabFood</span></div>
+<a class="btn btn-main" href="https://lux-agentt.github.io/html-templates-preview/tums-coffee/" target="_blank" rel="noopener">Buka Website</a></div></div>
+
+<div class="work"><img src="https://www.instagram.com/p/DRrKvJ4k7cF/media/?size=l" alt="ARA Coffee">
+<div class="work-body"><span class="city">Semarang</span><h3>ARA Coffee Culture</h3>
+<p>Coffee shop 24 jam, 3 lantai plus rooftop di Jl. Depok. Menu, pastry, dan lokasi dalam satu halaman.</p>
+<div class="tags"><span class="tag">Menu digital</span><span class="tag">QR meja</span><span class="tag">Buka 24 jam</span></div>
+<a class="btn btn-main" href="https://lux-agentt.github.io/html-templates-preview/ara-coffee/" target="_blank" rel="noopener">Buka Website</a></div></div>
+
+</div></section>
+
+<section><div class="sec-tag">Yang Kamu Dapat</div><h2>Satu Website, Semua Beres</h2>
+<p class="sec-sub">Pelanggan cukup scan QR di meja, langsung kebuka menu. Nggak perlu aplikasi, nggak perlu daftar.</p>
+<div class="grid">
+<div class="card"><h3>Menu Digital</h3><p>Menu dan harga lengkap, gampang diupdate kapan pun harga berubah.</p></div>
+<div class="card"><h3>QR Meja</h3><p>QR siap cetak buat setiap meja. Scan, langsung masuk ke bagian menu.</p></div>
+<div class="card"><h3>Tombol Pesan</h3><p>WhatsApp, GrabFood, dan Google Maps tinggal klik dari halaman utama.</p></div>
+<div class="card"><h3>Hosting Gratis</h3><p>Hosting gratis selamanya. Kamu cuma bayar domain, sekitar 150 ribu per tahun.</p></div>
+</div></section>
+
+<section id="harga"><div class="price">
+<div class="sec-tag">Harga</div><h2 style="margin-bottom:.2rem">Sekali Bayar, Jadi Milikmu</h2>
+<div class="amount">Rp250.000</div>
+<ul>
+<li>Website resmi cafe atau UMKM kamu</li>
+<li>Menu digital lengkap dengan harga</li>
+<li>QR code meja siap cetak</li>
+<li>Tombol WhatsApp, Maps, dan ojek online</li>
+<li>Hosting gratis selamanya</li>
+<li>DP 50% dulu, sisanya setelah website jadi</li>
+</ul>
+<a class="btn btn-main" href="https://wa.me/6285712054394?text=Halo%20Rizqi%2C%20saya%20mau%20dibuatkan%20website%20cafe" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+<p style="margin-top:1.1rem;font-size:.9rem;opacity:.8">Domain dibayar sendiri oleh pemilik usaha.</p>
+</div></section>
+
+<footer><div class="logo">Rizqi</div>
+<p style="margin-top:.5rem">Jasa website cafe &amp; UMKM — Kebumen, melayani seluruh Indonesia</p>
+<p style="margin-top:.8rem"><a href="https://wa.me/6285712054394" target="_blank" rel="noopener">WhatsApp 0857-1205-4394</a></p>
+<p style="margin-top:1rem;font-size:.8rem;opacity:.65">Contoh website di portofolio ini adalah demo, bukan situs resmi masing-masing cafe.</p></footer>
+
+<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('section,.work,.card').forEach(el=>{el.classList.add('reveal');io.observe(el)});</script>
+</body></html>

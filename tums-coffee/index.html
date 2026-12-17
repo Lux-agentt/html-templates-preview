@@ -65,6 +65,21 @@
   footer a{color:var(--pink);text-decoration:none;font-weight:700}
   .float-wa{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--wa);color:#fff;font-weight:800;text-decoration:none;padding:.85rem 1.3rem;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.28)}
   @media(max-width:640px){nav a:not(.btn){display:none}}
+
+  /* 21st.dev style upgrade */
+  .hero{background:radial-gradient(900px 480px at 50% -10%,#1d6f68 0%,var(--teal) 55%,var(--teal-dark) 100%)}
+  .btn{position:relative;overflow:hidden}
+  .btn-wa::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shimmer 2.6s infinite}
+  @keyframes shimmer{60%,100%{transform:translateX(120%)}}
+  .marquee{background:var(--pink);color:var(--teal-dark);overflow:hidden;white-space:nowrap;padding:.65rem 0;font-family:'Fredoka',sans-serif;font-weight:600}
+  .marquee-track{display:inline-block;animation:scroll 22s linear infinite}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .card,.why div{transition:transform .25s,box-shadow .25s}
+  .card:hover,.why div:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(20,82,78,.18)}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .hero h1{letter-spacing:-.01em}
+  .badge{box-shadow:0 6px 18px rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
@@ -88,7 +103,7 @@
   </div>
   <img class="hero-img" src="https://www.instagram.com/p/DgwfmQ3hxgi/media/?size=l" alt="Grand Opening Tums Coffee &amp; Toast Semarang">
 </div>
-<section id="promo">
+<div class="marquee"><div class="marquee-track">LESS SPENDING, MORE HANGING &nbsp;•&nbsp; ALL MENU UNDER 25K &nbsp;•&nbsp; BUKA SAMPAI JAM 3 PAGI &nbsp;•&nbsp; KOPI SUSU RP1 SAMPAI 19 DESEMBER &nbsp;•&nbsp; LESS SPENDING, MORE HANGING &nbsp;•&nbsp; ALL MENU UNDER 25K &nbsp;•&nbsp; BUKA SAMPAI JAM 3 PAGI &nbsp;•&nbsp; KOPI SUSU RP1 SAMPAI 19 DESEMBER &nbsp;•&nbsp; LESS SPENDING, MORE HANGING &nbsp;•&nbsp; ALL MENU UNDER 25K &nbsp;•&nbsp; BUKA SAMPAI JAM 3 PAGI &nbsp;•&nbsp; KOPI SUSU RP1 SAMPAI 19 DESEMBER &nbsp;•&nbsp; LESS SPENDING, MORE HANGING &nbsp;•&nbsp; ALL MENU UNDER 25K &nbsp;•&nbsp; BUKA SAMPAI JAM 3 PAGI &nbsp;•&nbsp; KOPI SUSU RP1 SAMPAI 19 DESEMBER &nbsp;•&nbsp; </div></div><section id="promo">
   <div class="promo">
     <div class="sec-tag">Promo Grand Opening</div>
     <div class="big">Kopi Susu cuma <span>Rp1</span></div>
@@ -172,5 +187,10 @@
   <p style="margin-top:1rem;font-size:.8rem;opacity:.7">Halaman demo — bukan situs resmi Tums Coffee &amp; Toast.</p>
 </footer>
 <a class="float-wa" href="https://wa.me/6281992945587" target="_blank" rel="noopener"> Chat WA</a>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('section,.card,.why div').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
 </body>
 </html>

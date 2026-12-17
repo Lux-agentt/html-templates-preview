@@ -80,6 +80,21 @@
   .reveal.in{opacity:1;transform:none}
   .hero h1{letter-spacing:-.01em}
   .badge{box-shadow:0 6px 18px rgba(0,0,0,.18)}
+
+  /* v3 bold 21st */
+  body{background:#0d3b38}
+  section{background:var(--cream);border-radius:34px;margin:18px auto;max-width:1060px}
+  .hero{padding:4.6rem 1.2rem 4.4rem;background:radial-gradient(700px 420px at 85% 0%,rgba(246,184,208,.35),transparent 60%),radial-gradient(800px 500px at 10% 110%,rgba(37,211,102,.22),transparent 60%),linear-gradient(160deg,#17655e,#0d3b38)}
+  .hero h1{font-size:clamp(2.9rem,11vw,5.2rem);line-height:1.02;text-transform:uppercase}
+  .hero p{font-size:1.14rem}
+  .badge{animation:floaty 3s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .hero-img{transform:rotate(-2deg);transition:transform .4s}
+  .hero-img:hover{transform:rotate(0) scale(1.02)}
+  .marquee{font-size:1.05rem;letter-spacing:.06em}
+  .card{border-top:none;border:2px solid #f3e3ee}
+  h2{font-size:clamp(2rem,6vw,2.9rem)}
+  footer{background:transparent}
 </style>
 </head>
 <body>

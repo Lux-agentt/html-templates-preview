@@ -102,18 +102,18 @@ body.lite .choice,body.lite .keypad button{backdrop-filter:none}
 
 <!-- BABAK 1 : langit malam -->
 <section class="ch on" data-ch="0"><div class="inner">
-<p class="eyebrow">sebelum aku bilang apa-apa</p>
-<h2>Ada satu cahaya yang tidak pernah padam,<br>bahkan saat hariku<br>paling gelap.</h2>
+<p class="eyebrow">untukmu</p>
+<h2>Ada cahaya yang<br>tidak pernah padam.</h2>
 <button class="bigstar" id="starBtn" aria-label="Ketuk bintang paling terang">
 <span class="ring"></span>
 <svg viewBox="0 0 100 100"><path d="M50 2 L61 39 L98 50 L61 61 L50 98 L39 61 L2 50 L39 39 Z" fill="#f6e3ae"/></svg>
 </button>
-<p class="hint">Ketuk cahayanya pelan-pelan, Sayang. Ini tentang kamu.</p>
+<p class="hint">Ketuk bintangnya, Sayang.</p>
 </div></section>
 
 <!-- BABAK 2 : pesan kata per kata -->
 <section class="ch" data-ch="1"><div class="inner">
-<p class="eyebrow">yang belum sempat kukatakan</p>
+<p class="eyebrow">dengarkan dulu</p>
 <p class="words" id="wordMsg"></p>
 <button class="btn gold" id="wordsBtn" hidden>Terus, Akbar…?</button>
 </div></section>
@@ -121,11 +121,11 @@ body.lite .choice,body.lite .keypad button{backdrop-filter:none}
 <!-- BABAK 3 : tebak -->
 <section class="ch" data-ch="2"><div class="inner">
 <p class="eyebrow">tebak dulu</p>
-<h2>Ada perempuan yang berkali-kali menyelamatkanku tanpa dia sadari. Siapa dia?</h2>
+<h2>Siapa yang selalu<br>menemaniku?</h2>
 <div class="choices">
-<button class="choice" data-wrong="Bukan. Aku boleh capek, boleh jatuh, tapi berhenti berjuang untuk kita? Tidak.">Hari Akbar berhenti berjuang</button>
+<button class="choice" data-wrong="Bukan. Aku tidak akan menyerah.">Hari Akbar berhenti berjuang</button>
 <button class="choice" id="rightChoice">Aku. Perempuan yang Akbar sayang</button>
-<button class="choice" data-wrong="Belum. Aku belum bisa kasih kamu banyak hal. Tapi hari ini, biar hatiku dulu yang bicara.">Hari Akbar kaya mendadak</button>
+<button class="choice" data-wrong="Belum. Tapi aku sedang berjuang.">Hari Akbar kaya mendadak</button>
 </div>
 <p class="note" id="note1"></p>
 </div></section>
@@ -134,8 +134,8 @@ body.lite .choice,body.lite .keypad button{backdrop-filter:none}
 <!-- MISTERI: PIN -->
 <section class="ch" data-ch="8"><div class="inner">
 <p class="eyebrow">pesan rahasia terkunci</p>
-<h2>Ada pesan yang cuma<br>boleh dibuka satu orang.</h2>
-<p class="lead">Kuncinya bukan kata sandi biasa. Masukkan empat angka tanggal yang paling spesial buatmu. Bebas, tanggal apa pun yang terlintas pertama kali. Aku percaya pilihan hatimu.</p>
+<h2>Pesan ini<br>hanya untukmu.</h2>
+<p class="lead">Masukkan tanggal spesialmu.<br>Empat angka saja.</p>
 <div class="pinDots" id="pinDots"><i></i><i></i><i></i><i></i></div>
 <div class="keypad" id="keypad"></div>
 <p class="note" id="pinNote"></p>
@@ -145,12 +145,12 @@ body.lite .choice,body.lite .keypad button{backdrop-filter:none}
 <!-- MISTERI: pintu -->
 <section class="ch" data-ch="9"><div class="inner">
 <p class="eyebrow">tiga pintu</p>
-<h2>Di balik salah satu pintu ini,<br>ada alasan aku bertahan.</h2>
-<p class="lead">Pilih satu. Tidak ada pilihan yang salah, karena semua jalan yang kutempuh selama ini ujungnya selalu kamu.</p>
+<h2>Pilih satu pintu.</h2>
+<p class="lead">Semuanya tentang kamu.</p>
 <div class="doors">
-<button class="door" data-door="Pintu ini isinya hari-hari susahku. Dan di setiap hari itu, ada kamu yang tidak pernah benar-benar pergi."><span>🚪</span><small>hari susah</small></button>
-<button class="door" data-door="Pintu ini isinya mimpiku. Anehnya, di mimpi sebesar apa pun, selalu ada tempat kosong di sampingku yang bentuknya seperti kamu."><span>🚪</span><small>mimpi</small></button>
-<button class="door" data-door="Pintu ini isinya masa depan. Aku belum tahu isinya apa, tapi aku tahu aku mau membukanya bersamamu."><span>🚪</span><small>masa depan</small></button>
+<button class="door" data-door="Di hari susahku, kamu tetap ada."><span>🚪</span><small>hari susah</small></button>
+<button class="door" data-door="Di mimpiku, selalu ada kamu."><span>🚪</span><small>mimpi</small></button>
+<button class="door" data-door="Masa depanku ingin kujalani bersamamu."><span>🚪</span><small>masa depan</small></button>
 </div>
 <p class="note" id="doorNote"></p>
 <button class="btn gold" id="doorNext" hidden>Terus masuk →</button>
@@ -159,8 +159,8 @@ body.lite .choice,body.lite .keypad button{backdrop-filter:none}
 <!-- MISTERI: amplop geser -->
 <section class="ch" data-ch="10"><div class="inner">
 <p class="eyebrow">amplop bersegel</p>
-<h2>Amplop ini sudah lama<br>kusimpan untukmu.</h2>
-<p class="lead">Geser segelnya pelan-pelan sampai ujung. Jangan buru-buru, Sayang. Hal baik memang datangnya pelan, seperti kamu datang ke hidupku.</p>
+<h2>Amplop ini untukmu.</h2>
+<p class="lead">Geser segelnya pelan-pelan.</p>
 <div class="envelope"><div class="envFlap"></div><div class="envHeart">♥</div><p>untuk Sayang,<br>dari Akbar</p></div>
 <input class="sealRange" id="sealRange" type="range" min="0" max="100" value="0" aria-label="Geser untuk membuka segel amplop">
 <p class="note" id="sealNote">Geser… sedikit lagi…</p>
@@ -170,11 +170,11 @@ body.lite .choice,body.lite .keypad button{backdrop-filter:none}
 <!-- MISTERI: suara hati -->
 <section class="ch" data-ch="11"><div class="inner">
 <p class="eyebrow">tebak suara hati</p>
-<h2>Kalau hatiku bisa bicara<br>malam ini, dia bilang apa?</h2>
+<h2>Apa kata hatiku<br>malam ini?</h2>
 <div class="choices">
-<button class="choice" data-wrong2="Bukan itu. Hatiku tidak pernah minta yang muluk-muluk. Dia cuma minta satu hal sederhana.">Akbar mau kaya mendadak</button>
+<button class="choice" data-wrong2="Bukan itu, Sayang.">Akbar mau kaya mendadak</button>
 <button class="choice" id="heartRight">Jangan pergi. Temani aku berjuang</button>
-<button class="choice" data-wrong2="Tidak. Menyerah tidak pernah masuk daftar. Apalagi sejak ada kamu yang percaya.">Akbar mau menyerah saja</button>
+<button class="choice" data-wrong2="Tidak. Aku tidak mau menyerah.">Akbar mau menyerah saja</button>
 </div>
 <p class="note" id="heartNote"></p>
 </div></section>
@@ -182,9 +182,9 @@ body.lite .choice,body.lite .keypad button{backdrop-filter:none}
 <!-- MISTERI: hitungan napas -->
 <section class="ch" data-ch="12"><div class="inner">
 <p class="eyebrow">sebelum semuanya terbuka</p>
-<h2>Tarik napas bersamaku.<br>Empat kali saja.</h2>
+<h2>Tarik napas bersamaku.</h2>
 <div class="breath" id="breathCircle">♥</div>
-<p class="lead" id="breathText">Ketuk lingkarannya, lalu tarik napas pelan. Bayangkan aku di sampingmu, ikut bernapas dengan ritme yang sama.</p>
+<p class="lead" id="breathText">Empat kali saja. Ketuk lingkarannya.</p>
 <p class="note" id="breathNote"></p>
 <button class="btn gold" id="breathNext" hidden>Aku siap, Akbar →</button>
 </div></section>
@@ -193,7 +193,7 @@ body.lite .choice,body.lite .keypad button{backdrop-filter:none}
 <section class="ch" data-ch="8"><div class="inner">
 <p class="eyebrow">penjagaan terakhir</p>
 <h2>Tombol ini<br>jangan diklik.</h2>
-<p class="lead">Serius. Di baliknya ada semua kata yang selama ini cuma kusimpan sendiri. Sekali dibuka, tidak bisa ditutup lagi.</p>
+<p class="lead">Di baliknya ada isi hatiku.</p>
 <div id="runBox"><button class="btn" id="runBtn">Jangan diklik</button></div>
 <p class="note" id="note2">Berani dengar isi hatiku?</p>
 </div></section>
@@ -203,7 +203,7 @@ body.lite .choice,body.lite .keypad button{backdrop-filter:none}
 <p class="eyebrow">Baiklah… kamu menang</p>
 <div class="heartBeat">♥</div>
 <div class="count" id="count">3</div>
-<p class="lead">Tarik napas, Sayang.<br>Yang mau terbit bukan cuma fajar. Tahan sebentar lagi, Sayang. Ini bagian yang paling lama kusiapkan.</p>
+<p class="lead">Sebentar lagi, Sayang.</p>
 </div></section>
 
 <style>
@@ -237,16 +237,16 @@ body.lite .choice,body.lite .keypad button{backdrop-filter:none}
 #micNote{margin-top:14px;font-size:13.5px;color:#ffe9efbb;min-height:20px}
 /* ===== kartu flip alasan ===== */
 .flipGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
-.flip{perspective:800px;height:150px;border:0;background:none;padding:0;cursor:pointer;font:inherit}
+.flip{perspective:800px;height:162px;border:0;background:none;padding:0;cursor:pointer;font:inherit}
 .flipIn{display:block;position:relative;width:100%;height:100%;transition:transform .85s cubic-bezier(.3,.7,.3,1.15);transform-style:preserve-3d}
 .flip.flipped .flipIn{transform:rotateY(180deg)}
-.face{display:flex;position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center}
+.face{display:flex;position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center}
 .face.front{background:linear-gradient(155deg,#5c2136d9,#2a1030e6);border:1px solid #e8c47666;box-shadow:0 18px 38px #00000040,inset 0 1px 0 #ffffff2e}
 .face.front .big{font-size:46px;color:#f2a7bc;filter:drop-shadow(0 0 16px #e58aa588)}
 .face.front small{letter-spacing:.22em;text-transform:uppercase;font-size:10.5px;font-weight:700;color:#ffffffa8}
 .face.back{transform:rotateY(180deg);background:linear-gradient(150deg,#fff6f0,#ffe3eb);color:#5c2136;border:1px solid #f3c3d1;box-shadow:0 18px 38px #00000033}
-.face.back p{margin:0;font-size:14.5px;line-height:1.65}
-.face.back b{font-family:Fraunces,Georgia,serif;font-size:17px;color:var(--burgundy)}
+.face.back p{margin:0;font-size:14px;line-height:1.55}
+.face.back b{font-family:Fraunces,Georgia,serif;font-size:16px;line-height:1.25;color:var(--burgundy)}
 /* ===== hitungan hari ===== */
 .dayNum{font-family:Fraunces,Georgia,serif;font-size:clamp(84px,26vw,150px);line-height:1;color:var(--gold2);text-shadow:0 0 60px #e8c47666}
 .dayNum small{font-size:.32em;color:#ffe9efcc;letter-spacing:.08em}
@@ -254,11 +254,11 @@ body.lite .choice,body.lite .keypad button{backdrop-filter:none}
 .letter{background:linear-gradient(180deg,#fffdf6,#fff7ea);color:#4a2432;border-radius:10px;padding:clamp(30px,7vw,54px);text-align:left;position:relative;box-shadow:0 34px 80px #00000055;transform:rotate(-.6deg)}
 .letter:before{content:"";position:absolute;inset:13px;border:1px solid #e8cf9f;border-radius:6px;pointer-events:none}
 .letter .dear{font-family:'Great Vibes',cursive;font-size:clamp(34px,9vw,46px);color:var(--burgundy);margin:0 0 8px}
-.letter p.body{font-family:Fraunces,Georgia,serif;font-size:clamp(16.5px,4.4vw,19px);line-height:1.95;margin:0 0 18px;opacity:0;transform:translateY(16px);filter:blur(5px);transition:all 1.3s ease}
+.letter p.body{font-family:Fraunces,Georgia,serif;font-size:clamp(16.5px,4.4vw,19px);line-height:1.75;margin:0 0 14px;opacity:0;transform:translateY(16px);filter:blur(5px);transition:all 1.3s ease}
 .letter.read p.body{opacity:1;transform:none;filter:none}
 .letter .sign{font-family:'Great Vibes',cursive;font-size:clamp(32px,8.5vw,42px);color:var(--burgundy);text-align:right;margin:6px 0 0;opacity:0;transition:opacity 1.6s ease .4s}
 .letter.read .sign{opacity:1}
-.wax{position:absolute;right:26px;bottom:64px;width:54px;height:54px;border-radius:50% 46% 52% 48%;background:radial-gradient(circle at 36% 32%,#b04a68,#641e34 68%);color:var(--gold2);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 18px #641e3455;transform:rotate(-8deg)}
+.wax{position:absolute;left:22px;bottom:18px;width:44px;height:44px;border-radius:50% 46% 52% 48%;background:radial-gradient(circle at 36% 32%,#b04a68,#641e34 68%);color:var(--gold2);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 18px #641e3455;transform:rotate(-8deg)}
 .hugNum{font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--gold2);min-height:28px;margin-top:16px}
 #musicBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;border:1px solid #ffffff38;background:#2a1030b8;backdrop-filter:blur(10px);border-radius:999px;padding:12px 18px;color:var(--ink);font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;display:none;box-shadow:0 14px 34px #00000055}
 #musicBtn.on{display:block}
@@ -274,9 +274,9 @@ body.still *,body.still *:before,body.still *:after{transition:none!important}
 
 <!-- BABAK 6 : reveal + kue -->
 <section class="ch" data-ch="10"><div class="inner">
-<p class="script">untuk perempuan yang tetap tinggal,</p>
+<p class="script">untukmu,</p>
 <h1>Selamat Ulang Tahun,<br>Sayang.</h1>
-<p class="lead">Selamat ulang tahun untuk perempuan yang melihatku di titik paling susah, lalu memilih tidak pergi. Aku belum bisa membalas semuanya. Tapi hari ini, biar kamu tahu: kehadiranmu menyelamatkanku lebih dari yang pernah kukatakan.</p>
+<p class="lead">Kamu tetap tinggal saat aku susah.<br>Aku tidak akan melupakannya.</p>
 <div class="cakeWrap"><div class="cake" id="cake">
 <div class="cakeGlow" id="cakeGlow"></div>
 <div class="candles" id="candles"></div>
@@ -285,20 +285,20 @@ body.still *,body.still *:before,body.still *:after{transition:none!important}
 <div class="tier t3" data-decor="sprinkle"></div>
 <div class="plate"></div><div class="plateShadow"></div>
 </div></div>
-<p class="lead" id="wish" style="margin-top:20px">Pejamkan mata. Minta yang paling kamu inginkan. Aku di sini, ikut mengaminkan dari jauh.</p>
+<p class="lead" id="wish" style="margin-top:20px">Pejamkan mata. Buat permohonanmu.</p>
 <div class="micRow">
 <button class="btn gold" id="micBtn">🎙 Tiup pakai mikrofon</button>
 <button class="btn ghost" id="relight" hidden>Nyalakan lagi</button>
 </div>
-<p id="micNote">atau ketuk lilinnya satu-satu. Sama-sama sampai doanya.</p>
+<p id="micNote">atau ketuk lilinnya satu-satu</p>
 <button class="btn" data-next="11" id="toReasons" hidden>Masih ada lagi buat kamu →</button>
 </div></section>
 
 <!-- BABAK 7 : alasan sayang -->
 <section class="ch" data-ch="11"><div class="inner">
 <p class="eyebrow">enam alasan</p>
-<h2>Hal-hal yang tidak pernah<br>bosan kusyukuri darimu</h2>
-<p class="lead">Balik satu-satu. Ini bukan gombalan. Ini yang kurasakan.</p>
+<h2>Kenapa aku bersyukur</h2>
+<p class="lead">Ketuk satu-satu, Sayang.</p>
 <div class="flipGrid" id="flipGrid"></div>
 <button class="btn" data-next="12">Lanjut, masih ada →</button>
 </div></section>
@@ -306,9 +306,9 @@ body.still *,body.still *:before,body.still *:after{transition:none!important}
 <!-- BABAK 8 : hitungan hari -->
 <section class="ch" data-ch="12"><div class="inner">
 <p class="eyebrow">soal waktu</p>
-<h2>Berapa lama pun itu,<br>rasanya selalu kurang</h2>
+<h2>Hari-hari bersamamu</h2>
 <div class="dayNum"><span id="dayCount">0</span> <small>hari</small></div>
-<p class="lead" id="dayText">Angka ini tidak akan pernah cukup menjelaskan apa yang sudah kita lewati. Ada hari kita tertawa, ada hari kita sama-sama capek tapi tetap saling menggenggam. Kalau boleh minta satu hal: biar hari-hari berikutnya, sejauh apa pun hidup membawa kita, tetap ada kamu di sisiku.</p>
+<p class="lead" id="dayText">Semoga hari berikutnya<br>tetap ada kamu.</p>
 <button class="btn" data-next="13">Terakhir, ada surat →</button>
 </div></section>
 
@@ -317,12 +317,12 @@ body.still *,body.still *:before,body.still *:after{transition:none!important}
 <p class="eyebrow">surat kecil</p>
 <article class="letter" id="letter">
 <p class="dear">Sayang,</p>
-<p class="body">Selamat ulang tahun, Sayang. Maaf, tahun ini aku belum bisa datang membawa banyak hal. Belum bisa memberimu yang pantas kamu dapatkan. Tapi kalau ada satu hal yang paling ingin kamu dengar hari ini, dengarkan ini baik-baik: terima kasih sudah lahir. Dan terima kasih, di antara begitu banyak pilihan untuk pergi, kamu memilih tetap tinggal bersamaku.</p>
-<p class="body">Kamu melihatku saat aku belum jadi siapa-siapa. Saat uangku pas-pasan, rencanaku gagal, dan aku sendiri sering bertanya apakah aku cukup. Kamu tidak menertawakan prosesku. Kamu menemaninya. Mungkin bagimu itu biasa saja, tapi bagiku, kesetiaanmu di masa susah adalah hal paling mahal yang pernah kuterima.</p>
-<p class="body">Di umur barumu, aku berdoa semoga Allah menjaga sehatmu, melapangkan rezekimu, dan menenangkan hatimu dari hal-hal yang tidak pernah kamu ceritakan ke siapa pun. Semoga lelahmu diganti bahagia, air matamu diganti tawa, dan semua doa yang kamu bisikkan diam-diam dikabulkan pada waktu terbaik-Nya.</p>
-<p class="body">Maaf untuk semua kurangku. Untuk waktu yang belum bisa kuberi, untuk janji yang masih berupa usaha, untuk hari-hari ketika aku membuatmu menunggu tanpa kepastian. Aku sedang berjuang, Sayang. Bukan cuma untuk membuktikan sesuatu ke dunia, tapi supaya suatu hari aku bisa menatapmu dan bilang: terima kasih sudah percaya, sekarang giliranku membahagiakanmu.</p>
-<p class="body">Hari ini, jangan pikirkan siapa pun dulu. Rayakan dirimu. Kamu pantas dicintai dengan tenang, dihargai tanpa harus memohon, dan dibahagiakan tanpa harus menunggu. Selamat ulang tahun, perempuan baikku. Semoga tahun ini lembut padamu — dan semoga aku masih ada di setiap ulang tahunmu berikutnya.</p>
-<p class="sign">yang selalu memilihmu,<br>Akbar</p>
+<p class="body">Selamat ulang tahun, Sayang.</p>
+<p class="body">Maaf, aku belum bisa memberi banyak.<br>Tapi terima kasih sudah tetap tinggal bersamaku.</p>
+<p class="body">Kamu menemaniku saat aku susah.<br>Kesetiaanmu sangat berarti bagiku.<br>Aku tidak akan melupakannya.</p>
+<p class="body">Semoga kamu sehat selalu.<br>Semoga rezekimu lancar dan hatimu tenang.<br>Semoga semua doamu dikabulkan.</p>
+<p class="body">Maaf untuk semua kurangku.<br>Aku sedang berjuang untuk kita.<br>Suatu hari, giliranku membahagiakanmu.</p>
+<p class="sign">Akbar</p>
 <div class="wax" aria-hidden="true">♥</div>
 </article>
 <button class="btn gold" data-next="14">Satu hal lagi →</button>
@@ -332,11 +332,11 @@ body.still *,body.still *:before,body.still *:after{transition:none!important}
 <section class="ch" data-ch="14"><div class="inner">
 <p class="script">sekali lagi,</p>
 <h1>Selamat Ulang Tahun,<br>Sayang. ♥</h1>
-<p class="lead">Terima kasih sudah lahir. Terima kasih sudah bertahan. Kalau hidup mengulang dari awal dan aku harus memilih lagi, di keadaan sesusah apa pun, aku tetap akan mencari kamu.</p>
+<p class="lead">Terima kasih sudah lahir.<br>Kalau harus memilih lagi,<br>aku tetap memilih kamu.</p>
 <article class="letter" style="margin:18px auto;max-width:520px">
 <p class="dear">Untuk Sayang yang suka Taylor,</p>
-<p class="body">Aku tahu kenapa kamu suka Begin Again. Lagu itu tentang hati yang pelan-pelan berani percaya lagi. Sayang, aku tidak janji hidup kita akan selalu mudah. Tapi aku janji satu hal: bersamaku, kamu tidak harus menghadapi semuanya sendirian.</p>
-<p class="body">Putar lagunya malam ini. Lalu ingat, setiap pagi aku bangun, aku memulai lagi dengan pilihan yang sama: kamu. Lagi, lagi, dan lagi.</p>
+<p class="body">Aku tahu kamu suka lagu ini. Tentang berani percaya lagi. Bersamaku, kamu tidak sendirian.</p>
+<p class="body">Setiap hari, aku memilih kamu lagi.</p>
 <p class="sign">— Akbar</p>
 </article>
 <div class="ytWrap" id="ytWrap">
@@ -349,7 +349,7 @@ body.still *,body.still *:before,body.still *:after{transition:none!important}
 <button class="btn gold" id="hugBtn">Kirim peluk virtual 🤗</button>
 <p class="hugNum" id="hugNum"></p>
 <div><button class="btn ghost" id="againBtn">Ulangi dari awal</button></div>
-<p class="hint">— Akbar, yang tidak akan berhenti memilihmu.</p>
+<p class="hint">— Akbar</p>
 </div></section>
 
 <button id="musicBtn" aria-label="Putar atau matikan musik">♪ Musik</button>
@@ -401,7 +401,7 @@ function drawStars(t){
 requestAnimationFrame(drawStars);
 
 /* ===== babak 2: kata per kata ===== */
-const msgParts=[['Cahaya itu…',0],['bukan bintang.',1],['Dia perempuan',0],['yang tetap tinggal',0],['saat aku belum jadi siapa-siapa.',1],['Iya,',0],['kamu,',1],['Sayang.',1]];
+const msgParts=[['Cahaya itu',0],['kamu, Sayang.',1],['Yang tetap tinggal',0],['saat aku susah.',1]];
 const wordMsg=document.getElementById('wordMsg');
 msgParts.forEach(([txt,hl])=>{txt.split(' ').forEach(w=>{const s=document.createElement('span');s.textContent=w;if(hl)s.className='hl';wordMsg.appendChild(s);wordMsg.appendChild(document.createTextNode(' '))})});
 let wordsShown=false;
@@ -430,11 +430,11 @@ const pinDots=document.getElementById('pinDots'),pinNote=document.getElementById
   b.onclick=()=>{
     if(pin.length>=4)return;
     if(k==='⌫')pin=pin.slice(0,-1);
-    else if(k==='♥'){if(pin.length<4)pinNote.textContent='Empat angka dulu, Sayang. Tanggal apa pun yang spesial buatmu.';return}
+    else if(k==='♥'){if(pin.length<4)pinNote.textContent='Empat angka dulu, Sayang.';return}
     else pin+=k;
     [...pinDots.children].forEach((d,i)=>d.classList.toggle('fill',i<pin.length));
     if(pin.length===4){
-      pinNote.textContent='Tanggal '+pin.slice(0,2)+'-'+pin.slice(2)+' ya… Aku hafal sekarang. Dan pesannya memang cuma bisa dibuka kamu.';
+      pinNote.textContent='Tanggal '+pin.slice(0,2)+'-'+pin.slice(2)+' ya. Aku hafal sekarang.';
       document.getElementById('pinNext').hidden=false;burst(50,true);
     }
   };
@@ -457,7 +457,7 @@ sealRange.addEventListener('input',()=>{
   const v=+sealRange.value,note=document.getElementById('sealNote');
   if(v>85){
     document.querySelector('.envelope').classList.add('open');
-    note.textContent='Terbuka. Di dalamnya ada semua yang tidak pernah berani kuucapkan langsung.';
+    note.textContent='Terbuka. Ini isi hatiku.';
     document.getElementById('sealNext').hidden=false;burst(60,true);
   }else if(v>45)note.textContent='Sedikit lagi… jantungku ikut berdebar.';
   else if(v>10)note.textContent='Terus, pelan-pelan saja.';
@@ -470,17 +470,17 @@ document.querySelectorAll('[data-wrong2]').forEach(b=>b.onclick=()=>{
   if(!reduced)b.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:340});
 });
 document.getElementById('heartRight').onclick=()=>{
-  document.getElementById('heartNote').textContent='Iya. Itu saja. Selama kamu di sini, aku berani menghadapi apa pun.';
+  document.getElementById('heartNote').textContent='Iya. Itu saja, Sayang.';
   burst(50,true);setTimeout(()=>go(7),1400);
 };
 
 /* ===== misteri: hitungan napas ===== */
 let breaths=0;
 const breathLines=[
- 'Satu. Lepaskan semua capekmu hari ini.',
- 'Dua. Ingat, kamu dicintai lebih dari yang kamu kira.',
- 'Tiga. Apa pun yang menunggumu di depan, kamu tidak sendirian.',
- 'Empat. Sekarang buka matamu pelan-pelan. Ada yang mau kutunjukkan.'
+ 'Satu. Lepaskan capekmu.',
+ 'Dua. Kamu sangat dicintai.',
+ 'Tiga. Kamu tidak sendirian.',
+ 'Empat. Buka matamu pelan-pelan.'
 ];
 document.getElementById('breathCircle').onclick=e=>{
   if(breaths>=4)return;
@@ -493,10 +493,10 @@ document.getElementById('breathNext').onclick=()=>go(8);
 
 /* ===== tombol menghindar ===== */
 let tries=0;const runBtn=document.getElementById('runBtn'),runBox=document.getElementById('runBox'),note2=document.getElementById('note2');
-const taunts=['Eh… hampir. Jantungku ikut deg-degan.','Tombolnya saja malu. Apalagi aku.','Sedikit lagi. Jangan menyerah, seperti kamu tidak pernah menyerah sama aku.','Kamu memang selalu gigih. Itu salah satu alasan aku sayang kamu.','Oke… kamu menang. Seperti biasa, hatiku kalah sama kamu.'];
+const taunts=['Eh, hampir.','Tombolnya malu.','Sedikit lagi.','Kamu gigih sekali.','Oke, kamu menang.'];
 function dodge(){tries++;
   if(tries>=5){runBtn.textContent='Ya sudah, klik ini ♥';runBtn.style.left='50%';runBtn.style.top='120px';runBtn.style.transform='translateX(-50%)';
-    note2.textContent='Sudah. Tidak ada lagi yang kusembunyikan darimu.';runBtn.onclick=()=>go(9),countdown();return}
+    note2.textContent='Sudah, Sayang.';runBtn.onclick=()=>go(9),countdown();return}
   const maxX=Math.max(0,runBox.clientWidth-runBtn.offsetWidth),maxY=Math.max(0,runBox.clientHeight-runBtn.offsetHeight);
   runBtn.style.left=Math.random()*maxX+'px';runBtn.style.top=Math.random()*maxY+'px';runBtn.style.transform='none';
   note2.textContent=taunts[tries-1];
@@ -543,8 +543,8 @@ function blowOne(b){
 function updateWish(){
   const w=document.getElementById('wish');
   document.getElementById('cakeGlow').style.opacity=.25+.75*(lit/5);
-  if(lit>0)w.textContent='Masih '+lit+' lilin lagi. Pelan-pelan saja, aku temani sampai padam semua.';
-  else{w.innerHTML='Padam semua. Semoga yang barusan kamu minta diam-diam, Allah kabulkan satu per satu. Amin.';
+  if(lit>0)w.textContent='Masih '+lit+' lilin lagi.';
+  else{w.innerHTML='Semoga permohonanmu dikabulkan. Amin.';
     document.getElementById('relight').hidden=false;
     document.getElementById('toReasons').hidden=false;
     document.getElementById('micNote').textContent='';
@@ -553,7 +553,7 @@ function updateWish(){
 document.getElementById('relight').onclick=()=>{
   document.querySelectorAll('.candle').forEach(c=>c.classList.remove('out'));lit=5;
   document.getElementById('relight').hidden=true;
-  document.getElementById('wish').textContent='Pejamkan mata. Minta yang paling kamu inginkan. Aku di sini, ikut mengaminkan dari jauh.';
+  document.getElementById('wish').textContent='Pejamkan mata. Buat permohonanmu.';
   document.getElementById('cakeGlow').style.opacity=1;
 };
 
@@ -561,7 +561,7 @@ document.getElementById('relight').onclick=()=>{
 let micStream=null,micRAF=null,blowCooldown=0;
 const micBtn=document.getElementById('micBtn'),micNote=document.getElementById('micNote');
 micBtn.onclick=async()=>{
-  if(micStream){stopMic();micNote.textContent='Mikrofon dimatikan. Klik lilinnya saja ya.';return}
+  if(micStream){stopMic();micNote.textContent='Ketuk lilinnya saja ya.';return}
   try{
     micStream=await navigator.mediaDevices.getUserMedia({audio:true});
     const ac=new(window.AudioContext||window.webkitAudioContext)();
@@ -569,7 +569,7 @@ micBtn.onclick=async()=>{
     an.fftSize=512;src.connect(an);
     const data=new Uint8Array(an.frequencyBinCount);
     micBtn.textContent='🎙 Mikrofon nyala — tiup sekarang';
-    micNote.textContent='Tiup pelan ke HP-mu. Satu tiupan, satu lilin, satu doa.';
+    micNote.textContent='Tiup pelan ke HP-mu.';
     const loop=()=>{
       an.getByteTimeDomainData(data);
       let sum=0;for(const v of data){const d=(v-128)/128;sum+=d*d}
@@ -582,7 +582,7 @@ micBtn.onclick=async()=>{
       if(micStream)micRAF=requestAnimationFrame(loop);
     };loop();
   }catch(e){
-    micNote.textContent='Mikrofonnya tidak bisa. Tidak apa-apa, ketuk lilinnya saja. Doanya tetap sampai.';
+    micNote.textContent='Tidak apa-apa. Ketuk lilinnya saja.';
   }
 };
 function stopMic(){
@@ -593,12 +593,12 @@ function stopMic(){
 
 /* ===== babak 7: kartu flip alasan ===== */
 const reasons=[
-  ['Kamu tetap tinggal','Saat aku belum punya apa-apa, saat rencanaku berantakan, saat aku sendiri ragu sama diriku — kamu tidak pergi. Itu tidak akan pernah kulupakan.'],
-  ['Kamu percaya padaku','Di hari aku merasa gagal, kamu masih melihatku sebagai laki-laki yang sedang berjuang, bukan laki-laki yang kalah. Kepercayaanmu yang membuatku bangun lagi.'],
-  ['Sabarmu yang diam-diam','Kamu menahan banyak kecewa tanpa membuatku merasa sendirian. Maaf kalau selama ini sabarmu lebih sering kubalas dengan kata nanti.'],
-  ['Caramu menenangkan aku','Suaramu, chat singkatmu, bahkan kehadiranmu yang sederhana — semuanya bisa meredakan kepalaku yang paling berisik. Kamu rumah yang tidak berbentuk bangunan.'],
-  ['Kamu tidak menuntutku sempurna','Kamu tahu kurangku, tahu susahku, tahu aku masih jauh dari kata berhasil. Tapi kamu tetap memilihku. Itu cinta yang tidak semua orang sanggup berikan.'],
-  ['Kamu, tanpa perlu jadi orang lain','Aku tidak sayang bayangan sempurnamu. Aku sayang kamu yang capek, yang sensitif, yang kadang diam — kamu seutuhnya. Jangan berubah untuk siapa pun.'],
+  ['Kamu tetap tinggal','Saat aku susah, kamu tidak pergi. Itu tidak akan kulupakan.'],
+  ['Kamu percaya padaku','Saat aku ragu, kamu tetap yakin. Itu yang membuatku bangkit.'],
+  ['Sabarmu','Kamu sabar menemaniku berproses. Maaf, aku masih banyak kurang.'],
+  ['Kamu menenangkanku','Dekat kamu, pikiranku tenang. Kamu seperti rumah bagiku.'],
+  ['Kamu menerimaku','Kamu tahu kurangku. Tapi kamu tetap memilihku.'],
+  ['Kamu apa adanya','Aku sayang kamu seutuhnya. Jangan berubah untuk siapa pun.'],
 ];
 const flipGrid=document.getElementById('flipGrid');
 reasons.forEach(([title,body],i)=>{
@@ -628,8 +628,8 @@ function countDays(){
 let hugs=0;
 document.getElementById('hugBtn').onclick=()=>{
   hugs++;burst(lite?34:80,true);
-  const msgs=['Satu peluk. Untuk semua capek yang tidak kamu ceritakan.','Dua. Yang ini sampai kamu tenang.','Tiga. Jangan buru-buru lepas.','Empat. Biar kamu ingat, kamu tidak sendirian.'];
-  document.getElementById('hugNum').textContent=hugs<=msgs.length?msgs[hugs-1]:('Peluk ke-'+hugs+'. Selama aku masih bisa, pelukku selalu pulang ke kamu.');
+  const msgs=['Satu peluk untukmu.','Dua. Sampai kamu tenang.','Tiga. Jangan buru-buru lepas.','Empat. Kamu tidak sendirian.'];
+  document.getElementById('hugNum').textContent=hugs<=msgs.length?msgs[hugs-1]:('Peluk ke-'+hugs+'. Selalu untukmu.');
 };
 document.getElementById('againBtn').onclick=()=>location.href=location.pathname;
 

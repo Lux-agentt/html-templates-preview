@@ -90,16 +90,19 @@ body.lite .choice,body.lite .keypad button{backdrop-filter:none}
 @keyframes pulseDisc{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 /* pemutar muncul BESAR di tengah bawah dulu: dia ketuk tombol play DI DALAM
    video (playsinline) supaya muter di halaman ini, bukan membuka aplikasi
-   YouTube. Setelah bunyi, pemutar mengecil jauh ke pojok kiri bawah
-   (150px) supaya tidak menutupi teks/tombol cerita; kontrol YouTube tetap
-   aktif, jadi ketuk videonya untuk pause/play lagi. */
-#miniPlayer{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;width:min(430px,94vw);border-radius:16px;overflow:hidden;background:#1a0b1ef2;border:1px solid #e8c47666;box-shadow:0 22px 55px #000000aa;opacity:0;transform:translateX(-50%) translateY(24px) scale(.97);pointer-events:none;transition:opacity .7s ease,transform .7s ease,width .7s ease,left .7s ease,bottom .7s ease,border-radius .7s ease}
+   YouTube. Setelah bunyi, lagu jadi latar saja: pemutar resmi tetap
+   terlihat (tidak disembunyikan total) tapi sekecil mungkin di pojok kiri
+   bawah (120px, tanpa label, semi transparan) supaya tidak mengganggu
+   teks/tombol cerita. Disentuh/di-hover, dia kembali jelas; kontrol
+   YouTube tetap aktif, jadi ketuk videonya untuk pause/play lagi. */
+#miniPlayer{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;width:min(430px,94vw);border-radius:16px;overflow:hidden;background:#1a0b1ef2;border:1px solid #e8c47666;box-shadow:0 22px 55px #000000aa;opacity:0;transform:translateX(-50%) translateY(24px) scale(.97);pointer-events:none;transition:opacity .7s ease,transform .7s ease,width .7s ease,left .7s ease,bottom .7s ease,border-radius .7s ease,box-shadow .7s ease}
 #miniPlayer.on{opacity:1;transform:translateX(-50%);pointer-events:auto}
-#miniPlayer.docked{left:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:min(150px,42vw);border-radius:12px;transform:none;box-shadow:0 10px 28px #00000099}
+#miniPlayer.docked{left:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:min(120px,34vw);border-radius:10px;transform:none;opacity:.55;box-shadow:0 6px 18px #00000066;border-color:#e8c47633}
+#miniPlayer.docked:hover,#miniPlayer.docked:active,#miniPlayer.docked:focus-within{opacity:1}
 #miniPlayer .miniLabel{display:flex;align-items:center;gap:6px;padding:9px 12px;font:700 12.5px 'Plus Jakarta Sans',sans-serif;color:var(--gold2);line-height:1.35}
-#miniPlayer.docked .miniLabel{font-size:10px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#miniPlayer.docked .miniLabel{display:none}
 #miniPlayer iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
-body.hasPlayer .ch{padding-bottom:132px}
+body.hasPlayer .ch{padding-bottom:92px}
 body.hasPlayer.playerBig .ch{padding-bottom:205px}
 body.playerBig .bigstar{width:74px;height:74px;margin:14px auto 2px}
 body.playerBig .startSong{margin-top:12px;padding:13px 24px}

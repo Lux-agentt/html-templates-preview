@@ -7,148 +7,296 @@
 <meta name="site-kind" content="other">
 <title>Souvenir Projeck — Souvenir Pernikahan, Undangan, Mahar &amp; Hantaran Jakarta</title>
 <meta name="description" content="Souvenir Projeck (Tiara Craft &amp; Souvenir): souvenir pernikahan, undangan, mahar, dan hantaran di Jakarta. Konsultasi dan pricelist via WhatsApp Admin Tiara.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
---navy:#14213d;--navy2:#1d2c4e;--gold:#c9a227;--gold2:#e8c766;--ivory:#faf6ea;--paper:#fffdf6;
---ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);
---serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',system-ui,-apple-system,sans-serif}
+--navy:#0e1830;--navy2:#16264a;--navy3:#1e3462;--gold:#c9a227;--gold2:#e8c766;--gold3:#f4e2a0;--ivory:#faf3df;--paper:#fffaf0;
+--ease-out:cubic-bezier(.23,1,.32,1);
+--serif:'Fraunces',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--ivory);color:var(--navy);overflow-x:hidden;line-height:1.6}
-.demo-bar{background:var(--gold);color:var(--navy);text-align:center;font-weight:800;letter-spacing:.16em;font-size:12px;padding:10px 14px;text-transform:uppercase}
-.wrap{max-width:1080px;margin:0 auto;padding-left:22px;padding-right:22px}
-/* Hero: satu layar, kartu undangan */
-.hero{background:var(--navy);color:var(--ivory);padding:34px 0 0}
-.hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:30px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-.hero-top b{color:var(--gold2)}
-.hero-top span{opacity:.75;text-align:right}
-.invite{position:relative;border:1px solid var(--gold);outline:1px solid rgba(201,162,39,.45);outline-offset:7px;background:var(--navy2);text-align:center;padding:56px 26px 50px;margin:0 7px}
-.invite::before,.invite::after{content:"";position:absolute;width:34px;height:34px;border-color:var(--gold2);border-style:solid}
-.invite::before{top:10px;left:10px;border-width:2px 0 0 2px}
-.invite::after{bottom:10px;right:10px;border-width:0 2px 2px 0}
-.rings{width:min(210px,52vw);margin:0 auto 8px;display:block}
-.eyebrow{color:var(--gold2);font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,8.5vw,84px);line-height:1.04;margin:14px auto 6px;max-width:820px}
+.demo-bar{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));color:var(--navy);text-align:center;font-weight:800;letter-spacing:.16em;font-size:12px;padding:10px 14px;text-transform:uppercase}
+.wrap{max-width:1160px;margin:0 auto;padding-left:22px;padding-right:22px}
+/* ---------- HERO ---------- */
+.hero{position:relative;background:radial-gradient(1100px 620px at 82% -10%,#2a447c 0%,var(--navy2) 46%,var(--navy) 100%);color:var(--ivory);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e8c766' stroke-opacity='.08'%3E%3Cpath d='M36 8c6 8 6 14 0 22-6-8-6-14 0-22Z'/%3E%3Cpath d='M36 64c-6-8-6-14 0-22 6 8 6 14 0 22Z'/%3E%3Cpath d='M8 36c8-6 14-6 22 0-8 6-14 6-22 0Z'/%3E%3Cpath d='M64 36c-8 6-14 6-22 0 8-6 14-6 22 0Z'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+.hero::after{content:"";position:absolute;inset:auto -10% -46% -10%;height:60%;background:radial-gradient(50% 100% at 50% 100%,rgba(232,199,102,.30),transparent 70%)}
+.hero .wrap{position:relative;z-index:2}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0 8px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:46px;height:46px;border:1.5px solid var(--gold2);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:21px;color:var(--gold2);background:rgba(232,199,102,.08)}
+.brand-text b{display:block;font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:.02em;line-height:1.1;color:var(--ivory)}
+.brand-text span{display:block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.nav-cta{border:1.5px solid var(--gold2);color:var(--ivory);text-decoration:none;font-weight:800;font-size:14px;padding:11px 22px;border-radius:999px;transition:transform 160ms var(--ease-out),background-color 200ms ease}
+.nav-cta:active{transform:scale(.97)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center;padding:44px 0 64px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold2);font-size:12.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+.eyebrow::before{content:"";width:34px;height:1.5px;background:var(--gold2)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,5.6vw,68px);line-height:1.02;margin:18px 0 20px;letter-spacing:-.01em}
 h1 em{font-style:italic;color:var(--gold2)}
-.rule{display:flex;align-items:center;gap:14px;max-width:420px;margin:24px auto}
-.rule::before,.rule::after{content:"";flex:1;height:1px;background:var(--gold)}
-.rule i{width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
-.lead{font-size:clamp(16px,2.3vw,19px);max-width:620px;margin:0 auto;opacity:.92}
+.lead{font-size:clamp(16.5px,2vw,19px);max-width:540px;color:rgba(250,243,223,.9)}
 .lead b{color:var(--gold2)}
-.fact{margin-top:20px;font-size:14px;letter-spacing:.06em;opacity:.85}
-.fact b{color:var(--gold2);font-size:17px}
-.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-block;padding:16px 32px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{position:relative;display:inline-block;padding:17px 34px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;overflow:hidden;transition:transform 160ms var(--ease-out),background-color 200ms ease}
 .btn:active{transform:scale(.97)}
-.btn-gold{background:var(--gold);color:var(--navy)}
-.btn-line{border:1.5px solid var(--gold2);color:var(--ivory)}
-@media(hover:hover) and (pointer:fine){
-.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
-.btn-line:hover{background:rgba(232,199,102,.14);transform:translateY(-2px)}
-.row:hover{background:var(--paper)}
-.row:hover .row-arrow{transform:translateX(5px)}
-}
-.hero-note{text-align:center;padding:26px 22px 34px;font-size:14px;opacity:.8}
-/* entrance sekali */
-[data-enter]>*{opacity:0;transform:translateY(14px);animation:enter 650ms var(--ease-out) forwards}
-[data-enter]>*:nth-child(1){animation-delay:0ms}[data-enter]>*:nth-child(2){animation-delay:60ms}
-[data-enter]>*:nth-child(3){animation-delay:120ms}[data-enter]>*:nth-child(4){animation-delay:180ms}
-[data-enter]>*:nth-child(5){animation-delay:240ms}[data-enter]>*:nth-child(6){animation-delay:300ms}
-[data-enter]>*:nth-child(7){animation-delay:360ms}
+.btn-gold{background:linear-gradient(120deg,var(--gold),var(--gold2));color:var(--navy);box-shadow:0 14px 34px -10px rgba(201,162,39,.75)}
+.btn-gold::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:shimmer 3.4s ease-in-out infinite}
+@keyframes shimmer{0%,55%{left:-80%}100%{left:130%}}
+.btn-line{border:1.5px solid rgba(232,199,102,.75);color:var(--ivory)}
+.hero-stats{display:flex;gap:0;margin-top:44px;border-top:1px solid rgba(232,199,102,.35);padding-top:24px;max-width:560px}
+.hstat{flex:1}
+.hstat+.hstat{border-left:1px solid rgba(232,199,102,.35);padding-left:22px}
+.hstat b{display:block;font-family:var(--serif);font-weight:600;font-size:30px;color:var(--gold2);line-height:1}
+.hstat span{display:block;margin-top:6px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(250,243,223,.75)}
+/* panel visual hero: lengkung undangan, scene produk penuh */
+.hero-visual{position:relative}
+.arch{position:relative;border-radius:999px 999px 26px 26px;border:1.5px solid rgba(232,199,102,.65);outline:1px solid rgba(232,199,102,.3);outline-offset:9px;background:linear-gradient(180deg,#22386a 0%,#16264a 55%,#0e1830 100%);overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.65)}
+.arch svg{display:block;width:100%;height:auto}
+.float-card{position:absolute;left:-30px;bottom:-28px;background:var(--paper);color:var(--navy);border-radius:18px;padding:16px 20px;box-shadow:0 24px 48px -16px rgba(0,0,0,.55);max-width:250px;animation:floaty 5s ease-in-out infinite}
+.float-card b{font-family:var(--serif);font-size:19px;display:block;line-height:1.25}
+.float-card span{font-size:13.5px;color:#5a6480}
+.float-tag{position:absolute;right:-14px;top:64px;background:linear-gradient(120deg,var(--gold),var(--gold2));color:var(--navy);font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:999px;box-shadow:0 16px 34px -12px rgba(201,162,39,.8);transform:rotate(4deg);animation:floaty 6s ease-in-out infinite reverse}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-9px) rotate(var(--r,0deg))}}
+.float-tag{--r:4deg}
+[data-enter]>*{opacity:0;transform:translateY(16px);animation:enter 700ms var(--ease-out) forwards}
+[data-enter]>*:nth-child(2){animation-delay:70ms}[data-enter]>*:nth-child(3){animation-delay:140ms}
+[data-enter]>*:nth-child(4){animation-delay:210ms}[data-enter]>*:nth-child(5){animation-delay:280ms}
 @keyframes enter{to{opacity:1;transform:none}}
-/* marquee lurus, satu momen gerak */
-.marquee{background:var(--gold);color:var(--navy);overflow:hidden;padding:12px 0}
-.marquee-track{display:flex;gap:44px;white-space:nowrap;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:14px;width:max-content;animation:scroll 26s linear infinite}
+/* ---------- MARQUEE ---------- */
+.marquee{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));color:var(--navy);overflow:hidden;padding:13px 0;transform:rotate(-1.1deg) scale(1.02)}
+.marquee-track{display:flex;gap:46px;white-space:nowrap;font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:14px;width:max-content;animation:scroll 26s linear infinite}
 @keyframes scroll{to{transform:translateX(-50%)}}
-section{padding:78px 0 10px}
+/* ---------- SECTION ---------- */
+section{padding:92px 0 8px}
 .kicker{color:var(--gold);font-weight:800;letter-spacing:.24em;text-transform:uppercase;font-size:12px}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,6vw,56px);line-height:1.08;margin:12px 0 14px;max-width:760px}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(36px,5.4vw,58px);line-height:1.06;margin:14px 0 16px;max-width:780px;letter-spacing:-.01em}
 h2 em{font-style:italic;color:var(--gold)}
-.sub{opacity:.8;font-size:17px;max-width:640px}
-/* layanan: baris daftar undangan, bukan kartu identik */
-.rows{margin-top:40px;border-top:1px solid var(--gold)}
-.row{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:center;padding:28px 14px;border-bottom:1px solid rgba(201,162,39,.55);text-decoration:none;color:var(--navy);transition:background-color 200ms ease}
-.row-num{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--gold)}
-.row h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,4vw,34px);line-height:1.15}
-.row p{opacity:.78;font-size:15.5px;max-width:620px;margin-top:5px}
-.row-arrow{font-size:26px;color:var(--gold);transition:transform 200ms var(--ease-out)}
-.row-main{background:var(--navy);color:var(--ivory)}
-.row-main p{opacity:.85}
-.row-main .row-num,.row-main .row-arrow{color:var(--gold2)}
-@media(hover:hover) and (pointer:fine){.row-main:hover{background:var(--navy2)}}
-.tag-main{display:inline-block;background:var(--gold);color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-left:12px;vertical-align:middle;font-family:var(--sans)}
-/* fakta */
-.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:42px;border:1px solid var(--gold);background:var(--paper)}
-.fact-cell{padding:34px 16px;text-align:center}
-.fact-cell+.fact-cell{border-left:1px solid rgba(201,162,39,.55)}
-.fact-cell b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1}
-.fact-cell span{display:block;margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-/* langkah: urutan asli, boleh bernomor */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:44px}
-.step{border-top:2px solid var(--gold);padding-top:22px}
-.step .num{font-family:var(--serif);font-style:italic;font-size:40px;color:var(--gold);line-height:1}
-.step h3{font-size:19px;margin:14px 0 8px}
-.step p{opacity:.8;font-size:15.5px}
-.faq{margin-top:38px;border-top:1px solid var(--gold)}
-details{border-bottom:1px solid rgba(201,162,39,.55);padding:22px 6px}
-summary{font-weight:800;cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.sub{color:#4c5670;font-size:17px;max-width:640px}
+/* ---------- KARTU LAYANAN ---------- */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:48px}
+.card{position:relative;display:block;text-decoration:none;color:var(--ivory);border-radius:26px;overflow:hidden;background:linear-gradient(165deg,var(--navy3),var(--navy) 72%);border:1px solid rgba(201,162,39,.5);box-shadow:0 30px 60px -28px rgba(14,24,48,.65);transition:transform 240ms var(--ease-out),box-shadow 240ms var(--ease-out)}
+.card::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e8c766' stroke-opacity='.10'%3E%3Cpath d='M36 8c6 8 6 14 0 22-6-8-6-14 0-22Z'/%3E%3Cpath d='M36 64c-6-8-6-14 0-22 6 8 6 14 0 22Z'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+.card-art{position:relative;height:270px}
+.card-art svg{position:absolute;inset:0;width:100%;height:100%}
+.card-body{position:relative;padding:6px 30px 32px}
+.card-tag{display:inline-block;background:linear-gradient(120deg,var(--gold),var(--gold2));color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;padding:5px 13px;border-radius:999px;margin-bottom:14px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.4vw,36px);line-height:1.12}
+.card p{color:rgba(250,243,223,.82);font-size:15.5px;margin-top:10px;max-width:460px}
+.card-link{display:inline-flex;align-items:center;gap:9px;margin-top:20px;font-weight:800;color:var(--gold2);font-size:15px}
+.card-link i{font-style:normal;transition:transform 220ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){
+.card:hover{transform:translateY(-6px);box-shadow:0 42px 74px -30px rgba(14,24,48,.75)}
+.card:hover .card-link i{transform:translateX(6px)}
+.card:hover .card-art svg{transform:scale(1.03)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-line:hover{background:rgba(232,199,102,.15);transform:translateY(-2px)}
+.nav-cta:hover{background:rgba(232,199,102,.15)}
+.tile:hover svg{transform:scale(1.04)}
+}
+.card-art svg{transition:transform 500ms var(--ease-out)}
+/* ---------- GALERI ---------- */
+.gallery{background:var(--navy);color:var(--ivory);margin-top:96px;padding:92px 0 96px;position:relative;overflow:hidden}
+.gallery::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 480px at 12% 0%,rgba(42,68,124,.85),transparent 60%),radial-gradient(700px 420px at 95% 100%,rgba(201,162,39,.22),transparent 65%)}
+.gallery .wrap{position:relative}
+.gallery .sub{color:rgba(250,243,223,.8)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+.tile{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(232,199,102,.45);background:linear-gradient(180deg,#22386a,#101d3a);aspect-ratio:3/3.7}
+.tile svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 500ms var(--ease-out)}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;font-family:var(--serif);font-size:19px;background:linear-gradient(180deg,transparent,rgba(10,17,36,.92))}
+.tiles-note{margin-top:26px;color:rgba(250,243,223,.75);font-size:15px}
+.tiles-note a{color:var(--gold2);font-weight:800}
+/* ---------- LANGKAH + FAQ ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:48px}
+.step{background:var(--paper);border:1px solid rgba(201,162,39,.55);border-radius:24px;padding:34px 30px;box-shadow:0 22px 44px -26px rgba(14,24,48,.4)}
+.step .num{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--navy2),var(--navy));color:var(--gold2);font-family:var(--serif);font-style:italic;font-size:25px;display:grid;place-items:center}
+.step h3{font-family:var(--serif);font-weight:600;font-size:23px;margin:20px 0 9px}
+.step p{color:#4c5670;font-size:15.5px}
+.faq{margin-top:44px;border-top:1px solid var(--gold)}
+details{border-bottom:1px solid rgba(201,162,39,.55);padding:24px 6px}
+summary{font-weight:800;cursor:pointer;font-size:17.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--gold);font-size:24px;line-height:1}
+summary::after{content:"+";color:var(--gold);font-size:26px;line-height:1}
 details[open] summary::after{content:"–"}
-details p{margin-top:12px;opacity:.82;max-width:720px}
-/* penutup: nama besar, momen tipografi */
-.close{background:var(--navy);color:var(--ivory);margin-top:86px;padding:84px 0 76px;text-align:center}
-.close .big{font-family:var(--serif);font-size:clamp(46px,10vw,104px);line-height:1.02}
+details p{margin-top:12px;color:#4c5670;max-width:740px}
+/* ---------- PENUTUP ---------- */
+.close{position:relative;background:radial-gradient(1000px 560px at 50% -20%,#2a447c,var(--navy2) 52%,var(--navy));color:var(--ivory);margin-top:96px;padding:96px 0 88px;text-align:center;overflow:hidden}
+.close::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e8c766' stroke-opacity='.12'%3E%3Cpath d='M36 8c6 8 6 14 0 22-6-8-6-14 0-22Z'/%3E%3Cpath d='M36 64c-6-8-6-14 0-22 6 8 6 14 0 22Z'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+.close .wrap{position:relative}
+.close .big{font-family:var(--serif);font-weight:600;font-size:clamp(48px,8.6vw,96px);line-height:1.03}
 .close .big em{font-style:italic;color:var(--gold2)}
-.close p{opacity:.9;font-size:17px;max-width:560px;margin:24px auto 34px}
-footer{background:var(--navy);color:var(--ivory);border-top:1px solid rgba(201,162,39,.5);text-align:center;padding:30px 20px 38px;font-size:14px;line-height:1.8}
-footer b{color:var(--gold2)}
-footer a{color:var(--gold2)}
+.close p{color:rgba(250,243,223,.88);font-size:17.5px;max-width:580px;margin:26px auto 38px}
+footer{background:var(--navy);color:rgba(250,243,223,.85);border-top:1px solid rgba(201,162,39,.45);text-align:center;padding:34px 20px 42px;font-size:14.5px;line-height:1.9}
+footer b{color:var(--gold2);font-family:var(--serif);font-size:17px}
+footer a{color:var(--gold2);font-weight:700}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(max-width:760px){
-.hero{padding-top:24px}
-.hero-top{flex-direction:column;gap:4px;padding-bottom:22px}.hero-top span{text-align:center}
-.invite{padding:34px 20px 36px}
-.rings{width:150px}
-h1{font-size:40px}
-.rule{margin:18px auto}
-.cta-row{margin-top:24px}
-.cta-row{flex-direction:column}.btn{text-align:center;width:100%}
-.row{grid-template-columns:40px 1fr auto;gap:12px;padding:24px 8px}
-.steps{grid-template-columns:1fr;gap:26px}
-.facts{grid-template-columns:repeat(3,1fr)}.fact-cell{padding:24px 6px}
-section{padding-top:60px}
+@media(max-width:900px){
+.hero-grid{display:flex;flex-direction:column;gap:30px;padding:30px 0 84px}
+.hero-grid>[data-enter]{display:contents}
+.hero-grid .eyebrow{order:1}.hero-grid h1{order:2;margin:0}.hero-grid .lead{order:3}
+.hero-visual{order:4}.hero-grid .cta-row{order:5;margin-top:6px}.hero-grid .hero-stats{order:6;margin-top:10px}
+.hero-visual{max-width:520px;margin:0 auto;width:100%}
+.cards{grid-template-columns:1fr}
+.tiles{grid-template-columns:repeat(2,1fr)}
+.steps{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+.nav-cta{display:none}
+h1{font-size:47px}
+.cta-row{flex-direction:column}.btn{text-align:center}
+.hero-stats{flex-wrap:nowrap;gap:0}.hstat b{font-size:23px}.hstat span{font-size:10px}.hstat+.hstat{padding-left:14px}
+.float-card{position:relative;left:auto;bottom:auto;margin:-34px 16px 0;max-width:none;padding:15px 18px}
+.float-tag{right:8px;top:44px}
+.card-art{height:240px}
+.card-body{padding:4px 24px 28px}
+section{padding-top:68px}
+.gallery{padding:68px 0 72px}
+.tile span{font-size:16.5px;padding:26px 14px 13px}
 }
 @media(prefers-reduced-motion:reduce){
 [data-enter]>*{opacity:1;transform:none;animation:none}
-.marquee-track{animation:none}
+.marquee-track,.float-card,.float-tag,.btn-gold::after{animation:none}
 html{scroll-behavior:auto}
-.btn,.row-arrow{transition:none}
+.btn,.card,.card-art svg,.tile svg{transition:none}
 }
 </style>
 </head>
 <body>
 <div class="demo-bar">Demo Website — Contoh Tampilan untuk Souvenir Projeck</div>
+
+<!-- definisi gradien bersama -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e2a0"/><stop offset=".45" stop-color="#e8c766"/><stop offset=".75" stop-color="#c9a227"/><stop offset="1" stop-color="#9a7a16"/></linearGradient>
+<linearGradient id="gGoldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e2a0"/><stop offset=".55" stop-color="#e0b94e"/><stop offset="1" stop-color="#a9821a"/></linearGradient>
+<linearGradient id="gNavy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a447c"/><stop offset="1" stop-color="#12203f"/></linearGradient>
+<linearGradient id="gNavySide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e3462"/><stop offset="1" stop-color="#0c1730"/></linearGradient>
+<linearGradient id="gIvory" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#eadfc2"/></linearGradient>
+<radialGradient id="gGlow" cx=".5" cy=".38" r=".65"><stop offset="0" stop-color="#e8c766" stop-opacity=".38"/><stop offset="1" stop-color="#e8c766" stop-opacity="0"/></radialGradient>
+<g id="rose"><circle r="17" fill="url(#gGold)"/><path d="M-11 3a11 11 0 1 1 15 8M-6 1a6.5 6.5 0 1 1 9 5" fill="none" stroke="#8a6a10" stroke-width="2.4" stroke-linecap="round"/></g>
+<g id="roseIvory"><circle r="15" fill="url(#gIvory)"/><path d="M-9 3a9.5 9.5 0 1 1 13 7M-5 1a5.5 5.5 0 1 1 8 4" fill="none" stroke="#c9a227" stroke-width="2.2" stroke-linecap="round"/></g>
+<g id="leaf"><path d="M0 0C14-16 30-18 42-12 34 4 18 10 0 0Z" fill="#c9a227" opacity=".85"/><path d="M2-1C14-6 26-9 39-11" stroke="#8a6a10" stroke-width="1.8" fill="none"/></g>
+<g id="spark"><path d="M0-13 3-3 13 0 3 3 0 13-3 3-13 0-3-3Z" fill="#f4e2a0"/></g>
+<g id="bow"><path d="M0 0C-34-30-66-26-70-4-73 16-38 24 0 0Z" fill="url(#gGold)"/><path d="M0 0C34-30 66-26 70-4 73 16 38 24 0 0Z" fill="url(#gGold)"/><path d="M-4 4-22 44l16-7 12 12 2-42Z" fill="#c9a227"/><path d="M6 4l16 40-15-8-11 11-1-41Z" fill="#b18d1c"/><circle r="10" fill="url(#gGoldV)" stroke="#8a6a10" stroke-width="1.5"/></g>
+</defs></svg>
+
 <header class="hero">
 <div class="wrap">
-<div class="hero-top"><b>Souvenir Projeck</b><span>Tiara Craft &amp; Souvenir · Jakarta</span></div>
-<div class="invite" data-enter>
-<svg class="rings" viewBox="0 0 220 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dua cincin pernikahan emas">
-<circle cx="82" cy="66" r="42" fill="none" stroke="#e8c766" stroke-width="9"/>
-<circle cx="138" cy="66" r="42" fill="none" stroke="#c9a227" stroke-width="9"/>
-<path d="M110 4 l13 16 -13 15 -13 -15Z" fill="#faf6ea"/>
-</svg>
-<p class="eyebrow">Souvenir Pernikahan Jakarta</p>
-<h1>Kenang-kenangan untuk tamu <em>hari besarmu</em></h1>
-<div class="rule" aria-hidden="true"><i></i></div>
-<p class="lead">Souvenir pernikahan, undangan, mahar, dan hantaran dari <b>Tiara Craft &amp; Souvenir</b>. Konsultasi dan pricelist langsung via WhatsApp Admin Tiara.</p>
-<p class="fact"><b>9.481</b> follower di TikTok @souvenirprojeck</p>
+<div class="nav">
+<div class="brand"><span class="brand-mark">S</span><span class="brand-text"><b>Souvenir Projeck</b><span>Tiara Craft &amp; Souvenir</span></span></div>
+<a class="nav-cta" href="https://wa.me/6285709650907" target="_blank" rel="noopener">Chat Admin Tiara</a>
+</div>
+<div class="hero-grid">
+<div data-enter>
+<p class="eyebrow">Souvenir Pernikahan · Jakarta</p>
+<h1><span style="white-space:nowrap">Kenang-kenangan</span> untuk tamu <em>hari besarmu</em></h1>
+<p class="lead">Souvenir pernikahan, undangan, mahar, dan hantaran dari <b>Tiara Craft &amp; Souvenir</b> — ditata elegan, siap dibagikan di hari akad dan resepsi.</p>
 <div class="cta-row">
 <a class="btn btn-gold" href="https://wa.me/6285709650907" target="_blank" rel="noopener">Minta pricelist via WhatsApp</a>
 <a class="btn btn-line" href="#layanan">Lihat layanannya</a>
 </div>
+<div class="hero-stats">
+<div class="hstat"><b>9.481</b><span>Follower TikTok</span></div>
+<div class="hstat"><b>98</b><span>Video karya</span></div>
+<div class="hstat"><b>40,9rb</b><span>Total suka</span></div>
 </div>
-<p class="hero-note">Pricelist dibagikan via WhatsApp — sebutkan kebutuhanmu, Admin Tiara yang balas.</p>
+</div>
+<div class="hero-visual">
+<div class="arch">
+<svg viewBox="0 30 560 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi kotak souvenir, pouch, tumbler, dan undangan pernikahan navy emas">
+<rect width="560" height="650" fill="url(#gGlow)"/>
+<!-- tirai latar -->
+<g opacity=".16" fill="#e8c766"><path d="M40 0h34c-8 180-8 360 4 540H30C22 360 26 180 40 0Z"/><path d="M486 0h34c14 180 18 360 10 540h-48c12-180 12-360 4-540Z"/><path d="M120 0h20c-4 160-4 320 2 480h-26c-4-160-2-320 4-480Z"/><path d="M420 0h20c6 160 8 320 4 480h-26c6-160 6-320 2-480Z"/></g>
+<!-- lengkung dalam -->
+<path d="M86 650V300a194 194 0 0 1 388 0v350" fill="none" stroke="#e8c766" stroke-opacity=".5" stroke-width="2"/>
+<path d="M110 650V308a170 170 0 0 1 340 0v342" fill="none" stroke="#e8c766" stroke-opacity=".28" stroke-width="1.5"/>
+<!-- ornamen gantung -->
+<g stroke="#e8c766" stroke-opacity=".65"><path d="M150 84v74M280 44v62M410 84v74"/></g>
+<use href="#spark" x="150" y="172"/><use href="#spark" x="410" y="172"/>
+<circle cx="280" cy="122" r="17" fill="none" stroke="url(#gGold)" stroke-width="5"/>
+<circle cx="298" cy="122" r="17" fill="none" stroke="#c9a227" stroke-width="5"/>
+<path d="M289 84l9 12-9 11-9-11Z" fill="#faf3df"/>
+<use href="#spark" x="196" y="120" transform="scale(.7) translate(84 52)"/>
+<use href="#spark" x="372" y="96" transform="scale(.6) translate(248 64)"/>
+<!-- meja -->
+<ellipse cx="280" cy="566" rx="238" ry="34" fill="#081226" opacity=".65"/>
+<rect x="34" y="540" width="492" height="14" rx="7" fill="url(#gGoldV)"/>
+<rect x="60" y="554" width="440" height="96" fill="#0a1730"/>
+<!-- bingkai mahar belakang kanan -->
+<g transform="rotate(3 438 420)">
+<rect x="376" y="300" width="128" height="196" rx="10" fill="url(#gIvory)" stroke="url(#gGold)" stroke-width="9"/>
+<rect x="394" y="318" width="92" height="160" fill="#16264a"/>
+<circle cx="428" cy="392" r="24" fill="none" stroke="url(#gGold)" stroke-width="6"/>
+<circle cx="454" cy="392" r="24" fill="none" stroke="#e8c766" stroke-width="6"/>
+<path d="M440 342l7 9-7 9-7-9Z" fill="#faf3df"/>
+<path d="M408 448h64M416 462h48" stroke="#e8c766" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+</g>
+<!-- kartu undangan kiri -->
+<g transform="rotate(-7 128 420)">
+<rect x="58" y="288" width="146" height="226" rx="8" fill="url(#gIvory)"/>
+<rect x="70" y="300" width="122" height="202" fill="none" stroke="#c9a227" stroke-width="2"/>
+<rect x="77" y="307" width="108" height="188" fill="none" stroke="#c9a227" stroke-width="1" opacity=".6"/>
+<circle cx="131" cy="352" r="25" fill="none" stroke="url(#gGold)" stroke-width="2.5"/>
+<text x="131" y="361" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="24" fill="#14213d">S</text>
+<path d="M92 402h78M100 420h62M108 438h46" stroke="#14213d" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+<path d="M96 468h70" stroke="#c9a227" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+<!-- kotak souvenir besar tengah -->
+<g>
+<rect x="196" y="372" width="186" height="168" rx="10" fill="url(#gNavy)"/>
+<rect x="196" y="372" width="186" height="168" rx="10" fill="none" stroke="#e8c766" stroke-opacity=".45" stroke-width="1.5"/>
+<path d="M196 430h186M196 486h186" stroke="#e8c766" stroke-opacity=".16" stroke-width="10"/>
+<rect x="184" y="336" width="210" height="46" rx="10" fill="url(#gNavySide)" stroke="#e8c766" stroke-opacity=".5"/>
+<rect x="272" y="336" width="34" height="204" fill="url(#gGoldV)"/>
+<rect x="184" y="352" width="210" height="13" fill="url(#gGold)" opacity=".92"/>
+<use href="#bow" transform="translate(289 330) scale(1.05)"/>
+<circle cx="289" cy="470" r="27" fill="#0e1830" stroke="url(#gGold)" stroke-width="2.5"/>
+<text x="289" y="480" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="26" fill="#e8c766">S</text>
+</g>
+<!-- tumbler kanan depan -->
+<g>
+<path d="M448 416h62l-7 124a10 10 0 0 1-10 9h-28a10 10 0 0 1-10-9Z" fill="url(#gGoldV)"/>
+<rect x="444" y="398" width="70" height="22" rx="8" fill="#14213d" stroke="#e8c766" stroke-width="1.5"/>
+<path d="M458 436l5 92M500 436l-5 92" stroke="#fff3cf" stroke-width="6" stroke-linecap="round" opacity=".5"/>
+<circle cx="479" cy="486" r="17" fill="#14213d"/>
+<text x="479" y="493" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="17" fill="#e8c766">S</text>
+</g>
+<!-- pouch kiri depan -->
+<g>
+<path d="M66 478c-4-34 14-58 34-70l10 16c14-8 34-8 48 0l10-16c20 12 38 36 34 70 4 40-22 66-68 66s-72-26-68-66Z" fill="url(#gNavy)"/>
+<path d="M66 478c-4-34 14-58 34-70l10 16c14-8 34-8 48 0l10-16c20 12 38 36 34 70" fill="none" stroke="#e8c766" stroke-opacity=".5" stroke-width="2"/>
+<path d="M84 452c30 14 70 14 100 0" fill="none" stroke="url(#gGold)" stroke-width="6" stroke-linecap="round"/>
+<circle cx="134" cy="460" r="8" fill="url(#gGold)"/>
+<path d="M128 466l-14 30M140 466l14 30" stroke="#c9a227" stroke-width="4" stroke-linecap="round"/>
+<circle cx="112" cy="500" r="6" fill="#e8c766"/><circle cx="156" cy="500" r="6" fill="#e8c766"/>
+<text x="134" y="522" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="24" fill="#e8c766">S</text>
+</g>
+<!-- kotak kecil ivory tengah depan -->
+<g>
+<rect x="330" y="474" width="104" height="72" rx="8" fill="url(#gIvory)"/>
+<rect x="322" y="454" width="120" height="28" rx="8" fill="#f1e4c4" stroke="#c9a227" stroke-width="1.5"/>
+<rect x="370" y="454" width="24" height="92" fill="url(#gGoldV)"/>
+<use href="#bow" transform="translate(382 450) scale(.52)"/>
+</g>
+<!-- bunga sudut -->
+<g>
+<use href="#leaf" transform="translate(38 520) rotate(-24)"/>
+<use href="#leaf" transform="translate(70 540) scale(-1 1) rotate(-18)"/>
+<use href="#rose" transform="translate(52 506)"/>
+<use href="#roseIvory" transform="translate(86 528)"/>
+<use href="#rose" transform="translate(508 512) scale(.92)"/>
+<use href="#roseIvory" transform="translate(474 534)"/>
+<use href="#leaf" transform="translate(522 536) scale(-1 1) rotate(-20)"/>
+</g>
+<use href="#spark" x="120" y="238"/><use href="#spark" x="452" y="252" transform="scale(.75) translate(150 84)"/>
+<circle cx="170" cy="196" r="4" fill="#f4e2a0"/><circle cx="398" cy="206" r="4" fill="#f4e2a0"/><circle cx="330" cy="168" r="3" fill="#f4e2a0"/>
+</svg>
+</div>
+<p class="float-tag">Pricelist via WhatsApp</p>
+<div class="float-card"><b>Souvenir, undangan, mahar, hantaran</b><span>Satu tempat untuk hari besarmu — konsultasi ke Admin Tiara.</span></div>
+</div>
+</div>
 </div>
 </header>
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
@@ -156,33 +304,110 @@ html{scroll-behavior:auto}
 <section id="layanan"><div class="wrap">
 <p class="kicker">Layanan</p>
 <h2>Empat kebutuhan pernikahan, <em>satu tempat</em></h2>
-<p class="sub">Detail pilihan dan pricelist lengkapnya dibagikan via WhatsApp. Ketuk layanannya untuk langsung bertanya.</p>
-<div class="rows">
-<a class="row row-main" href="https://wa.me/6285709650907" target="_blank" rel="noopener"><span class="row-num">i.</span><span><h3>Souvenir Pernikahan<span class="tag-main">Layanan utama</span></h3><p>Kenang-kenangan untuk para tamu yang elegan dan berkesan. Lihat contohnya di TikTok, lalu minta pricelist via WhatsApp.</p></span><span class="row-arrow" aria-hidden="true">→</span></a>
-<a class="row" href="https://wa.me/6285709650907" target="_blank" rel="noopener"><span class="row-num">ii.</span><span><h3>Undangan</h3><p>Undangan pernikahan yang selaras dengan tema acaramu. Konsultasikan kebutuhanmu dengan Admin Tiara via WhatsApp.</p></span><span class="row-arrow" aria-hidden="true">→</span></a>
-<a class="row" href="https://wa.me/6285709650907" target="_blank" rel="noopener"><span class="row-num">iii.</span><span><h3>Mahar</h3><p>Rangkaian mahar yang ditata rapi dan layak diabadikan di hari akad. Detail model dan harganya ada di pricelist WhatsApp.</p></span><span class="row-arrow" aria-hidden="true">→</span></a>
-<a class="row" href="https://wa.me/6285709650907" target="_blank" rel="noopener"><span class="row-num">iv.</span><span><h3>Hantaran</h3><p>Seserahan dan hantaran yang ditata elegan untuk momen lamaran sampai pernikahan. Tanyakan pilihannya via WhatsApp.</p></span><span class="row-arrow" aria-hidden="true">→</span></a>
+<p class="sub">Pilihan lengkap dan pricelist-nya dibagikan via WhatsApp. Ketuk layanannya untuk langsung bertanya ke Admin Tiara.</p>
+<div class="cards">
+
+<a class="card" href="https://wa.me/6285709650907" target="_blank" rel="noopener">
+<div class="card-art"><svg viewBox="36 0 448 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="520" height="270" fill="url(#gGlow)"/>
+<ellipse cx="260" cy="238" rx="210" ry="20" fill="#081226" opacity=".6"/>
+<g><rect x="86" y="128" width="118" height="104" rx="8" fill="url(#gIvory)"/><rect x="78" y="106" width="134" height="30" rx="8" fill="#f1e4c4" stroke="#c9a227"/><rect x="133" y="106" width="24" height="126" fill="url(#gGoldV)"/><use href="#bow" transform="translate(145 102) scale(.55)"/></g>
+<g><rect x="196" y="92" width="150" height="140" rx="9" fill="url(#gNavy)" stroke="#e8c766" stroke-opacity=".5"/><rect x="186" y="60" width="170" height="40" rx="9" fill="url(#gNavySide)" stroke="#e8c766" stroke-opacity=".55"/><rect x="258" y="60" width="28" height="172" fill="url(#gGoldV)"/><use href="#bow" transform="translate(272 56) scale(.82)"/><circle cx="272" cy="172" r="21" fill="#0e1830" stroke="url(#gGold)" stroke-width="2.5"/><text x="272" y="180" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="20" fill="#e8c766">S</text></g>
+<g><path d="M352 172c-3-26 10-44 26-53l8 12c11-6 26-6 37 0l8-12c16 9 29 27 26 53 3 32-17 52-52 52s-56-20-53-52Z" fill="url(#gNavy)" stroke="#e8c766" stroke-opacity=".5"/><path d="M368 152c23 11 54 11 77 0" fill="none" stroke="url(#gGold)" stroke-width="5" stroke-linecap="round"/><circle cx="406" cy="158" r="7" fill="url(#gGold)"/><text x="406" y="202" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="21" fill="#e8c766">S</text></g>
+<use href="#rose" transform="translate(58 224) scale(.85)"/><use href="#roseIvory" transform="translate(466 222) scale(.9)"/>
+<use href="#spark" x="96" y="52"/><use href="#spark" x="438" y="66"/>
+</svg></div>
+<div class="card-body"><span class="card-tag">Layanan utama</span>
+<h3>Souvenir Pernikahan</h3>
+<p>Kenang-kenangan untuk para tamu yang elegan dan berkesan. Lihat contohnya di TikTok, lalu minta pricelist via WhatsApp.</p>
+<span class="card-link">Minta pricelist <i aria-hidden="true">→</i></span></div>
+</a>
+
+<a class="card" href="https://wa.me/6285709650907" target="_blank" rel="noopener">
+<div class="card-art"><svg viewBox="36 0 448 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="520" height="270" fill="url(#gGlow)"/>
+<ellipse cx="260" cy="240" rx="200" ry="18" fill="#081226" opacity=".6"/>
+<g transform="rotate(-8 196 150)"><rect x="128" y="42" width="140" height="204" rx="8" fill="#16264a" stroke="#e8c766" stroke-opacity=".6"/><rect x="140" y="54" width="116" height="180" fill="none" stroke="#c9a227" stroke-width="1.6"/><circle cx="198" cy="108" r="23" fill="none" stroke="url(#gGold)" stroke-width="2.5"/><text x="198" y="117" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="22" fill="#e8c766">S</text><path d="M162 156h72M170 174h56" stroke="#e8c766" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>
+<g transform="rotate(5 330 148)"><rect x="256" y="34" width="152" height="218" rx="8" fill="url(#gIvory)"/><rect x="269" y="47" width="126" height="192" fill="none" stroke="#c9a227" stroke-width="2"/><rect x="276" y="54" width="112" height="178" fill="none" stroke="#c9a227" opacity=".55"/><circle cx="332" cy="104" r="26" fill="none" stroke="url(#gGold)" stroke-width="2.5"/><text x="332" y="113" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="24" fill="#14213d">S</text><path d="M292 154h80M300 172h64M310 190h44" stroke="#14213d" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M296 216h72" stroke="#c9a227" stroke-width="3.5" stroke-linecap="round"/></g>
+<g transform="translate(404 196)"><circle r="27" fill="url(#gGold)"/><circle r="27" fill="none" stroke="#8a6a10" stroke-width="2" stroke-dasharray="4 5"/><text y="8" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="23" fill="#14213d">S</text></g>
+<use href="#rose" transform="translate(78 218) scale(.85)"/><use href="#roseIvory" transform="translate(462 96) scale(.8)"/>
+<use href="#spark" x="452" y="180"/>
+</svg></div>
+<div class="card-body"><span class="card-tag">Undangan</span>
+<h3>Undangan Pernikahan</h3>
+<p>Undangan yang selaras dengan tema acaramu, dari tampilan sampai detail namanya. Konsultasikan kebutuhanmu dengan Admin Tiara.</p>
+<span class="card-link">Konsultasi undangan <i aria-hidden="true">→</i></span></div>
+</a>
+
+<a class="card" href="https://wa.me/6285709650907" target="_blank" rel="noopener">
+<div class="card-art"><svg viewBox="36 0 448 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="520" height="270" fill="url(#gGlow)"/>
+<ellipse cx="260" cy="242" rx="190" ry="17" fill="#081226" opacity=".6"/>
+<g><rect x="168" y="26" width="188" height="216" rx="12" fill="url(#gIvory)" stroke="url(#gGold)" stroke-width="11"/><rect x="192" y="50" width="140" height="168" fill="#16264a"/>
+<circle cx="246" cy="132" r="33" fill="none" stroke="url(#gGold)" stroke-width="7"/>
+<circle cx="282" cy="132" r="33" fill="none" stroke="#e8c766" stroke-width="7"/>
+<path d="M264 74l10 13-10 12-10-12Z" fill="#faf3df"/>
+<path d="M222 190h80M234 204h56" stroke="#e8c766" stroke-width="3.5" stroke-linecap="round" opacity=".85"/>
+<use href="#rose" transform="translate(206 76) scale(.62)"/><use href="#roseIvory" transform="translate(322 200) scale(.62)"/></g>
+<use href="#leaf" transform="translate(96 226) rotate(-22)"/><use href="#rose" transform="translate(104 210) scale(.9)"/>
+<use href="#leaf" transform="translate(428 230) scale(-1 1) rotate(-20)"/><use href="#roseIvory" transform="translate(420 212) scale(.9)"/>
+<use href="#spark" x="118" y="70"/><use href="#spark" x="412" y="58"/>
+</svg></div>
+<div class="card-body"><span class="card-tag">Mahar</span>
+<h3>Mahar Pernikahan</h3>
+<p>Rangkaian mahar yang ditata rapi dalam bingkai dan layak diabadikan di hari akad. Detail model dan harganya ada di pricelist WhatsApp.</p>
+<span class="card-link">Tanya model mahar <i aria-hidden="true">→</i></span></div>
+</a>
+
+<a class="card" href="https://wa.me/6285709650907" target="_blank" rel="noopener">
+<div class="card-art"><svg viewBox="36 0 448 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="520" height="270" fill="url(#gGlow)"/>
+<ellipse cx="260" cy="244" rx="215" ry="17" fill="#081226" opacity=".6"/>
+<!-- nampan hantaran -->
+<path d="M96 216h328l-22 30H118Z" fill="url(#gGoldV)"/>
+<path d="M96 216h328" stroke="#f4e2a0" stroke-width="5" stroke-linecap="round"/>
+<!-- isi: kotak bertumpuk + kain -->
+<g><rect x="140" y="150" width="110" height="66" rx="8" fill="url(#gIvory)"/><rect x="182" y="150" width="24" height="66" fill="url(#gGoldV)"/>
+<rect x="158" y="98" width="84" height="54" rx="8" fill="url(#gNavy)" stroke="#e8c766" stroke-opacity=".55"/><rect x="190" y="98" width="20" height="54" fill="url(#gGoldV)"/><use href="#bow" transform="translate(200 94) scale(.5)"/></g>
+<g><path d="M272 216c0-52 16-84 44-100 28 16 44 48 44 100Z" fill="url(#gNavy)" stroke="#e8c766" stroke-opacity=".55"/>
+<path d="M316 116c-8 34-8 66 0 100M292 132c-4 28-4 56 2 84M340 132c4 28 4 56-2 84" fill="none" stroke="#e8c766" stroke-opacity=".4" stroke-width="3"/>
+<use href="#bow" transform="translate(316 112) scale(.55)"/></g>
+<g><path d="M382 140h44l-5 76h-34Z" fill="url(#gGoldV)"/><rect x="378" y="124" width="52" height="18" rx="7" fill="#14213d" stroke="#e8c766"/><circle cx="404" cy="182" r="13" fill="#14213d"/><text x="404" y="188" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="13" fill="#e8c766">S</text></g>
+<use href="#rose" transform="translate(118 196) scale(.8)"/><use href="#roseIvory" transform="translate(150 210) scale(.75)"/>
+<use href="#rose" transform="translate(448 200) scale(.8)"/>
+<use href="#spark" x="96" y="72"/><use href="#spark" x="440" y="62"/>
+</svg></div>
+<div class="card-body"><span class="card-tag">Hantaran</span>
+<h3>Hantaran &amp; Seserahan</h3>
+<p>Seserahan dan hantaran yang ditata elegan untuk momen lamaran sampai pernikahan. Tanyakan pilihan tataannya via WhatsApp.</p>
+<span class="card-link">Tanya hantaran <i aria-hidden="true">→</i></span></div>
+</a>
 </div>
 </div></section>
-<section><div class="wrap">
-<p class="kicker">Di TikTok</p>
-<h2>Hasil karyanya <em>tayang tiap hari</em></h2>
-<p class="sub">Contoh souvenir dan hasil karya Souvenir Projeck rutin tayang di TikTok @souvenirprojeck.</p>
-<div class="facts">
-<div class="fact-cell"><b>9.481</b><span>Follower</span></div>
-<div class="fact-cell"><b>98</b><span>Video</span></div>
-<div class="fact-cell"><b>40,9rb</b><span>Total suka</span></div>
+
+<section class="gallery"><div class="wrap">
+<p class="kicker">Galeri</p>
+<h2>Detail kecil yang <em>diingat tamu</em></h2>
+<p class="sub">Hasil karya aslinya tayang di TikTok @souvenirprojeck — 98 video, 9.481 follower, 40,9 ribu suka.</p>
+<div class="tiles">
+<div class="tile"><svg viewBox="0 0 300 370" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="370" fill="url(#gGlow)"/><ellipse cx="150" cy="316" rx="110" ry="15" fill="#081226" opacity=".6"/><rect x="72" y="168" width="156" height="140" rx="9" fill="url(#gNavy)" stroke="#e8c766" stroke-opacity=".5"/><rect x="62" y="134" width="176" height="42" rx="9" fill="url(#gNavySide)" stroke="#e8c766" stroke-opacity=".55"/><rect x="136" y="134" width="28" height="174" fill="url(#gGoldV)"/><use href="#bow" transform="translate(150 130) scale(.9)"/><circle cx="150" cy="248" r="22" fill="#0e1830" stroke="url(#gGold)" stroke-width="2.5"/><text x="150" y="257" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="21" fill="#e8c766">S</text><use href="#rose" transform="translate(48 292) scale(.8)"/><use href="#spark" x="248" y="84"/></svg><span>Kotak souvenir</span></div>
+<div class="tile"><svg viewBox="0 0 300 370" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="370" fill="url(#gGlow)"/><ellipse cx="150" cy="318" rx="100" ry="14" fill="#081226" opacity=".6"/><path d="M62 238c-5-46 18-78 46-94l13 21c19-10 42-10 61 0l13-21c28 16 51 48 46 94 5 54-30 82-90 82s-94-28-89-82Z" fill="url(#gNavy)" stroke="#e8c766" stroke-opacity=".55" stroke-width="2"/><path d="M86 204c40 18 88 18 128 0" fill="none" stroke="url(#gGold)" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="214" r="10" fill="url(#gGold)"/><path d="M142 222l-18 38M158 222l18 38" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/><text x="150" y="296" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="30" fill="#e8c766">S</text><use href="#spark" x="60" y="92"/><use href="#roseIvory" transform="translate(250 292) scale(.8)"/></svg><span>Pouch souvenir</span></div>
+<div class="tile"><svg viewBox="0 0 300 370" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="370" fill="url(#gGlow)"/><ellipse cx="150" cy="322" rx="92" ry="13" fill="#081226" opacity=".6"/><path d="M102 128h96l-10 182a12 12 0 0 1-12 11h-52a12 12 0 0 1-12-11Z" fill="url(#gGoldV)"/><rect x="96" y="102" width="108" height="30" rx="10" fill="#14213d" stroke="#e8c766" stroke-width="1.5"/><path d="M118 152l7 150M182 152l-7 150" stroke="#fff3cf" stroke-width="8" stroke-linecap="round" opacity=".5"/><circle cx="150" cy="230" r="26" fill="#14213d"/><text x="150" y="240" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="25" fill="#e8c766">S</text><use href="#rose" transform="translate(52 300) scale(.8)"/><use href="#spark" x="246" y="80"/></svg><span>Tumbler custom</span></div>
+<div class="tile"><svg viewBox="0 0 300 370" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="370" fill="url(#gGlow)"/><ellipse cx="150" cy="322" rx="104" ry="13" fill="#081226" opacity=".6"/><g transform="rotate(-4 150 200)"><rect x="76" y="72" width="150" height="240" rx="8" fill="url(#gIvory)"/><rect x="89" y="85" width="124" height="214" fill="none" stroke="#c9a227" stroke-width="2"/><circle cx="151" cy="150" r="28" fill="none" stroke="url(#gGold)" stroke-width="2.5"/><text x="151" y="160" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="26" fill="#14213d">S</text><path d="M108 206h86M117 226h68M128 246h46" stroke="#14213d" stroke-width="3.5" stroke-linecap="round" opacity=".5"/><path d="M112 276h78" stroke="#c9a227" stroke-width="4" stroke-linecap="round"/></g><use href="#rose" transform="translate(52 306) scale(.8)"/><use href="#spark" x="252" y="96"/></svg><span>Undangan</span></div>
 </div>
+<p class="tiles-note">Lihat foto dan video hasil karya aslinya di <a href="https://www.tiktok.com/@souvenirprojeck" target="_blank" rel="noopener">TikTok @souvenirprojeck</a>.</p>
 </div></section>
+
 <section><div class="wrap">
 <p class="kicker">Cara order</p>
 <h2>Dari chat sampai <em>siap dibagikan</em></h2>
 <div class="steps">
-<div class="step"><div class="num">1</div><h3>Chat Admin Tiara</h3><p>Klik tombol WhatsApp dan terhubung langsung dengan Admin Tiara untuk konsultasi.</p></div>
-<div class="step"><div class="num">2</div><h3>Minta pricelist</h3><p>Pricelist souvenir, undangan, mahar, dan hantaran dibagikan via WhatsApp. Pilih yang sesuai budget.</p></div>
-<div class="step"><div class="num">3</div><h3>Pesanan disiapkan</h3><p>Setelah sepakat, pesananmu disiapkan untuk hari besarmu.</p></div>
+<div class="step"><div class="num">1</div><h3>Chat Admin Tiara</h3><p>Klik tombol WhatsApp dan terhubung langsung dengan Admin Tiara untuk konsultasi kebutuhanmu.</p></div>
+<div class="step"><div class="num">2</div><h3>Minta pricelist</h3><p>Pricelist souvenir, undangan, mahar, dan hantaran dibagikan via WhatsApp. Pilih yang sesuai budget dan tema.</p></div>
+<div class="step"><div class="num">3</div><h3>Pesanan disiapkan</h3><p>Setelah sepakat, pesananmu ditata dan disiapkan untuk hari besarmu.</p></div>
 </div>
 </div></section>
+
 <section><div class="wrap">
 <p class="kicker">Sering ditanyakan</p>
 <h2>Sebelum <em>order</em></h2>
@@ -190,17 +415,18 @@ html{scroll-behavior:auto}
 <details><summary>Minta pricelistnya bagaimana?</summary><p>Pricelist dibagikan via WhatsApp. Chat Admin Tiara di 0857-0965-0907 dan sebutkan kebutuhanmu: souvenir, undangan, mahar, atau hantaran.</p></details>
 <details><summary>Layanannya apa saja?</summary><p>Souvenir pernikahan, undangan, mahar, dan hantaran, dari Tiara Craft &amp; Souvenir.</p></details>
 <details><summary>Lokasinya di mana?</summary><p>Di Jakarta. Detail alamat dan pengiriman bisa ditanyakan langsung ke Admin Tiara via WhatsApp.</p></details>
-<details><summary>Konsultasi dulu boleh?</summary><p>Boleh. Bio kami memang menulis konsultasi dan order via WhatsApp, jadi silakan tanya-tanya dulu sebelum memutuskan.</p></details>
+<details><summary>Konsultasi dulu boleh?</summary><p>Boleh. Konsultasi dan order memang via WhatsApp, jadi silakan tanya-tanya dulu sebelum memutuskan.</p></details>
 </div>
 </div></section>
+
 <div class="close"><div class="wrap">
-<p class="eyebrow">Souvenir Projeck</p>
+<p class="eyebrow" style="justify-content:center">Souvenir Projeck · Jakarta</p>
 <p class="big">Hari besarmu<br><em>makin dekat?</em></p>
 <p>Minta pricelist via WhatsApp Admin Tiara dan siapkan souvenir, undangan, mahar, serta hantaranmu dari sekarang.</p>
 <a class="btn btn-gold" href="https://wa.me/6285709650907" target="_blank" rel="noopener">Minta pricelist via WhatsApp</a>
 </div></div>
 </main>
-<footer><b>Souvenir Projeck</b> — Souvenir Pernikahan, Undangan, Mahar &amp; Hantaran — Tiara Craft &amp; Souvenir, Jakarta<br>TikTok <a href="https://www.tiktok.com/@souvenirprojeck" target="_blank" rel="noopener">@souvenirprojeck</a> · WhatsApp 0857-0965-0907</footer>
+<footer><b>Souvenir Projeck</b><br>Souvenir Pernikahan, Undangan, Mahar &amp; Hantaran — Tiara Craft &amp; Souvenir, Jakarta<br>TikTok <a href="https://www.tiktok.com/@souvenirprojeck" target="_blank" rel="noopener">@souvenirprojeck</a> · WhatsApp 0857-0965-0907</footer>
 <script>
 const items=['Souvenir Pernikahan','Undangan','Mahar','Hantaran','Pricelist via WhatsApp','Jakarta'];
 document.getElementById('mq').innerHTML=(items.concat(items,items,items)).map(t=>'<span>'+t+' ·</span>').join('');

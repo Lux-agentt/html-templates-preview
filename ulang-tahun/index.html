@@ -373,7 +373,7 @@ body.still *,body.still *:before,body.still *:after{transition:none!important}
 <p class="hint">— Akbar</p>
 </div></section>
 
-<div id="miniPlayer" aria-label="Pemutar Begin Again Taylor Swift"><div class="miniLabel" id="miniLabel">♪ Ketuk tombol play di video ini, Sayang. Lagunya muter di sini, tidak pindah aplikasi.</div><div id="miniFrame"></div></div>
+<div id="miniPlayer" aria-label="Pemutar Begin Again Taylor Swift"><div class="miniLabel" id="miniLabel">♪ Ketuk tombol play di video ini, Sayang. Kalau masih pelan, naikkan volume HP-mu ya.</div><div id="miniFrame"></div></div>
 
 <script>
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -737,8 +737,9 @@ function wrapYtPlayer(){
   if(!ytApiReady||ytPlayer||!document.getElementById('beginAgainFrame'))return;
   try{
     ytPlayer=new YT.Player('beginAgainFrame',{events:{
+      onReady:function(e){try{e.target.unMute();e.target.setVolume(100)}catch(err){}},
       onStateChange:function(e){
-        if(e.data===YT.PlayerState.PLAYING)beginStory();
+        if(e.data===YT.PlayerState.PLAYING){try{e.target.unMute();e.target.setVolume(100)}catch(err){}beginStory()}
       }
     }});
   }catch(err){/* API gagal: jalan manual lewat tombol tetap ada */}

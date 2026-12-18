@@ -554,5 +554,292 @@ if(sceneParam!==null){
   go(n);
 }else go(0);
 </script>
+
+<!-- ===== animasi-plus: lapisan efek tambahan ===== -->
+<style>
+:root{--px:0;--py:0}
+#sky{transform:scale(1.07) translate(calc(var(--px)*-10px),calc(var(--py)*-7px))}
+#stars{transform:scale(1.04) translate(calc(var(--px)*-16px),calc(var(--py)*-11px))}
+.moon{transform:translate(calc(var(--px)*20px),calc(var(--py)*13px))}
+body.dawn .moon{transform:translate(calc(var(--px)*20px),calc(var(--py)*13px - 30px))}
+.sun{transform:translateX(-50%) translate(calc(var(--px)*-14px),calc(var(--py)*-8px))}
+body.dawn .sun{transform:translateX(-50%) translate(calc(var(--px)*-14px),calc(var(--py)*-8px - 16svh))}
+.hills{transform:translate(calc(var(--px)*7px),calc(var(--py)*4px)) scale(1.03)}
+.ch .inner{translate:calc(var(--px)*6px) calc(var(--py)*4px)}
+.cakeWrap{translate:calc(var(--px)*11px) calc(var(--py)*7px)}
+#touchFx{position:fixed;inset:0;z-index:45;pointer-events:none}
+.petal{position:fixed;top:-6vh;z-index:4;pointer-events:none;border-radius:85% 4px 85% 4px;
+ background:linear-gradient(135deg,#ffd9e4,#f2a7bc 55%,#e58aa5);opacity:0;filter:blur(.3px);
+ animation:petalFall linear infinite;will-change:transform,opacity}
+@keyframes petalFall{
+ 0%{transform:translate3d(0,-6vh,0) rotate(0deg);opacity:0}
+ 8%{opacity:.6}
+ 25%{transform:translate3d(var(--sway),26vh,0) rotate(150deg)}
+ 50%{transform:translate3d(calc(var(--sway)*-.7),52vh,0) rotate(290deg)}
+ 75%{transform:translate3d(var(--sway),80vh,0) rotate(440deg);opacity:.5}
+ 100%{transform:translate3d(calc(var(--sway)*-.4),108vh,0) rotate(580deg);opacity:0}}
+body.dawn .balloon{animation:riseSway 13s linear infinite}
+@keyframes riseSway{
+ 0%{transform:translate3d(0,0,0) rotate(-3deg)}
+ 25%{transform:translate3d(16px,-32svh,0) rotate(4deg)}
+ 50%{transform:translate3d(-14px,-64svh,0) rotate(-4deg)}
+ 75%{transform:translate3d(12px,-96svh,0) rotate(3deg)}
+ 100%{transform:translate3d(-6px,-128svh,0) rotate(6deg)}}
+/* transisi babak sinematik */
+.ch{transition:opacity 1.25s cubic-bezier(.22,.8,.24,1),transform 1.25s cubic-bezier(.22,.8,.24,1),filter 1.25s ease}
+.ch:not(.on){transform:scale(1.055) translateY(26px);filter:blur(14px)}
+body.anim .ch.play .inner{animation:chapterIn 1.25s cubic-bezier(.22,.8,.24,1) both}
+@keyframes chapterIn{from{opacity:0;transform:scale(.965) translateY(24px)}to{opacity:1;transform:none}}
+/* elemen masuk stagger */
+body.anim .ch.play .inner>*{animation:elemIn .95s cubic-bezier(.22,.8,.24,1) both;animation-delay:calc(.12s + var(--ed,0)*95ms)}
+body.anim .ch.play .inner>.letter{animation:letterIn 1.15s cubic-bezier(.22,.8,.24,1) both;animation-delay:.15s}
+body.anim .ch.play .bigstar{animation:elemIn .95s cubic-bezier(.22,.8,.24,1) both,starPulse 2.2s ease-in-out 1.15s infinite;animation-delay:calc(.12s + var(--ed,0)*95ms),1.15s}
+body.anim .ch.play .choice,body.anim .ch.play .flip{animation:elemIn .85s cubic-bezier(.22,.8,.24,1) both;animation-delay:calc(.4s + var(--ed,0)*110ms)}
+@keyframes elemIn{from{opacity:0;transform:translateY(26px);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+@keyframes letterIn{from{opacity:0;transform:translateY(34px) rotate(1.4deg);filter:blur(7px)}to{opacity:1;transform:rotate(-.6deg);filter:none}}
+/* teks masuk: stagger huruf/kata, blur ke tajam, naik halus */
+.ww{display:inline-block;white-space:nowrap}
+body.anim .w{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2deg);filter:blur(9px);will-change:transform,opacity,filter}
+body.anim .ch.play .w,body.anim .dyn .w{animation:textIn .85s cubic-bezier(.22,.8,.24,1) both;animation-delay:var(--d,0ms)}
+@keyframes textIn{0%{opacity:0;transform:translateY(.55em) rotate(2deg);filter:blur(9px)}
+ 55%{opacity:1;filter:blur(2px)}
+ 100%{opacity:1;transform:none;filter:blur(0)}}
+/* kilau emas menyapu judul */
+body.anim h1 .w,body.anim h2 .w,body.anim .script .w{
+ background:linear-gradient(105deg,#fff6f0 32%,#f6e3ae 47%,#fff8dc 50%,#e8c476 53%,#fff6f0 68%);
+ background-size:240% 100%;background-position:115% 0;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+body.anim .ch.play h1 .w,body.anim .ch.play h2 .w,body.anim .ch.play .script .w{
+ animation:textIn .85s cubic-bezier(.22,.8,.24,1) both,goldSweep 2.7s ease both;
+ animation-delay:var(--d,0ms),calc(var(--d,0ms) + 650ms)}
+@keyframes goldSweep{from{background-position:115% 0}to{background-position:-115% 0}}
+body.anim .script .w{background-image:linear-gradient(105deg,#f6e3ae 32%,#fff3cf 47%,#ffffff 50%,#e8c476 53%,#f6e3ae 68%)}
+/* underline hati digambar */
+h1,h2,.script{position:relative}
+h1:after,h2:after,.script:after{content:"";display:block;width:min(230px,62%);height:20px;margin:14px auto 0;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 20'%3E%3Cpath d='M4 10 H96' stroke='%23e8c476' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M115 17 C104 8 104 1 110 1 C113 1 115 4 115 6 C115 4 117 1 120 1 C126 1 126 8 115 17Z' fill='%23e58aa5'/%3E%3Cpath d='M134 10 H226' stroke='%23e8c476' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+ transform:scaleX(0);transform-origin:center;opacity:0}
+body.anim .ch.play h1:after,body.anim .ch.play h2:after,body.anim .ch.play .script:after{
+ animation:drawLine 1.15s cubic-bezier(.22,.8,.24,1) both;animation-delay:calc(.55s + var(--ed,0)*95ms)}
+@keyframes drawLine{from{transform:scaleX(0);opacity:0}35%{opacity:1}to{transform:scaleX(1);opacity:1}}
+/* kue bergoyang halus */
+.cake{animation:cakeSway 6s ease-in-out infinite}
+@keyframes cakeSway{
+ 0%,100%{transform:rotateX(8deg) rotateZ(-1.15deg) translateY(0)}
+ 50%{transform:rotateX(8deg) rotateZ(1.15deg) translateY(-8px)}}
+/* api lilin realistis berlapis */
+.flame{position:relative;animation:flameDance 1.15s ease-in-out infinite;will-change:transform}
+.flame:before{content:"";position:absolute;left:50%;bottom:3px;width:8px;height:16px;transform:translateX(-50%);
+ background:radial-gradient(circle at 50% 82%,#ffffff 0 22%,#fff3b0 48%,#ffd76a00 78%);
+ border-radius:50% 50% 50% 50%/66% 66% 34% 34%}
+.flame:after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;transform:translate(-50%,-50%);
+ background:radial-gradient(circle,#ffca7a66,transparent 66%);border-radius:50%;filter:blur(5px);
+ animation:haloPulse 1.7s ease-in-out infinite;pointer-events:none}
+@keyframes flameDance{
+ 0%{transform:rotate(-3deg) scaleY(.95) scaleX(1.02) skewX(-2deg)}
+ 22%{transform:rotate(2.6deg) scaleY(1.08) scaleX(.95) skewX(2.4deg)}
+ 47%{transform:rotate(-1.4deg) scaleY(1.13) scaleX(.92) skewX(-1deg)}
+ 71%{transform:rotate(3.8deg) scaleY(.98) scaleX(1.03) skewX(3deg)}
+ 100%{transform:rotate(-3deg) scaleY(.95) scaleX(1.02) skewX(-2deg)}}
+@keyframes haloPulse{50%{opacity:.55;transform:translate(-50%,-50%) scale(1.22)}}
+.candle:nth-child(2) .flame{animation-delay:-.3s}
+.candle:nth-child(3) .flame{animation-delay:-.62s}
+.candle:nth-child(4) .flame{animation-delay:-.18s}
+.candle:nth-child(5) .flame{animation-delay:-.85s}
+/* pratinjau statis + reduced motion: semua teks langsung terlihat */
+body.still .w,body.still .ch.play .inner>*,body.still .ch.play .inner{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+body.still h1:after,body.still h2:after,body.still .script:after{animation:none!important;transform:scaleX(1);opacity:1}
+@media(prefers-reduced-motion:reduce){.petal,#touchFx{display:none!important}h1:after,h2:after,.script:after{transform:scaleX(1);opacity:1}}
+</style>
+<canvas id="touchFx" aria-hidden="true"></canvas>
+<script>
+(function(){
+  if(reduced)return;
+  document.body.classList.add('anim');
+
+  /* ---------- teks stagger semua babak ---------- */
+  const LETTER_SEL='h1,h2,.script,.eyebrow,.letter .dear,.letter .sign';
+  const WORD_SEL='.lead,.hint,.note,.choice,.letter p.body,.hugNum,#micNote';
+  function splitEl(el,byLetter,baseDelay,step,cap){
+    if(el.dataset.split)return;
+    const label=el.textContent.trim().replace(/\s+/g,' ');
+    if(!label)return;
+    el.dataset.split='1';
+    if(label)el.setAttribute('aria-label',label);
+    let idx=0;
+    function wrapWord(word){
+      const ww=document.createElement('span');ww.className='ww';ww.setAttribute('aria-hidden','true');
+      if(byLetter){
+        for(const ch of word){
+          const s=document.createElement('span');s.className='w';s.textContent=ch;
+          s.style.setProperty('--d',Math.min(cap,baseDelay+idx*step)+'ms');idx++;
+          ww.appendChild(s);
+        }
+      }else{
+        ww.classList.add('w');
+        ww.style.setProperty('--d',Math.min(cap,baseDelay+idx*step)+'ms');idx++;
+        ww.textContent=word;
+      }
+      return ww;
+    }
+    function walk(node){
+      [...node.childNodes].forEach(child=>{
+        if(child.nodeType===3){
+          const frag=document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(part=>{
+            if(!part)return;
+            if(/^\s+$/.test(part))frag.appendChild(document.createTextNode(' '));
+            else frag.appendChild(wrapWord(part));
+          });
+          node.replaceChild(frag,child);
+        }else if(child.nodeType===1&&child.tagName!=='BR'&&!child.classList.contains('w')){
+          walk(child);
+        }
+      });
+    }
+    walk(el);
+  }
+  document.querySelectorAll(LETTER_SEL).forEach(el=>splitEl(el,true,140,34,1500));
+  document.querySelectorAll(WORD_SEL).forEach(el=>{
+    const inLetter=el.closest('.letter');
+    splitEl(el,false,inLetter?420:260,inLetter?26:52,inLetter?1900:1500);
+  });
+  /* stagger elemen per babak */
+  chapters.forEach(ch=>{
+    const inner=ch.querySelector('.inner');
+    if(inner)[...inner.children].forEach((el,i)=>el.style.setProperty('--ed',i));
+    ch.querySelectorAll('.choice,.flip').forEach((el,i)=>el.style.setProperty('--ed',i));
+  });
+  function playChapter(n){
+    chapters.forEach(c=>c.classList.remove('play'));
+    void document.body.offsetWidth;
+    if(chapters[n])chapters[n].classList.add('play');
+  }
+  const _go=go;
+  go=function(n){_go(n);playChapter(n)};
+  playChapter(cur);
+  /* teks dinamis (note/wish/peluk/mic) ikut beranimasi saat berubah */
+  let splitting=false;
+  const dynObs=new MutationObserver(muts=>{
+    if(splitting)return;
+    const targets=new Set();
+    muts.forEach(m=>{const t=m.target.nodeType===1?m.target:m.target.parentElement;
+      const el=t&&t.closest('.note,#wish,.hugNum,#micNote');if(el)targets.add(el)});
+    targets.forEach(el=>{
+      if(el.querySelector('.w')&&el.dataset.split)return;
+      splitting=true;
+      delete el.dataset.split;el.classList.remove('dyn');
+      splitEl(el,false,0,46,900);
+      void el.offsetWidth;el.classList.add('dyn');
+      splitting=false;
+    });
+  });
+  document.querySelectorAll('.note,#wish,.hugNum,#micNote').forEach(el=>
+    dynObs.observe(el,{childList:true,characterData:true,subtree:true}));
+
+  /* ---------- confetti ledakan bertahap ---------- */
+  const _burst=burst;let staging=false;
+  burst=function(n,fromCenter){
+    _burst(n,fromCenter);
+    if(staging||n<100)return;
+    staging=true;
+    setTimeout(()=>_burst(Math.round(n*.55),fromCenter),460);
+    setTimeout(()=>{_burst(Math.round(n*.38),true);staging=false},980);
+  };
+
+  /* ---------- kelopak jatuh ---------- */
+  const petalCount=innerWidth<520?14:20;
+  for(let i=0;i<petalCount;i++){
+    const p=document.createElement('span');p.className='petal';p.setAttribute('aria-hidden','true');
+    const size=9+Math.random()*11;
+    p.style.width=size+'px';p.style.height=size*1.35+'px';
+    p.style.left=(Math.random()*102-1)+'vw';
+    p.style.setProperty('--sway',(26+Math.random()*54)*(Math.random()<.5?-1:1)+'px');
+    p.style.animationDuration=(11+Math.random()*9)+'s';
+    p.style.animationDelay=(-Math.random()*16)+'s';
+    p.style.opacity='';
+    document.body.appendChild(p);
+  }
+
+  /* ---------- partikel hati/bintang mengikuti sentuhan ---------- */
+  const tc=document.getElementById('touchFx'),tctx=tc.getContext('2d');
+  let tparts=[],traf=null,lastSpawn=0,lastX=-99,lastY=-99;
+  function sizeTouch(){const d=Math.min(1.5,devicePixelRatio||1);
+    tc.width=innerWidth*d;tc.height=innerHeight*d;tctx.setTransform(d,0,0,d,0,0)}
+  addEventListener('resize',sizeTouch);sizeTouch();
+  const tColors=['#f7c8d3','#e58aa5','#f6e3ae','#ffffff','#ffb37a'];
+  function spawnTouch(x,y,n,spread){
+    for(let i=0;i<n&&tparts.length<110;i++){
+      tparts.push({x:x+(Math.random()-.5)*spread,y:y+(Math.random()-.5)*spread,
+        vx:(Math.random()-.5)*1.5,vy:-(.5+Math.random()*1.5),
+        s:3.5+Math.random()*6.5,r:Math.random()*6.28,vr:(Math.random()-.5)*.16,
+        c:tColors[(Math.random()*tColors.length)|0],heart:Math.random()<.55,life:1,decay:.011+Math.random()*.013});
+    }
+    if(!traf)tickTouch();
+  }
+  function drawHeart(s){tctx.beginPath();tctx.moveTo(0,s*.9);
+    tctx.bezierCurveTo(-s*1.5,-s*.1,-s*.7,-s*1.25,0,-s*.45);
+    tctx.bezierCurveTo(s*.7,-s*1.25,s*1.5,-s*.1,0,s*.9);tctx.closePath()}
+  function drawStar(s){tctx.beginPath();
+    tctx.moveTo(0,-s);tctx.quadraticCurveTo(s*.18,-s*.18,s,0);
+    tctx.quadraticCurveTo(s*.18,s*.18,0,s);tctx.quadraticCurveTo(-s*.18,s*.18,-s,0);
+    tctx.quadraticCurveTo(-s*.18,-s*.18,0,-s);tctx.closePath()}
+  function tickTouch(){
+    tctx.clearRect(0,0,innerWidth,innerHeight);
+    tparts=tparts.filter(p=>p.life>0);
+    for(const p of tparts){
+      p.x+=p.vx+Math.sin((p.y+p.r*40)/34)*.45;p.y+=p.vy;p.vy-=.008;p.r+=p.vr;p.life-=p.decay;
+      tctx.save();tctx.translate(p.x,p.y);tctx.rotate(p.r);
+      tctx.globalAlpha=Math.max(0,p.life);tctx.fillStyle=p.c;
+      tctx.shadowColor=p.c;tctx.shadowBlur=9;
+      if(p.heart)drawHeart(p.s*.62);else drawStar(p.s);
+      tctx.fill();tctx.restore();
+    }
+    traf=tparts.length?requestAnimationFrame(tickTouch):
+      (tctx.clearRect(0,0,innerWidth,innerHeight),null);
+  }
+  addEventListener('pointermove',e=>{
+    const now=performance.now();
+    const dist=Math.hypot(e.clientX-lastX,e.clientY-lastY);
+    if(now-lastSpawn>34&&dist>13){
+      lastSpawn=now;lastX=e.clientX;lastY=e.clientY;
+      spawnTouch(e.clientX,e.clientY,2,15);
+    }
+  },{passive:true});
+  addEventListener('pointerdown',e=>spawnTouch(e.clientX,e.clientY,11,26),{passive:true});
+
+  /* ---------- parallax pointer + gerak HP ---------- */
+  let tx=0,ty=0,cx=0,cy=0,parRaf=null;
+  function parLoop(){
+    cx+=(tx-cx)*.055;cy+=(ty-cy)*.055;
+    document.documentElement.style.setProperty('--px',cx.toFixed(3));
+    document.documentElement.style.setProperty('--py',cy.toFixed(3));
+    if(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)parRaf=requestAnimationFrame(parLoop);
+    else parRaf=null;
+  }
+  function setPar(x,y){
+    tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y));
+    if(!parRaf)parRaf=requestAnimationFrame(parLoop);
+  }
+  addEventListener('pointermove',e=>{
+    setPar(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1);
+  },{passive:true});
+  function onTilt(e){
+    if(e.gamma===null||e.beta===null)return;
+    setPar(e.gamma/26,(e.beta-42)/30);
+  }
+  if(window.DeviceOrientationEvent){
+    if(typeof DeviceOrientationEvent.requestPermission==='function'){
+      addEventListener('pointerdown',function ask(){
+        removeEventListener('pointerdown',ask);
+        DeviceOrientationEvent.requestPermission()
+          .then(r=>{if(r==='granted')addEventListener('deviceorientation',onTilt)})
+          .catch(()=>{});
+      },{passive:true});
+    }else addEventListener('deviceorientation',onTilt);
+  }
+})();
+</script>
+
 </body>
 </html>

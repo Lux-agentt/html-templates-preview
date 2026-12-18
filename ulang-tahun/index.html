@@ -318,17 +318,27 @@ body.still *,body.still *:before,body.still *:after{transition:none!important}
 <button class="btn" data-next="12">Lanjut, masih ada →</button>
 </div></section>
 
-<!-- BABAK 8 : hitungan hari -->
+<!-- KUIS AKBAR -->
 <section class="ch" data-ch="12"><div class="inner">
+<p class="eyebrow">kuis kecil</p>
+<h2 id="quizQ">Menurut kamu,<br>Akbar orangnya gimana?</h2>
+<p class="lead" id="quizCount">Soal 1 dari 5. Jawab jujur ya, Sayang.</p>
+<div class="choices" id="quizChoices"></div>
+<p class="note" id="quizNote"></p>
+<button class="btn gold" id="quizNext" hidden>Soal berikutnya →</button>
+</div></section>
+
+<!-- BABAK 8 : hitungan hari -->
+<section class="ch" data-ch="13"><div class="inner">
 <p class="eyebrow">soal waktu</p>
 <h2>Hari-hari bersamamu</h2>
 <div class="dayNum"><span id="dayCount">0</span> <small>hari</small></div>
 <p class="lead" id="dayText">Semoga hari berikutnya<br>tetap ada kamu.</p>
-<button class="btn" data-next="13">Terakhir, ada surat →</button>
+<button class="btn" data-next="14">Terakhir, ada surat →</button>
 </div></section>
 
 <!-- BABAK 9 : surat -->
-<section class="ch" data-ch="13"><div class="inner">
+<section class="ch" data-ch="14"><div class="inner">
 <p class="eyebrow">surat kecil</p>
 <article class="letter" id="letter">
 <p class="dear">Sayang,</p>
@@ -340,11 +350,11 @@ body.still *,body.still *:before,body.still *:after{transition:none!important}
 <p class="sign">Akbar</p>
 <div class="wax" aria-hidden="true">♥</div>
 </article>
-<button class="btn gold" data-next="14">Satu hal lagi →</button>
+<button class="btn gold" data-next="15">Satu hal lagi →</button>
 </div></section>
 
 <!-- BABAK 10 : finale -->
-<section class="ch" data-ch="14"><div class="inner">
+<section class="ch" data-ch="15"><div class="inner">
 <p class="script">sekali lagi,</p>
 <h1>Selamat Ulang Tahun,<br>Sayang. ♥</h1>
 <p class="lead">Terima kasih sudah lahir.<br>Aku bersyukur dipertemukan sama kamu.</p>
@@ -376,9 +386,9 @@ function go(n){
   chapters.forEach((c,i)=>c.classList.toggle('on',i===n));
   chapters[n].scrollTop=0;
   if(n>=10)document.body.classList.add('dawn');
-  if(n===13)setTimeout(()=>document.getElementById('letter').classList.add('read'),350);
-  if(n===12)countDays();
-  if(n===14&&!reduced){burst(lite?70:160);finaleTimer=setInterval(()=>burst(lite?28:70),3400)}
+  if(n===14)setTimeout(()=>document.getElementById('letter').classList.add('read'),350);
+  if(n===13)countDays();
+  if(n===15&&!reduced){burst(lite?70:160);finaleTimer=setInterval(()=>burst(lite?28:70),3400)}
   if(n!==14&&finaleTimer){clearInterval(finaleTimer);finaleTimer=null}
 }
 document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>go(+b.dataset.next));
@@ -620,6 +630,34 @@ reasons.forEach(([title,body],i)=>{
   b.onclick=()=>{b.classList.toggle('flipped');if(b.classList.contains('flipped'))burst(26,true)};
   flipGrid.appendChild(b);
 });
+
+
+/* ===== kuis Akbar ===== */
+const quiz=[
+ {q:'Menurut kamu,<br>Akbar orangnya gimana?',a:[['Nyebelin tapi sayang','Haha iya, nyebelinnya cuma ke kamu. Itu tandanya kamu spesial.'],['Baik dan perhatian','Makasih Sayang. Aku memang maunya baik terus ke kamu.'],['Gemesin','Yang gemesin itu kamu. Tapi makasih ya.']]},
+ {q:'Kalau Akbar lagi<br>diam, itu kenapa?',a:[['Lagi mikirin aku','Ketahuan ya. Iya, seringnya begitu.'],['Lagi ngantuk','Bisa jadi. Tapi tetap kepikiran kamu juga.'],['Lagi lapar','Haha itu juga sering. Ajak makan ya nanti.']]},
+ {q:'Akbar paling suka<br>apa dari kamu?',a:[['Senyumku','Betul. Senyummu itu favoritku.'],['Suaraku','Iya, dengar suaramu bikin tenang.'],['Semuanya','Paling betul. Semuanya, Sayang.']]},
+ {q:'Kalau kamu lagi bete,<br>Akbar harus gimana?',a:[['Diemin dulu, kasih waktu','Siap. Aku kasih waktu, tapi tetap di sini.'],['Beliin jajan','Dicatat. Jajan memang obat bete paling ampuh.'],['Peluk aja','Peluk virtualnya sudah siap. Yang asli menyusul.']]},
+ {q:'Terakhir. Akbar<br>sayang kamu tidak?',a:[['Sayang banget','Nah itu jawaban paling benar hari ini.'],['Sayang, tapi nyebelin','Dua-duanya benar. Tapi sayangnya lebih besar.'],['Buktinya mana','Buktinya halaman ini, Sayang. Dibuat khusus buat kamu.']]}
+];
+let qi=0;
+function showQuiz(){
+  const item=quiz[qi];
+  document.getElementById('quizQ').innerHTML=item.q;
+  document.getElementById('quizCount').textContent='Soal '+(qi+1)+' dari '+quiz.length+'. Jawab jujur ya, Sayang.';
+  document.getElementById('quizNote').textContent='';
+  document.getElementById('quizNext').hidden=true;
+  const box=document.getElementById('quizChoices');box.innerHTML='';
+  item.a.forEach(([label,reply])=>{
+    const b=document.createElement('button');b.className='choice';b.textContent=label;
+    b.onclick=()=>{document.getElementById('quizNote').textContent=reply;burst(30,true);
+      const nx=document.getElementById('quizNext');nx.hidden=false;
+      nx.textContent=qi<quiz.length-1?'Soal berikutnya →':'Lanjut, masih ada →';};
+    box.appendChild(b);
+  });
+}
+document.getElementById('quizNext').onclick=()=>{qi++;if(qi<quiz.length)showQuiz();else go(13)};
+showQuiz();
 
 /* ===== babak 8: hitungan hari (placeholder, ganti angka di sini) ===== */
 const HARI_BERSAMA=365; /* placeholder — Akbar bisa ganti angka aslinya */

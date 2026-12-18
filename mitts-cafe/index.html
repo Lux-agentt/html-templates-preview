@@ -90,7 +90,7 @@ nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:3px;w
 .fact svg{width:18px;height:18px;flex:none}
 .photo-wrap{position:relative}
 .hero-visual{position:relative;animation:enter 640ms var(--ease-out) 140ms both}
-.hero-photo{position:relative;border-radius:28px;overflow:hidden;border:6px solid #fff;box-shadow:0 24px 48px rgba(194,24,91,.35);transform:rotate(2deg);background:linear-gradient(150deg,var(--pink) 0%,var(--pink-deep) 100%);aspect-ratio:4/4.4}
+.hero-photo{position:relative;border-radius:28px;overflow:hidden;border:6px solid #fff;box-shadow:0 24px 48px rgba(194,24,91,.35);transform:rotate(2deg);background:radial-gradient(rgba(255,255,255,.35) 2.4px,transparent 3px) 0 0/24px 24px,linear-gradient(150deg,var(--pink) 0%,var(--pink-deep) 100%);aspect-ratio:4/4.4}
 .hero-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 400ms var(--ease-out)}
 .hero-photo .fallback-art{position:absolute;inset:0;display:grid;place-items:center;padding:2rem}
 .hero-photo .fallback-art{display:flex;align-items:center;justify-content:center;gap:.4rem}
@@ -117,6 +117,7 @@ nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;height:3px;w
 
 /* ---------- SECTIONS ---------- */
 section{padding:3.6rem 0}
+section[id]{scroll-margin-top:64px}
 .sec-head{text-align:center;max-width:640px;margin:0 auto 2.4rem}
 .sec-tag{display:inline-block;background:var(--pink-soft);color:var(--pink-deep);font-weight:900;letter-spacing:.16em;font-size:.76rem;text-transform:uppercase;padding:.32rem .95rem;border-radius:999px}
 h2{font-size:clamp(2rem,6vw,3rem);color:var(--brown);line-height:1.08;margin:.7rem 0 .55rem;font-weight:600}
@@ -141,9 +142,9 @@ h2 .pink{color:var(--pink)}
 .menu-band .sec-tag{background:var(--pink);color:#fff}
 .menu-card{background:#fff;color:var(--brown);border-radius:26px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform 200ms var(--ease-out)}
 @media(hover:hover) and (pointer:fine){.menu-card:hover{transform:translateY(-4px)}}
-.menu-art{height:190px;display:grid;place-items:center;position:relative;overflow:hidden}
+.menu-art{height:148px;display:grid;place-items:center;position:relative;overflow:hidden}
 .menu-art::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 2px,transparent 2.6px);background-size:22px 22px}
-.menu-art svg{width:150px;height:150px;position:relative;z-index:1;filter:drop-shadow(0 12px 16px rgba(59,35,20,.3))}
+.menu-art svg{width:118px;height:118px;position:relative;z-index:1;filter:drop-shadow(0 12px 16px rgba(59,35,20,.3))}
 .art-pink{background:linear-gradient(150deg,#f78fb3,var(--pink))}
 .art-deep{background:linear-gradient(150deg,var(--pink),var(--pink-deep))}
 .art-brown{background:linear-gradient(150deg,#8a5a3b,var(--brown))}
@@ -160,7 +161,7 @@ h2 .pink{color:var(--pink)}
 
 /* gallery */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
-.g-item{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/3.6;background:linear-gradient(160deg,#f78fb3,var(--pink-deep));border:4px solid #fff;box-shadow:0 12px 28px rgba(194,24,91,.22)}
+.g-item{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/3.6;background:radial-gradient(rgba(255,255,255,.35) 2.2px,transparent 2.8px) 0 0/22px 22px,linear-gradient(160deg,#f78fb3,var(--pink-deep));border:4px solid #fff;box-shadow:0 12px 28px rgba(194,24,91,.22)}
 .g-item:nth-child(odd){transform:rotate(-1.4deg)}
 .g-item:nth-child(even){transform:rotate(1.4deg)}
 .g-item .fallback-art{position:absolute;inset:0;display:grid;place-items:center;padding:1.4rem}
@@ -183,7 +184,7 @@ h2 .pink{color:var(--pink)}
 .visit .sec-tag{background:#fff;color:var(--pink-deep)}
 .info{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
 .info-card{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);border-radius:var(--radius);padding:1.6rem 1.4rem;backdrop-filter:blur(2px)}
-.info-card svg{width:40px;height:40px;margin-bottom:.7rem}
+.info-card svg{width:52px;height:52px;margin-bottom:.7rem;background:#fff;border-radius:50%;padding:9px;box-sizing:border-box}
 .info-card h3{font-size:1.25rem;margin-bottom:.35rem;font-weight:600}
 .info-card p{font-weight:700;color:#ffe9f1}
 .info-card a{color:#fff;font-weight:900;text-decoration:underline;text-underline-offset:3px}
@@ -212,11 +213,18 @@ footer a{color:var(--pink-soft);font-weight:800}
   .sticker-2{right:2px}
   section{padding:2.8rem 0}
   body{padding-bottom:72px}
-  .phone-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:2px solid var(--pink-soft);padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));gap:.6rem;box-shadow:0 -8px 24px rgba(194,24,91,.18)}
+  .phone-bar{display:flex;position:fixed;transform:translateY(110%);transition:transform 240ms var(--ease-out);left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:2px solid var(--pink-soft);padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));gap:.6rem;box-shadow:0 -8px 24px rgba(194,24,91,.18)}
   .phone-bar .btn{flex:1;padding:.7rem .5rem;font-size:.92rem}
+  .phone-bar.show{transform:none}
 }
+@media(max-width:760px){.hero-mini{display:none}}
 @media(max-width:420px){
-  .grid-4{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:1fr 1fr;gap:.7rem}
+  .grid-4 .card{padding:1.1rem .9rem}
+  .grid-4 .card .icon-ring{width:58px;height:58px;margin-bottom:.6rem}
+  .grid-4 .card .icon-ring svg{width:42px;height:42px}
+  .grid-4 .card h3{font-size:1.02rem}
+  .grid-4 .card p{font-size:.84rem;line-height:1.5}
   .hero-mini{gap:.5rem}
   .mini svg{width:44px;height:44px}
   .mini span{font-size:.72rem}
@@ -225,7 +233,7 @@ footer a{color:var(--pink-soft);font-weight:800}
   html{scroll-behavior:auto}
   .hero-copy>*,.hero-visual{animation:none}
   .marquee-track{animation:none}
-  .btn,.card,.menu-card,.mini,.g-item img,.hero-photo img{transition:none}
+  .btn,.card,.menu-card,.mini,.g-item img,.hero-photo img,.phone-bar{transition:none}
 }
 </style>
 </head>
@@ -388,7 +396,7 @@ footer a{color:var(--pink-soft);font-weight:800}
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-tag">Kenapa Mitts</span>
-      <h2>Satu Tempat, <span class="pink">Tiga Alasan Mampir</span></h2>
+      <h2>Satu Tempat, <span class="pink">Empat Alasan Mampir</span></h2>
       <p class="sec-sub">Cafe kecil berwarna pink di Tirtodipuran — datang buat rotinya, betah karena kopinya, pulang bawa wanginya.</p>
     </div>
     <div class="grid grid-4">
@@ -422,7 +430,7 @@ footer a{color:var(--pink-soft);font-weight:800}
     <div class="sec-head">
       <span class="sec-tag">Menu</span>
       <h2>Something to Munch, Sip &amp; Sniff</h2>
-      <p class="sec-sub">Yang paling dicari di Mitts, ringkasnya. Menu lengkap dan harga menyusul di sini — sementara ini, yang Mitts siapkan buat kamu:</p>
+      <p class="sec-sub">Yang Mitts siapkan, ringkasnya. Menu lengkap dan harga menyusul di sini — sementara ini, yang Mitts siapkan buat kamu:</p>
     </div>
     <div class="grid grid-3">
       <article class="menu-card">
@@ -432,7 +440,7 @@ footer a{color:var(--pink-soft);font-weight:800}
           <h3>Roti &amp; Pastry</h3>
           <p>Cinnamon roll, banana bread, dan pastry hangat dari dapur Mitts.</p>
           <ul class="menu-list">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Cinnamon Roll<span class="tag">Favorit</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Cinnamon Roll</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Banana Bread</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Pastry Hangat</li>
           </ul>
@@ -445,7 +453,7 @@ footer a{color:var(--pink-soft);font-weight:800}
           <h3>Kopi Klasik</h3>
           <p>Latte, cappuccino, Americano — kopi klasik buat nemenin sore di Tirtodipuran.</p>
           <ul class="menu-list">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Latte<span class="tag">Favorit</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Latte</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Cappuccino</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Americano</li>
           </ul>
@@ -458,7 +466,7 @@ footer a{color:var(--pink-soft);font-weight:800}
           <h3>Wewangian Atsiri</h3>
           <p>Wewangian Atsiri, dari jasmine sampai tuberose, bisa dicoba langsung di cafe.</p>
           <ul class="menu-list">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Jasmine<span class="tag">Favorit</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Jasmine</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tuberose</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Coba Langsung di Cafe</li>
           </ul>
@@ -529,7 +537,6 @@ footer a{color:var(--pink-soft);font-weight:800}
         <p>Instagram: <a href="https://www.instagram.com/mitts.cafe" target="_blank" rel="noopener">@mitts.cafe</a></p>
       </div>
     </div>
-    <p class="big-address">Jl. Tirtodipuran No.47, Yogyakarta</p>
     <div class="visit-cta">
       <a class="btn btn-white" href="https://maps.app.goo.gl/gFBfHatdD4HjydBo7" target="_blank" rel="noopener">Mampir Sekarang</a>
       <a class="btn btn-main" href="https://www.instagram.com/mitts.cafe" target="_blank" rel="noopener">Lihat Instagram</a>
@@ -548,6 +555,9 @@ footer a{color:var(--pink-soft);font-weight:800}
   <a class="btn btn-main" href="https://maps.app.goo.gl/gFBfHatdD4HjydBo7" target="_blank" rel="noopener">Mampir Sekarang</a>
   <a class="btn btn-pink" href="#menu">Lihat Menu</a>
 </div>
+<script>
+(function(){var bar=document.querySelector('.phone-bar'),cta=document.querySelector('.hero-cta');if(!bar||!cta||!('IntersectionObserver' in window)){if(bar)bar.classList.add('show');return}new IntersectionObserver(function(es){bar.classList.toggle('show',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)},{threshold:0}).observe(cta)})();
+</script>
 
 </body>
 </html>

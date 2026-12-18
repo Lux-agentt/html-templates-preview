@@ -130,11 +130,14 @@ section{padding:clamp(4.2rem,9vw,7.5rem) 0}
 
 /* keunggulan */
 #keunggulan{background:linear-gradient(180deg,var(--bg2),var(--bg));border-block:1px solid var(--line)}
-.plus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.plus{background:var(--bg2);padding:2rem 1.8rem}
-.plus .mark{width:34px;height:2px;background:var(--gold);margin-bottom:1.15rem}
-.plus h3{font-size:1.5rem;margin-bottom:.5rem}
-.plus p{color:var(--cream-dim);font-size:.92rem}
+.plus-grid{display:grid;grid-template-columns:1.15fr .85fr;column-gap:clamp(2.5rem,6vw,5.5rem)}
+.plus{padding:1.9rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:118px 1fr;gap:1.4rem;align-items:baseline}
+.plus .big{font-family:var(--serif);font-style:italic;font-size:2rem;color:var(--gold);line-height:1;white-space:nowrap}
+.plus h3{font-size:1.55rem;margin-bottom:.4rem}
+.plus p{color:var(--cream-dim);font-size:.94rem;max-width:44ch}
+.plus.lead-item{grid-row:span 2;align-content:start;grid-template-columns:1fr;gap:.9rem}
+.plus.lead-item .big{font-size:clamp(3.4rem,6vw,5rem)}
+.plus.lead-item h3{font-size:2.1rem}
 
 /* best seller + menu (kertas) */
 #menu{background:var(--paper);color:var(--ink)}
@@ -198,7 +201,7 @@ footer{background:#070503;border-top:1px solid var(--line);padding:3.4rem 0 6.5r
 
 @media(max-width:1020px){
   .cards{grid-template-columns:repeat(2,1fr)}
-  .plus-grid{grid-template-columns:repeat(2,1fr)}
+  .plus-grid{grid-template-columns:1fr}
 }
 @media(max-width:900px){
   .nav-links{position:fixed;inset:0;background:rgba(10,7,5,.98);flex-direction:column;justify-content:center;gap:1.6rem;transform:translateY(-102%);transition:transform 380ms var(--ease-out);visibility:hidden;z-index:-1}
@@ -236,7 +239,8 @@ footer{background:#070503;border-top:1px solid var(--line);padding:3.4rem 0 6.5r
   .hstat:nth-child(3){border-left:0}
   .hstat{border-top:1px solid rgba(201,162,39,.1)}
   .cards{grid-template-columns:1fr}
-  .plus-grid{grid-template-columns:1fr}
+  .plus{grid-template-columns:86px 1fr;gap:1rem}
+  .plus .big{font-size:1.55rem}
   .floor{grid-template-columns:56px 1fr;gap:1rem}
   .floor .no{font-size:2.1rem}
   .foot-grid{grid-template-columns:1fr}
@@ -288,12 +292,6 @@ footer{background:#070503;border-top:1px solid var(--line);padding:3.4rem 0 6.5r
         <a href="#menu" class="btn solid">Lihat Menu</a>
         <a href="https://maps.app.goo.gl/7XZ6baDyXxKJwosG7" target="_blank" rel="noopener" class="btn">Petunjuk Arah</a>
       </div>
-      <ul class="hero-facts">
-        <li><b>24 jam</b> setiap hari</li>
-        <li><b>WiFi 140 Mbps</b></li>
-        <li>Colokan di hampir tiap meja</li>
-        <li>WFC friendly</li>
-      </ul>
     </div>
     <div class="collage">
       <figure class="tile main">
@@ -321,12 +319,6 @@ footer{background:#070503;border-top:1px solid var(--line);padding:3.4rem 0 6.5r
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Buka 24 Jam</span><span>Rooftop Terracotta</span><span>WiFi 140 Mbps</span><span>WFC Friendly</span><span>Golden Hour di Lt 3</span><span>Jl. Depok No. 29</span>
-    <span>Buka 24 Jam</span><span>Rooftop Terracotta</span><span>WiFi 140 Mbps</span><span>WFC Friendly</span><span>Golden Hour di Lt 3</span><span>Jl. Depok No. 29</span>
-  </div>
-</div>
 
 <!-- SUASANA -->
 <section id="suasana">
@@ -379,12 +371,12 @@ footer{background:#070503;border-top:1px solid var(--line);padding:3.4rem 0 6.5r
       <h2>Kenapa orang <span class="gold">balik lagi ke ARA</span></h2>
     </div>
     <div class="plus-grid">
-      <article class="plus"><div class="mark"></div><h3>Buka 24 jam</h3><p>Nugas tengah malam, nongkrong sepulang kerja, atau ngopi sebelum subuh — ARA buka terus, setiap hari.</p></article>
-      <article class="plus"><div class="mark"></div><h3>WiFi 140 Mbps</h3><p>Kencang buat nugas, meeting online, dan upload tugas tanpa drama buffering.</p></article>
-      <article class="plus"><div class="mark"></div><h3>Colokan di hampir tiap meja</h3><p>Datang bawa laptop, pulang bawa baterai penuh. WFC friendly dari lantai 1 sampai rooftop.</p></article>
-      <article class="plus"><div class="mark"></div><h3>Rooftop terracotta</h3><p>Ubin terracotta, meja hijau, dan pemandangan kota Semarang — spot golden hour di lantai 3.</p></article>
-      <article class="plus"><div class="mark"></div><h3>Indoor bebas asap</h3><p>Lantai 1 tenang dan bebas asap buat yang mau fokus; area merokok ada di rooftop lantai 3.</p></article>
-      <article class="plus"><div class="mark"></div><h3>Di tengah kota</h3><p>Jl. Depok No. 29, Kembangsari, Semarang Tengah — gampang dijangkau dari mana aja di Semarang.</p></article>
+      <article class="plus lead-item"><div class="big">24 jam</div><div><h3>Buka terus, setiap hari</h3><p>Nugas tengah malam, nongkrong sepulang kerja, atau ngopi sebelum subuh — ARA buka terus, setiap hari.</p></div></article>
+      <article class="plus"><div class="big">140</div><div><h3>WiFi 140 Mbps</h3><p>Kencang buat nugas, meeting online, dan upload tugas tanpa drama buffering.</p></div></article>
+      <article class="plus"><div class="big">Lt 1–3</div><div><h3>Colokan di hampir tiap meja</h3><p>Datang bawa laptop, pulang bawa baterai penuh. WFC friendly dari lantai 1 sampai rooftop.</p></div></article>
+      <article class="plus"><div class="big">Lt 3</div><div><h3>Rooftop terracotta</h3><p>Ubin terracotta, meja hijau, dan pemandangan kota Semarang — spot golden hour di lantai 3.</p></div></article>
+      <article class="plus"><div class="big">Lt 1</div><div><h3>Indoor bebas asap</h3><p>Lantai 1 tenang dan bebas asap buat yang mau fokus; area merokok ada di rooftop lantai 3.</p></div></article>
+      <article class="plus"><div class="big">Depok 29</div><div><h3>Di tengah kota</h3><p>Jl. Depok No. 29, Kembangsari, Semarang Tengah — gampang dijangkau dari mana aja di Semarang.</p></div></article>
     </div>
   </div>
 </section>

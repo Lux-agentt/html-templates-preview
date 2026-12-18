@@ -84,6 +84,12 @@ body.dawn .balloon{opacity:.85;animation:rise 13s linear infinite}
 .breath{width:150px;height:150px;margin:30px auto;border-radius:50%;border:2px solid #e8c47688;background:radial-gradient(circle,#e58aa555,transparent 70%);display:grid;place-items:center;font-size:52px;color:var(--rose);cursor:pointer;transition:transform 2.4s ease-in-out}
 .breath.in{transform:scale(1.28)}
 body.lite .choice,body.lite .keypad button{backdrop-filter:none}
+.ytWrap{position:relative;max-width:520px;margin:16px auto;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#1a0b1e;box-shadow:0 18px 44px #00000066;border:1px solid #ffffff2a}
+.ytWrap img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.ytWrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytPlay{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:linear-gradient(180deg,transparent 45%,#160818cc);color:#fff;font:700 16px 'Plus Jakarta Sans',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:20px}
+.ytPlay .disc{width:64px;height:64px;border-radius:50%;background:#e8c476;color:#3a1020;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 10px 28px #00000088;animation:pulseDisc 2.2s ease-in-out infinite}
+@keyframes pulseDisc{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 </style>
 </head>
 <body>
@@ -333,9 +339,12 @@ body.still *,body.still *:before,body.still *:after{transition:none!important}
 <p class="body">Putar lagunya malam ini. Lalu ingat, setiap pagi aku bangun, aku memulai lagi dengan pilihan yang sama: kamu. Lagi, lagi, dan lagi.</p>
 <p class="sign">— Akbar</p>
 </article>
+<div class="ytWrap" id="ytWrap">
+<img src="https://i.ytimg.com/vi/cMPEd8m79Hw/hqdefault.jpg" alt="Taylor Swift - Begin Again (video resmi)" loading="lazy">
+<button class="ytPlay" id="ytPlay" aria-label="Putar Begin Again Taylor Swift"><span class="disc">▶</span><span>Putar Begin Again — Taylor Swift</span><small style="font-weight:500;opacity:.85">video resmi dari kanal Taylor Swift</small></button>
+</div>
 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-<a class="btn gold" href="https://open.spotify.com/search/Begin%20Again%20Taylor%20Swift" target="_blank" rel="noopener" style="text-decoration:none">♪ Putar Begin Again di Spotify</a>
-<a class="btn ghost" href="https://music.youtube.com/search?q=Begin+Again+Taylor+Swift" target="_blank" rel="noopener" style="text-decoration:none">YouTube Music</a>
+<a class="btn ghost" href="https://open.spotify.com/search/Begin%20Again%20Taylor%20Swift" target="_blank" rel="noopener" style="text-decoration:none">♪ Dengarkan di Spotify</a>
 </div>
 <button class="btn gold" id="hugBtn">Kirim peluk virtual 🤗</button>
 <p class="hugNum" id="hugNum"></p>
@@ -352,7 +361,7 @@ if(lite)document.body.classList.add('lite');
 const chapters=[...document.querySelectorAll('.ch')];
 let cur=0,finaleTimer=null;
 function go(n){
-  cur=n;
+  cur=n; if(typeof setMusicPhase==='function')setMusicPhase(n);
   chapters.forEach((c,i)=>c.classList.toggle('on',i===n));
   chapters[n].scrollTop=0;
   if(n>=10)document.body.classList.add('dawn');
@@ -658,45 +667,138 @@ function tickFx(){
   raf=parts.length?requestAnimationFrame(tickFx):(ctx.clearRect(0,0,cv.width,cv.height),null);
 }
 
-/* ===== musik melodi lembut (WebAudio, tanpa file) ===== */
-let audio=null,playing=false,musicTimers=[];
+/* ===== musik latar orisinal WebAudio: berganti tiap fase, tanpa audio/lirik berhak cipta =====
+   Misteri: Am9-Fmaj7-Cmaj7-G6 petikan minor lembut.
+   Reveal : Cmaj9-G/B-Am7-Fmaj9 lebih hangat & cerah + melodi manis.
+   Surat  : Fmaj7-Em7-Dm9-Cmaj7 piano lembut jarang.
+   Finale : petikan akustik cerah, mati saat embed Begin Again diputar. */
+let audio=null,playing=false,embedOn=false,master=null,verbSend=null,delaySend=null;
+let schedTimer=null,nextBarTime=0,barIdx=0,musicPhase='misteri';
 const musicBtn=document.getElementById('musicBtn');
-function note(freq,at,dur,vol,type){
-  const o=audio.createOscillator(),g=audio.createGain();
-  o.type=type||'sine';o.frequency.value=freq;
-  g.gain.setValueAtTime(.0001,at);
-  g.gain.exponentialRampToValueAtTime(vol,at+.05);
-  g.gain.exponentialRampToValueAtTime(.0001,at+dur);
-  o.connect(g);g.connect(audio.destination);
-  o.start(at);o.stop(at+dur+.1);
+const mf=m=>440*Math.pow(2,(m-69)/12);
+const PHASES={
+ misteri:{bpm:66,voice:'pluck',melVol:.030,arpVol:.040,bassVol:.050,padVol:.010,
+  chords:[{b:45,t:[57,60,64,71]},{b:41,t:[53,57,60,64]},{b:48,t:[55,59,60,64]},{b:43,t:[55,59,62,64]}],
+  mel:[76,0,72,0,71,0,69,0, 69,0,72,0,76,0,72,0, 76,0,74,0,72,0,71,0, 74,0,71,0,72,0,0,0]},
+ reveal:{bpm:78,voice:'pluck',melVol:.042,arpVol:.046,bassVol:.055,padVol:.014,
+  chords:[{b:48,t:[55,59,62,64]},{b:47,t:[55,59,62,66]},{b:45,t:[57,60,64,67]},{b:41,t:[53,57,60,64]}],
+  mel:[76,79,0,76,74,0,72,74, 74,0,71,74,79,0,76,0, 76,0,72,76,79,0,76,74, 72,0,69,72,76,0,0,0]},
+ surat:{bpm:60,voice:'piano',melVol:.038,arpVol:.026,bassVol:.042,padVol:.016,
+  chords:[{b:41,t:[53,57,60,64]},{b:40,t:[52,55,59,62]},{b:38,t:[53,57,60,64]},{b:48,t:[55,59,60,64]}],
+  mel:[72,0,0,69,0,0,65,0, 71,0,0,67,0,0,64,0, 69,0,0,72,0,0,69,0, 76,0,0,72,0,0,0,0]},
+ finale:{bpm:84,voice:'pluck',melVol:.040,arpVol:.048,bassVol:.056,padVol:.012,
+  chords:[{b:43,t:[55,59,62,64]},{b:42,t:[54,57,62,66]},{b:40,t:[52,55,59,64]},{b:48,t:[55,60,62,64]}],
+  mel:[79,0,76,74,76,0,79,0, 78,0,74,78,81,0,78,0, 76,0,71,76,79,0,76,0, 76,0,74,72,74,0,0,0]}
+};
+const PATTERNS=[[0,1,2,3,2,1,2,3],[0,2,1,3,2,3,1,2],[0,1,3,2,1,2,3,2],[0,3,2,1,2,3,2,1]];
+function phaseOf(n){return n>=14?'finale':n===13?'surat':n>=10?'reveal':'misteri'}
+function setMusicPhase(n){const p=phaseOf(n);if(p!==musicPhase){musicPhase=p;barIdx=0}}
+function buildGraph(){
+  const comp=audio.createDynamicsCompressor();
+  comp.threshold.value=-20;comp.ratio.value=4;comp.connect(audio.destination);
+  master=audio.createGain();master.gain.value=.9;master.connect(comp);
+  /* reverb halus: impulse noise stereo meluruh */
+  const dur=lite?1.6:2.8,len=Math.floor(audio.sampleRate*dur);
+  const imp=audio.createBuffer(2,len,audio.sampleRate);
+  for(let c=0;c<2;c++){const d=imp.getChannelData(c);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+  const verb=audio.createConvolver();verb.buffer=imp;
+  const verbGain=audio.createGain();verbGain.gain.value=.20;
+  verb.connect(verbGain);verbGain.connect(master);
+  verbSend=audio.createGain();verbSend.connect(verb);
+  /* delay dotted-eighth halus */
+  const dl=audio.createDelay(1);dl.delayTime.value=.42;
+  const fb=audio.createGain();fb.gain.value=.26;
+  const dlF=audio.createBiquadFilter();dlF.type='lowpass';dlF.frequency.value=1800;
+  const dlGain=audio.createGain();dlGain.gain.value=.13;
+  dl.connect(dlF);dlF.connect(fb);fb.connect(dl);dlF.connect(dlGain);dlGain.connect(master);
+  delaySend=audio.createGain();delaySend.connect(dl);
 }
-function playLoop(){
-  if(!playing)return;
-  const t=audio.currentTime+.08;
-  /* gitar akustik generik country-pop hangat: petikan arpeggio orisinal G-D-Em-C, bukan meniru lagu mana pun */
-  const chords=[[196,246.94,293.66,392],[146.83,220,293.66,369.99],[164.81,196,246.94,329.63],[130.81,196,261.63,329.63]];
-  chords.forEach((ch,ci)=>{
-    const ct=t+ci*3.2;
-    [0,1,2,3,2,1,2,3].forEach((idx,i)=>note(ch[idx],ct+i*.4,1.5,.055,'triangle'));
-    note(ch[0]/2,ct,3.1,.06,'sine');
-    note(ch[2]*2,ct+1.6,1.2,.016,'sine');
+function voice(midi,at,dur,vol,kind,wet){
+  const f=mf(midi),out=audio.createGain();out.gain.value=1;out.connect(master);
+  if(wet){const vs=audio.createGain();vs.gain.value=wet;out.connect(vs);vs.connect(verbSend);
+    const ds=audio.createGain();ds.gain.value=wet*.5;out.connect(ds);ds.connect(delaySend)}
+  const layers=kind==='piano'?[[1,1,'sine'],[2,.35,'sine'],[3,.12,'sine']]
+    :kind==='bass'?[[1,1,'sine'],[2,.25,'triangle']]
+    :kind==='pad'?[[1,1,'triangle']]
+    :[[1,1,'triangle'],[2,.30,'sine']]; /* pluck gitar */
+  const flt=audio.createBiquadFilter();flt.type='lowpass';
+  flt.frequency.value=kind==='bass'?420:kind==='pad'?1100:3400;flt.connect(out);
+  for(const[mult,amp,type]of layers){
+    const o=audio.createOscillator(),g=audio.createGain();
+    o.type=type;o.frequency.value=f*mult;
+    if(kind==='pad')o.detune.value=(Math.random()*8-4);
+    const atk=kind==='pad'?1.1:kind==='bass'?.03:.008;
+    g.gain.setValueAtTime(.0001,at);
+    g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol*amp),at+atk);
+    g.gain.exponentialRampToValueAtTime(.0001,at+dur);
+    o.connect(g);g.connect(flt);o.start(at);o.stop(at+dur+.15);
+  }
+}
+function scheduleBar(at){
+  const P=PHASES[musicPhase],spb=60/P.bpm,step=spb/2; /* 8 eighth-note per bar */
+  const ch=P.chords[barIdx%4],pat=PATTERNS[barIdx%4];
+  const swell=.78+.34*Math.sin((barIdx%8)/8*Math.PI); /* dinamika naik-turun 8 bar */
+  /* bass: root lalu fifth */
+  voice(ch.b,at,spb*2.2,P.bassVol*swell,'bass',.05);
+  voice(ch.b+7,at+spb*2,spb*1.8,P.bassVol*.62*swell,'bass',.05);
+  /* pad akor hangat */
+  const padTones=lite?ch.t.slice(0,2):ch.t.slice(0,3);
+  padTones.forEach(m=>voice(m,at,spb*4.1,P.padVol*swell,'pad',.5));
+  /* petikan berlapis, pola berganti tiap bar, aksen + humanize */
+  pat.forEach((idx,i)=>{
+    const human=((barIdx*8+i)*37%11-5)*.0016;
+    const accent=i%4===0?1.18:i%2?0.82:1;
+    voice(ch.t[idx],at+i*step+human,1.7,P.arpVol*accent*swell,P.voice,.55);
+    if(i===6&&barIdx%2===1)voice(ch.t[3]+12,at+i*step+human,1.2,P.arpVol*.34*swell,'pluck',.8); /* kilau oktav */
   });
-  musicTimers.push(setTimeout(playLoop,12800));
+  /* melodi utama orisinal per fase */
+  for(let i=0;i<8;i++){
+    const m=P.mel[(barIdx%4)*8+i];
+    if(m)voice(m,at+i*step,spb*1.9,P.melVol*swell,P.voice==='piano'?'piano':'pluck',.9);
+  }
+  barIdx++;
+  return spb*4;
+}
+function scheduler(){
+  if(!playing)return;
+  while(nextBarTime<audio.currentTime+.9){
+    nextBarTime+=scheduleBar(Math.max(nextBarTime,audio.currentTime+.06));
+  }
 }
 function startMusic(){
   musicBtn.classList.add('on');
-  if(playing)return;
+  if(playing||embedOn)return;
   try{
     audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+    if(!master)buildGraph();
     if(audio.state==='suspended')audio.resume();
     playing=true;musicBtn.textContent='♪ Musik nyala';
-    playLoop();
+    nextBarTime=audio.currentTime+.1;scheduler();
+    clearInterval(schedTimer);schedTimer=setInterval(scheduler,300);
   }catch(e){/* diam saja */}
 }
+function stopMusic(label){
+  playing=false;clearInterval(schedTimer);
+  if(master&&audio)master.gain.setTargetAtTime(.0001,audio.currentTime,.25);
+  setTimeout(()=>{if(master&&!playing)master.gain.value=.9},900);
+  musicBtn.textContent=label||'♪ Musik mati';
+}
 musicBtn.onclick=()=>{
-  if(playing){playing=false;musicTimers.forEach(clearTimeout);musicTimers=[];
-    if(audio)audio.suspend();musicBtn.textContent='♪ Musik mati'}
-  else startMusic();
+  if(embedOn)return;
+  if(playing)stopMusic();else startMusic();
+};
+/* embed resmi Begin Again: dimuat hanya saat tombol ditekan, musik latar mati */
+const ytPlay=document.getElementById('ytPlay');
+if(ytPlay)ytPlay.onclick=()=>{
+  embedOn=true;stopMusic('♪ Begin Again nyala');
+  const wrap=document.getElementById('ytWrap');wrap.innerHTML='';
+  const fr=document.createElement('iframe');
+  fr.src='https://www.youtube-nocookie.com/embed/cMPEd8m79Hw?autoplay=1&rel=0';
+  fr.title='Taylor Swift - Begin Again';
+  fr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  fr.referrerPolicy='strict-origin-when-cross-origin';fr.allowFullscreen=true;
+  wrap.appendChild(fr);
 };
 
 /* ===== lompat babak untuk pratinjau: ?scene=0..14 ===== */

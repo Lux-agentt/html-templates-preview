@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id" data-type="place">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="page-type" content="place">
+<meta name="site-kind" content="other">
+<meta name="page-kind" content="place">
+<title>Frozen Food Rawabuaya — Grosir, Ecer, dan Reseller di Cengkareng</title>
+<meta name="description" content="Frozen Food Rawabuaya di Rawabuaya, Cengkareng, Jakarta Barat. Melayani pembelian grosir, ecer, dan reseller. Order lewat chat owner atau admin di TikTok @frozenfood.rawabuaya.">
+<meta property="og:title" content="Frozen Food Rawabuaya — Grosir, Ecer, Reseller">
+<meta property="og:description" content="Toko frozen food di Rawabuaya, Cengkareng, Jakarta Barat. Grosir, ecer, dan reseller — order lewat chat admin.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#062f45">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Identitas: papan nama gudang dingin / buku stok grosir.
+   Dua warna utama: biru freezer #062f45 dan oranye order #ff7a1a.
+   Sisanya netral es: #f2f8fa, putih, tinta #10222c, abu #4c6472, garis #d7e6ec.
+   Tanpa gradient hero, marquee, shimmer, kartu melayang, scroll-reveal. */
+:root{
+  --blue:#062f45;
+  --blue-deep:#042233;
+  --orange:#ff7a1a;
+  --orange-deep:#e05f00;
+  --ice:#f2f8fa;
+  --paper:#ffffff;
+  --ink:#10222c;
+  --muted:#46606f;
+  --line:#cfdfe7;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-enter:cubic-bezier(0.22,1,0.36,1);
+  --wrap:1120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--ice);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.display{font-family:'Barlow Condensed','Barlow',system-ui,sans-serif;line-height:1.02;font-weight:700;letter-spacing:.005em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:22px;padding-right:22px}
+
+/* Label demo */
+.demo-bar{background:#0d151a;color:#fff;text-align:center;font-size:13px;font-weight:600;padding:9px 16px}
+.demo-bar b{color:var(--orange);font-weight:800}
+
+/* Masthead */
+header{background:var(--blue);color:var(--ice)}
+.header-in{max-width:var(--wrap);margin:0 auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(242,248,250,.18)}
+.logo{text-decoration:none;line-height:1}
+.logo .name{font-family:'Barlow Condensed',sans-serif;font-size:27px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.logo .name span{color:var(--orange)}
+.logo small{display:block;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,248,250,.75);margin-top:3px}
+nav{display:flex;align-items:center;gap:26px}
+nav a.plain{color:var(--ice);text-decoration:none;font-weight:700;font-size:15px;position:relative;padding:4px 0}
+nav a.plain::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform 220ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){nav a.plain:hover::after{transform:scaleX(1)}}
+
+/* Tombol: press scale, hover naik 2px, tanpa shimmer */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:10px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;
+  transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease,border-color 160ms ease}
+.btn:active{transform:scale(0.97)}
+.btn-order{background:var(--orange);color:var(--blue-deep)}
+.btn-ghost{border-color:rgba(242,248,250,.65);color:var(--ice);background:transparent}
+.btn-sm{min-height:44px;padding:9px 20px;font-size:15px}
+@media(hover:hover) and (pointer:fine){
+  .btn-order:hover{background:var(--orange-deep);color:#fff;transform:translateY(-2px)}
+  .btn-ghost:hover{border-color:#fff;background:rgba(242,248,250,.1);transform:translateY(-2px)}
+  .btn:active{transform:scale(0.97)}
+}
+
+/* Hero: bidang biru solid, pintu freezer sebagai panel rata (bukan melayang) */
+.hero{background:var(--blue);color:var(--ice)}
+.hero-grid{max-width:var(--wrap);margin:0 auto;display:grid;grid-template-columns:1.08fr .92fr;gap:0}
+.hero-copy{padding:clamp(40px,7vh,72px) 44px clamp(36px,6vh,60px) 22px;display:flex;flex-direction:column;justify-content:center}
+.hero-copy>*{animation:enter 640ms var(--ease-enter) both}
+.hero-copy>*:nth-child(1){animation-delay:40ms}
+.hero-copy>*:nth-child(2){animation-delay:110ms}
+.hero-copy>*:nth-child(3){animation-delay:180ms}
+.hero-copy>*:nth-child(4){animation-delay:250ms}
+.hero-copy>*:nth-child(5){animation-delay:320ms}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.place-line{display:flex;align-items:center;gap:12px;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.place-line::before{content:"";width:36px;height:3px;background:var(--orange);border-radius:2px;flex:none}
+h1{font-size:clamp(52px,6.2vw,80px);text-transform:uppercase;color:#fff;margin:18px 0 18px}
+.lead{font-size:clamp(17px,1.8vw,19px);line-height:1.62;color:rgba(242,248,250,.92);max-width:32em}
+.lead strong{color:#fff}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+/* Ledger fakta: baris buku stok, bukan badge/kartu */
+.ledger-strip{border-top:1px solid rgba(242,248,250,.25)}
+.ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 34px;padding:22px 0}
+.ledger dt{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.ledger dd{font-weight:700;font-size:16px;color:#fff;margin-top:3px;line-height:1.35}
+.hero-door{background:var(--blue-deep);display:flex;align-items:stretch;justify-content:center;padding:clamp(28px,5vh,52px) 22px}
+.hero-door svg{width:min(430px,100%);height:auto;align-self:center}
+
+/* Section umum */
+section{padding:clamp(56px,9vh,88px) 0}
+.sec-head{max-width:42rem;margin-bottom:14px}
+h2{font-size:clamp(40px,5.6vw,60px);text-transform:uppercase;color:var(--blue)}
+.sub{margin-top:12px;font-size:17px;line-height:1.65;color:var(--muted);max-width:38em}
+
+/* Jalur beli: baris editorial, bukan grid kartu identik */
+.lanes{margin-top:26px;border-top:2px solid var(--blue)}
+.lane{display:grid;grid-template-columns:300px 1fr auto;gap:14px 44px;align-items:baseline;padding:34px 0;border-bottom:1px solid var(--line)}
+.lane .lane-name{font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,4.6vw,54px);font-weight:700;line-height:1;text-transform:uppercase;color:var(--blue)}
+.lane .lane-name small{display:block;font-family:'Barlow',sans-serif;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-deep);margin-top:8px}
+.lane p{color:var(--muted);font-size:16.5px;line-height:1.65;max-width:34em}
+.lane p strong{color:var(--ink)}
+.lane-link{font-weight:800;font-size:15.5px;color:var(--blue);text-decoration:none;white-space:nowrap;border-bottom:3px solid var(--orange);padding-bottom:2px;transition:color 160ms ease}
+@media(hover:hover) and (pointer:fine){.lane-link:hover{color:var(--orange-deep)}}
+.lane.featured .lane-name{color:var(--orange-deep)}
+
+/* Cara order: urutan sungguhan, nomor sah */
+.order-sec{background:var(--paper)}
+.steps{margin-top:26px;border-top:2px solid var(--blue)}
+.step{display:grid;grid-template-columns:110px 280px 1fr;gap:14px 36px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
+.step .num{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:700;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--orange-deep)}
+.step h3{font-size:30px;text-transform:uppercase;color:var(--blue)}
+.step p{color:var(--muted);font-size:16.5px;line-height:1.65;max-width:36em}
+.step p a{color:var(--blue);font-weight:800}
+
+/* FAQ: baris hairline, bukan kartu */
+.faq{margin-top:26px;border-top:2px solid var(--blue)}
+details{border-bottom:1px solid var(--line)}
+summary{font-weight:800;color:var(--blue);cursor:pointer;font-size:17.5px;list-style:none;padding:22px 44px 22px 0;position:relative;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--orange-deep);font-size:28px;font-weight:600;line-height:1;transition:transform 200ms var(--ease-out)}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{padding:0 44px 24px 0;color:var(--muted);line-height:1.68;font-size:16px;max-width:44em}
+details a{color:var(--blue);font-weight:800}
+
+/* Penutup: bidang oranye solid */
+.band{background:var(--orange);color:var(--blue-deep)}
+.band-in{padding:clamp(52px,8vh,80px) 0;display:grid;grid-template-columns:1.2fr .8fr;gap:28px 56px;align-items:center}
+.band h2{color:var(--blue-deep)}
+.band p{margin-top:14px;font-size:17.5px;line-height:1.62;font-weight:600;max-width:32em}
+.band .btn-order{background:var(--blue);color:#fff;justify-self:start}
+@media(hover:hover) and (pointer:fine){.band .btn-order:hover{background:var(--blue-deep);color:#fff}}
+
+footer{background:var(--blue-deep);color:rgba(242,248,250,.88);padding:44px 0 40px}
+.footer-grid{display:flex;flex-wrap:wrap;gap:20px 64px;justify-content:space-between;align-items:flex-start}
+footer .fname{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.05}
+footer p{font-size:15px;line-height:1.7;margin-top:8px}
+footer a{color:var(--orange);font-weight:800;text-decoration:none}
+@media(hover:hover) and (pointer:fine){footer a:hover{text-decoration:underline;text-underline-offset:3px}}
+footer .credit{margin-top:30px;padding-top:20px;border-top:1px solid rgba(242,248,250,.16);font-size:13.5px;color:rgba(242,248,250,.62)}
+
+/* Bar aksi mobile */
+.action-bar{display:none}
+
+@media(max-width:860px){
+  nav a.plain{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .header-in{padding:13px 22px}
+  .logo .name{font-size:21px;line-height:1.08;display:block;max-width:185px}
+  .btn-sm{padding:9px 16px;white-space:nowrap}
+  .hero-copy{padding:24px 22px 24px}
+  .place-line{font-size:11.5px;letter-spacing:.08em}
+  .place-line::before{width:24px}
+  h1{font-size:clamp(44px,12.4vw,56px);margin:14px 0 14px}
+  .lead{font-size:16.5px}
+  .cta-row{margin-top:22px;gap:10px}
+  .cta-row .btn{flex:1 1 100%;min-height:50px}
+  .ledger{gap:14px 18px;padding:18px 0}
+  .ledger dd{font-size:14.5px}
+  .hero-door{padding:26px 22px 34px}
+  .hero-door svg{width:min(330px,88vw)}
+  .lane{grid-template-columns:1fr;gap:10px;padding:28px 0}
+  .lane-link{justify-self:start;margin-top:4px}
+  .step{grid-template-columns:64px 1fr;gap:8px 18px;padding:24px 0}
+  .step .num{font-size:48px;grid-row:span 2}
+  .step p{grid-column:2}
+  .band-in{grid-template-columns:1fr}
+  .band .btn-order{width:100%}
+  footer{padding-bottom:112px}
+  .action-bar{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;
+    background:var(--blue-deep);border:1px solid rgba(242,248,250,.22);border-radius:16px;padding:8px;box-shadow:0 16px 36px rgba(4,34,51,.4)}
+  .action-bar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;font-weight:800;font-size:15.5px;text-decoration:none;color:var(--ice);transition:transform 140ms var(--ease-out)}
+  .action-bar a:active{transform:scale(0.97)}
+  .action-bar .primary{background:var(--orange);color:var(--blue-deep)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-copy>*{animation:none;opacity:1;transform:none}
+  *,*::before,*::after{transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">DEMO — contoh website <b>Frozen Food Rawabuaya</b> oleh SolusiWeb. Bukan website resmi.</div>
+
+<header>
+  <div class="header-in">
+    <a class="logo" href="#" aria-label="Frozen Food Rawabuaya">
+      <span class="name">Frozen Food <span>Rawabuaya</span></span>
+      <small>Grosir &middot; Ecer &middot; Reseller</small>
+    </a>
+    <nav>
+      <a class="plain" href="#layanan">Jalur Beli</a>
+      <a class="plain" href="#order">Cara Order</a>
+      <a class="plain" href="#faq">Pertanyaan</a>
+      <a class="btn btn-order btn-sm" href="https://www.tiktok.com/@frozenfood.rawabuaya" target="_blank" rel="noopener">Chat Admin</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="place-line">Rawabuaya, Cengkareng, Jakarta Barat</p>
+      <h1>Frozen food grosir dan ecer di Rawabuaya</h1>
+      <p class="lead"><strong>Stok grosir untuk usaha, beli ecer untuk dapur rumah, atau ambil barang untuk dijual lagi sebagai reseller.</strong> Stok dan harga ditanyakan langsung ke owner atau admin lewat chat.</p>
+      <div class="cta-row">
+        <a class="btn btn-order" href="https://www.tiktok.com/@frozenfood.rawabuaya" target="_blank" rel="noopener">Chat Admin via TikTok</a>
+        <a class="btn btn-ghost" href="#layanan">Lihat Jalur Belinya</a>
+      </div>
+    </div>
+    <div class="hero-door" aria-hidden="true">
+      <!-- Pintu freezer: tiga rak = tiga jalur beli. Ilustrasi generik tanpa merek, bukan foto toko. -->
+      <svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi pintu freezer dengan rak grosir, ecer, dan reseller">
+        <rect x="36" y="14" width="328" height="492" rx="26" fill="#f2f8fa"/>
+        <rect x="36" y="14" width="328" height="492" rx="26" fill="none" stroke="#cfdfe7" stroke-width="4"/>
+        <rect x="60" y="40" width="280" height="392" rx="16" fill="#062f45"/>
+        <!-- Rak 1: grosir -->
+        <g>
+          <rect x="80" y="66" width="68" height="82" rx="8" fill="#ff7a1a"/>
+          <rect x="160" y="66" width="68" height="82" rx="8" fill="#f2f8fa"/>
+          <rect x="240" y="66" width="68" height="82" rx="8" fill="#0e4a6b"/>
+          <rect x="72" y="154" width="256" height="8" rx="4" fill="#f2f8fa" opacity=".5"/>
+          <text x="200" y="182" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-size="24" font-weight="700" letter-spacing="4" fill="#ff7a1a">GROSIR</text>
+        </g>
+        <!-- Rak 2: ecer -->
+        <g>
+          <rect x="80" y="198" width="52" height="66" rx="8" fill="#f2f8fa"/>
+          <rect x="144" y="198" width="52" height="66" rx="8" fill="#0e4a6b"/>
+          <rect x="208" y="198" width="52" height="66" rx="8" fill="#ff7a1a"/>
+          <rect x="272" y="198" width="52" height="66" rx="8" fill="#f2f8fa"/>
+          <rect x="72" y="270" width="256" height="8" rx="4" fill="#f2f8fa" opacity=".5"/>
+          <text x="200" y="298" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-size="24" font-weight="700" letter-spacing="4" fill="#f2f8fa">ECER</text>
+        </g>
+        <!-- Rak 3: reseller -->
+        <g>
+          <rect x="80" y="314" width="104" height="62" rx="8" fill="#0e4a6b"/>
+          <rect x="196" y="314" width="104" height="62" rx="8" fill="#f2f8fa"/>
+          <rect x="72" y="382" width="256" height="8" rx="4" fill="#f2f8fa" opacity=".5"/>
+          <text x="200" y="414" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-size="24" font-weight="700" letter-spacing="4" fill="#ff7a1a">RESELLER</text>
+        </g>
+        <g fill="none" stroke="#f2f8fa" stroke-width="3" stroke-linecap="round" opacity=".85">
+          <path d="M114 92v30M102 100l24 14M126 100l-24 14"/>
+          <path d="M234 220v26M224 227l20 12M244 227l-20 12"/>
+        </g>
+        <rect x="318" y="70" width="9" height="210" rx="4.5" fill="#062f45" opacity=".3"/>
+        <rect x="104" y="452" width="192" height="36" rx="18" fill="#ff7a1a"/>
+        <text x="200" y="477" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-size="21" font-weight="700" letter-spacing="3" fill="#062f45">RAWABUAYA</text>
+      </svg>
+    </div>
+  </div>
+  <div class="ledger-strip"><div class="wrap">      <dl class="ledger">
+        <div><dt>Jalur beli</dt><dd>Grosir, ecer, reseller</dd></div>
+        <div><dt>Order lewat</dt><dd>Chat owner / admin</dd></div>
+        <div><dt>TikTok</dt><dd>11,8 ribu follower</dd></div>
+      </dl>
+  </div></div>
+</div>
+
+<main>
+<section id="layanan">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Tiga jalur beli dalam satu toko</h2>
+      <p class="sub">Harga mengikuti cara belimu. Sebutkan jalurnya sejak awal chat, supaya admin memberi harga yang sesuai — bukan harga untuk jalur lain.</p>
+    </div>
+    <div class="lanes">
+      <article class="lane featured">
+        <h3 class="lane-name">Grosir<small>Untuk warung dan usaha kuliner</small></h3>
+        <p>Belanja dalam jumlah besar untuk <strong>stok warung, kedai, atau usaha kuliner</strong>. Tanyakan ketersediaan stok dan harga grosirnya ke admin sebelum datang atau pesan, supaya tidak bolak-balik.</p>
+        <a class="lane-link" href="https://www.tiktok.com/@frozenfood.rawabuaya" target="_blank" rel="noopener">Tanya harga grosir</a>
+      </article>
+      <article class="lane">
+        <h3 class="lane-name">Ecer<small>Untuk stok dapur rumah</small></h3>
+        <p>Beli <strong>secukupnya untuk kebutuhan rumah</strong>, tanpa harus mengambil jumlah grosir. Pilihan yang sedang tersedia bisa ditanyakan langsung ke admin lewat chat.</p>
+        <a class="lane-link" href="https://www.tiktok.com/@frozenfood.rawabuaya" target="_blank" rel="noopener">Tanya stok eceran</a>
+      </article>
+      <article class="lane">
+        <h3 class="lane-name">Reseller<small>Untuk dijual lagi</small></h3>
+        <p>Ambil barang untuk <strong>dijual kembali</strong> di lingkunganmu. Harga reseller dan ketentuannya dibahas langsung dengan owner atau admin lewat chat.</p>
+        <a class="lane-link" href="https://www.tiktok.com/@frozenfood.rawabuaya" target="_blank" rel="noopener">Tanya harga reseller</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="order" class="order-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Cara order lewat admin</h2>
+      <p class="sub">Order di Frozen Food Rawabuaya berjalan lewat chat dengan owner atau admin. Tidak ada keranjang belanja — semua disepakati di chat.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num" aria-hidden="true">1</div>
+        <h3>Chat admin</h3>
+        <p>Klik tombol chat di halaman ini, lalu sapa admin lewat TikTok <a href="https://www.tiktok.com/@frozenfood.rawabuaya" target="_blank" rel="noopener">@frozenfood.rawabuaya</a>. Nomor WhatsApp admin juga tercantum di bio TikTok mereka.</p>
+      </div>
+      <div class="step">
+        <div class="num" aria-hidden="true">2</div>
+        <h3>Sebutkan jalur belimu</h3>
+        <p>Bilang sejak awal kamu beli grosir, ecer, atau untuk reseller, lalu tanyakan stok dan harganya. Jalur yang jelas membuat admin bisa langsung memberi harga yang tepat.</p>
+      </div>
+      <div class="step">
+        <div class="num" aria-hidden="true">3</div>
+        <h3>Konfirmasi di chat</h3>
+        <p>Detail pesanan, pembayaran, dan pengambilannya disepakati langsung dengan admin di chat yang sama.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pertanyaan sebelum order</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Ordernya lewat mana?</summary>
+        <p>Lewat chat dengan owner atau admin. Dari halaman ini, tombol chat mengarah ke TikTok <a href="https://www.tiktok.com/@frozenfood.rawabuaya" target="_blank" rel="noopener">@frozenfood.rawabuaya</a>. Nomor WhatsApp admin juga tercantum di bio TikTok mereka.</p>
+      </details>
+      <details>
+        <summary>Lokasinya di mana?</summary>
+        <p>Di Rawabuaya, Cengkareng, Jakarta Barat. Tautan lokasinya tersedia lewat link Maps di bio TikTok @frozenfood.rawabuaya.</p>
+      </details>
+      <details>
+        <summary>Bisa beli grosir dan jadi reseller?</summary>
+        <p>Bisa. Frozen Food Rawabuaya melayani pembelian grosir, ecer, dan reseller. Sebutkan jalur belimu saat chat admin supaya harga yang diberikan sesuai.</p>
+      </details>
+      <details>
+        <summary>Harga dan stoknya bagaimana?</summary>
+        <p>Harga mengikuti jalur beli — grosir, ecer, atau reseller — dan stok yang tersedia saat itu. Tanyakan langsung ke admin lewat chat untuk harga dan stok terbaru.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap band-in">
+    <div>
+      <h2>Stok menipis? Chat adminnya dulu</h2>
+      <p>Tanyakan stok dan harga grosir, ecer, atau reseller langsung ke admin Frozen Food Rawabuaya. Sebutkan jalur belimu, admin yang menyesuaikan harganya.</p>
+    </div>
+    <a class="btn btn-order" href="https://www.tiktok.com/@frozenfood.rawabuaya" target="_blank" rel="noopener">Chat Admin via TikTok</a>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="fname">Frozen Food Rawabuaya</p>
+        <p>Grosir, ecer, dan reseller<br>Rawabuaya, Cengkareng, Jakarta Barat</p>
+      </div>
+      <div>
+        <p>Order lewat chat owner / admin<br>
+        TikTok <a href="https://www.tiktok.com/@frozenfood.rawabuaya" target="_blank" rel="noopener">@frozenfood.rawabuaya</a> — 11,8 ribu follower<br>
+        WhatsApp dan link Maps ada di bio TikTok</p>
+      </div>
+    </div>
+    <p class="credit">Halaman demo — contoh tampilan website, dibuat oleh SolusiWeb. Bukan website resmi Frozen Food Rawabuaya.</p>
+  </div>
+</footer>
+
+<div class="action-bar">
+  <a class="primary" href="https://www.tiktok.com/@frozenfood.rawabuaya" target="_blank" rel="noopener">Chat Admin</a>
+  <a href="#layanan">Jalur Beli</a>
+</div>
+</body>
+</html>

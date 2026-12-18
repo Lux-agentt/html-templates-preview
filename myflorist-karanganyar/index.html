@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id" data-type="place">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="page-type" content="place">
+<meta name="site-kind" content="other">
+<title>Myflorist Buket — Buket bunga di Kabupaten Karanganyar</title>
+<meta name="description" content="Myflorist Buket di Kabupaten Karanganyar. Lihat katalog buket per budget, lalu pesan lewat WhatsApp. Diikuti 10,1 ribu orang di TikTok @myflorist_buket.id.">
+<meta property="og:title" content="Myflorist Buket — Karanganyar">
+<meta property="og:description" content="Katalog buket per budget. Pilih kategori, lalu chat WhatsApp untuk pesan.">
+<meta name="theme-color" content="#123c2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Plan: kind=place (florist buket, Karanganyar). Dua warna utama: hijau botol + marigold.
+   Beda dari Vellorist (burgundy-pink). Hero: buket 3D Three.js berputar di atas nama besar,
+   katalog editorial per budget (daftar, bukan kartu seragam), cara pesan, CTA TikTok/WA.
+   Motion: hero enter sekali, hover lift/underline, press scale .97, reduced-motion dihormati. */
+:root{
+--green:#123c2e;--green2:#1d5c46;--mari:#e9a820;--mari-soft:#f6cf7d;--paper:#fbf6ea;--ink:#1c2a22;
+--ease-out:cubic-bezier(0.23,1,0.32,1);
+--edge:clamp(20px,5vw,56px);--wrap:1120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+::selection{background:var(--mari);color:var(--green)}
+:focus-visible{outline:3px solid var(--mari);outline-offset:3px;border-radius:4px}
+.demo-bar{background:var(--mari);color:var(--green);text-align:center;font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:10px 12px;position:relative;z-index:6}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--edge);padding-right:var(--edge)}
+/* ---------- hero ---------- */
+.hero{background:var(--green);color:var(--paper);position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;padding-top:26px;padding-bottom:clamp(40px,6vh,64px)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{white-space:nowrap;font-family:"Fraunces",Georgia,serif;font-size:23px;font-weight:600;letter-spacing:.01em}
+.brand span{color:var(--mari)}
+.topbar a{text-align:right;color:var(--mari-soft);font-weight:700;font-size:13.5px;text-decoration:none;border-bottom:2px solid transparent;transition:border-color .2s var(--ease-out)}
+.topbar a:hover{border-bottom-color:var(--mari)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(18px,4vh,44px)}
+.place-line{font-size:15px;font-weight:700;color:var(--mari-soft)}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(42px,6.4vw,76px);line-height:1.04;letter-spacing:-.01em;margin:12px 0 18px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--mari)}
+.lead{font-size:clamp(16.5px,2vw,19px);color:#e7e2d2;max-width:34em}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-block;font-weight:800;font-size:16px;text-decoration:none;padding:15px 28px;border-radius:999px;transition:transform .15s var(--ease-out),background .2s var(--ease-out),color .2s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn-mari{background:var(--mari);color:var(--green)}
+.btn-mari:hover{background:var(--mari-soft);transform:translateY(-2px)}
+.btn-ghost{border:2px solid rgba(246,207,125,.55);color:var(--paper)}
+.btn-ghost:hover{border-color:var(--mari);transform:translateY(-2px)}
+.hero-note{margin-top:18px;font-size:14px;color:#cfd8c9}
+.stage{position:relative;height:clamp(380px,52vh,540px)}
+.stage .ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-style:italic;font-weight:600;font-size:clamp(90px,13vw,170px);color:transparent;-webkit-text-stroke:1.5px rgba(246,207,125,.35);letter-spacing:.02em;pointer-events:none;user-select:none}
+#buket3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.stage .hint{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,207,125,.75);pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.rise{animation:rise .8s var(--ease-out) both}
+.rise-2{animation-delay:.12s}.rise-3{animation-delay:.24s}
+/* ---------- stats ---------- */
+.stats{background:var(--mari);color:var(--green)}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:30px;padding-bottom:30px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-weight:600;font-size:clamp(30px,4.6vw,46px);line-height:1.1}
+.stat span{font-size:14px;font-weight:700}
+/* ---------- sections ---------- */
+section{padding:clamp(56px,9vh,96px) 0}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(32px,4.6vw,50px);line-height:1.12;letter-spacing:-.01em;color:var(--green);text-wrap:balance}
+h2 em{font-style:italic;color:var(--green2)}
+.sec-lead{margin-top:14px;font-size:17px;max-width:38em;color:#3d4a40}
+/* katalog per budget: daftar editorial */
+.katalog{margin-top:44px;border-top:2px solid var(--green)}
+.budget{display:grid;grid-template-columns:200px 1fr auto;gap:clamp(16px,3vw,44px);align-items:center;padding:28px 6px;border-bottom:1.5px solid #ddd2b8;transition:background .2s var(--ease-out)}
+.budget:hover{background:#f5ecd6}
+.budget .tag{font-family:"Fraunces",serif;font-style:italic;font-size:clamp(24px,3vw,32px);font-weight:600;color:var(--green)}
+.budget p{font-size:16px;color:#3d4a40;max-width:36em}
+.budget a{font-weight:800;color:var(--green);text-decoration:none;white-space:nowrap;border-bottom:3px solid var(--mari);padding-bottom:2px;transition:color .2s var(--ease-out)}
+.budget a:hover{color:var(--green2)}
+.katalog-note{margin-top:20px;font-size:14.5px;color:#5c6a5f}
+/* cara pesan */
+.cara{background:var(--green);color:var(--paper)}
+.cara h2{color:var(--paper)}
+.cara h2 em{color:var(--mari)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,4vw,52px);margin-top:46px}
+.step{border-top:2px solid rgba(246,207,125,.4);padding-top:22px}
+.step .no{font-family:"Fraunces",serif;font-style:italic;font-size:44px;font-weight:600;color:var(--mari);line-height:1}
+.step h3{font-size:20px;margin:14px 0 8px}
+.step p{font-size:15.5px;color:#dde3d4}
+/* momen */
+.momen-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.momen-list span{font-family:"Fraunces",serif;font-size:clamp(19px,2.6vw,26px);font-weight:600;color:var(--green);border:2px solid var(--green);border-radius:999px;padding:10px 24px;transition:background .2s var(--ease-out),color .2s var(--ease-out),transform .2s var(--ease-out)}
+.momen-list span:hover{background:var(--green);color:var(--mari-soft);transform:translateY(-2px)}
+.momen-list span.alt{background:var(--mari);border-color:var(--mari)}
+.momen-list span.alt:hover{background:var(--green);color:var(--mari-soft)}
+/* CTA akhir */
+.final{background:var(--mari);color:var(--green);text-align:center}
+.final h2{color:var(--green)}
+.final p{margin:16px auto 0;max-width:36em;font-size:17px;font-weight:600}
+.final .cta-row{justify-content:center}
+.btn-green{background:var(--green);color:var(--paper)}
+.btn-green:hover{background:var(--green2);transform:translateY(-2px)}
+.btn-outline{border:2px solid var(--green);color:var(--green)}
+.btn-outline:hover{background:rgba(18,60,46,.08);transform:translateY(-2px)}
+footer{background:var(--green);color:#b9c6b4;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer b{color:var(--paper);font-family:"Fraunces",serif;font-size:17px}
+footer a{color:var(--mari-soft)}
+@media (max-width:820px){
+.hero-grid{grid-template-columns:1fr}
+.stage{height:380px;margin-top:10px}
+.budget{grid-template-columns:1fr;gap:8px;padding:24px 2px}
+.steps{grid-template-columns:1fr}
+.stats .wrap{grid-template-columns:repeat(3,1fr);gap:10px}
+.stat span{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+.rise{animation:none}
+html{scroll-behavior:auto}
+.btn,.budget,.momen-list span{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo website — contoh tampilan, bukan situs resmi Myflorist Buket</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">Myflorist <span>Buket</span></div>
+      <a href="https://www.tiktok.com/@myflorist_buket.id" target="_blank" rel="noopener">@myflorist_buket.id di TikTok</a>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <p class="place-line rise">Buket bunga di Kabupaten Karanganyar</p>
+        <h1 class="rise rise-2">Buket untuk orang yang <em>penting</em>, tanpa ribet milihnya.</h1>
+        <p class="lead rise rise-3">Lihat dulu katalognya per budget di halaman ini, tentukan kategori yang pas, lalu pesan lewat WhatsApp. Tidak perlu scroll ratusan video hanya untuk tahu pilihan buketnya.</p>
+        <div class="cta-row rise rise-3">
+          <a class="btn btn-mari" href="#katalog">Lihat katalog per budget</a>
+          <a class="btn btn-ghost" href="https://www.tiktok.com/@myflorist_buket.id" target="_blank" rel="noopener">Lihat video buketnya</a>
+        </div>
+        <p class="hero-note">Nomor WhatsApp untuk order ada di bio TikTok @myflorist_buket.id.</p>
+      </div>
+      <div class="stage" aria-label="Model 3D buket bunga yang berputar">
+        <div class="ghost" aria-hidden="true">buket</div>
+        <canvas id="buket3d"></canvas>
+        <div class="hint">Geser untuk memutar</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>10,1 ribu</b><span>pengikut di TikTok</span></div>
+    <div class="stat"><b>674</b><span>video buket terunggah</span></div>
+    <div class="stat"><b>4,8 juta</b><span>suka dari penonton</span></div>
+  </div>
+</div>
+
+<section id="katalog">
+  <div class="wrap">
+    <h2>Katalog per <em>budget</em>, bukan per tebakan</h2>
+    <p class="sec-lead">Pilih kategori sesuai budget kamu. Detail isi buket, warna bunga, dan harga pastinya dikonfirmasi admin lewat WhatsApp sebelum dibuat, jadi tidak ada kejutan di akhir.</p>
+    <div class="katalog">
+      <div class="budget">
+        <div class="tag">Buket Hemat</div>
+        <p>Ukuran ringkas untuk tanda perhatian yang sederhana. Cocok untuk ucapan terima kasih, permintaan maaf, atau kejutan kecil di hari biasa.</p>
+        <a href="https://www.tiktok.com/@myflorist_buket.id" target="_blank" rel="noopener">Tanya kategori ini</a>
+      </div>
+      <div class="budget">
+        <div class="tag">Buket Standar</div>
+        <p>Ukuran yang paling umum dipesan untuk ulang tahun dan wisuda. Rangkaian lebih penuh, tetap nyaman dibawa dan difoto.</p>
+        <a href="https://www.tiktok.com/@myflorist_buket.id" target="_blank" rel="noopener">Tanya kategori ini</a>
+      </div>
+      <div class="budget">
+        <div class="tag">Buket Premium</div>
+        <p>Rangkaian besar dan lebih mewah untuk momen yang sekali seumur hidup: lamaran, anniversary, atau hadiah utama.</p>
+        <a href="https://www.tiktok.com/@myflorist_buket.id" target="_blank" rel="noopener">Tanya kategori ini</a>
+      </div>
+      <div class="budget">
+        <div class="tag">Buket Custom</div>
+        <p>Punya referensi foto atau warna favorit penerima? Kirim contohnya ke admin, buket dibuat mengikuti keinginanmu dan budget yang kamu tentukan sendiri.</p>
+        <a href="https://www.tiktok.com/@myflorist_buket.id" target="_blank" rel="noopener">Tanya kategori ini</a>
+      </div>
+    </div>
+    <p class="katalog-note">Harga tiap kategori mengikuti isi dan musim bunga, jadi selalu konfirmasi dulu ke admin lewat nomor WhatsApp di bio TikTok sebelum transfer.</p>
+  </div>
+</section>
+
+<section class="cara">
+  <div class="wrap">
+    <h2>Cara pesan, <em>tiga langkah</em> saja</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="no">1</div>
+        <h3>Pilih kategori budget</h3>
+        <p>Tentukan Hemat, Standar, Premium, atau Custom dari katalog di atas. Screenshot kategori pilihanmu kalau perlu.</p>
+      </div>
+      <div class="step">
+        <div class="no">2</div>
+        <h3>Chat WhatsApp admin</h3>
+        <p>Nomor WhatsApp ada di bio TikTok @myflorist_buket.id. Sampaikan kategori, warna yang diinginkan, dan untuk kapan buketnya dipakai.</p>
+      </div>
+      <div class="step">
+        <div class="no">3</div>
+        <h3>Konfirmasi, lalu dibuatkan</h3>
+        <p>Admin mengonfirmasi isi buket dan harga pastinya. Setelah sepakat, buket dirangkai untuk momenmu di Karanganyar dan sekitarnya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Satu buket untuk <em>banyak momen</em></h2>
+    <p class="sec-lead">Bunga selalu punya alasan. Ini momen yang paling sering dirayakan dengan buket:</p>
+    <div class="momen-list">
+      <span class="alt">Wisuda</span>
+      <span>Ulang tahun</span>
+      <span>Anniversary</span>
+      <span class="alt">Lamaran</span>
+      <span>Permintaan maaf</span>
+      <span>Terima kasih</span>
+      <span class="alt">Kejutan tanpa alasan</span>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Sudah tahu mau kategori yang mana?</h2>
+    <p>Buka TikTok @myflorist_buket.id, ambil nomor WhatsApp di bio, lalu chat admin dengan kategori pilihanmu. Buketmu mulai dirangkai dari situ.</p>
+    <div class="cta-row">
+      <a class="btn btn-green" href="https://www.tiktok.com/@myflorist_buket.id" target="_blank" rel="noopener">Buka TikTok @myflorist_buket.id</a>
+      <a class="btn btn-outline" href="#katalog">Lihat katalog lagi</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Myflorist Buket</b> — Kabupaten Karanganyar</div>
+    <div>TikTok: <a href="https://www.tiktok.com/@myflorist_buket.id" target="_blank" rel="noopener">@myflorist_buket.id</a> · Order lewat nomor WhatsApp di bio</div>
+    <div>Halaman demo buatan SolusiWeb untuk contoh tampilan website.</div>
+  </div>
+</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+
+const canvas = document.getElementById("buket3d");
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+camera.position.set(0, 0.6, 11.5);
+camera.lookAt(0, 0.2, 0);
+
+scene.add(new THREE.HemisphereLight(0xfff6e0, 0x123c2e, 1.15));
+const sun = new THREE.DirectionalLight(0xffe9b8, 2.2);
+sun.position.set(4, 6, 6);
+scene.add(sun);
+const rim = new THREE.DirectionalLight(0xf6cf7d, 0.9);
+rim.position.set(-5, 2, -4);
+scene.add(rim);
+
+const GREEN = 0x1d5c46, GREEN_D = 0x123c2e, MARI = 0xe9a820, MARI_L = 0xf6cf7d, CREAM = 0xfbf6ea;
+const mat = (c, r=0.65) => new THREE.MeshStandardMaterial({color:c, roughness:r, metalness:0.02});
+
+const buket = new THREE.Group();
+scene.add(buket);
+
+/* kertas pembungkus: kerucut terbuka berlapis */
+function wrapCone(radius, height, color, y, tilt){
+  const geo = new THREE.CylinderGeometry(radius, 0.30, height, 26, 1, true);
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color, roughness:0.85, side:THREE.DoubleSide, flatShading:true}));
+  m.position.y = y; m.rotation.z = tilt;
+  return m;
+}
+buket.add(wrapCone(1.95, 3.5, CREAM, -1.2, 0));
+buket.add(wrapCone(1.72, 3.2, MARI, -0.98, 0.05));
+buket.add(wrapCone(1.48, 2.9, GREEN, -0.78, -0.04));
+
+const rimBand = new THREE.Mesh(new THREE.CylinderGeometry(1.97, 1.90, 0.34, 26, 1, true), new THREE.MeshStandardMaterial({color:MARI, roughness:0.7, side:THREE.DoubleSide, flatShading:true}));
+rimBand.position.y = 0.42;
+buket.add(rimBand);
+
+/* pita */
+const ribbon = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.17, 16, 40), mat(MARI, 0.45));
+ribbon.rotation.x = Math.PI/2; ribbon.position.y = -2.35;
+buket.add(ribbon);
+const knot = new THREE.Mesh(new THREE.SphereGeometry(0.30, 18, 14), mat(MARI, 0.45));
+knot.position.set(0, -2.35, 0.52); knot.scale.set(1.15, 0.8, 0.7);
+buket.add(knot);
+for (const s of [-1, 1]){
+  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.34, 1.15, 0.06), mat(MARI, 0.45));
+  tail.position.set(0.34*s, -3.05, 0.42); tail.rotation.z = 0.35*s;
+  buket.add(tail);
+}
+
+/* satu kuntum: inti + kelopak mengelilingi */
+function flower(petalColor, coreColor, scale){
+  const f = new THREE.Group();
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 16), mat(coreColor, 0.55));
+  core.scale.y = 0.75;
+  f.add(core);
+  for (let ring = 0; ring < 2; ring++){
+    const n = ring === 0 ? 6 : 9;
+    const dist = ring === 0 ? 0.34 : 0.52;
+    const size = ring === 0 ? 0.30 : 0.38;
+    for (let i = 0; i < n; i++){
+      const a = (i / n) * Math.PI * 2 + ring * 0.35;
+      const petal = new THREE.Mesh(new THREE.SphereGeometry(size, 16, 12), mat(petalColor, 0.6));
+      petal.position.set(Math.cos(a)*dist, -0.10 - ring*0.10, Math.sin(a)*dist);
+      petal.scale.set(1.35, 0.38, 0.62);
+      petal.rotation.y = -a;
+      petal.rotation.z = Math.cos(a) * (0.35 + ring*0.25);
+      petal.rotation.x = -Math.sin(a) * (0.35 + ring*0.25);
+      f.add(petal);
+    }
+  }
+  f.scale.setScalar(scale);
+  return f;
+}
+
+/* daun */
+function leaf(scale){
+  const l = new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 12), mat(0x2e7d5b, 0.7));
+  l.scale.set(1.5*scale, 0.16*scale, 0.55*scale);
+  return l;
+}
+
+/* susunan kuntum di mulut buket */
+const heads = [
+  [0, 1.55, 0.55, MARI, GREEN_D, 1.15],
+  [-1.15, 1.25, 0.35, CREAM, MARI, 1.0],
+  [1.15, 1.25, 0.35, MARI_L, GREEN_D, 1.0],
+  [-0.62, 1.95, -0.15, MARI_L, MARI, 1.05],
+  [0.62, 1.95, -0.15, MARI, CREAM, 1.05],
+  [0, 2.25, -0.55, CREAM, MARI, 1.1],
+  [-1.55, 0.85, -0.25, MARI, GREEN_D, 0.9],
+  [1.55, 0.85, -0.25, CREAM, MARI, 0.9],
+  [-0.85, 1.0, 0.95, MARI_L, GREEN_D, 0.85],
+  [0.85, 1.0, 0.95, MARI, GREEN_D, 0.85],
+  [0, 0.95, 1.15, CREAM, MARI, 0.8],
+];
+for (const [x,y,z,pc,cc,s] of heads){
+  const f = flower(pc, cc, s*1.18);
+  f.position.set(x*1.08, y+0.55, z);
+  f.rotation.x = -0.35 + z*0.18;
+  f.rotation.z = -x*0.16;
+  buket.add(f);
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.6, 8), mat(GREEN, 0.8));
+  stem.position.set(x*0.55, y-0.3, z*0.55);
+  stem.rotation.z = x*0.28; stem.rotation.x = -z*0.28;
+  buket.add(stem);
+}
+for (let i = 0; i < 9; i++){
+  const a = (i / 9) * Math.PI * 2 + 0.3;
+  const l = leaf(0.62 + (i % 3) * 0.14);
+  l.position.set(Math.cos(a)*1.85, 1.15 + (i % 2)*0.4, Math.sin(a)*1.85);
+  l.rotation.y = -a; l.rotation.z = Math.cos(a)*0.55; l.rotation.x = -Math.sin(a)*0.55;
+  buket.add(l);
+}
+/* baby's breath: titik-titik kecil */
+const breathGeo = new THREE.SphereGeometry(0.075, 10, 8);
+const breathMat = mat(CREAM, 0.5);
+for (let i = 0; i < 46; i++){
+  const a = Math.random()*Math.PI*2, r = 0.7 + Math.random()*1.5;
+  const b = new THREE.Mesh(breathGeo, breathMat);
+  b.position.set(Math.cos(a)*r, 1.7 + Math.random()*1.4, Math.sin(a)*r*0.8);
+  buket.add(b);
+}
+
+buket.position.y = 0.35;
+
+/* interaksi: seret untuk memutar, lepas kembali berputar pelan */
+let targetRot = 0.5, dragging = false, lastX = 0, velocity = 0;
+canvas.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; velocity = 0; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  const dx = e.clientX - lastX; lastX = e.clientX;
+  targetRot += dx * 0.012; velocity = dx * 0.012;
+});
+const endDrag = () => { dragging = false; };
+canvas.addEventListener("pointerup", endDrag);
+canvas.addEventListener("pointercancel", endDrag);
+
+function resize(){
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(canvas);
+resize();
+
+const clock = new THREE.Clock();
+function tick(){
+  const t = clock.getElapsedTime();
+  if (!dragging){
+    targetRot += velocity;
+    velocity *= 0.94;
+    if (!reduced && Math.abs(velocity) < 0.0016) targetRot += 0.0035;
+  }
+  buket.rotation.y += (targetRot - buket.rotation.y) * 0.08;
+  buket.position.y = 0.35 + (reduced ? 0 : Math.sin(t * 1.1) * 0.09);
+  buket.rotation.x = reduced ? 0 : Math.sin(t * 0.7) * 0.03;
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>

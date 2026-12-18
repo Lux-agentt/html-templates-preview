@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id" data-type="service">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<title>Alkhoir Catering Balikpapan — Lunch Box, Prasmanan, Aqiqah, Kambing Guling, Wedding</title>
+<meta name="description" content="Alkhoir Catering di Balikpapan sejak 2015. Lunch box, prasmanan, aqiqah, kambing guling, dan wedding. Lihat katalog layanan dan hubungi lewat link WhatsApp di bio TikTok @alkhoircateringbppn.">
+<meta property="og:title" content="Alkhoir Catering — Balikpapan, sejak 2015">
+<meta property="og:description" content="Lunch box, prasmanan, aqiqah, kambing guling, wedding. Katalog layanan Alkhoir Catering Balikpapan.">
+<meta name="theme-color" content="#0c3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Plan: kind=service (catering, orang disewa untuk acara).
+   Dua warna khas: hijau zamrud #0c3b2e + emas kuningan #c19a3d,
+   krem #f7f1e3 hanya tint netralnya. Hijau-emas = aqiqah & wedding,
+   bukan palet cafe generik.
+   Type: Cormorant Garamond (display, rasa undangan) + Plus Jakarta Sans.
+   Hero: meja prasmanan 3D Three.js (chafing dish berkubah emas) yang
+   bisa digeser; katalog paket per layanan dengan filter yang berfungsi.
+   Motion (emil): entrance hero sekali stagger 60ms, press scale .97,
+   hover lift 2px, underline menggambar, easing cubic-bezier(.23,1,.32,1),
+   tanpa scroll-reveal, reduced-motion dihormati.
+   Fakta hanya dari brief: Balikpapan, sejak 2015, 8.738 pengikut TikTok,
+   5 layanan, paket aqiqah pernah Rp11,9 juta, link WA di bio TikTok.
+   Nomor WA tidak diketahui, jadi CTA ke profil TikTok. */
+:root{
+  --green:#0c3b2e; --green-2:#12503e; --gold:#c19a3d; --gold-soft:#e3c98a;
+  --cream:#f7f1e3; --cream-2:#efe4cb; --ink:#14231d;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --wrap:1140px; --pad:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--green);color:var(--cream)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--green);color:var(--cream);padding:12px 18px;z-index:60}
+.skip:focus{left:12px;top:12px}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.08;font-weight:600}
+
+.demo-bar{background:var(--gold);color:var(--green);text-align:center;font-size:13px;font-weight:800;letter-spacing:.05em;padding:9px 16px}
+
+nav{background:var(--green);color:var(--cream)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px}
+.wordmark{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:700;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.wordmark small{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-left:10px;color:var(--gold-soft)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{text-decoration:none;font-weight:600;font-size:15px;position:relative;padding:6px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 220ms var(--ease-out)}
+@media(hover:hover) and (pointer:fine){.nav-links a:hover::after{transform:scaleX(1)}}
+.nav-cta{border:1.5px solid var(--gold);color:var(--gold-soft);padding:9px 18px !important;border-radius:999px}
+.nav-cta::after{display:none}
+@media(max-width:760px){.nav-links a:not(.nav-cta){display:none}.wordmark{font-size:22px}.wordmark small{display:none}.nav-cta{padding:8px 14px !important;font-size:14px;white-space:nowrap}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 30px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid var(--green);border-radius:999px;transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease;cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--green)}
+.btn-green{background:var(--green);color:var(--cream)}
+.btn-line{background:transparent;color:var(--green)}
+.btn-line-cream{background:transparent;border-color:var(--cream);color:var(--cream)}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:scale(.97)}
+  .btn-line:hover{background:var(--green);color:var(--cream)}
+  .btn-line-cream:hover{background:var(--cream);color:var(--green)}
+}
+
+/* HERO */
+.hero{background:var(--green);color:var(--cream);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -180px -320px auto;width:640px;height:640px;border:1.5px solid rgba(193,154,61,.35);border-radius:50%}
+.hero::after{content:"";position:absolute;inset:auto -90px -230px auto;width:460px;height:460px;border:1.5px solid rgba(193,154,61,.22);border-radius:50%}
+.hero-in>*{min-width:0}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:64px 0 0;position:relative;z-index:1}
+.hero-kicker{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:20px}
+.hero h1{font-size:clamp(42px,6vw,68px);font-weight:600}
+.hero h1 em{font-style:italic;color:var(--gold-soft)}
+.hero-sub{margin-top:22px;font-size:18px;line-height:1.6;color:#e9e0c9;max-width:34em}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero-note{margin-top:16px;font-size:14px;color:#cfc3a3}
+.stage{position:relative;height:520px}
+.stage canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage-hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:11.5px;max-width:92%;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft);background:rgba(12,59,46,.72);border:1px solid rgba(193,154,61,.5);padding:7px 16px;border-radius:999px;text-align:center;pointer-events:none}
+.fact-strip{position:relative;z-index:1;border-top:1px solid rgba(193,154,61,.45);margin-top:8px}
+.fact-in{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:24px 28px 28px;border-left:1px solid rgba(193,154,61,.45)}
+.fact:first-child{border-left:none;padding-left:0}
+.fact b{display:block;font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--gold-soft);line-height:1}
+.fact span{display:block;margin-top:6px;font-size:14px;color:#e9e0c9}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rise{animation:rise 640ms var(--ease-out) both}
+.rise-1{animation-delay:60ms}.rise-2{animation-delay:120ms}.rise-3{animation-delay:180ms}.rise-4{animation-delay:240ms}
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr;padding-top:44px;gap:8px}
+  .stage{height:400px}
+  .hero-actions .btn{flex:1 1 100%}
+  .fact{padding:18px 14px 22px}
+  .fact b{font-size:23px;white-space:nowrap}
+  .fact span{font-size:12.5px}
+}
+
+/* SECTIONS */
+section{padding:88px 0}
+.sec-head{max-width:44em;margin-bottom:48px}
+.sec-kicker{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--green-2);margin-bottom:14px}
+.sec-head h2{font-size:clamp(36px,4.6vw,52px);color:var(--green)}
+.sec-head p{margin-top:16px;font-size:17px;color:#3d4a43}
+@media(max-width:760px){section{padding:60px 0}}
+
+/* Layanan: baris editorial, bukan kartu seragam */
+.layanan-list{border-top:2px solid var(--green)}
+.layanan-row{display:grid;grid-template-columns:1fr 1.2fr auto;gap:28px;align-items:center;padding:30px 6px;border-bottom:1px solid #d8cba6;text-decoration:none;transition:background-color 180ms ease,padding-left 220ms var(--ease-out)}
+.layanan-row h3{font-size:clamp(28px,3.4vw,38px);color:var(--green)}
+.layanan-row p{color:#3d4a43;font-size:16px;max-width:36em}
+.layanan-go{font-weight:800;font-size:14px;color:var(--green-2);white-space:nowrap;border:1.5px solid var(--green);border-radius:999px;padding:9px 18px;transition:background-color 160ms ease,color 160ms ease}
+@media(hover:hover) and (pointer:fine){
+  .layanan-row:hover{background:#fffaf0;padding-left:18px}
+  .layanan-row:hover .layanan-go{background:var(--green);color:var(--cream)}
+}
+@media(max-width:820px){
+  .layanan-row{grid-template-columns:1fr;gap:10px;padding:24px 2px}
+  .layanan-go{justify-self:start}
+}
+
+/* Katalog */
+.katalog{background:var(--cream-2)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.filter-btn{font-family:inherit;font-weight:800;font-size:15px;padding:11px 22px;border-radius:999px;border:2px solid var(--green);background:transparent;color:var(--green);cursor:pointer;min-height:48px;transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease}
+.filter-btn:active{transform:scale(.97)}
+.filter-btn[aria-pressed="true"]{background:var(--green);color:var(--cream)}
+@media(hover:hover) and (pointer:fine){.filter-btn:hover{transform:translateY(-2px)}.filter-btn:active{transform:scale(.97)}}
+.paket-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.paket{background:#fffaf0;border:1.5px solid #d8cba6;border-radius:18px;padding:34px;display:flex;flex-direction:column;transition:transform 200ms var(--ease-out),box-shadow 200ms ease}
+@media(hover:hover) and (pointer:fine){.paket:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(12,59,46,.14)}}
+.paket-tag{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green-2);margin-bottom:12px}
+.paket h3{font-size:34px;color:var(--green)}
+.paket p{margin-top:12px;color:#3d4a43}
+.paket ul{list-style:none;margin-top:18px;display:grid;gap:9px}
+.paket li{padding-left:26px;position:relative;color:#2c3a33;font-size:15.5px}
+.paket li::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.paket-foot{margin-top:auto;padding-top:26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.paket-harga{font-size:14.5px;font-weight:700;color:#3d4a43;max-width:16em}
+.paket .btn{min-height:48px;padding:11px 24px;font-size:15px}
+.paket-unggulan{background:var(--green);border-color:var(--green);color:var(--cream);grid-column:1/-1}
+.paket-unggulan h3{color:var(--cream);font-size:clamp(36px,4.4vw,48px)}
+.paket-unggulan p{color:#e9e0c9;max-width:40em;font-size:17px}
+.paket-unggulan li{color:#f1e8d2}
+.paket-unggulan .paket-tag{color:var(--gold-soft)}
+.harga-besar{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,6vw,64px);font-weight:700;color:var(--gold-soft);line-height:1}
+.harga-note{font-size:14px;color:#cfc3a3;margin-top:8px;max-width:30em}
+.paket[hidden]{display:none}
+@media(max-width:820px){.paket-grid{grid-template-columns:1fr}.paket{padding:26px}}
+
+/* Cara pesan: urutan sungguhan, jadi penomoran sah */
+.langkah{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.langkah-item{border-top:3px solid var(--gold);padding-top:24px}
+.langkah-item b{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:var(--green);line-height:1;display:block}
+.langkah-item h3{font-size:26px;color:var(--green);margin-top:10px}
+.langkah-item p{margin-top:10px;color:#3d4a43}
+@media(max-width:820px){.langkah{grid-template-columns:1fr}}
+
+/* Penutup */
+.penutup{background:var(--green);color:var(--cream);text-align:center;padding:96px 0}
+.penutup h2{font-size:clamp(40px,6vw,64px);max-width:16em;margin:0 auto}
+.penutup h2 em{font-style:italic;color:var(--gold-soft)}
+.penutup p{margin:22px auto 0;max-width:36em;color:#e9e0c9;font-size:17px}
+.penutup .hero-actions{justify-content:center}
+footer{background:var(--green);color:#cfc3a3;border-top:1px solid rgba(193,154,61,.45);padding:34px 0 44px;font-size:14px}
+.foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:var(--cream)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise{animation:none}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#katalog">Langsung ke katalog paket</a>
+<div class="demo-bar">DEMO WEBSITE — dibuat SolusiWeb untuk Alkhoir Catering, belum website resmi</div>
+
+<nav aria-label="Navigasi utama">
+  <div class="wrap nav-in">
+    <a class="wordmark" href="#atas">Alkhoir Catering<small>Balikpapan</small></a>
+    <div class="nav-links">
+      <a href="#layanan">Layanan</a>
+      <a href="#katalog">Katalog paket</a>
+      <a href="#cara-pesan">Cara pesan</a>
+      <a class="nav-cta" href="https://www.tiktok.com/@alkhoircateringbppn" target="_blank" rel="noopener">TikTok Alkhoir</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="atas">
+  <div class="wrap">
+    <div class="hero-in">
+      <div>
+        <p class="hero-kicker rise">Catering Balikpapan, sejak 2015</p>
+        <h1 class="rise rise-1">Prasmanan, aqiqah, sampai <em>kambing guling</em> untuk acara Anda.</h1>
+        <p class="hero-sub rise rise-2">Alkhoir Catering melayani lunch box, prasmanan, aqiqah, kambing guling, dan wedding di Balikpapan. Lihat dulu katalog layanannya, lalu hubungi lewat link WhatsApp di bio TikTok.</p>
+        <div class="hero-actions rise rise-3">
+          <a class="btn btn-gold" href="#katalog">Lihat katalog paket</a>
+          <a class="btn btn-line-cream" href="https://www.tiktok.com/@alkhoircateringbppn" target="_blank" rel="noopener">Buka TikTok Alkhoir</a>
+        </div>
+        <p class="hero-note rise rise-4">Link WhatsApp untuk pemesanan ada di bio TikTok @alkhoircateringbppn.</p>
+      </div>
+      <div class="stage rise rise-2" id="stage" role="img" aria-label="Model 3D meja prasmanan dengan chafing dish berkubah emas">
+        <div class="stage-hint">Geser untuk memutar meja prasmanan</div>
+      </div>
+    </div>
+    <div class="fact-strip">
+      <div class="fact-in">
+        <div class="fact"><b>2015</b><span>Melayani acara di Balikpapan sejak tahun ini</span></div>
+        <div class="fact"><b>8.738</b><span>Pengikut di TikTok @alkhoircateringbppn</span></div>
+        <div class="fact"><b>5 layanan</b><span>Lunch box, prasmanan, aqiqah, kambing guling, wedding</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="layanan">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">Layanan</p>
+      <h2>Satu dapur untuk lima jenis acara</h2>
+      <p>Dari kotak makan siang untuk kantor sampai resepsi pernikahan, pilih layanan yang sesuai dengan acara Anda. Setiap layanan bisa dibahas menu dan jumlah tamunya sebelum hari H.</p>
+    </div>
+    <div class="layanan-list">
+      <a class="layanan-row" href="#katalog" data-goto="lunch-box">
+        <h3>Lunch Box</h3>
+        <p>Nasi kotak untuk rapat, pelatihan, pengajian, dan acara kantor yang butuh makanan rapi dan mudah dibagikan.</p>
+        <span class="layanan-go">Lihat paket</span>
+      </a>
+      <a class="layanan-row" href="#katalog" data-goto="prasmanan">
+        <h3>Prasmanan</h3>
+        <p>Meja prasmanan untuk hajatan dan acara keluarga, tamu mengambil sendiri hidangan yang disajikan.</p>
+        <span class="layanan-go">Lihat paket</span>
+      </a>
+      <a class="layanan-row" href="#katalog" data-goto="aqiqah">
+        <h3>Aqiqah</h3>
+        <p>Paket aqiqah untuk menyambut kelahiran anak, dibahas bersama keluarga soal menu dan jumlah undangan.</p>
+        <span class="layanan-go">Lihat paket</span>
+      </a>
+      <a class="layanan-row" href="#katalog" data-goto="kambing-guling">
+        <h3>Kambing Guling</h3>
+        <p>Kambing guling sebagai hidangan utama acara, cocok untuk aqiqah, syukuran, dan perayaan keluarga besar.</p>
+        <span class="layanan-go">Lihat paket</span>
+      </a>
+      <a class="layanan-row" href="#katalog" data-goto="wedding">
+        <h3>Wedding</h3>
+        <p>Catering resepsi pernikahan, dari prasmanan tamu undangan sampai kebutuhan keluarga kedua mempelai.</p>
+        <span class="layanan-go">Lihat paket</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="katalog" id="katalog">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">Katalog paket</p>
+      <h2>Paket per layanan, dibahas sesuai acara</h2>
+      <p>Harga catering bergantung pada menu dan jumlah tamu, jadi sebagian besar paket dibahas dulu lewat chat. Satu harga yang pernah ditawarkan Alkhoir kami tampilkan apa adanya di paket aqiqah.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Saring katalog per layanan">
+      <button class="filter-btn" type="button" data-filter="semua" aria-pressed="true">Semua</button>
+      <button class="filter-btn" type="button" data-filter="lunch-box" aria-pressed="false">Lunch Box</button>
+      <button class="filter-btn" type="button" data-filter="prasmanan" aria-pressed="false">Prasmanan</button>
+      <button class="filter-btn" type="button" data-filter="aqiqah" aria-pressed="false">Aqiqah</button>
+      <button class="filter-btn" type="button" data-filter="kambing-guling" aria-pressed="false">Kambing Guling</button>
+      <button class="filter-btn" type="button" data-filter="wedding" aria-pressed="false">Wedding</button>
+    </div>
+
+    <div class="paket-grid" id="paket-grid">
+      <article class="paket paket-unggulan" data-layanan="aqiqah">
+        <p class="paket-tag">Paket aqiqah</p>
+        <h3>Aqiqah untuk menyambut si kecil</h3>
+        <p>Paket aqiqah Alkhoir pernah ditawarkan seharga Rp11,9 juta. Isi paket dan harga terbaru silakan konfirmasi langsung, karena menu dan jumlah undangan tiap keluarga berbeda.</p>
+        <ul>
+          <li>Dibahas menu dan jumlah undangan bersama keluarga</li>
+          <li>Bisa digabung layanan kambing guling</li>
+          <li>Untuk acara aqiqah di Balikpapan</li>
+        </ul>
+        <div class="paket-foot">
+          <div>
+            <div class="harga-besar">Rp11,9 juta</div>
+            <p class="harga-note">Harga paket aqiqah yang pernah ditawarkan. Konfirmasi isi paket dan harga terbaru lewat link WhatsApp di bio TikTok.</p>
+          </div>
+          <a class="btn btn-gold" href="https://www.tiktok.com/@alkhoircateringbppn" target="_blank" rel="noopener">Tanya paket aqiqah</a>
+        </div>
+      </article>
+
+      <article class="paket" data-layanan="lunch-box">
+        <p class="paket-tag">Lunch box</p>
+        <h3>Nasi kotak acara kantor</h3>
+        <p>Untuk rapat, pelatihan, dan pengajian. Sampaikan jumlah kotak dan tanggal acara, menu dibahas menyesuaikan kebutuhan.</p>
+        <ul>
+          <li>Cocok untuk acara kantor dan komunitas</li>
+          <li>Jumlah kotak menyesuaikan peserta acara</li>
+          <li>Menu dibahas sebelum pemesanan</li>
+        </ul>
+        <div class="paket-foot">
+          <span class="paket-harga">Harga menyesuaikan menu dan jumlah kotak</span>
+          <a class="btn btn-green" href="https://www.tiktok.com/@alkhoircateringbppn" target="_blank" rel="noopener">Tanya lunch box</a>
+        </div>
+      </article>
+
+      <article class="paket" data-layanan="prasmanan">
+        <p class="paket-tag">Prasmanan</p>
+        <h3>Prasmanan hajatan keluarga</h3>
+        <p>Meja prasmanan untuk syukuran dan hajatan. Tamu mengambil hidangan sendiri, tuan rumah fokus menyambut tamu.</p>
+        <ul>
+          <li>Untuk syukuran, pengajian, dan hajatan</li>
+          <li>Menu dan jumlah tamu dibahas di awal</li>
+          <li>Bisa digabung kambing guling</li>
+        </ul>
+        <div class="paket-foot">
+          <span class="paket-harga">Harga menyesuaikan menu dan jumlah tamu</span>
+          <a class="btn btn-green" href="https://www.tiktok.com/@alkhoircateringbppn" target="_blank" rel="noopener">Tanya prasmanan</a>
+        </div>
+      </article>
+
+      <article class="paket" data-layanan="kambing-guling">
+        <p class="paket-tag">Kambing guling</p>
+        <h3>Kambing guling acara besar</h3>
+        <p>Hidangan utama yang jadi pusat perhatian acara, dari aqiqah sampai perayaan keluarga besar dan kantor.</p>
+        <ul>
+          <li>Untuk aqiqah, syukuran, dan perayaan</li>
+          <li>Bisa jadi bagian paket prasmanan atau wedding</li>
+          <li>Tanggal acara dibahas lebih dulu</li>
+        </ul>
+        <div class="paket-foot">
+          <span class="paket-harga">Harga menyesuaikan kebutuhan acara</span>
+          <a class="btn btn-green" href="https://www.tiktok.com/@alkhoircateringbppn" target="_blank" rel="noopener">Tanya kambing guling</a>
+        </div>
+      </article>
+
+      <article class="paket" data-layanan="wedding">
+        <p class="paket-tag">Wedding</p>
+        <h3>Catering resepsi pernikahan</h3>
+        <p>Untuk hari yang tidak bisa diulang. Menu resepsi dan jumlah undangan dibahas jauh sebelum hari H bersama kedua keluarga.</p>
+        <ul>
+          <li>Prasmanan untuk tamu undangan resepsi</li>
+          <li>Bisa digabung kambing guling</li>
+          <li>Menu dibahas bersama kedua keluarga</li>
+        </ul>
+        <div class="paket-foot">
+          <span class="paket-harga">Harga menyesuaikan menu dan jumlah undangan</span>
+          <a class="btn btn-green" href="https://www.tiktok.com/@alkhoircateringbppn" target="_blank" rel="noopener">Tanya wedding</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="cara-pesan">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">Cara pesan</p>
+      <h2>Tiga langkah sampai tanggal acara terkunci</h2>
+      <p>Pemesanan Alkhoir Catering lewat link WhatsApp di bio TikTok. Siapkan jenis acara, perkiraan jumlah tamu, dan tanggalnya sebelum chat.</p>
+    </div>
+    <div class="langkah">
+      <div class="langkah-item">
+        <b>1</b>
+        <h3>Pilih layanan</h3>
+        <p>Tentukan dulu jenis acaranya: lunch box, prasmanan, aqiqah, kambing guling, atau wedding, beserta perkiraan jumlah tamu.</p>
+      </div>
+      <div class="langkah-item">
+        <b>2</b>
+        <h3>Chat lewat bio TikTok</h3>
+        <p>Buka TikTok @alkhoircateringbppn, lalu klik link WhatsApp di bionya. Sampaikan jenis acara, jumlah tamu, dan tanggal acara.</p>
+      </div>
+      <div class="langkah-item">
+        <b>3</b>
+        <h3>Sepakati menu dan harga</h3>
+        <p>Menu, jumlah, dan harga dibahas sampai sepakat sebelum hari H, termasuk untuk paket aqiqah yang pernah ditawarkan Rp11,9 juta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="penutup">
+  <div class="wrap">
+    <h2>Acara di Balikpapan, <em>hidangannya biar Alkhoir</em> yang siapkan.</h2>
+    <p>Alkhoir Catering melayani Balikpapan sejak 2015 dan diikuti 8.738 pengikut di TikTok. Lihat video acara dan hubungi lewat link WhatsApp di bio.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="https://www.tiktok.com/@alkhoircateringbppn" target="_blank" rel="noopener">Buka TikTok @alkhoircateringbppn</a>
+      <a class="btn btn-line-cream" href="#katalog">Lihat katalog paket</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div><b>Alkhoir Catering</b> — Balikpapan, sejak 2015. Lunch box, prasmanan, aqiqah, kambing guling, wedding.</div>
+    <div>DEMO oleh SolusiWeb. Fakta dari profil TikTok @alkhoircateringbppn; harga aqiqah Rp11,9 juta adalah harga yang pernah ditawarkan, konfirmasi terbaru lewat link WhatsApp di bio TikTok.</div>
+  </div>
+</footer>
+
+<script>
+/* Filter katalog: tombol benar-benar menyaring kartu paket. */
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.filter-btn'));
+  var cards=[].slice.call(document.querySelectorAll('.paket'));
+  function apply(f){
+    btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.filter===f?'true':'false');});
+    cards.forEach(function(c){c.hidden = !(f==='semua'||c.dataset.layanan===f);});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.filter);});});
+  document.querySelectorAll('[data-goto]').forEach(function(a){
+    a.addEventListener('click',function(){apply(a.dataset.goto);});
+  });
+})();
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}
+</script>
+<script type="module">
+/* Meja prasmanan 3D: taplak hijau, chafing dish berkubah emas,
+   tumpukan piring krem, mangkuk saji. Berputar pelan, bisa digeser.
+   Tanpa WebGL / reduced-motion: panggung tetap hijau dengan hint. */
+import * as THREE from 'three';
+const stage=document.getElementById('stage');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  stage.prepend(renderer.domElement);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(38,1,.1,100);
+  camera.position.set(0,4.6,10.5); camera.lookAt(0,.6,0);
+  scene.add(new THREE.AmbientLight(0xfff2d8,.85));
+  const key=new THREE.DirectionalLight(0xffe9bd,2.2); key.position.set(5,8,6); scene.add(key);
+  const rim=new THREE.DirectionalLight(0xc19a3d,1.1); rim.position.set(-6,4,-5); scene.add(rim);
+
+  const gold=new THREE.MeshStandardMaterial({color:0xc19a3d,metalness:.85,roughness:.28});
+  const goldSoft=new THREE.MeshStandardMaterial({color:0xe3c98a,metalness:.7,roughness:.35});
+  const cream=new THREE.MeshStandardMaterial({color:0xf7f1e3,roughness:.5});
+  const green=new THREE.MeshStandardMaterial({color:0x12503e,roughness:.85});
+  const greenDark=new THREE.MeshStandardMaterial({color:0x0a2e23,roughness:.9});
+  const food=new THREE.MeshStandardMaterial({color:0xb06a2c,roughness:.7});
+  const food2=new THREE.MeshStandardMaterial({color:0x7a9a3d,roughness:.7});
+
+  const root=new THREE.Group(); scene.add(root);
+
+  /* Meja + taplak */
+  const cloth=new THREE.Mesh(new THREE.BoxGeometry(7.6,.28,3.1),cream);
+  cloth.position.y=0; root.add(cloth);
+  const skirt=new THREE.Mesh(new THREE.BoxGeometry(7.6,1.7,3.1),green);
+  skirt.position.y=-.98; root.add(skirt);
+  const trim=new THREE.Mesh(new THREE.BoxGeometry(7.7,.12,3.2),gold);
+  trim.position.y=-.2; root.add(trim);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(5.6,48),greenDark);
+  floor.rotation.x=-Math.PI/2; floor.position.y=-1.86; root.add(floor);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(5.6,.035,10,90),gold);
+  ring.rotation.x=Math.PI/2; ring.position.y=-1.85; root.add(ring);
+
+  /* Chafing dish: badan, kubah, kenop, kaki, isi hidangan */
+  function chafing(x,z,s,open){
+    const g=new THREE.Group(); g.position.set(x,.14,z); g.scale.setScalar(s);
+    const body=new THREE.Mesh(new THREE.CylinderGeometry(.95,1.02,.42,36),goldSoft);
+    body.position.y=.42; g.add(body);
+    const dish=new THREE.Mesh(new THREE.CylinderGeometry(.88,.88,.1,36),open?food:cream);
+    dish.position.y=.66; g.add(dish);
+    if(open){
+      for(let i=0;i<9;i++){
+        const a=i/9*Math.PI*2;
+        const m=new THREE.Mesh(new THREE.SphereGeometry(.17,14,12),i%2?food2:food);
+        m.position.set(Math.cos(a)*.5,.76,Math.sin(a)*.5); m.scale.y=.62; g.add(m);
+      }
+      const c=new THREE.Mesh(new THREE.SphereGeometry(.3,16,12),food);
+      c.position.y=.78; c.scale.y=.55; g.add(c);
+      const lid=new THREE.Mesh(new THREE.SphereGeometry(.95,36,18,0,Math.PI*2,0,Math.PI/2),gold);
+      lid.position.set(1.15,.72,-.55); lid.rotation.z=-1.15; lid.scale.y=.72; g.add(lid);
+    }else{
+      const dome=new THREE.Mesh(new THREE.SphereGeometry(.95,36,18,0,Math.PI*2,0,Math.PI/2),gold);
+      dome.position.y=.68; dome.scale.y=.78; g.add(dome);
+      const knob=new THREE.Mesh(new THREE.SphereGeometry(.14,16,12),goldSoft);
+      knob.position.y=1.48; g.add(knob);
+    }
+    [-.7,.7].forEach(dx=>{
+      const leg=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.3,10),gold);
+      leg.position.set(dx,.1,0); g.add(leg);
+    });
+    root.add(g); return g;
+  }
+  chafing(0,-.35,1.18,true);          /* tengah terbuka, hidangan terlihat */
+  chafing(-2.55,-.3,.92,false);
+  chafing(2.55,-.3,.92,false);
+
+  /* Tumpukan piring + mangkuk kecil di depan */
+  function plates(x,z,n){
+    const g=new THREE.Group(); g.position.set(x,.14,z);
+    for(let i=0;i<n;i++){
+      const p=new THREE.Mesh(new THREE.CylinderGeometry(.52,.4,.07,28),cream);
+      p.position.y=.05+i*.085; g.add(p);
+      const rimP=new THREE.Mesh(new THREE.TorusGeometry(.5,.028,8,36),gold);
+      rimP.rotation.x=Math.PI/2; rimP.position.y=.09+i*.085; g.add(rimP);
+    }
+    root.add(g);
+  }
+  plates(-1.5,1.05,5); plates(1.5,1.05,4);
+  [-3.3,3.3].forEach(x=>{
+    const bowl=new THREE.Mesh(new THREE.SphereGeometry(.42,24,14,0,Math.PI*2,Math.PI/2,Math.PI/2),goldSoft);
+    bowl.position.set(x,.56,1.0); root.add(bowl);
+    const top=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.06,24),food2);
+    top.position.set(x,.57,1.0); root.add(top);
+  });
+
+  /* Uap lembut di atas hidangan tengah */
+  const steamGeo=new THREE.BufferGeometry();
+  const N=90, pos=new Float32Array(N*3), seed=[];
+  for(let i=0;i<N;i++){seed.push(Math.random());pos[i*3]=(Math.random()-.5)*1.1;pos[i*3+1]=1.2+Math.random()*1.6;pos[i*3+2]=-.35+(Math.random()-.5)*1.1;}
+  steamGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const steam=new THREE.Points(steamGeo,new THREE.PointsMaterial({color:0xf7f1e3,size:.05,transparent:true,opacity:.35,depthWrite:false}));
+  root.add(steam);
+
+  let targetRot=.35, rot=.35, dragging=false, lastX=0, interacted=false;
+  const el=renderer.domElement;
+  el.addEventListener('pointerdown',e=>{dragging=true;interacted=true;lastX=e.clientX;el.setPointerCapture(e.pointerId);});
+  el.addEventListener('pointermove',e=>{if(!dragging)return;targetRot+=(e.clientX-lastX)*.008;lastX=e.clientX;});
+  ['pointerup','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>dragging=false));
+
+  function resize(){
+    const w=stage.clientWidth,h=stage.clientHeight;
+    renderer.setSize(w,h); camera.aspect=w/h;
+    const d=camera.aspect<1?14.2:10.5;
+    camera.position.set(0,d*.44,d); camera.lookAt(0,.6,0);
+    camera.updateProjectionMatrix();
+  }
+  resize(); addEventListener('resize',resize);
+
+  const clock=new THREE.Clock();
+  (function tick(){
+    requestAnimationFrame(tick);
+    const t=clock.getElapsedTime();
+    if(!reduced&&!dragging&&!interacted) targetRot=.35+Math.sin(t*.32)*.42;
+    rot+=(targetRot-rot)*.06;
+    root.rotation.y=rot;
+    root.position.y=reduced?0:Math.sin(t*.9)*.05;
+    if(!reduced){
+      const p=steamGeo.attributes.position.array;
+      for(let i=0;i<N;i++){
+        p[i*3+1]+= .006+seed[i]*.006;
+        p[i*3]+=Math.sin(t*1.4+seed[i]*9)*.0016;
+        if(p[i*3+1]>3){p[i*3+1]=1.2;p[i*3]=(Math.random()-.5)*1.1;p[i*3+2]=-.35+(Math.random()-.5)*1.1;}
+      }
+      steamGeo.attributes.position.needsUpdate=true;
+    }
+    renderer.render(scene,camera);
+  })();
+}catch(e){ /* panggung hijau tetap rapi tanpa WebGL */ }
+</script>
+</body>
+</html>

@@ -250,6 +250,16 @@ body.still *,body.still *:before,body.still *:after{transition:none!important}
 <p class="script">sekali lagi,</p>
 <h1>Selamat Ulang Tahun,<br>Sayang. ♥</h1>
 <p class="lead">Terima kasih sudah lahir, sudah hadir, dan sudah memilih bertahan bersamaku. Semoga tahun ini tahun terbaikmu — dan semoga aku ada di setiap babaknya.</p>
+<article class="letter" style="margin:18px auto;max-width:520px">
+<p class="dear">Untuk Sayang yang suka Taylor,</p>
+<p class="body">Aku tahu lagu favoritmu itu tentang berani membuka hati lagi dan memulai awal yang baru. Di ulang tahunmu ini, aku cuma ingin jadi awal yang baik itu: tempat kamu merasa aman, didengar, dan dicintai tanpa harus jadi siapa-siapa selain dirimu.</p>
+<p class="body">Putar lagunya, lalu ingat: setiap hari bersamamu, aku mau mulai lagi — memilih kamu, lagi dan lagi.</p>
+<p class="sign">— Akbar</p>
+</article>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+<a class="btn gold" href="https://open.spotify.com/search/Begin%20Again%20Taylor%20Swift" target="_blank" rel="noopener" style="text-decoration:none">♪ Putar Begin Again di Spotify</a>
+<a class="btn ghost" href="https://music.youtube.com/search?q=Begin+Again+Taylor+Swift" target="_blank" rel="noopener" style="text-decoration:none">YouTube Music</a>
+</div>
 <button class="btn gold" id="hugBtn">Kirim peluk virtual 🤗</button>
 <p class="hugNum" id="hugNum"></p>
 <div><button class="btn ghost" id="againBtn">Ulangi dari awal</button></div>
@@ -515,17 +525,15 @@ function note(freq,at,dur,vol,type){
 function playLoop(){
   if(!playing)return;
   const t=audio.currentTime+.08;
-  /* progresi lembut C – Am – F – G, arpeggio + melodi ulang tahun pelan */
-  const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
+  /* gitar akustik generik country-pop hangat: petikan arpeggio orisinal G-D-Em-C, bukan meniru lagu mana pun */
+  const chords=[[196,246.94,293.66,392],[146.83,220,293.66,369.99],[164.81,196,246.94,329.63],[130.81,196,261.63,329.63]];
   chords.forEach((ch,ci)=>{
-    ch.forEach((f,i)=>note(f,t+ci*2.4+i*.28,2.6,.045,'triangle'));
-    note(ch[0]/2,t+ci*2.4,2.8,.05,'sine');
+    const ct=t+ci*3.2;
+    [0,1,2,3,2,1,2,3].forEach((idx,i)=>note(ch[idx],ct+i*.4,1.5,.055,'triangle'));
+    note(ch[0]/2,ct,3.1,.06,'sine');
+    note(ch[2]*2,ct+1.6,1.2,.016,'sine');
   });
-  const mel=[392,392,440,392,523.25,493.88,392,392,440,392,587.33,523.25,392,392,783.99,659.25,523.25,493.88,440,698.46,698.46,659.25,523.25,587.33,523.25];
-  const beats=[.75,.25,1,1,1,2,.75,.25,1,1,1,2,.75,.25,1,1,1,1,2,.75,.25,1,1,1,2];
-  let mt=t;const unit=.42;
-  mel.forEach((f,i)=>{note(f,mt,beats[i]*unit*1.7,.085,'sine');note(f*2,mt,beats[i]*unit,.018,'sine');mt+=beats[i]*unit});
-  musicTimers.push(setTimeout(playLoop,Math.max(9600,(mt-t)*1000+600)));
+  musicTimers.push(setTimeout(playLoop,12800));
 }
 function startMusic(){
   musicBtn.classList.add('on');

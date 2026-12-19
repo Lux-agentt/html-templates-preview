@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nisart Wedding — Seserahan, Hantaran, Sangjit &amp; Mahar Jambi</title>
+<meta name="description" content="Nisart Wedding Jambi: seserahan, hantaran, sangjit, dan mahar inframe. Seri ELORA, Wooden Bloom, Mahyra, dan hidden seserahan. Konsultasi via WhatsApp 0852-6726-7243.">
+<meta property="og:title" content="Nisart Wedding — Seserahan &amp; Mahar Jambi">
+<meta property="og:description" content="Seserahan, hantaran, sangjit, dan mahar di Jambi. Jl. KH. M. Thayib No.36, Senin–Sabtu 09.00–16.30.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --burgundy:#57101f; --burgundy-deep:#3d0a16; --gold:#b98a44; --gold-soft:#d9bc85;
+  --ivory:#faf6ef; --ivory-2:#f3ead9; --ink:#2b1418; --muted:#7a5c60; --line:#e2d3b8;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.08;font-weight:600}
+a{color:inherit}
+img,canvas{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+.demo{background:var(--burgundy-deep);color:#f3ead9;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px}
+.demo b{color:var(--gold-soft);font-weight:600}
+
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50% 50% 4px 4px;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--burgundy);background:#fff}
+.brand-name{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:700;color:var(--burgundy);line-height:1}
+.brand-sub{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.nav-links{display:flex;gap:28px;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--ink);position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease-out)}
+@media(hover:hover){.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border:1px solid var(--burgundy);padding:13px 26px;font-size:15px;font-weight:500;letter-spacing:.04em;cursor:pointer;transition:transform .16s var(--ease-out),background .25s,color .25s;background:transparent;color:var(--burgundy);font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn-solid{background:var(--burgundy);color:var(--ivory)}
+@media(hover:hover){.btn-solid:hover{background:var(--burgundy-deep)} .btn-ghost:hover{background:var(--burgundy);color:var(--ivory)}}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#fff}
+@media(hover:hover){.btn-gold:hover{background:#a67c39}}
+.nav .btn{padding:10px 20px}
+
+/* HERO */
+.hero{padding:56px 0 72px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:22px}
+.eyebrow::before{content:"";width:44px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(44px,6.2vw,76px);color:var(--burgundy)}
+.hero h1 em{font-style:italic;color:var(--gold);font-weight:500}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:52ch;margin:24px 0 32px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-facts{display:flex;gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.hero-facts div{padding:16px 22px 0 0;margin-right:22px}
+.hero-facts b{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--burgundy);line-height:1.1}
+.hero-facts span{font-size:13px;color:var(--muted)}
+.arch{position:relative;border-radius:999px 999px 10px 10px;overflow:hidden;border:1px solid var(--gold);background:linear-gradient(180deg,#fdfaf3,#f3ead9);aspect-ratio:4/5;box-shadow:0 30px 60px -30px rgba(87,16,31,.45)}
+.arch::after{content:"";position:absolute;inset:12px;border:1px solid rgba(185,138,68,.55);border-radius:999px 999px 6px 6px;pointer-events:none}
+#scene{width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#scene:active{cursor:grabbing}
+.arch-tag{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(61,10,22,.88);color:var(--ivory);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;padding:8px 18px;white-space:nowrap;z-index:2}
+.arch-tag b{color:var(--gold-soft);font-weight:600}
+.drag-hint{position:absolute;top:34px;right:34px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);z-index:2}
+
+.marquee{background:var(--burgundy);color:var(--ivory);overflow:hidden;padding:14px 0}
+.marquee-track{display:flex;gap:48px;width:max-content;animation:slide 30s linear infinite;font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;white-space:nowrap}
+.marquee-track span b{color:var(--gold-soft);font-weight:500}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:88px 0}
+.sec-head{max-width:640px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(34px,4.4vw,52px);color:var(--burgundy)}
+.sec-head h2 em{font-style:italic;color:var(--gold);font-weight:500}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:17px}
+
+/* Layanan: baris editorial */
+.layanan{border-top:1px solid var(--line)}
+.layanan-row{display:grid;grid-template-columns:90px 1fr 1.2fr auto;gap:28px;align-items:center;padding:34px 8px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .3s,padding-left .3s var(--ease-out)}
+@media(hover:hover){.layanan-row:hover{background:#fff;padding-left:22px}}
+.layanan-row .no{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;color:var(--gold)}
+.layanan-row h3{font-size:32px;color:var(--burgundy)}
+.layanan-row p{color:var(--muted);font-size:16px;max-width:46ch}
+.layanan-row .go{width:48px;height:48px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--burgundy);font-size:19px;transition:background .25s,color .25s}
+@media(hover:hover){.layanan-row:hover .go{background:var(--burgundy);color:var(--ivory)}}
+
+/* Koleksi */
+.koleksi{background:var(--burgundy-deep);color:var(--ivory)}
+.koleksi .sec-head h2{color:var(--ivory)}
+.koleksi .sec-head p{color:#d8c3c8}
+.kol-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.seri-list{display:flex;flex-direction:column}
+.seri-btn{display:flex;justify-content:space-between;align-items:baseline;gap:16px;background:none;border:none;border-bottom:1px solid rgba(217,188,133,.3);color:var(--ivory);font-family:inherit;text-align:left;padding:20px 6px;cursor:pointer;transition:padding-left .3s var(--ease-out),background .3s}
+.seri-btn .nm{font-family:'Cormorant Garamond',serif;font-size:29px;font-weight:600}
+.seri-btn .meta{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);white-space:nowrap}
+.seri-btn[aria-selected="true"]{background:rgba(185,138,68,.14);padding-left:18px}
+.seri-btn[aria-selected="true"] .nm{color:var(--gold-soft)}
+@media(hover:hover){.seri-btn:hover{padding-left:18px}}
+.seri-panel{border:1px solid rgba(217,188,133,.45);padding:38px;background:rgba(250,246,239,.04);position:sticky;top:96px}
+.seri-panel .swatch{height:120px;border-radius:999px 999px 6px 6px;margin-bottom:28px;border:1px solid rgba(217,188,133,.6);transition:background .5s}
+.seri-panel h3{font-size:38px;color:var(--gold-soft)}
+.seri-panel .dim{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#d8c3c8;margin:8px 0 16px}
+.seri-panel p{color:#e9d9dc;font-size:16.5px;margin-bottom:26px}
+.koleksi .note{margin-top:36px;font-size:14.5px;color:#c9a9b0}
+
+/* Cara pesan */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);background:#fff}
+.step{padding:34px 28px;border-right:1px solid var(--line)}
+.step:last-child{border-right:none}
+.step .no{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:44px;color:var(--gold);line-height:1}
+.step h3{font-size:24px;color:var(--burgundy);margin:14px 0 8px}
+.step p{color:var(--muted);font-size:15px}
+
+/* Kunjungan + form */
+.visit{background:var(--ivory-2)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.info-row{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.info-row .k{width:130px;flex:none;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;padding-top:4px}
+.info-row .v{font-size:17px}
+.info-row .v small{display:block;color:var(--muted);font-size:14.5px}
+form.konsultasi{background:#fff;border:1px solid var(--line);padding:36px}
+form.konsultasi h3{font-size:30px;color:var(--burgundy);margin-bottom:6px}
+form.konsultasi>p{color:var(--muted);font-size:15px;margin-bottom:24px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--burgundy);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--ivory);padding:13px 15px;font-family:inherit;font-size:16px;color:var(--ink);border-radius:0;transition:border-color .25s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.field textarea{resize:vertical;min-height:84px}
+form.konsultasi .btn{width:100%}
+.form-note{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+
+footer{background:var(--burgundy-deep);color:#d8c3c8;padding:56px 0 34px}
+.foot-grid{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid rgba(217,188,133,.3)}
+.foot-brand{font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--ivory);font-weight:700}
+.foot-grid a{color:var(--gold-soft);text-decoration:none}
+@media(hover:hover){.foot-grid a:hover{text-decoration:underline}}
+.foot-links{display:flex;flex-direction:column;gap:8px;font-size:15px}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:13.5px;color:#b98d96}
+.foot-bottom b{color:var(--gold-soft);font-weight:600}
+
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--burgundy);color:var(--ivory);text-decoration:none;padding:14px 22px;font-size:15px;font-weight:500;box-shadow:0 14px 30px -12px rgba(61,10,22,.6);transition:transform .16s var(--ease-out)}
+.wa-float:active{transform:scale(.96)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hero{padding:36px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .arch{max-width:440px;margin-inline:auto;width:100%}
+  .layanan-row{grid-template-columns:52px 1fr;gap:8px 18px}
+  .layanan-row p{grid-column:2}
+  .layanan-row .go{display:none}
+  .kol-grid,.visit-grid{grid-template-columns:1fr;gap:40px}
+  .seri-panel{position:static}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{border-bottom:1px solid var(--line)}
+  section{padding:64px 0}
+  .hero-facts{flex-wrap:wrap}
+  .hero-facts div{margin-bottom:8px}
+}
+@media(max-width:640px){
+  .brand{gap:9px}
+  .brand-mark{width:36px;height:36px;font-size:19px}
+  .brand-name{font-size:20px;white-space:nowrap}
+  .brand-sub{font-size:9px;letter-spacing:.2em;white-space:nowrap}
+  .nav .btn{padding:9px 14px;font-size:13.5px;white-space:nowrap}
+}
+@media(max-width:520px){
+  .steps{grid-template-columns:1fr}
+  .step{border-right:none}
+  .hero-cta .btn{flex:1}
+  form.konsultasi{padding:26px 20px}
+  .info-row .k{width:104px}
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Demo website — contoh tampilan yang dibuat oleh <b>SolusiWeb</b></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <span class="brand-mark">N</span>
+      <span><span class="brand-name">Nisart Wedding</span><br><span class="brand-sub">Seserahan &amp; Mahar Jambi</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#layanan">Layanan</a>
+      <a href="#koleksi">Koleksi Seri</a>
+      <a href="#cara-pesan">Cara Pesan</a>
+      <a href="#kunjungan">Kunjungan</a>
+    </nav>
+    <a class="btn btn-solid" href="https://wa.me/6285267267243?text=Halo%20Nisart%20Wedding%2C%20saya%20mau%20konsultasi%20seserahan%2Fmahar." target="_blank" rel="noopener">Chat WhatsApp</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Jambi — Seserahan, Hantaran, Sangjit, Mahar</p>
+        <h1>Hantaran yang disiapkan <em>semegah</em> hari bahagianya.</h1>
+        <p class="lead">Nisart Wedding merangkai seserahan, hantaran, dan sangjit, serta membuat mahar inframe untuk pasangan di Jambi. Pilih serinya, konsultasikan kebutuhanmu, dan biarkan detailnya kami yang rapikan.</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="#koleksi">Lihat Koleksi Seri</a>
+          <a class="btn btn-ghost" href="#konsultasi">Konsultasi Dulu</a>
+        </div>
+        <div class="hero-facts">
+          <div><b>4 layanan</b><span>Seserahan, hantaran, sangjit, mahar</span></div>
+          <div><b>Senin–Sabtu</b><span>09.00–16.30 WIB</span></div>
+          <div><b>@nisartwedding</b><span>Katalog di Instagram</span></div>
+        </div>
+      </div>
+      <div class="arch" id="panggung">
+        <span class="drag-hint">Geser untuk putar</span>
+        <canvas id="scene" aria-label="Model 3D tray seserahan dengan cincin dan frame mahar"></canvas>
+        <span class="arch-tag">Tray seserahan &amp; <b>mahar inframe</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Seserahan <b>—</b></span><span>Hantaran <b>—</b></span><span>Sangjit <b>—</b></span><span>Mahar Inframe <b>—</b></span><span>Hidden Seserahan <b>—</b></span><span>Seri ELORA <b>—</b></span><span>Wooden Bloom <b>—</b></span><span>Mahyra Series <b>—</b></span>
+    </div>
+  </div>
+
+  <!-- LAYANAN -->
+  <section id="layanan">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Layanan</p>
+        <h2>Empat kebutuhan, <em>satu atap</em> di Jambi.</h2>
+        <p>Dari lamaran sampai akad, rangkaian hantaran dan maharmu bisa disiapkan di tempat yang sama.</p>
+      </div>
+      <div class="layanan reveal">
+        <a class="layanan-row" href="https://wa.me/6285267267243?text=Halo%20Nisart%20Wedding%2C%20saya%20mau%20tanya%20seserahan." target="_blank" rel="noopener">
+          <span class="no">01</span><h3>Seserahan</h3>
+          <p>Rangkaian seserahan pernikahan dan lamaran, termasuk model hidden seserahan yang isinya tersembunyi rapi di dalam box.</p>
+          <span class="go" aria-hidden="true">&#8594;</span>
+        </a>
+        <a class="layanan-row" href="https://wa.me/6285267267243?text=Halo%20Nisart%20Wedding%2C%20saya%20mau%20tanya%20hantaran." target="_blank" rel="noopener">
+          <span class="no">02</span><h3>Hantaran</h3>
+          <p>Hantaran untuk momen lamaran dan pernikahan, dirangkai mengikuti tema dan warna acara kamu.</p>
+          <span class="go" aria-hidden="true">&#8594;</span>
+        </a>
+        <a class="layanan-row" href="https://wa.me/6285267267243?text=Halo%20Nisart%20Wedding%2C%20saya%20mau%20tanya%20sangjit." target="_blank" rel="noopener">
+          <span class="no">03</span><h3>Sangjit</h3>
+          <p>Rangkaian sangjit untuk prosesi lamaran adat Tionghoa, disiapkan dengan tampilan yang pantas difoto dari segala sisi.</p>
+          <span class="go" aria-hidden="true">&#8594;</span>
+        </a>
+        <a class="layanan-row" href="https://wa.me/6285267267243?text=Halo%20Nisart%20Wedding%2C%20saya%20mau%20tanya%20mahar%20inframe." target="_blank" rel="noopener">
+          <span class="no">04</span><h3>Mahar Inframe</h3>
+          <p>Mahar yang dirangkai di dalam frame, termasuk ukuran 40x50 dan seri Mahyra 50x40. Kenang-kenangan yang tetap terpajang setelah hari H.</p>
+          <span class="go" aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KOLEKSI -->
+  <section class="koleksi" id="koleksi">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Koleksi Seri</p>
+        <h2>Seri yang bisa kamu <em>pilih dan sesuaikan.</em></h2>
+        <p>Ketuk nama seri untuk melihat karakternya. Detail katalog dan ketersediaan tanggal ditanyakan langsung lewat WhatsApp.</p>
+      </div>
+      <div class="kol-grid">
+        <div class="seri-list reveal" role="tablist" aria-label="Pilih seri koleksi">
+          <button class="seri-btn" role="tab" aria-selected="true" data-seri="0"><span class="nm">ELORA Maroon</span><span class="meta">Seserahan</span></button>
+          <button class="seri-btn" role="tab" aria-selected="false" data-seri="1"><span class="nm">ELORA Green</span><span class="meta">Seserahan</span></button>
+          <button class="seri-btn" role="tab" aria-selected="false" data-seri="2"><span class="nm">Wooden Bloom</span><span class="meta">Seserahan</span></button>
+          <button class="seri-btn" role="tab" aria-selected="false" data-seri="3"><span class="nm">Mahyra Series</span><span class="meta">Mahar 50x40</span></button>
+          <button class="seri-btn" role="tab" aria-selected="false" data-seri="4"><span class="nm">Mahar Inframe</span><span class="meta">40x50</span></button>
+          <button class="seri-btn" role="tab" aria-selected="false" data-seri="5"><span class="nm">Hidden Seserahan</span><span class="meta">Box Tertutup</span></button>
+        </div>
+        <div class="seri-panel reveal" role="tabpanel">
+          <div class="swatch" id="seriSwatch" style="background:linear-gradient(160deg,#7a1c30,#57101f 60%,#3d0a16)"></div>
+          <h3 id="seriNama">ELORA Maroon</h3>
+          <p class="dim" id="seriDim">Seri seserahan — nuansa maroon</p>
+          <p id="seriDesc">Nuansa maroon yang dalam dan mewah, pasangan serasi untuk tema pernikahan burgundy dan emas. Tray-nya tampil megah di meja seserahan maupun di foto close-up.</p>
+          <a class="btn btn-gold" id="seriCta" href="https://wa.me/6285267267243?text=Halo%20Nisart%20Wedding%2C%20saya%20mau%20tanya%20seri%20ELORA%20Maroon." target="_blank" rel="noopener">Tanya Seri Ini via WhatsApp</a>
+        </div>
+      </div>
+      <p class="note">Harga tiap seri menyesuaikan isi dan kebutuhan rangkaian, jadi tidak dicantumkan di sini. Minta katalog dan penawaran terbaru lewat WhatsApp 0852-6726-7243.</p>
+    </div>
+  </section>
+
+  <!-- CARA PESAN -->
+  <section id="cara-pesan">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Cara Pesan</p>
+        <h2>Dari chat pertama sampai <em>siap dibawa.</em></h2>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><span class="no">1</span><h3>Konsultasi</h3><p>Ceritakan tanggal acara dan kebutuhanmu lewat WhatsApp, atau datang langsung ke galeri di jam buka.</p></div>
+        <div class="step"><span class="no">2</span><h3>Pilih Seri</h3><p>Tentukan seri dan tema warna — ELORA, Wooden Bloom, Mahyra, atau hidden seserahan.</p></div>
+        <div class="step"><span class="no">3</span><h3>Dirangkai</h3><p>Tim Nisart merangkai seserahan, hantaran, sangjit, atau mahar inframe sesuai kesepakatan.</p></div>
+        <div class="step"><span class="no">4</span><h3>Siap Diambil</h3><p>Rangkaian selesai dan siap kamu bawa untuk hari bahagiamu. Konfirmasi jadwal pengambilan via WhatsApp.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KUNJUNGAN + FORM -->
+  <section class="visit" id="kunjungan">
+    <div class="wrap visit-grid">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:14px">
+          <p class="eyebrow">Kunjungan</p>
+          <h2>Lihat langsung <em>di galeri.</em></h2>
+          <p>Mampir untuk melihat contoh rangkaian dari dekat, atau konsultasi dulu lewat WhatsApp sebelum datang.</p>
+        </div>
+        <div class="info-row"><span class="k">Alamat</span><span class="v">Jl. KH. M. Thayib No.36, Jambi</span></div>
+        <div class="info-row"><span class="k">Jam Buka</span><span class="v">Senin–Sabtu, 09.00–16.30 WIB<small>Di luar jam buka, tinggalkan pesan WhatsApp dan akan dibalas pada jam kerja.</small></span></div>
+        <div class="info-row"><span class="k">WhatsApp</span><span class="v"><a href="https://wa.me/6285267267243" target="_blank" rel="noopener">0852-6726-7243</a><small>Untuk katalog, konsultasi, dan pemesanan.</small></span></div>
+        <div class="info-row"><span class="k">Instagram</span><span class="v"><a href="https://www.instagram.com/nisartwedding" target="_blank" rel="noopener">@nisartwedding</a><small>Lihat hasil rangkaian terbaru di feed dan katalog.</small></span></div>
+      </div>
+      <form class="konsultasi reveal" id="konsultasi">
+        <h3>Form Konsultasi</h3>
+        <p>Isi singkat saja — tombol di bawah membuka WhatsApp Nisart Wedding dengan pesan yang sudah terisi.</p>
+        <div class="field">
+          <label for="f-nama">Nama kamu</label>
+          <input id="f-nama" type="text" placeholder="Contoh: Rina" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-kebutuhan">Kebutuhan</label>
+          <select id="f-kebutuhan">
+            <option>Seserahan</option>
+            <option>Hantaran</option>
+            <option>Sangjit</option>
+            <option>Mahar inframe</option>
+            <option>Hidden seserahan</option>
+            <option>Lainnya / belum tahu</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-seri">Seri yang diminati</label>
+          <select id="f-seri">
+            <option>Belum tahu, minta rekomendasi</option>
+            <option>ELORA Maroon</option>
+            <option>ELORA Green</option>
+            <option>Wooden Bloom</option>
+            <option>Mahyra Series 50x40</option>
+            <option>Mahar inframe 40x50</option>
+            <option>Hidden seserahan</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-tanggal">Tanggal acara</label>
+          <input id="f-tanggal" type="date">
+        </div>
+        <div class="field">
+          <label for="f-pesan">Pesan tambahan</label>
+          <textarea id="f-pesan" placeholder="Tema warna, jumlah box, atau pertanyaan lain..."></textarea>
+        </div>
+        <button class="btn btn-solid" type="submit">Kirim via WhatsApp</button>
+        <p class="form-note">Pesan terkirim ke WhatsApp Nisart Wedding 0852-6726-7243.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Nisart Wedding</p>
+        <p>Seserahan, hantaran, sangjit &amp; mahar — Jambi.<br>Jl. KH. M. Thayib No.36, Jambi<br>Senin–Sabtu 09.00–16.30 WIB</p>
+      </div>
+      <div class="foot-links">
+        <a href="#layanan">Layanan</a>
+        <a href="#koleksi">Koleksi Seri</a>
+        <a href="#cara-pesan">Cara Pesan</a>
+        <a href="#kunjungan">Kunjungan</a>
+      </div>
+      <div class="foot-links">
+        <a href="https://wa.me/6285267267243" target="_blank" rel="noopener">WhatsApp 0852-6726-7243</a>
+        <a href="https://www.instagram.com/nisartwedding" target="_blank" rel="noopener">Instagram @nisartwedding</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Demo website Nisart Wedding — dibuat oleh <b>SolusiWeb</b>. Isi dan harga final mengikuti katalog resmi Nisart Wedding.</span>
+      <span>SolusiWeb — Solusi Website UMKM</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6285267267243?text=Halo%20Nisart%20Wedding%2C%20saya%20mau%20konsultasi." target="_blank" rel="noopener">Chat WhatsApp</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var WA = "6285267267243";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Marquee: duplikasi untuk loop mulus */
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* Reveal halus saat scroll */
+  if ("IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* Koleksi seri */
+  var SERI = [
+    {nama:"ELORA Maroon", dim:"Seri seserahan — nuansa maroon",
+     desc:"Nuansa maroon yang dalam dan mewah, pasangan serasi untuk tema pernikahan burgundy dan emas. Tray-nya tampil megah di meja seserahan maupun di foto close-up.",
+     sw:"linear-gradient(160deg,#7a1c30,#57101f 60%,#3d0a16)"},
+    {nama:"ELORA Green", dim:"Seri seserahan — nuansa hijau",
+     desc:"Varian hijau dari seri ELORA untuk tema yang lebih segar dan teduh. Tetap elegan dipadukan aksen emas pada tray dan dekorasinya.",
+     sw:"linear-gradient(160deg,#3f6b4f,#274a35 60%,#17301f)"},
+    {nama:"Wooden Bloom", dim:"Seri seserahan — kayu & bunga",
+     desc:"Tray kayu dengan rangkaian bunga yang lembut. Pilihan untuk pasangan yang suka tampilan hangat, natural, dan tidak berlebihan.",
+     sw:"linear-gradient(160deg,#c9a06b,#9a7440 55%,#6f4f27)"},
+    {nama:"Mahyra Series", dim:"Mahar inframe — 50x40 cm",
+     desc:"Mahar inframe seri Mahyra ukuran 50x40 cm. Bidang yang lega untuk rangkaian mahar yang lebih detail dan personal.",
+     sw:"linear-gradient(160deg,#e8dcc0,#cbb27f 55%,#a8874e)"},
+    {nama:"Mahar Inframe", dim:"Mahar inframe — 40x50 cm",
+     desc:"Mahar inframe ukuran 40x50 cm, format vertikal yang ringkas untuk dipajang di rumah setelah akad. Rangkaian di dalamnya disesuaikan dengan mahar kamu.",
+     sw:"linear-gradient(160deg,#8a2438,#57101f 55%,#3d0a16)"},
+    {nama:"Hidden Seserahan", dim:"Seserahan — box tertutup",
+     desc:"Isi seserahan tersembunyi rapi di dalam box tertutup, jadi kejutan baru terbuka saat prosesi. Tampilan luar tetap dekoratif dan pantas difoto.",
+     sw:"linear-gradient(160deg,#f3ead9,#d9bc85 55%,#b98a44)"}
+  ];
+  var btns = document.querySelectorAll(".seri-btn");
+  var elNama = document.getElementById("seriNama"),
+      elDim = document.getElementById("seriDim"),
+      elDesc = document.getElementById("seriDesc"),
+      elSw = document.getElementById("seriSwatch"),
+      elCta = document.getElementById("seriCta");
+  btns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      btns.forEach(function(b){ b.setAttribute("aria-selected","false"); });
+      btn.setAttribute("aria-selected","true");
+      var s = SERI[Number(btn.dataset.seri)];
+      elNama.textContent = s.nama;
+      elDim.textContent = s.dim;
+      elDesc.textContent = s.desc;
+      elSw.style.background = s.sw;
+      elCta.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Halo Nisart Wedding, saya mau tanya seri " + s.nama + ".");
+    });
+  });
+
+  /* Form konsultasi -> WhatsApp */
+  document.getElementById("konsultasi").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nama = document.getElementById("f-nama").value.trim();
+    var keb = document.getElementById("f-kebutuhan").value;
+    var seri = document.getElementById("f-seri").value;
+    var tgl = document.getElementById("f-tanggal").value;
+    var pesan = document.getElementById("f-pesan").value.trim();
+    var lines = ["Halo Nisart Wedding, saya mau konsultasi."];
+    if (nama) lines.push("Nama: " + nama);
+    lines.push("Kebutuhan: " + keb);
+    lines.push("Seri yang diminati: " + seri);
+    if (tgl) {
+      var d = new Date(tgl + "T00:00:00");
+      lines.push("Tanggal acara: " + d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}));
+    }
+    if (pesan) lines.push("Pesan: " + pesan);
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+  });
+
+  /* ===== Three.js: tray seserahan + frame mahar ===== */
+  var canvas = document.getElementById("scene");
+  if (!window.THREE || !canvas) return;
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
+  } catch(e){ return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(38, 4/5, .1, 100);
+  camera.position.set(0, 3.4, 11.5);
+  camera.lookAt(0, .4, 0);
+
+  scene.add(new THREE.AmbientLight(0xfff4e0, 1.15));
+  var key = new THREE.DirectionalLight(0xffffff, 1.6);
+  key.position.set(5, 8, 6);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024,1024);
+  scene.add(key);
+  var fill = new THREE.DirectionalLight(0xd9bc85, .55);
+  fill.position.set(-6, 3, 4);
+  scene.add(fill);
+
+  var gold = new THREE.MeshStandardMaterial({color:0xc39a52, metalness:.85, roughness:.32});
+  var goldBright = new THREE.MeshStandardMaterial({color:0xe3c078, metalness:.9, roughness:.22});
+  var velvet = new THREE.MeshStandardMaterial({color:0x57101f, roughness:.95, metalness:0});
+  var velvetLight = new THREE.MeshStandardMaterial({color:0x7a1c30, roughness:.95, metalness:0});
+  var ivory = new THREE.MeshStandardMaterial({color:0xfaf3e3, roughness:.9});
+  var wood = new THREE.MeshStandardMaterial({color:0x9a7440, roughness:.8});
+
+  var group = new THREE.Group();
+  group.scale.setScalar(.92);
+  scene.add(group);
+
+  /* Alas meja */
+  var floor = new THREE.Mesh(new THREE.CircleGeometry(5.2, 48), new THREE.ShadowMaterial({opacity:.16}));
+  floor.rotation.x = -Math.PI/2; floor.position.y = -1.55; floor.receiveShadow = true;
+  scene.add(floor);
+  var pedestal = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 3.15, .32, 56), ivory);
+  pedestal.position.y = -1.4; pedestal.receiveShadow = true; pedestal.castShadow = true;
+  group.add(pedestal);
+  var pedestalTrim = new THREE.Mesh(new THREE.TorusGeometry(2.92, .045, 12, 72), gold);
+  pedestalTrim.rotation.x = Math.PI/2; pedestalTrim.position.y = -1.25;
+  group.add(pedestalTrim);
+
+  /* Frame mahar berdiri di belakang */
+  var frame = new THREE.Group();
+  var fw = 3.1, fh = 3.9, ft = .16;
+  function bar(w,h,x,y,mat){
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w,h,ft), mat || gold);
+    m.position.set(x,y,0); m.castShadow = true; return m;
+  }
+  frame.add(bar(fw,.18,0, fh/2));
+  frame.add(bar(fw,.18,0,-fh/2));
+  frame.add(bar(.18,fh,-fw/2,0));
+  frame.add(bar(.18,fh, fw/2,0));
+  var frameBack = new THREE.Mesh(new THREE.BoxGeometry(fw-.2, fh-.2, .05), ivory);
+  frameBack.position.z = -.05; frame.add(frameBack);
+  var frameInner = new THREE.Mesh(new THREE.BoxGeometry(fw-.85, fh-.85, .04), velvet);
+  frameInner.position.z = .02; frame.add(frameInner);
+  /* ornamen koin emas di dalam frame */
+  for (var i=0;i<7;i++){
+    var coin = new THREE.Mesh(new THREE.CylinderGeometry(.21,.21,.05,28), goldBright);
+    var ang = (i/7)*Math.PI*2;
+    coin.rotation.x = Math.PI/2;
+    coin.position.set(Math.cos(ang)*.62, Math.sin(ang)*.85 + .25, .09);
+    coin.castShadow = true;
+    frame.add(coin);
+  }
+  var centerGem = new THREE.Mesh(new THREE.OctahedronGeometry(.34), goldBright);
+  centerGem.position.set(0,.25,.16); centerGem.castShadow = true;
+  frame.add(centerGem);
+  frame.position.set(0, .75, -1.55);
+  frame.rotation.x = -.06;
+  group.add(frame);
+
+  /* Tray seserahan */
+  var tray = new THREE.Group();
+  var trayBase = new THREE.Mesh(new THREE.CylinderGeometry(2.15, 1.95, .3, 56), wood);
+  trayBase.castShadow = true; trayBase.receiveShadow = true;
+  tray.add(trayBase);
+  var trayRim = new THREE.Mesh(new THREE.TorusGeometry(2.13, .07, 14, 72), gold);
+  trayRim.rotation.x = Math.PI/2; trayRim.position.y = .15; trayRim.castShadow = true;
+  tray.add(trayRim);
+  var cushion = new THREE.Mesh(new THREE.CylinderGeometry(1.85, 1.85, .22, 56), velvet);
+  cushion.position.y = .22; cushion.castShadow = true; cushion.receiveShadow = true;
+  tray.add(cushion);
+  tray.position.set(0, -.95, .55);
+  group.add(tray);
+
+  /* Sepasang cincin di atas bantalan */
+  function ring(x, z, tilt){
+    var r = new THREE.Mesh(new THREE.TorusGeometry(.42, .085, 18, 48), goldBright);
+    r.position.set(x, -.18, z);
+    r.rotation.set(tilt, .35, 0);
+    r.castShadow = true;
+    return r;
+  }
+  group.add(ring(-.48, .75, -.5));
+  group.add(ring(.42, .95, -.62));
+  var gem = new THREE.Mesh(new THREE.OctahedronGeometry(.16),
+    new THREE.MeshStandardMaterial({color:0xffffff, metalness:.2, roughness:.05, emissive:0x554411}));
+  gem.position.set(.42, .32, .78); gem.castShadow = true;
+  group.add(gem);
+
+  /* Box kecil burgundy + emas (hidden seserahan mini) */
+  function giftBox(x,z,ry,mat,ribbon){
+    var g = new THREE.Group();
+    var b = new THREE.Mesh(new THREE.BoxGeometry(.85,.6,.85), mat);
+    b.castShadow = true; b.receiveShadow = true; g.add(b);
+    var lid = new THREE.Mesh(new THREE.BoxGeometry(.93,.14,.93), mat);
+    lid.position.y = .36; lid.castShadow = true; g.add(lid);
+    var r1 = new THREE.Mesh(new THREE.BoxGeometry(.16,.78,.87), ribbon);
+    g.add(r1);
+    var r2 = new THREE.Mesh(new THREE.BoxGeometry(.87,.78,.16), ribbon);
+    g.add(r2);
+    g.position.set(x,-.72,z); g.rotation.y = ry;
+    return g;
+  }
+  group.add(giftBox(-1.65, 1.15, .4, velvetLight, goldBright));
+  group.add(giftBox(1.7, 1.05, -.35, gold, velvet));
+
+  /* Rangkaian bunga: bola-bola kecil burgundy & krem */
+  var flowerMats = [velvetLight,
+    new THREE.MeshStandardMaterial({color:0xe9d9c8, roughness:.9}),
+    new THREE.MeshStandardMaterial({color:0x9c2b40, roughness:.9})];
+  function flowerCluster(cx, cy, cz, n, spread){
+    for (var i=0;i<n;i++){
+      var s = .13 + Math.random()*.13;
+      var f = new THREE.Mesh(new THREE.SphereGeometry(s, 14, 12), flowerMats[i % 3]);
+      f.position.set(cx + (Math.random()-.5)*spread, cy + Math.random()*.35, cz + (Math.random()-.5)*spread);
+      f.castShadow = true;
+      group.add(f);
+    }
+  }
+  flowerCluster(-1.85, -.55, -.15, 9, .8);
+  flowerCluster(1.9, -.6, -.3, 9, .8);
+  flowerCluster(0, -1.05, 2.15, 7, 1.3);
+
+  /* Kelopak emas melayang */
+  var petalGeo = new THREE.BufferGeometry();
+  var N = 90, pos = new Float32Array(N*3);
+  for (var p=0;p<N;p++){
+    pos[p*3] = (Math.random()-.5)*8;
+    pos[p*3+1] = Math.random()*5 - 1.4;
+    pos[p*3+2] = (Math.random()-.5)*4;
+  }
+  petalGeo.setAttribute("position", new THREE.BufferAttribute(pos,3));
+  var petals = new THREE.Points(petalGeo, new THREE.PointsMaterial({
+    color:0xc39a52, size:.07, transparent:true, opacity:.75}));
+  scene.add(petals);
+
+  /* Interaksi putar */
+  var targetRot = .0, rot = 0, dragging = false, lastX = 0, autoSpin = !reduced;
+  canvas.addEventListener("pointerdown", function(e){ dragging = true; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", function(e){
+    if (!dragging) return;
+    targetRot += (e.clientX - lastX) * .008;
+    lastX = e.clientX;
+  });
+  ["pointerup","pointercancel"].forEach(function(t){
+    canvas.addEventListener(t, function(){ dragging = false; });
+  });
+
+  function resize(){
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  var clock = new THREE.Clock();
+  function tick(){
+    requestAnimationFrame(tick);
+    var t = clock.getElapsedTime();
+    if (autoSpin && !dragging) targetRot += .0016;
+    rot += (targetRot - rot) * .06;
+    group.rotation.y = rot;
+    group.position.y = reduced ? 0 : Math.sin(t*.9)*.06;
+    petals.rotation.y = t*.03;
+    gem.rotation.y = t*1.4;
+    centerGem.rotation.y = t*.8;
+    renderer.render(scene, camera);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>

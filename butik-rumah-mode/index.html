@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id" data-type="place">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="page-type" content="place">
+<meta name="site-kind" content="other">
+<title>Butik Rumah Mode — Set Kebaya Modern Brokat S–XXL di Manado</title>
+<meta name="description" content="Butik Rumah Mode, fashion premium di Jl. Achmad Yani 11 No.9 Manado. Set kebaya modern brokat S–XXL, set rok batik, dress organza bordir 3D. Senin–Sabtu 09.00–19.00 WITA. Order via WhatsApp admin Ade.">
+<meta property="og:title" content="Butik Rumah Mode — Kebaya Modern Brokat di Manado">
+<meta property="og:description" content="Set kebaya S–XXL mulai Rp975.000. PO dan request panjang dress organza bordir 3D.">
+<meta name="theme-color" content="#4a0e18">
+<style>
+/* Plan: kind=place (butik fashion premium). Dua warna: merah marun + emas krem.
+   Hero: tipografi editorial serif + manekin kebaya 3D canvas (lathe marun, garis emas, partikel brokat).
+   Motion: hero enter sekali, hover lift/zoom halus, press scale .97, reduced-motion dihormati. */
+:root{
+--marun:#4a0e18;--marun2:#6d1626;--emas:#c9a35c;--krem:#f6ecd9;--krem2:#efe0c4;--ink:#2b1216;
+--ease-out:cubic-bezier(0.23,1,0.32,1);--edge:clamp(20px,5vw,56px);--wrap:1160px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--krem);color:var(--ink);line-height:1.65;overflow-x:hidden}
+::selection{background:var(--emas);color:var(--marun)}
+:focus-visible{outline:3px solid var(--emas);outline-offset:3px}
+.demo-bar{background:var(--emas);color:var(--marun);text-align:center;font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:10px 12px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:var(--edge);padding-right:var(--edge)}
+.hero{background:radial-gradient(900px 560px at 85% 10%,#7d1e31 0%,var(--marun) 55%);color:var(--krem);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,64px);align-items:center;padding-top:clamp(40px,7vh,72px);padding-bottom:clamp(44px,7vh,76px)}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:23px;letter-spacing:.04em}
+.brand b{color:var(--emas);font-weight:400}
+.place-line{margin-top:30px;font-size:14.5px;font-weight:700;color:var(--emas);letter-spacing:.06em;text-transform:uppercase}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(42px,6.4vw,76px);line-height:1.04;margin:14px 0 18px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--emas)}
+.lead{font-size:clamp(16px,2vw,18.5px);max-width:34em;color:#f0e2c8}
+.fact{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:15px}
+.fact strong{color:var(--emas);font-family:Georgia,serif;font-size:20px;font-weight:400}
+.cta-row{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:999px;font-weight:800;font-size:15.5px;text-decoration:none;border:1.5px solid var(--emas);transition:transform 160ms var(--ease-out),background 200ms ease,color 200ms ease;cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn-solid{background:var(--emas);color:var(--marun)}
+.btn-ghost{background:transparent;color:var(--krem)}
+@media(hover:hover) and (pointer:fine){.btn-solid:hover{background:var(--krem2)}.btn-ghost:hover{background:rgba(201,163,92,.16)}}
+.stage{position:relative;aspect-ratio:4/5;max-height:640px;width:100%}
+.stage canvas{width:100%;height:100%;display:block}
+.stage::after{content:"";position:absolute;inset:auto 8% 2% 8%;height:26px;background:radial-gradient(50% 100% at 50% 50%,rgba(0,0,0,.45),transparent 70%);pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise 450ms var(--ease-out) both}
+.rise.d1{animation-delay:90ms}.rise.d2{animation-delay:180ms}
+section{padding:clamp(52px,9vh,92px) 0}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(32px,4.6vw,52px);line-height:1.1;color:var(--marun);text-wrap:balance}
+.sub{margin-top:12px;max-width:42em;font-size:16.5px}
+.rule{width:64px;height:3px;background:var(--emas);margin:20px 0 34px}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fffaf0;border:1px solid var(--krem2);border-top:4px solid var(--marun);padding:28px 26px;display:flex;flex-direction:column;transition:transform 220ms var(--ease-out),box-shadow 220ms ease}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(74,14,24,.14)}}
+.card .tag{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--emas)}
+.card h3{font-family:Georgia,serif;font-weight:400;font-size:25px;line-height:1.2;color:var(--marun);margin:10px 0 10px}
+.card p{font-size:15px;flex:1}
+.price{font-family:Georgia,serif;font-size:30px;color:var(--marun);margin-top:18px}
+.price small{display:block;font-family:system-ui,sans-serif;font-size:13px;color:#7a5a3a}
+.card a{margin-top:16px;font-weight:800;color:var(--marun2);text-decoration:none;border-bottom:2px solid var(--emas);align-self:flex-start;padding-bottom:2px}
+.band{background:var(--marun);color:var(--krem)}
+.band h2{color:var(--krem)}
+.band .sub{color:#f0e2c8}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
+th,td{text-align:left;padding:15px 14px;border-bottom:1px solid rgba(201,163,92,.35)}
+th{color:var(--emas);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+td:last-child,th:last-child{text-align:right;font-family:Georgia,serif;font-size:19px;white-space:nowrap}
+.note{margin-top:18px;font-size:14.5px;color:#e8d5ae;max-width:46em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+.step{border-left:3px solid var(--emas);padding:6px 0 6px 22px}
+.step b{font-family:Georgia,serif;font-weight:400;font-size:21px;color:var(--marun);display:block;margin-bottom:6px}
+.step p{font-size:15px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.visit dl{display:grid;gap:18px;font-size:16px}
+.visit dt{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--emas)}
+.visit dd{font-family:Georgia,serif;font-size:22px;color:var(--marun);line-height:1.35}
+form{background:#fffaf0;border:1px solid var(--krem2);padding:30px 28px;display:grid;gap:16px}
+form h3{font-family:Georgia,serif;font-weight:400;font-size:26px;color:var(--marun)}
+label{font-size:13.5px;font-weight:700;display:grid;gap:7px}
+input,select,textarea{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #d9c49a;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+textarea{resize:vertical;min-height:76px}
+.est{background:var(--krem);border:1px dashed var(--emas);padding:14px 16px;font-size:15px}
+.est strong{font-family:Georgia,serif;font-size:22px;color:var(--marun)}
+form .btn{justify-content:center;background:var(--marun);color:var(--krem);border-color:var(--marun)}
+@media(hover:hover) and (pointer:fine){form .btn:hover{background:var(--marun2)}}
+footer{background:var(--marun);color:#e8d5ae;padding:40px 0 110px;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between}
+footer a{color:var(--emas)}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--marun);color:var(--krem);border:1.5px solid var(--emas);border-radius:999px;padding:14px 22px;font-weight:800;text-decoration:none;box-shadow:0 12px 28px rgba(74,14,24,.35);transition:transform 160ms var(--ease-out)}
+.wa-float:active{transform:scale(.97)}
+@media(max-width:860px){
+.hero .wrap{grid-template-columns:1fr;padding-bottom:36px}
+.stage{aspect-ratio:1/1;max-height:380px;order:-1;margin-top:6px}
+.catalog,.steps,.visit{grid-template-columns:1fr}
+.cta-row .btn{flex:1;justify-content:center}
+td:last-child{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.rise{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo website &mdash; dibuat oleh SolusiWeb</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand rise">Butik <b>Rumah Mode</b></div>
+      <p class="place-line rise d1">Fashion premium &middot; Manado</p>
+      <h1 class="rise d1">Set kebaya modern brokat, <em>ukuran S sampai XXL</em></h1>
+      <p class="lead rise d2">Kebaya brokat untuk acara istimewa, set rok batik, kemeja pasangan, dan dress organza bordir 3D yang panjangnya bisa di-request. Sistem pre-order, dibantu admin Ade sampai ukuranmu pas.</p>
+      <div class="fact rise d2">
+        <span>Set kebaya S&ndash;XL <strong>Rp975.000</strong></span>
+        <span>Buka <strong>Senin&ndash;Sabtu 09.00&ndash;19.00 WITA</strong></span>
+      </div>
+      <div class="cta-row rise d2">
+        <a class="btn btn-solid" href="#order">Order via WhatsApp</a>
+        <a class="btn btn-ghost" href="#katalog">Lihat katalog dan harga</a>
+      </div>
+    </div>
+    <div class="stage" id="stage" role="img" aria-label="Manekin kebaya marun dengan detail brokat emas, berputar perlahan"></div>
+  </div>
+</header>
+
+<main>
+<section id="katalog">
+  <div class="wrap">
+    <h2>Katalog butik</h2>
+    <p class="sub">Harga di bawah ini harga butik saat ini. Semua pemesanan lewat WhatsApp admin Ade di 0822-5966-6677, atau isi form order di bagian bawah halaman ini.</p>
+    <div class="rule"></div>
+    <div class="catalog">
+      <article class="card">
+        <span class="tag">Paling dicari</span>
+        <h3>Set kebaya modern brokat</h3>
+        <p>Satu set kebaya brokat modern ukuran S, M, L, XL, sampai XXL. Untuk lingkar dada 120 ada penyesuaian ukuran khusus.</p>
+        <div class="price">Rp975.000<small>ukuran S&ndash;XL &middot; XXL Rp1.075.000</small></div>
+        <a href="#order" data-pick="Set kebaya modern brokat">Pesan set kebaya</a>
+      </article>
+      <article class="card">
+        <span class="tag">Premium</span>
+        <h3>Kebaya brokat premium</h3>
+        <p>Kebaya brokat pilihan untuk tampilan paling istimewa. Tanyakan motif dan warna yang tersedia ke admin Ade.</p>
+        <div class="price">Rp995.000<small>motif mengikuti stok dan PO</small></div>
+        <a href="#order" data-pick="Kebaya brokat premium">Pesan kebaya premium</a>
+      </article>
+      <article class="card">
+        <span class="tag">Pasangan</span>
+        <h3>Kemeja pasangan</h3>
+        <p>Kemeja pria pasangan kebaya, supaya tampil serasi berdua di acara keluarga maupun undangan.</p>
+        <div class="price">Rp750.000<small>ukuran ditanyakan saat order</small></div>
+        <a href="#order" data-pick="Kemeja pasangan">Pesan kemeja pasangan</a>
+      </article>
+      <article class="card">
+        <span class="tag">Batik</span>
+        <h3>Set rok batik</h3>
+        <p>Set rok batik untuk paduan kebaya maupun atasan favoritmu. Motif batik mengikuti ketersediaan di butik.</p>
+        <div class="price">Rp850.000<small>motif mengikuti stok dan PO</small></div>
+        <a href="#order" data-pick="Set rok batik">Pesan set rok batik</a>
+      </article>
+      <article class="card">
+        <span class="tag">Request panjang</span>
+        <h3>Dress organza bordir 3D</h3>
+        <p>Dress organza dengan bordir 3D. Panjang dress bisa di-request sesuai kebutuhan dan tinggi badanmu.</p>
+        <div class="price">Tanya admin<small>harga mengikuti request panjang</small></div>
+        <a href="#order" data-pick="Dress organza bordir 3D">Request dress organza</a>
+      </article>
+      <article class="card">
+        <span class="tag">Pre-order</span>
+        <h3>PO ukuran khusus</h3>
+        <p>Ukuran di luar standar, termasuk lingkar dada 120, dilayani lewat pre-order. Sampaikan ukuranmu, admin Ade bantu hitungkan.</p>
+        <div class="price">+Rp200.000<small>tambahan untuk LD 120 dari harga set</small></div>
+        <a href="#order" data-pick="PO ukuran khusus LD 120">PO ukuran khusus</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ukuran">
+  <div class="wrap">
+    <h2>Ukuran dan harga set kebaya</h2>
+    <p class="sub">Tidak ada harga kejutan. Tambahan ukuran besar diumumkan di depan, sebelum kamu order.</p>
+    <div class="rule"></div>
+    <table>
+      <thead><tr><th>Ukuran set kebaya</th><th>Keterangan</th><th>Harga</th></tr></thead>
+      <tbody>
+        <tr><td>S &ndash; XL</td><td>Harga dasar satu set</td><td>Rp975.000</td></tr>
+        <tr><td>XXL</td><td>Tambah Rp100.000 dari harga dasar</td><td>Rp1.075.000</td></tr>
+        <tr><td>LD 120</td><td>Tambah Rp200.000, pre-order ukuran khusus</td><td>Rp1.175.000</td></tr>
+        <tr><td>Kemeja pasangan</td><td>Untuk tampil serasi berdua</td><td>Rp750.000</td></tr>
+        <tr><td>Set rok batik</td><td>Motif mengikuti stok</td><td>Rp850.000</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Kebaya brokat premium Rp995.000 dan dress organza bordir 3D dengan request panjang: harga akhir dikonfirmasi admin Ade di WhatsApp sebelum PO diproses.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Cara pre-order</h2>
+    <div class="rule"></div>
+    <div class="steps">
+      <div class="step"><b>Pilih model dan ukuran</b><p>Tentukan set kebaya, rok batik, kemeja pasangan, atau dress organza. Ukuran S sampai XXL, LD 120 bisa PO.</p></div>
+      <div class="step"><b>Chat admin Ade</b><p>Kirim form order di halaman ini atau chat langsung ke 0822-5966-6677. Admin konfirmasi motif, warna, dan harga akhir.</p></div>
+      <div class="step"><b>PO diproses</b><p>Setelah sepakat, pesananmu masuk antrean pre-order butik. Ambil di butik Jl. Achmad Yani 11 No.9 Manado pada jam buka.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="order" style="padding-top:0">
+  <div class="wrap visit">
+    <div>
+      <h2>Kunjungi butiknya</h2>
+      <div class="rule"></div>
+      <dl>
+        <div><dt>Alamat</dt><dd>Jl. Achmad Yani 11 No.9, Manado</dd></div>
+        <div><dt>Jam buka</dt><dd>Senin&ndash;Sabtu, 09.00&ndash;19.00 WITA</dd></div>
+        <div><dt>WhatsApp admin Ade</dt><dd>0822-5966-6677</dd></div>
+        <div><dt>Instagram</dt><dd>@butikrumahmode</dd></div>
+      </dl>
+    </div>
+    <form id="orderForm">
+      <h3>Form order WhatsApp</h3>
+      <label>Nama kamu
+        <input name="nama" required autocomplete="name" placeholder="Contoh: Maria">
+      </label>
+      <label>Produk
+        <select name="produk" id="produk">
+          <option>Set kebaya modern brokat</option>
+          <option>Kebaya brokat premium</option>
+          <option>Kemeja pasangan</option>
+          <option>Set rok batik</option>
+          <option>Dress organza bordir 3D</option>
+          <option>PO ukuran khusus LD 120</option>
+        </select>
+      </label>
+      <label>Ukuran
+        <select name="ukuran" id="ukuran">
+          <option>S</option><option>M</option><option>L</option><option>XL</option>
+          <option>XXL</option><option>LD 120</option><option>Request / tanya admin</option>
+        </select>
+      </label>
+      <label>Catatan (warna, motif, request panjang dress)
+        <textarea name="catatan" placeholder="Contoh: warna marun, dress panjang semata kaki"></textarea>
+      </label>
+      <div class="est" id="est">Estimasi: <strong>Rp975.000</strong><br><span>Harga akhir dikonfirmasi admin Ade sebelum PO diproses.</span></div>
+      <button class="btn" type="submit">Kirim order ke WhatsApp Ade</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Butik Rumah Mode &middot; Jl. Achmad Yani 11 No.9 Manado &middot; @butikrumahmode</span>
+    <span>Demo website oleh <strong>SolusiWeb</strong> &mdash; Solusi Website UMKM</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6282259666677?text=Halo%20admin%20Ade%2C%20saya%20mau%20tanya%20koleksi%20Butik%20Rumah%20Mode." target="_blank" rel="noopener">Chat WhatsApp</a>
+
+<script>
+// Manekin kebaya 3D: lathe siluet gaun dirender manual di canvas (tanpa dependensi CDN)
+(function(){
+  var stage=document.getElementById('stage');
+  var canvas=document.createElement('canvas');
+  canvas.setAttribute('aria-hidden','true');
+  stage.appendChild(canvas);
+  var ctx=canvas.getContext('2d');
+  var profile=[[0.34,2.55],[0.62,2.38],[0.80,2.02],[0.72,1.52],[0.58,1.02],[0.52,0.52],[0.68,0.02],[0.97,-0.72],[1.30,-1.52],[1.54,-2.26],[1.60,-2.62]];
+  var SEG=56, sparkles=[];
+  for(var i=0;i<130;i++){sparkles.push({a:Math.random()*Math.PI*2,r:1.95+Math.random()*1.5,y:-2.7+Math.random()*5.6,s:0.6+Math.random()*1.6,p:Math.random()*6.28});}
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,DPR=1;
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=stage.clientWidth;H=stage.clientHeight;
+    canvas.width=W*DPR;canvas.height=H*DPR;
+  }
+  resize();window.addEventListener('resize',resize);
+  function shade(base,f){return 'rgb('+Math.round(base[0]*f)+','+Math.round(base[1]*f)+','+Math.round(base[2]*f)+')';}
+  var t0=performance.now();
+  function frame(now){
+    requestAnimationFrame(frame);
+    var t=reduced?1.2:(now-t0)/1000;
+    var rot=t*0.45;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.clearRect(0,0,W,H);
+    var cx=W/2, cy=H*0.47+Math.sin(t*1.3)*5, scale=Math.min(W,H)/7.4;
+    function proj(x,y,z){
+      var ca=Math.cos(rot),sa=Math.sin(rot);
+      var rx=x*ca-z*sa, rz=x*sa+z*ca;
+      var persp=9/(9+rz);
+      return [cx+rx*scale*persp, cy-y*scale*persp, rz];
+    }
+    // payet emas di belakang
+    sparkles.forEach(function(sp){
+      var a=sp.a-t*0.12;
+      var q=proj(Math.cos(a)*sp.r,sp.y,Math.sin(a)*sp.r);
+      if(q[2]>0.4)return;
+      var tw=0.35+0.65*Math.abs(Math.sin(t*1.6+sp.p));
+      ctx.globalAlpha=0.75*tw;ctx.fillStyle='#e6c887';
+      ctx.beginPath();ctx.arc(q[0],q[1],sp.s,0,6.29);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    // tiang + alas manekin
+    var top=proj(0,-2.62,0),bot=proj(0,-3.55,0);
+    ctx.strokeStyle='#c9a35c';ctx.lineWidth=Math.max(3,scale*0.05);
+    ctx.beginPath();ctx.moveTo(top[0],top[1]);ctx.lineTo(bot[0],bot[1]);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(bot[0],bot[1],scale*0.92,scale*0.16,0,0,6.29);
+    ctx.fillStyle='#2b1216';ctx.fill();ctx.strokeStyle='rgba(201,163,92,.7)';ctx.lineWidth=1.5;ctx.stroke();
+    // badan gaun: quad per segmen, urut belakang ke depan
+    var quads=[];
+    for(var j=0;j<profile.length-1;j++){
+      for(var k=0;k<SEG;k++){
+        var a1=k/SEG*Math.PI*2,a2=(k+1)/SEG*Math.PI*2;
+        var r1=profile[j][0],y1=profile[j][1],r2=profile[j+1][0],y2=profile[j+1][1];
+        var pts=[proj(Math.cos(a1)*r1,y1,Math.sin(a1)*r1),proj(Math.cos(a2)*r1,y1,Math.sin(a2)*r1),
+                 proj(Math.cos(a2)*r2,y2,Math.sin(a2)*r2),proj(Math.cos(a1)*r2,y2,Math.sin(a1)*r2)];
+        var z=(pts[0][2]+pts[2][2])/2;
+        var mid=(a1+a2)/2+rot;
+        var light=0.62+0.85*Math.max(0,Math.cos(mid-0.7));
+        quads.push({pts:pts,z:z,light:light,j:j,k:k});
+      }
+    }
+    quads.sort(function(a,b){return b.z-a.z;});
+    quads.forEach(function(q){
+      ctx.beginPath();
+      q.pts.forEach(function(p,i){i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});
+      ctx.closePath();
+      ctx.fillStyle=shade([168,44,68],q.light);
+      ctx.fill();
+      if(q.k%4===0){ctx.strokeStyle='rgba(201,163,92,0.20)';ctx.lineWidth=1;ctx.stroke();}
+    });
+    // ring emas: kerah, sabuk pinggang, hem
+    [[2.52,0.36],[0.52,0.545],[-2.60,1.60]].forEach(function(ring){
+      ctx.beginPath();
+      for(var k=0;k<=SEG;k++){
+        var a=k/SEG*Math.PI*2;
+        var q=proj(Math.cos(a)*ring[1],ring[0],Math.sin(a)*ring[1]);
+        k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);
+      }
+      ctx.strokeStyle='#c9a35c';ctx.lineWidth=Math.max(2,scale*0.035);ctx.stroke();
+    });
+    // payet emas di depan
+    sparkles.forEach(function(sp){
+      var a=sp.a-t*0.12;
+      var q=proj(Math.cos(a)*sp.r,sp.y,Math.sin(a)*sp.r);
+      if(q[2]<=0.4)return;
+      var tw=0.35+0.65*Math.abs(Math.sin(t*1.6+sp.p));
+      ctx.globalAlpha=0.9*tw;ctx.fillStyle='#e6c887';
+      ctx.beginPath();ctx.arc(q[0],q[1],sp.s,0,6.29);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+  }
+  requestAnimationFrame(frame);
+})();
+
+// Estimasi harga + kirim ke WhatsApp
+(function(){
+  var produk=document.getElementById('produk'),ukuran=document.getElementById('ukuran'),est=document.getElementById('est');
+  var base={'Set kebaya modern brokat':975000,'Kebaya brokat premium':995000,'Kemeja pasangan':750000,'Set rok batik':850000,'Dress organza bordir 3D':0,'PO ukuran khusus LD 120':1175000};
+  function rp(n){return 'Rp'+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+  function hitung(){
+    var p=produk.value,u=ukuran.value,h=base[p]||0,extra='';
+    if(p==='Set kebaya modern brokat'){
+      if(u==='XXL'){h=1075000;extra=' (termasuk tambahan XXL Rp100.000)';}
+      if(u==='LD 120'){h=1175000;extra=' (termasuk tambahan LD 120 Rp200.000)';}
+    }
+    est.innerHTML=h?('Estimasi: <strong>'+rp(h)+'</strong>'+extra+'<br><span>Harga akhir dikonfirmasi admin Ade sebelum PO diproses.</span>')
+                   :('Estimasi: <strong>tanya admin</strong><br><span>Harga dress organza mengikuti request panjang, dikonfirmasi admin Ade.</span>');
+    return h;
+  }
+  produk.addEventListener('change',hitung);ukuran.addEventListener('change',hitung);hitung();
+  document.querySelectorAll('[data-pick]').forEach(function(a){
+    a.addEventListener('click',function(){produk.value=a.getAttribute('data-pick');hitung();});
+  });
+  document.getElementById('orderForm').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var f=new FormData(ev.target),h=hitung();
+    var lines=['Halo admin Ade, saya '+f.get('nama')+'.','Saya mau order dari website Butik Rumah Mode:','- Produk: '+f.get('produk'),'- Ukuran: '+f.get('ukuran')];
+    if(h)lines.push('- Estimasi harga: '+rp(h));
+    if(f.get('catatan'))lines.push('- Catatan: '+f.get('catatan'));
+    lines.push('Mohon info motif, warna, dan cara PO-nya. Terima kasih.');
+    window.open('https://wa.me/6282259666677?text='+encodeURIComponent(lines.join('\n')),'_blank');
+  });
+})();
+</script>
+</body>
+</html>

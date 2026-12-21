@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belle Maganda — Mahar Akrilik & Box Seserahan Semarang</title>
+<meta name="description" content="Belle Maganda Semarang: mahar akrilik premium dan box seserahan untuk hari pernikahan. Tanya model dan harga lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#f7f2e7;
+  --ivory-2:#efe7d6;
+  --sage:#7d8f71;
+  --sage-deep:#3e4a38;
+  --sage-soft:#dfe5d4;
+  --ink:#2b2f28;
+  --muted:#6b6f63;
+  --line:rgba(62,74,56,.32);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:"Jost",sans-serif;font-weight:300;line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--sage-deep);outline-offset:3px}
+
+/* demo bar */
+.demo-bar{background:var(--sage-deep);color:#f2eedd;text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:9px 16px;font-weight:500}
+
+/* header */
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.wordmark{font-family:"Cormorant Garamond",serif;font-size:21px;white-space:nowrap;font-weight:600;letter-spacing:.04em;line-height:1}
+.wordmark small{display:block;font-family:"Jost",sans-serif;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:5px;font-weight:500}
+nav{display:flex;gap:14px;font-size:10px;letter-spacing:.14em;white-space:nowrap;text-transform:uppercase;font-weight:500}
+nav a{padding:6px 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--sage-deep)}
+
+/* hero — galeri */
+.hero{padding:30px 22px 54px;position:relative}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--sage-deep);font-weight:500;margin-bottom:16px}
+.eyebrow::after{content:"";height:1px;background:var(--line);flex:1}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(44px,12.5vw,96px);line-height:.98;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--sage-deep)}
+.hero-sub{margin-top:16px;font-size:15.5px;line-height:1.6;max-width:34ch;color:#454a40}
+.hero-sub strong{font-weight:500;color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;border:1px solid var(--sage-deep);transition:background .2s,color .2s}
+.btn-wa{background:var(--sage-deep);color:#f7f2e7}
+.btn-wa:hover{background:var(--sage)}
+.btn-ghost{background:transparent;color:var(--sage-deep)}
+.btn-ghost:hover{background:var(--sage-soft)}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* layered acrylic frame */
+.frame-wrap{margin-top:34px;position:relative;padding:0 14px 14px 0}
+.frame{position:relative;border:1px solid var(--sage-deep);background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(223,229,212,.45));padding:34px 26px 30px;text-align:center}
+.frame::before,.frame::after{content:"";position:absolute;inset:0;border:1px solid var(--line);pointer-events:none}
+.frame::before{transform:translate(10px,10px)}
+.frame::after{transform:translate(20px,20px);border-color:rgba(125,143,113,.35)}
+.frame .no{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.mono{font-family:"Cormorant Garamond",serif;font-size:76px;line-height:1;font-weight:500;color:var(--sage-deep);margin:14px 0 4px}
+.mono span{font-style:italic;color:var(--sage)}
+.frame .names{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px}
+.frame .rule{width:56px;height:1px;background:var(--sage);margin:16px auto}
+.frame .cap{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);font-weight:500;line-height:2}
+.frame figcaption{margin-top:26px;text-align:left;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+.floral{width:120px;margin:6px auto 0;opacity:.85}
+
+/* catalogue sections */
+section{padding:56px 22px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
+.sec-no{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--sage)}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(36px,9vw,54px);line-height:1.05}
+.sec-lead{color:#454a40;max-width:52ch;margin-bottom:34px;font-size:16px}
+
+.catalog{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:52px 1fr;gap:6px 16px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.item .idx{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--sage);padding-top:2px}
+.item h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:28px;line-height:1.15}
+.item p{color:#454a40;font-size:15px;max-width:48ch;margin-top:6px}
+.item .ask{grid-column:2;margin-top:10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--sage-deep);display:inline-flex;gap:8px;align-items:center}
+.item .ask:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* steps */
+.steps{display:grid;gap:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.step .n{font-family:"Cormorant Garamond",serif;font-size:44px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--sage)}
+.step h3{font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.step p{color:#454a40;font-size:15px;max-width:48ch}
+
+/* notes */
+.notes{background:var(--sage-soft);border-top:1px solid var(--line)}
+.notes ul{list-style:none}
+.notes li{padding:16px 0;border-bottom:1px solid rgba(62,74,56,.25);display:flex;gap:14px;font-size:15px;color:#39412f}
+.notes li::before{content:"—";color:var(--sage-deep);font-weight:600}
+.notes li:last-child{border-bottom:none}
+
+/* closing */
+.closing{text-align:center;padding:72px 22px 64px}
+.closing .big{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,11vw,64px);font-weight:500;line-height:1.08}
+.closing .big em{font-style:italic;color:var(--sage-deep)}
+.closing p{margin:18px auto 30px;max-width:42ch;color:#454a40}
+.closing .hero-cta{justify-content:center;margin-top:0}
+
+footer{border-top:1px solid var(--line);padding:34px 22px 110px;display:grid;gap:22px}
+footer .wordmark{font-size:30px}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px 26px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.foot-links a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--sage)}
+.credit{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.credit a{text-decoration:underline;text-underline-offset:3px}
+
+/* floating WA */
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--sage-deep);color:#f7f2e7;display:inline-flex;align-items:center;gap:9px;padding:14px 18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;box-shadow:0 10px 28px rgba(43,47,40,.28)}
+.wa-float svg{width:17px;height:17px}
+
+@media(min-width:760px){
+  header,section,.hero,footer{padding-left:56px;padding-right:56px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:72px}
+  .frame-wrap{margin-top:0}
+  .item{grid-template-columns:72px 1fr auto}
+  .item .ask{grid-column:3;margin-top:8px;white-space:nowrap}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{border-bottom:none;border-left:1px solid var(--line);padding:8px 26px;grid-template-columns:1fr}
+  .step:first-child{border-left:none;padding-left:0}
+  footer{grid-template-columns:1fr auto;align-items:end}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo SolusiWeb — bukan website resmi</div>
+
+<header>
+  <a class="wordmark" href="#">Belle Maganda<small>Semarang</small></a>
+  <nav aria-label="Navigasi">
+    <a href="#koleksi">Koleksi</a>
+    <a href="#cara-pesan">Cara Pesan</a>
+    <a href="https://www.tiktok.com/@bellemaganda1" target="_blank" rel="noopener">TikTok</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Mahar Akrilik &amp; Seserahan</p>
+      <h1>Mahar yang<br>layak <em>dipajang,</em><br>bukan disimpan.</h1>
+      <p class="hero-sub"><strong>Belle Maganda, Semarang</strong> — mahar akrilik premium dan box seserahan untuk hari pernikahanmu. Pilih modelnya, sesuaikan isinya, lalu tanya harga langsung lewat WhatsApp.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="https://wa.me/6285648838389?text=Halo%20Belle%20Maganda%2C%20saya%20mau%20tanya%20mahar%20akrilik%20%2F%20box%20seserahan.%20Boleh%20info%20model%20dan%20harganya%3F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          Tanya di WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#koleksi">Lihat Koleksi</a>
+      </div>
+    </div>
+
+    <figure class="frame-wrap">
+      <div class="frame" role="img" aria-label="Ilustrasi bingkai mahar akrilik berlapis dengan monogram B M">
+        <p class="no">No. 01 — Akrilik</p>
+        <svg class="floral" viewBox="0 0 120 36" fill="none" stroke="#7d8f71" stroke-width="1.2" aria-hidden="true">
+          <path d="M6 30 C 34 8, 86 8, 114 30"/>
+          <circle cx="60" cy="12" r="5"/><circle cx="44" cy="16" r="3.5"/><circle cx="76" cy="16" r="3.5"/>
+          <path d="M30 22 q6-8 14-7 M90 22 q-6-8-14-7"/>
+        </svg>
+        <p class="mono">B<span>M</span></p>
+        <p class="names">Belle Maganda</p>
+        <div class="rule"></div>
+        <p class="cap">Mahar Akrilik Premium<br>Box Seserahan · Semarang</p>
+      </div>
+      <figcaption><span>Lembaran akrilik berlapis</span><span>Semarang</span></figcaption>
+    </figure>
+  </div>
+
+  <section id="koleksi">
+    <div class="sec-head"><span class="sec-no">01</span><h2>Katalog galeri</h2></div>
+    <p class="sec-lead">Dua karya utama Belle Maganda. Model, ukuran, dan isi bisa dibicarakan dulu — harga menyesuaikan pilihanmu, jadi tanya langsung di WhatsApp.</p>
+    <div class="catalog">
+      <article class="item">
+        <span class="idx">i.</span>
+        <div>
+          <h3>Mahar Akrilik Premium</h3>
+          <p>Bingkai akrilik bening berlapis untuk mahar pernikahan — tampil bersih dan elegan saat akad, lalu tetap pantas dipajang di rumah setelahnya.</p>
+        </div>
+        <a class="ask" href="https://wa.me/6285648838389?text=Halo%20Belle%20Maganda%2C%20saya%20mau%20tanya%20model%20dan%20harga%20mahar%20akrilik%20premium." target="_blank" rel="noopener">Tanya harga di WA →</a>
+      </article>
+      <article class="item">
+        <span class="idx">ii.</span>
+        <div>
+          <h3>Box Seserahan</h3>
+          <p>Box seserahan untuk merangkai hantaran pernikahan dengan rapi — isi terlihat jelas, tersusun cantik, dan siap dibawa di hari H.</p>
+        </div>
+        <a class="ask" href="https://wa.me/6285648838389?text=Halo%20Belle%20Maganda%2C%20saya%20mau%20tanya%20model%20dan%20harga%20box%20seserahan." target="_blank" rel="noopener">Tanya harga di WA →</a>
+      </article>
+      <article class="item">
+        <span class="idx">iii.</span>
+        <div>
+          <h3>Lihat Contoh Aslinya</h3>
+          <p>Foto dan video karya Belle Maganda bisa kamu lihat di TikTok <strong>@bellemaganda1</strong> — cocok untuk cari referensi model sebelum memesan.</p>
+        </div>
+        <a class="ask" href="https://www.tiktok.com/@bellemaganda1" target="_blank" rel="noopener">Buka TikTok →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="cara-pesan">
+    <div class="sec-head"><span class="sec-no">02</span><h2>Cara memesan</h2></div>
+    <p class="sec-lead">Sederhana, tanpa formulir panjang. Semua dibicarakan langsung dengan Belle Maganda lewat WhatsApp.</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div><h3>Chat WhatsApp</h3><p>Kirim pesan ke 0856-4883-8389. Sebutkan kamu butuh mahar akrilik atau box seserahan.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h3>Pilih Model</h3><p>Diskusikan model, ukuran, dan isi yang kamu inginkan. Harga disampaikan langsung di chat.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h3>Sepakati &amp; Pesan</h3><p>Kalau sudah cocok, sepakati detail pesanannya di WhatsApp dan maharmu mulai disiapkan.</p></div></div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="sec-head"><span class="sec-no">03</span><h2>Sebelum memesan</h2></div>
+    <ul>
+      <li>Harga tidak dicantumkan di sini karena menyesuaikan model dan isi — tanya di WA untuk angka pastinya.</li>
+      <li>Siapkan tanggal pernikahanmu saat chat, supaya jadwal pengerjaan bisa dibicarakan dari awal.</li>
+      <li>Simpan contoh model yang kamu suka dari TikTok @bellemaganda1, lalu kirim ke WhatsApp sebagai referensi.</li>
+    </ul>
+  </section>
+
+  <section class="closing">
+    <p class="eyebrow" style="justify-content:center">Belle Maganda · Semarang</p>
+    <p class="big">Sudah ada tanggalnya?<br><em>Maharnya, biar kami yang urus.</em></p>
+    <p>Chat sekarang untuk tanya model mahar akrilik dan box seserahan yang tersedia, beserta harganya.</p>
+    <div class="hero-cta">
+      <a class="btn btn-wa" href="https://wa.me/6285648838389?text=Halo%20Belle%20Maganda%2C%20saya%20mau%20tanya%20mahar%20akrilik%20%2F%20box%20seserahan%20untuk%20pernikahan%20saya." target="_blank" rel="noopener">Chat 0856-4883-8389</a>
+      <a class="btn btn-ghost" href="https://www.tiktok.com/@bellemaganda1" target="_blank" rel="noopener">TikTok @bellemaganda1</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <p class="wordmark">Belle Maganda<small>Mahar Akrilik &amp; Box Seserahan — Semarang</small></p>
+  </div>
+  <div>
+    <div class="foot-links">
+      <a href="https://wa.me/6285648838389" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.tiktok.com/@bellemaganda1" target="_blank" rel="noopener">TikTok</a>
+      <a href="#koleksi">Koleksi</a>
+    </div>
+    <p class="credit" style="margin-top:16px">Demo website oleh <a href="#" rel="noopener">SolusiWeb</a> — bukan website resmi Belle Maganda.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6285648838389?text=Halo%20Belle%20Maganda%2C%20saya%20mau%20tanya%20mahar%20akrilik%20%2F%20box%20seserahan." target="_blank" rel="noopener" aria-label="Chat WhatsApp Belle Maganda">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+  WhatsApp
+</a>
+</body>
+</html>

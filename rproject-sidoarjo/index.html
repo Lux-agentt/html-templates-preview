@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R.Project Sidoarjo — Dekorasi Pernikahan Surabaya–Sidoarjo</title>
+<meta name="description" content="R.Project Sidoarjo, jasa dekorasi pernikahan untuk area Surabaya–Sidoarjo. Konsultasi konsep dan tanya harga lewat WhatsApp 087703388493.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --charcoal:#1b181d;
+  --charcoal-2:#241f27;
+  --coral:#ff6a4d;
+  --coral-deep:#e84e30;
+  --cream:#f6efe6;
+  --cream-dim:#cfc4b8;
+  --line:rgba(246,239,230,.16);
+  --max:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--charcoal);color:var(--cream);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--coral);color:var(--charcoal)}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* ---------- Demo bar ---------- */
+.demo-bar{background:var(--coral);color:#241109;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.55rem 1rem}
+
+/* ---------- Nav ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(27,24,29,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:var(--max);margin:0 auto;padding:.85rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-family:Anton,sans-serif;font-size:1.35rem;letter-spacing:.04em;line-height:1}
+.logo span{color:var(--coral)}
+.logo small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:.58rem;font-weight:800;letter-spacing:.42em;color:var(--cream-dim);margin-top:.2rem}
+.nav-links{display:none;gap:2rem;font-size:.85rem;font-weight:600}
+.nav-links a:hover{color:var(--coral)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-weight:800;font-size:.92rem;padding:.85rem 1.5rem;border-radius:999px;border:2px solid transparent;transition:transform .18s ease,background .18s ease,color .18s ease;cursor:pointer;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-coral{background:var(--coral);color:#2a1208}
+.btn-coral:hover{background:var(--cream)}
+.btn-ghost{border-color:var(--line);color:var(--cream);background:transparent}
+.btn-ghost:hover{border-color:var(--coral);color:var(--coral)}
+.btn-nav{padding:.6rem 1.15rem;font-size:.85rem}
+
+/* ---------- Dot lights ---------- */
+.dots{display:flex;justify-content:space-between;padding:0 .4rem}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 14px 3px rgba(255,106,77,.75);animation:glow 2.6s ease-in-out infinite}
+.dots i:nth-child(even){background:var(--cream);box-shadow:0 0 14px 3px rgba(246,239,230,.6);animation-delay:1.3s}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;max-width:var(--max);margin:0 auto;padding:1.15rem 1.25rem 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-10% -30% auto;height:70%;background:radial-gradient(ellipse 60% 55% at 50% 0%,rgba(255,106,77,.28),transparent 70%);pointer-events:none}
+.eyebrow{position:relative;margin-top:1.15rem;font-size:.68rem;font-weight:800;letter-spacing:.26em;white-space:nowrap;text-transform:uppercase;color:var(--coral);display:flex;align-items:center;gap:.8rem}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+h1{position:relative;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.94;letter-spacing:.005em;margin-top:1rem;font-size:clamp(3.1rem,14vw,8.2rem)}
+h1 .row{display:block}
+h1 .serif{font-family:"Instrument Serif",serif;font-style:italic;text-transform:none;color:var(--coral);letter-spacing:0}
+h1 .outline{color:transparent;-webkit-text-stroke:2px var(--cream)}
+.hero-sub{position:relative;margin-top:1.1rem;max-width:34rem;color:var(--cream-dim);font-size:.98rem}
+.hero-sub strong{color:var(--cream)}
+.hero-cta{position:relative;display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+.hero-cta .btn{flex:1 1 148px;padding:.85rem .7rem;font-size:.9rem}
+.hero-meta{position:relative;display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:1.1rem;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cream-dim)}
+.hero-meta b{color:var(--coral);font-weight:800}
+
+/* Stage visual */
+.stage{position:relative;margin-top:1.35rem;height:270px;border-top:1px solid var(--line);overflow:hidden}
+.beam{position:absolute;top:0;width:46%;height:100%;background:linear-gradient(to bottom,rgba(246,239,230,.20),rgba(246,239,230,0) 78%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)}
+.beam.l{left:2%;transform:rotate(9deg);transform-origin:top center}
+.beam.r{right:2%;transform:rotate(-9deg);transform-origin:top center}
+.arch{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);border-radius:999px 999px 0 0}
+.arch.a1{width:min(340px,78vw);height:238px;background:linear-gradient(180deg,#3a2f38,#2a222c);border:2px solid rgba(255,106,77,.55)}
+.arch.a2{width:min(258px,60vw);height:196px;background:linear-gradient(180deg,var(--coral),var(--coral-deep))}
+.arch.a3{width:min(176px,42vw);height:156px;background:linear-gradient(180deg,#fdf6ec,#e9dcc8)}
+.arch-ring{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:min(390px,90vw);height:262px;border:2px dashed rgba(246,239,230,.35);border-bottom:none;border-radius:999px 999px 0 0}
+.stage-dots{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);width:min(420px,94vw)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,#2e2731,#171419);border-top:3px solid var(--coral)}
+.floor::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 62px,rgba(246,239,230,.07) 62px 64px)}
+.couple{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:14px}
+.couple i{display:block;background:var(--charcoal);border-radius:999px 999px 6px 6px;position:relative}
+.couple i::before{content:"";position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:var(--charcoal)}
+.couple .p1{width:34px;height:104px}
+.couple .p2{width:44px;height:96px;clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);border-radius:0}
+
+/* ---------- Marquee ---------- */
+.marquee-wrap{overflow:hidden;padding:1.2rem 0 .4rem}
+.marquee{background:var(--coral);color:#2a1208;overflow:hidden;padding:.7rem 0;transform:rotate(-1.2deg) scale(1.02);margin:0}
+.marquee-track{display:flex;gap:2.4rem;width:max-content;animation:scroll 26s linear infinite;font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{max-width:var(--max);margin:0 auto;padding:4.5rem 1.25rem 0}
+.kicker{font-size:.72rem;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--coral)}
+h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;font-size:clamp(2.1rem,8.5vw,3.8rem);margin-top:.7rem}
+h2 .serif{font-family:"Instrument Serif",serif;font-style:italic;text-transform:none;color:var(--coral)}
+.lead{color:var(--cream-dim);max-width:36rem;margin-top:1rem}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Portfolio strip ---------- */
+.strip-wrap{margin-top:2rem;position:relative}
+.strip{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.strip::-webkit-scrollbar{display:none}
+.scene{flex:0 0 min(78vw,340px);scroll-snap-align:start;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--charcoal-2)}
+.scene-art{height:300px;position:relative;overflow:hidden}
+.scene-art .arch{bottom:34px}
+.scene-art .floor{height:34px}
+.scene-cap{padding:1.05rem 1.15rem 1.2rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.scene-cap h3{font-size:1.02rem;font-weight:800}
+.scene-cap p{font-size:.82rem;color:var(--cream-dim)}
+.scene-num{font-family:Anton,sans-serif;color:var(--coral);font-size:1.3rem}
+.art-1{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,106,77,.35),transparent 70%),#221c24}
+.art-2{background:linear-gradient(180deg,#f3e7d7,#e3cfb4)}
+.art-2 .arch.a1{background:linear-gradient(180deg,#fffaf2,#f0e2cd);border-color:rgba(232,78,48,.6)}
+.art-2 .arch.a2{background:linear-gradient(180deg,#2c2530,#1b181d)}
+.art-2 .arch.a3{background:linear-gradient(180deg,var(--coral),var(--coral-deep))}
+.art-2 .floor{background:linear-gradient(180deg,#d9c3a5,#c8ab84)}
+.art-3{background:repeating-linear-gradient(90deg,#2a222c 0 26px,#241d27 26px 52px)}
+.art-3 .arch.a1{background:transparent;border-color:rgba(246,239,230,.5)}
+.art-3 .arch.a2{background:linear-gradient(180deg,#f6efe6,#dccbb2)}
+.art-3 .arch.a3{background:linear-gradient(180deg,var(--coral),var(--coral-deep))}
+.art-4{background:radial-gradient(ellipse 70% 55% at 50% 100%,rgba(255,106,77,.4),transparent 70%),#1e1a20}
+.art-4 .arch.a1{background:transparent;border-color:var(--coral)}
+.art-4 .arch.a2{background:transparent;border:2px solid rgba(246,239,230,.55)}
+.art-4 .arch.a3{background:linear-gradient(180deg,#fdf6ec,#e9dcc8)}
+.strip-note{font-size:.85rem;color:var(--cream-dim);margin-top:.4rem}
+.strip-note a{color:var(--coral);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.strip-btns{display:none;gap:.6rem;margin-top:.6rem}
+.strip-btns button{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--cream);font-size:1.15rem;cursor:pointer}
+.strip-btns button:hover{border-color:var(--coral);color:var(--coral)}
+
+/* ---------- Rundown layanan ---------- */
+.rundown{margin-top:2.2rem;border-top:1px solid var(--line)}
+.cue{display:grid;grid-template-columns:74px 1fr;gap:1rem;padding:1.5rem 0;border-bottom:1px solid var(--line);align-items:start}
+.cue-tag{font-family:Anton,sans-serif;color:var(--coral);line-height:1.1}
+.cue-tag small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:.62rem;font-weight:800;letter-spacing:.3em;color:var(--cream-dim)}
+.cue-tag b{font-size:1.7rem;font-weight:400}
+.cue h3{font-size:1.18rem;font-weight:800}
+.cue p{color:var(--cream-dim);font-size:.94rem;margin-top:.3rem;max-width:34rem}
+.cue .price{margin-top:.65rem;display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:.32rem .8rem}
+.cue .price b{color:var(--coral)}
+.cue a.ask{display:inline-block;margin-left:.6rem;font-size:.85rem;font-weight:800;color:var(--coral);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Cara pesan ---------- */
+.steps{display:grid;gap:0;margin-top:2.2rem}
+.step{display:grid;grid-template-columns:64px 1fr;gap:1.1rem;padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.step:first-child{border-top:1px solid var(--line)}
+.step-n{font-family:Anton,sans-serif;font-size:2.4rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--coral)}
+.step h3{font-weight:800;font-size:1.05rem}
+.step p{color:var(--cream-dim);font-size:.93rem;margin-top:.25rem;max-width:32rem}
+
+/* ---------- Area ---------- */
+.area{margin-top:4.5rem;background:var(--cream);color:var(--charcoal)}
+.area-inner{max-width:var(--max);margin:0 auto;padding:3.6rem 1.25rem}
+.area .kicker{color:var(--coral-deep)}
+.area h2{font-size:clamp(2.6rem,11vw,5.6rem)}
+.area h2 .serif{color:var(--coral-deep)}
+.area p{color:#4c443e;max-width:34rem;margin-top:1rem}
+.area .btn-coral{margin-top:1.6rem}
+.area .btn-coral:hover{background:var(--charcoal);color:var(--cream)}
+
+/* ---------- FAQ ---------- */
+.faq{margin-top:2rem;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:1.15rem 0}
+summary{cursor:pointer;font-weight:800;font-size:1rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--coral);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--cream-dim);font-size:.93rem;margin-top:.6rem;max-width:36rem}
+details a{color:var(--coral);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Final CTA ---------- */
+.final{text-align:center;padding-bottom:5rem}
+.final .dots{max-width:520px;margin:0 auto}
+.final h2{font-size:clamp(2.8rem,12vw,6rem);margin-top:1.6rem}
+.final p{color:var(--cream-dim);margin:1.1rem auto 0;max-width:30rem}
+.final .hero-cta{justify-content:center}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);background:#141116}
+.foot{max-width:var(--max);margin:0 auto;padding:2.6rem 1.25rem 6.5rem;display:grid;gap:1.6rem}
+.foot .logo{font-size:1.6rem}
+.foot p,.foot a{color:var(--cream-dim);font-size:.9rem}
+.foot a:hover{color:var(--coral)}
+.foot-links{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;font-weight:700}
+.foot-demo{font-size:.78rem;letter-spacing:.06em;border:1px dashed rgba(255,106,77,.5);border-radius:12px;padding:.8rem 1rem;color:var(--cream-dim)}
+.foot-demo b{color:var(--coral)}
+
+/* ---------- Sticky WA ---------- */
+.sticky-wa{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:60;transform:translateY(140%);transition:transform .35s ease}
+.sticky-wa.show{transform:none}
+.sticky-wa a{display:flex;align-items:center;justify-content:center;gap:.6rem;background:var(--coral);color:#2a1208;font-weight:800;padding:1rem;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.45);font-size:.98rem}
+
+@media(min-width:760px){
+  .nav-links{display:flex}
+  .stage{height:380px}
+  .arch.a1{height:300px}.arch.a2{height:252px}.arch.a3{height:204px}
+  .arch-ring{height:330px}
+  .couple .p1{height:132px}.couple .p2{height:122px}
+  .cue{grid-template-columns:120px 1fr auto;align-items:center}
+  .steps{grid-template-columns:repeat(3,1fr);gap:2rem}
+  .step{grid-template-columns:1fr;border-bottom:none;border-top:1px solid var(--line)}
+  .strip-btns{display:flex}
+  .foot{grid-template-columns:1.4fr 1fr;padding-bottom:3rem}
+  .sticky-wa{left:auto;width:340px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Demo SolusiWeb — bukan website resmi</div>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#atas" aria-label="R.Project Sidoarjo">R<span>.</span>PROJECT<small>SIDOARJO</small></a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#portofolio">Portofolio</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#cara-pesan">Cara Pesan</a>
+      <a href="#faq">Tanya Jawab</a>
+    </nav>
+    <a class="btn btn-coral btn-nav" href="https://wa.me/6287703388493?text=Halo%20R.Project%20Sidoarjo%2C%20saya%20mau%20tanya%20dekorasi%20pernikahan." target="_blank" rel="noopener">Chat WhatsApp</a>
+  </div>
+</header>
+
+<main id="atas">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="eyebrow">Wedding Decor · Surabaya–Sidoarjo</p>
+    <h1>
+      <span class="row">Panggung</span>
+      <span class="row serif">bahagia</span>
+      <span class="row outline">kalian.</span>
+    </h1>
+    <p class="hero-sub"><strong>R.Project Sidoarjo</strong> merancang dekorasi pernikahan bak panggung pertunjukan — backdrop megah, lampu hangat, detail yang mengundang foto. Area <strong>Surabaya–Sidoarjo</strong>.</p>
+    <div class="hero-cta">
+      <a class="btn btn-coral" href="https://wa.me/6287703388493?text=Halo%20R.Project%20Sidoarjo%2C%20saya%20mau%20konsultasi%20dekorasi%20pernikahan.%20Tanggal%20acara%3A%20...%20Lokasi%3A%20..." target="_blank" rel="noopener">Konsultasi WhatsApp</a>
+      <a class="btn btn-ghost" href="#portofolio">Lihat Konsep</a>
+    </div>
+    <div class="hero-meta">
+      <span>WA <b>0877 0338 8493</b></span>
+      <span>Harga <b>tanya admin</b></span>
+      <span>TikTok <b>@r.projectsidoarjo</b></span>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="beam l"></div><div class="beam r"></div>
+      <div class="arch-ring"></div>
+      <div class="arch a1"></div><div class="arch a2"></div><div class="arch a3"></div>
+      <div class="couple"><i class="p1"></i><i class="p2"></i></div>
+      <div class="dots stage-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="floor"></div>
+    </div>
+  </div>
+
+  <div class="marquee-wrap"><div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Dekorasi Pelaminan</span><span>·</span><span>Backdrop Akad</span><span>·</span><span>Dekorasi Lamaran</span><span>·</span><span>Outdoor Wedding</span><span>·</span><span>Surabaya–Sidoarjo</span><span>·</span>
+      <span>Dekorasi Pelaminan</span><span>·</span><span>Backdrop Akad</span><span>·</span><span>Dekorasi Lamaran</span><span>·</span><span>Outdoor Wedding</span><span>·</span><span>Surabaya–Sidoarjo</span><span>·</span>
+    </div>
+  </div></div>
+
+  <!-- PORTOFOLIO -->
+  <section id="portofolio">
+    <p class="kicker reveal">Strip Portofolio — Geser</p>
+    <h2 class="reveal">Empat suasana,<br>satu <span class="serif">panggung.</span></h2>
+    <p class="lead reveal">Ilustrasi konsep suasana dekorasi. Hasil karya asli R.Project bisa dilihat di TikTok <a href="https://www.tiktok.com/@r.projectsidoarjo" target="_blank" rel="noopener" style="color:var(--coral);font-weight:700;text-decoration:underline;text-underline-offset:3px">@r.projectsidoarjo</a> atau minta katalog ke admin lewat WhatsApp.</p>
+
+    <div class="strip-wrap reveal">
+      <div class="strip" id="strip">
+        <article class="scene">
+          <div class="scene-art art-1" aria-hidden="true">
+            <div class="beam l"></div><div class="beam r"></div>
+            <div class="arch a1"></div><div class="arch a2"></div><div class="arch a3"></div>
+            <div class="floor"></div>
+          </div>
+          <div class="scene-cap"><div><h3>Sinematik Malam</h3><p>Charcoal, coral, lampu panggung</p></div><span class="scene-num">01</span></div>
+        </article>
+        <article class="scene">
+          <div class="scene-art art-2" aria-hidden="true">
+            <div class="arch a1"></div><div class="arch a2"></div><div class="arch a3"></div>
+            <div class="floor"></div>
+          </div>
+          <div class="scene-cap"><div><h3>Klasik Terang</h3><p>Krem lembut, aksen coral</p></div><span class="scene-num">02</span></div>
+        </article>
+        <article class="scene">
+          <div class="scene-art art-3" aria-hidden="true">
+            <div class="arch a1"></div><div class="arch a2"></div><div class="arch a3"></div>
+            <div class="floor"></div>
+          </div>
+          <div class="scene-cap"><div><h3>Tirai Elegan</h3><p>Draperi vertikal, kesan mewah</p></div><span class="scene-num">03</span></div>
+        </article>
+        <article class="scene">
+          <div class="scene-art art-4" aria-hidden="true">
+            <div class="arch a1"></div><div class="arch a2"></div><div class="arch a3"></div>
+            <div class="floor"></div>
+          </div>
+          <div class="scene-cap"><div><h3>Modern Minimalis</h3><p>Garis lengkung, ruang lega</p></div><span class="scene-num">04</span></div>
+        </article>
+      </div>
+      <div class="strip-btns">
+        <button type="button" id="stripPrev" aria-label="Geser portofolio ke kiri">&#8592;</button>
+        <button type="button" id="stripNext" aria-label="Geser portofolio ke kanan">&#8594;</button>
+      </div>
+      <p class="strip-note">Konsep lain atau warna favorit kalian? <a href="https://wa.me/6287703388493?text=Halo%20R.Project%20Sidoarjo%2C%20saya%20mau%20lihat%20katalog%20dekorasi." target="_blank" rel="noopener">Minta katalog ke admin</a>.</p>
+    </div>
+  </section>
+
+  <!-- LAYANAN / RUNDOWN -->
+  <section id="layanan">
+    <p class="kicker reveal">Layanan — Rundown Acara</p>
+    <h2 class="reveal">Seperti rundown,<br>semua <span class="serif">terjadwal.</span></h2>
+    <p class="lead reveal">Setiap dekorasi disusun seperti cue panggung: jelas urutannya, jelas siapa mengerjakan apa. Harga menyesuaikan konsep dan lokasi — tanya admin untuk penawaran.</p>
+
+    <div class="rundown">
+      <article class="cue reveal">
+        <div class="cue-tag"><small>Cue</small><b>01</b></div>
+        <div>
+          <h3>Dekorasi Pelaminan</h3>
+          <p>Panggung utama pengantin: backdrop, penataan kursi pelaminan, dan titik foto tamu dalam satu komposisi.</p>
+          <span class="price">Harga <b>tanya admin</b></span><a class="ask" href="https://wa.me/6287703388493?text=Halo%20R.Project%20Sidoarjo%2C%20saya%20mau%20tanya%20harga%20dekorasi%20pelaminan." target="_blank" rel="noopener">Tanya harga</a>
+        </div>
+      </article>
+      <article class="cue reveal">
+        <div class="cue-tag"><small>Cue</small><b>02</b></div>
+        <div>
+          <h3>Backdrop Akad &amp; Lamaran</h3>
+          <p>Latar intim untuk momen akad atau lamaran, dirancang agar rapi di kamera dari sudut mana pun.</p>
+          <span class="price">Harga <b>tanya admin</b></span><a class="ask" href="https://wa.me/6287703388493?text=Halo%20R.Project%20Sidoarjo%2C%20saya%20mau%20tanya%20harga%20backdrop%20akad%20%2F%20lamaran." target="_blank" rel="noopener">Tanya harga</a>
+        </div>
+      </article>
+      <article class="cue reveal">
+        <div class="cue-tag"><small>Cue</small><b>03</b></div>
+        <div>
+          <h3>Dekorasi Outdoor</h3>
+          <p>Konsep terbuka untuk taman atau halaman: lengkung, tirai, dan pencahayaan yang mengikuti suasana sore ke malam.</p>
+          <span class="price">Harga <b>tanya admin</b></span><a class="ask" href="https://wa.me/6287703388493?text=Halo%20R.Project%20Sidoarjo%2C%20saya%20mau%20tanya%20harga%20dekorasi%20outdoor." target="_blank" rel="noopener">Tanya harga</a>
+        </div>
+      </article>
+      <article class="cue reveal">
+        <div class="cue-tag"><small>Cue</small><b>04</b></div>
+        <div>
+          <h3>Konsep Custom</h3>
+          <p>Punya referensi warna atau tema sendiri? Ceritakan ke admin, konsep disusun mengikuti cerita kalian.</p>
+          <span class="price">Harga <b>tanya admin</b></span><a class="ask" href="https://wa.me/6287703388493?text=Halo%20R.Project%20Sidoarjo%2C%20saya%20punya%20referensi%20konsep%20dekorasi%20custom." target="_blank" rel="noopener">Ceritakan konsep</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CARA PESAN -->
+  <section id="cara-pesan">
+    <p class="kicker reveal">Cara Pesan</p>
+    <h2 class="reveal">Tiga langkah<br>menuju <span class="serif">hari-H.</span></h2>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="step-n">1</div>
+        <div><h3>Chat WhatsApp</h3><p>Sampaikan tanggal acara, lokasi di Surabaya–Sidoarjo, dan konsep yang kalian bayangkan ke 0877 0338 8493.</p></div>
+      </article>
+      <article class="step reveal">
+        <div class="step-n">2</div>
+        <div><h3>Konsultasi &amp; Penawaran</h3><p>Admin membantu menyusun konsep dan memberi penawaran harga sesuai kebutuhan acara kalian.</p></div>
+      </article>
+      <article class="step reveal">
+        <div class="step-n">3</div>
+        <div><h3>Hari-H, Panggung Siap</h3><p>Dekorasi dipasang dan ditata sebelum acara dimulai, kalian tinggal tampil di panggung bahagia kalian.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- AREA -->
+  <div class="area">
+    <div class="area-inner">
+      <p class="kicker reveal">Area Layanan</p>
+      <h2 class="reveal">Surabaya<br><span class="serif">sampai</span> Sidoarjo</h2>
+      <p class="reveal">R.Project Sidoarjo melayani dekorasi pernikahan di wilayah Surabaya–Sidoarjo. Lokasi acara kalian di luar area itu? Tanyakan dulu ke admin, siapa tahu bisa dibantu.</p>
+      <a class="btn btn-coral reveal" href="https://wa.me/6287703388493?text=Halo%20R.Project%20Sidoarjo%2C%20lokasi%20acara%20saya%20di%20...%20Apakah%20terjangkau%3F" target="_blank" rel="noopener">Cek Lokasi Acara</a>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <p class="kicker reveal">Tanya Jawab</p>
+    <h2 class="reveal">Sebelum <span class="serif">chat admin</span></h2>
+    <div class="faq reveal">
+      <details>
+        <summary>Berapa harga dekorasinya?</summary>
+        <p>Harga menyesuaikan konsep, ukuran backdrop, dan lokasi acara. Silakan tanya admin lewat <a href="https://wa.me/6287703388493?text=Halo%20R.Project%20Sidoarjo%2C%20saya%20mau%20tanya%20harga%20dekorasi." target="_blank" rel="noopener">WhatsApp</a> dengan menyebut tanggal dan lokasi acara agar penawarannya akurat.</p>
+      </details>
+      <details>
+        <summary>Area mana saja yang dilayani?</summary>
+        <p>Surabaya–Sidoarjo. Untuk lokasi di luar area tersebut, konfirmasi dulu ke admin.</p>
+      </details>
+      <details>
+        <summary>Bisa request warna atau tema sendiri?</summary>
+        <p>Bisa dibicarakan saat konsultasi. Kirim referensi yang kalian suka ke admin, nanti konsepnya disusun mengikuti referensi tersebut.</p>
+      </details>
+      <details>
+        <summary>Lihat hasil karya aslinya di mana?</summary>
+        <p>Di TikTok <a href="https://www.tiktok.com/@r.projectsidoarjo" target="_blank" rel="noopener">@r.projectsidoarjo</a>, atau minta katalog langsung ke admin lewat WhatsApp.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h2 class="reveal">Lampu menyala.<br><span class="serif">Giliran kalian.</span></h2>
+    <p class="reveal">Ceritakan tanggal dan lokasi acara kalian, admin R.Project Sidoarjo bantu susun konsep panggungnya.</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-coral" href="https://wa.me/6287703388493?text=Halo%20R.Project%20Sidoarjo%2C%20saya%20mau%20konsultasi%20dekorasi%20pernikahan.%20Tanggal%20acara%3A%20...%20Lokasi%3A%20..." target="_blank" rel="noopener">Chat 0877 0338 8493</a>
+      <a class="btn btn-ghost" href="https://www.tiktok.com/@r.projectsidoarjo" target="_blank" rel="noopener">TikTok @r.projectsidoarjo</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <a class="logo" href="#atas">R<span>.</span>PROJECT<small>SIDOARJO</small></a>
+      <p style="margin-top:1rem">Dekorasi pernikahan untuk area Surabaya–Sidoarjo.<br>WhatsApp 0877 0338 8493 · TikTok @r.projectsidoarjo</p>
+    </div>
+    <div>
+      <nav class="foot-links" aria-label="Tautan footer">
+        <a href="#portofolio">Portofolio</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#cara-pesan">Cara Pesan</a>
+        <a href="https://wa.me/6287703388493?text=Halo%20R.Project%20Sidoarjo%2C%20saya%20mau%20tanya%20dekorasi%20pernikahan." target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.tiktok.com/@r.projectsidoarjo" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+      <p class="foot-demo" style="margin-top:1.4rem"><b>Demo SolusiWeb — bukan website resmi.</b> Halaman contoh ini dibuat oleh <b>SolusiWeb</b> untuk R.Project Sidoarjo. Harga dan ketersediaan tanggal: tanya admin. &copy; <span id="year">2026</span></p>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-wa" id="stickyWa">
+  <a href="https://wa.me/6287703388493?text=Halo%20R.Project%20Sidoarjo%2C%20saya%20mau%20tanya%20dekorasi%20pernikahan." target="_blank" rel="noopener">Tanya Dekorasi via WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el){
+    if(io){ io.observe(el); } else { el.classList.add('in'); }
+  });
+
+  var strip = document.getElementById('strip');
+  function slide(dir){ strip.scrollBy({left: dir * 360, behavior:'smooth'}); }
+  var prev = document.getElementById('stripPrev'), next = document.getElementById('stripNext');
+  if(prev) prev.addEventListener('click', function(){ slide(-1); });
+  if(next) next.addEventListener('click', function(){ slide(1); });
+
+  var sticky = document.getElementById('stickyWa');
+  function onScroll(){ sticky.classList.toggle('show', window.scrollY > 560); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erma Souvenir Trenggalek — Souvenir Murah, Bisa Dikirim</title>
+<meta name="description" content="Erma Souvenir di Trenggalek: souvenir murah yang bisa dikirim. Tanya model, harga, dan stok langsung lewat WhatsApp 082257075047.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kraft:#8a5a33;          /* coklat kraft */
+  --kraft-dark:#5d3a1e;
+  --kraft-deep:#3d2612;
+  --bata:#b23a2a;           /* merah bata */
+  --bata-dark:#93301f;
+  --paper:#f7efdd;          /* netral krem */
+  --paper-2:#efe2c8;
+  --cream:#fffaf0;
+  --ink:#2c1c0e;
+  --ink-soft:#5c4630;
+  --line:#d8c39c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Archivo",system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.55;
+  overflow-x:hidden;
+  padding-bottom:76px;
+}
+img,svg{display:block}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* ---------- demo bar ---------- */
+.demo-bar{
+  background:var(--kraft-deep);color:var(--paper-2);
+  text-align:center;font-family:"IBM Plex Mono",monospace;
+  font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  padding:8px 12px;white-space:nowrap;overflow:hidden;
+}
+.demo-bar strong{color:#fff;font-weight:600}
+
+/* ---------- header ---------- */
+header{
+  border-bottom:2px solid var(--kraft-deep);
+  background:var(--paper);
+}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:11px;padding-bottom:11px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand-mark{
+  width:38px;height:38px;flex:none;background:var(--bata);color:var(--cream);
+  display:grid;place-items:center;position:relative;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);
+  font-family:"Zilla Slab",serif;font-weight:700;font-size:20px;padding-bottom:6px;
+}
+.brand-name{font-family:"Zilla Slab",serif;font-weight:700;font-size:17.5px;white-space:nowrap;line-height:1.05;letter-spacing:.01em}
+.brand-sub{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--bata);margin-top:2px}
+.header-tiktok{
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;
+  border:1.5px solid var(--kraft-deep);padding:7px 10px;text-decoration:none;
+  white-space:nowrap;background:var(--cream);
+}
+.header-tiktok:hover{background:var(--kraft-deep);color:var(--paper)}
+
+/* ---------- hero : etalase rak ---------- */
+.hero{
+  background:
+    radial-gradient(circle at 1px 1px, rgba(93,58,30,.14) 1px, transparent 1.6px) 0 0/22px 22px,
+    var(--paper);
+  border-bottom:2px solid var(--kraft-deep);
+  padding:22px 0 0;
+  overflow:hidden;
+}
+.eyebrow{
+  display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--bata);
+  border:1.5px dashed var(--bata);padding:5px 10px;background:var(--cream);
+  transform:rotate(-1.2deg);
+}
+h1{
+  font-family:"Zilla Slab",serif;font-weight:700;
+  font-size:clamp(37px,10.2vw,68px);line-height:1.02;letter-spacing:-.01em;
+  margin:14px 0 11px;max-width:13ch;
+}
+h1 .red{color:var(--bata)}
+h1 .u{box-shadow:inset 0 -.32em 0 var(--paper-2)}
+.hero-sub{font-size:15.5px;color:var(--ink-soft);max-width:46ch}
+.hero-sub strong{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 7px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  font-weight:700;font-size:15px;padding:14px 18px;min-height:50px;
+  border:2px solid var(--kraft-deep);transition:transform .15s ease,background .15s ease;
+}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-wa{background:var(--bata);border-color:var(--bata-dark);color:#fff;box-shadow:4px 4px 0 var(--kraft-deep)}
+.btn-wa:hover{background:var(--bata-dark);transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--kraft-deep)}
+.btn-ghost{background:var(--cream);color:var(--ink)}
+.btn-ghost:hover{background:var(--paper-2)}
+.hero-note{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-soft);margin-top:6px}
+
+/* rak kayu + label gantung */
+.shelf-scene{margin-top:46px;position:relative}
+.shelf-top{
+  height:16px;background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 2px, transparent 2px 90px),
+    linear-gradient(180deg,#7a4c26,#5d3a1e 70%,#4a2d15);
+  border-top:2px solid var(--kraft-deep);
+  position:relative;
+}
+.boxes{position:absolute;right:22px;top:-44px;display:flex;align-items:flex-end;gap:8px}
+.box{background:var(--paper-2);border:2px solid var(--kraft-dark);position:relative}
+.box::before,.box::after{content:"";position:absolute;background:var(--bata)}
+.box::before{left:50%;top:0;bottom:0;width:7px;transform:translateX(-50%)}
+.box::after{top:50%;left:0;right:0;height:7px;transform:translateY(-50%)}
+.box.b1{width:44px;height:38px}
+.box.b2{width:34px;height:42px;background:#e7d3ab}
+.box.b3{width:52px;height:30px}
+.tags{display:flex;justify-content:space-between;gap:12px;padding:0 6px}
+.tag-hang{display:flex;flex-direction:column;align-items:center;flex:1;max-width:31%}
+.string{width:2px;background:repeating-linear-gradient(180deg,var(--kraft-dark) 0 4px,transparent 4px 7px)}
+.tag-hang:nth-child(1) .string{height:22px}
+.tag-hang:nth-child(2) .string{height:42px}
+.tag-hang:nth-child(3) .string{height:15px}
+.hang-tag{
+  background:var(--cream);border:2px solid var(--kraft-dark);
+  padding:15px 8px 11px;text-align:center;width:100%;position:relative;
+  box-shadow:3px 4px 0 rgba(61,38,18,.22);
+}
+.hang-tag::before{
+  content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);
+  width:9px;height:9px;border-radius:50%;background:var(--paper);
+  border:2px solid var(--kraft-dark);
+}
+.tag-hang:nth-child(1) .hang-tag{transform:rotate(-4deg)}
+.tag-hang:nth-child(2) .hang-tag{transform:rotate(2.5deg);background:var(--bata);border-color:var(--bata-dark);color:#fff}
+.tag-hang:nth-child(2) .hang-tag::before{background:var(--paper);border-color:var(--bata-dark)}
+.tag-hang:nth-child(3) .hang-tag{transform:rotate(-2deg)}
+.hang-tag .t-big{font-family:"Zilla Slab",serif;font-weight:700;font-size:16px;line-height:1.15}
+.hang-tag .t-small{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;margin-top:4px;opacity:.85}
+.shelf-base{
+  height:14px;margin-top:18px;background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 2px, transparent 2px 90px),
+    linear-gradient(180deg,#7a4c26,#4a2d15);
+}
+
+/* ---------- strip fakta ---------- */
+.strip{background:var(--kraft-deep);color:var(--paper)}
+.strip-in{display:flex;flex-wrap:wrap;gap:8px 0;padding-top:14px;padding-bottom:14px}
+.strip span{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  padding-right:18px;margin-right:18px;border-right:1px dashed rgba(247,239,221,.4);
+}
+.strip span:last-child{border-right:0}
+
+/* ---------- section umum ---------- */
+section{padding:52px 0}
+.sec-head{margin-bottom:26px}
+.sec-kicker{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--bata)}
+h2{font-family:"Zilla Slab",serif;font-weight:700;font-size:clamp(28px,7vw,40px);line-height:1.1;margin-top:8px}
+.sec-sub{color:var(--ink-soft);margin-top:10px;max-width:52ch;font-size:15.5px}
+
+/* ---------- katalog label ---------- */
+.katalog{background:var(--paper-2);border-bottom:2px solid var(--kraft-deep)}
+.label-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.label-tile{
+  background:var(--cream);border:2px solid var(--kraft-dark);position:relative;
+  padding:26px 16px 16px;text-decoration:none;display:block;
+  box-shadow:4px 4px 0 rgba(61,38,18,.18);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.label-tile:nth-child(odd){transform:rotate(-.6deg)}
+.label-tile:nth-child(even){transform:rotate(.6deg)}
+.label-tile:hover{transform:rotate(0) translateY(-3px);box-shadow:5px 7px 0 rgba(61,38,18,.2)}
+.label-tile::before{
+  content:"";position:absolute;top:9px;left:14px;width:10px;height:10px;border-radius:50%;
+  background:var(--paper-2);border:2px solid var(--kraft-dark);
+}
+.label-code{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--kraft);text-align:right}
+.label-tile h3{font-family:"Zilla Slab",serif;font-size:20px;line-height:1.15;margin:10px 0 8px}
+.label-tile p{font-size:13.5px;color:var(--ink-soft)}
+.label-foot{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:16px;padding-top:12px;border-top:1.5px dashed var(--line)}
+.price-tag{
+  background:var(--bata);color:#fff;font-family:"IBM Plex Mono",monospace;
+  font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+  padding:5px 7px;transform:rotate(-3deg);
+}
+.label-ask{font-weight:700;font-size:13.5px;color:var(--bata-dark);white-space:nowrap}
+.katalog-note{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-soft);margin-top:18px}
+
+/* ---------- nota cara order ---------- */
+.nota-wrap{display:grid;gap:34px}
+.nota{
+  background:var(--cream);max-width:480px;width:100%;margin:0 auto;
+  padding:28px 24px 72px;position:relative;
+  box-shadow:6px 8px 0 rgba(61,38,18,.16);
+  border:1.5px solid var(--line);
+  transform:rotate(-.8deg);
+}
+.nota::after{
+  content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;
+  background:conic-gradient(from 135deg at 50% 0, var(--cream) 90deg, transparent 0) 0 0/18px 12px repeat-x;
+}
+.nota-head{text-align:center;border-bottom:2px dashed var(--kraft);padding-bottom:16px}
+.nota-head .n-name{font-family:"Zilla Slab",serif;font-weight:700;font-size:22px}
+.nota-head .n-sub{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-top:3px}
+.nota-row{display:flex;gap:14px;padding:15px 0;border-bottom:1.5px dashed var(--line);align-items:flex-start}
+.nota-no{
+  font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px;color:#fff;
+  background:var(--kraft);width:30px;height:30px;flex:none;display:grid;place-items:center;
+}
+.nota-row h3{font-size:15.5px;font-weight:700;line-height:1.3}
+.nota-row p{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+.nota-total{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding-top:18px;font-family:"IBM Plex Mono",monospace;
+}
+.nota-total .t-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.nota-total .t-val{font-weight:600;color:var(--bata);font-size:16px;text-align:right}
+.stamp{
+  position:absolute;left:24px;bottom:24px;transform:rotate(-6deg);
+  border:2.5px solid var(--bata);color:var(--bata);
+  font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:12px;
+  letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;
+  opacity:.88;background:rgba(255,250,240,.65);
+}
+.checklist h3{font-family:"Zilla Slab",serif;font-size:23px;margin-bottom:6px}
+.checklist>p{color:var(--ink-soft);font-size:15px;margin-bottom:18px}
+.check-item{display:flex;gap:13px;padding:14px 0;border-bottom:1.5px dashed var(--line);align-items:flex-start}
+.check-box{width:22px;height:22px;flex:none;border:2px solid var(--kraft-dark);background:var(--cream);margin-top:1px}
+.check-item strong{display:block;font-size:15.5px}
+.check-item span{font-size:13.5px;color:var(--ink-soft)}
+
+/* ---------- tanya jawab ---------- */
+.faq{background:var(--paper-2);border-top:2px solid var(--kraft-deep);border-bottom:2px solid var(--kraft-deep)}
+.faq-item{border-top:1.5px dashed var(--kraft);padding:20px 0}
+.faq-item:last-child{border-bottom:1.5px dashed var(--kraft)}
+.faq-item h3{font-family:"Zilla Slab",serif;font-size:19px;display:flex;gap:12px}
+.faq-item h3 .q{color:var(--bata);font-family:"IBM Plex Mono",monospace;font-size:14px;padding-top:4px}
+.faq-item p{color:var(--ink-soft);font-size:15px;margin:7px 0 0 34px;max-width:58ch}
+.faq-item a{color:var(--bata-dark);font-weight:700}
+
+/* ---------- CTA akhir ---------- */
+.cta-final{background:var(--bata);color:#fff;text-align:left;position:relative;overflow:hidden}
+.cta-final::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 1px 1px, rgba(255,255,255,.16) 1px, transparent 1.6px) 0 0/22px 22px;
+}
+.cta-final .wrap{position:relative}
+.cta-final h2{color:#fff;max-width:16ch}
+.cta-final p{color:#f6d9d2;margin:12px 0 24px;max-width:48ch;font-size:16px}
+.btn-cream{background:var(--cream);border-color:var(--kraft-deep);color:var(--bata-dark);box-shadow:4px 4px 0 var(--kraft-deep)}
+.btn-cream:hover{transform:translate(-1px,-1px)}
+.btn-outline-cream{background:transparent;border-color:#fff;color:#fff}
+.btn-outline-cream:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- footer ---------- */
+footer{background:var(--kraft-deep);color:var(--paper-2);padding:38px 0 30px}
+.foot-grid{display:grid;gap:24px}
+.foot-brand{font-family:"Zilla Slab",serif;font-weight:700;font-size:21px;color:#fff}
+.foot-line{font-size:14px;margin-top:6px;max-width:40ch}
+.foot-links{display:flex;flex-direction:column;gap:9px;font-size:14.5px}
+.foot-links a{color:var(--paper);text-decoration:none;font-weight:600}
+.foot-links a:hover{text-decoration:underline}
+.foot-links .fl-label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#c9a877}
+.foot-bottom{
+  margin-top:30px;padding-top:18px;border-top:1px dashed rgba(247,239,221,.35);
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;line-height:1.8;
+}
+
+/* ---------- sticky WA ---------- */
+.sticky-wa{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:var(--kraft-deep);padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:14px;
+}
+.sticky-wa .s-text{color:var(--paper);font-size:13px;line-height:1.3}
+.sticky-wa .s-text strong{display:block;font-size:14.5px}
+.sticky-wa a{
+  margin-left:auto;background:var(--bata);color:#fff;text-decoration:none;font-weight:700;
+  padding:13px 18px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:15px;
+}
+.sticky-wa a svg{width:18px;height:18px}
+.sticky-wa a:hover{background:var(--bata-dark)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none!important}
+}
+@media (min-width:760px){
+  .label-grid{grid-template-columns:repeat(4,1fr)}
+  .nota-wrap{grid-template-columns:1fr 1fr;align-items:start}
+  .foot-grid{grid-template-columns:1.4fr 1fr 1fr}
+  .hero{padding-top:52px}
+  .hang-tag .t-big{font-size:19px}
+}
+@media (max-width:380px){
+  .hang-tag .t-big{font-size:14px}
+  .label-tile h3{font-size:18px}
+  .sticky-wa .s-text{display:none}
+  .sticky-wa a{margin-left:0;width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><strong>Demo SolusiWeb</strong> — bukan website resmi</div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#atas" aria-label="Erma Souvenir Trenggalek">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span>
+        <span class="brand-name">Erma Souvenir</span>
+        <span class="brand-sub" style="display:block">Trenggalek</span>
+      </span>
+    </a>
+    <a class="header-tiktok" href="https://www.tiktok.com/@erma.souvenir" target="_blank" rel="noopener">TikTok @erma.souvenir</a>
+  </div>
+</header>
+
+<main id="atas">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Souvenir murah &middot; bisa dikirim</span>
+      <h1>Souvenir <span class="red">murah</span>, bisa <span class="u">dikirim</span> dari Trenggalek.</h1>
+      <p class="hero-sub"><strong>Erma Souvenir</strong> — souvenir harga bersahabat. Lihat contohnya di TikTok, tanya model &amp; harga di WhatsApp, pesanannya bisa dikirim ke alamatmu.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="https://wa.me/6282257075047?text=Halo%20Erma%20Souvenir%2C%20saya%20mau%20tanya%20model%20dan%20harga%20souvenir%20yang%20tersedia." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+          Tanya harga di WA
+        </a>
+        <a class="btn btn-ghost" href="https://www.tiktok.com/@erma.souvenir" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          TikTok
+        </a>
+      </div>
+      <p class="hero-note">WA 082257075047 &middot; harga tanya di WA</p>
+
+      <!-- etalase rak -->
+      <div class="shelf-scene" aria-hidden="true">
+        <div class="boxes">
+          <span class="box b1"></span><span class="box b2"></span><span class="box b3"></span>
+        </div>
+        <div class="shelf-top"></div>
+        <div class="tags">
+          <div class="tag-hang">
+            <span class="string"></span>
+            <div class="hang-tag">
+              <div class="t-big">Harga?<br>Tanya di WA</div>
+              <div class="t-small">label no. 01</div>
+            </div>
+          </div>
+          <div class="tag-hang">
+            <span class="string"></span>
+            <div class="hang-tag">
+              <div class="t-big">Bisa<br>dikirim</div>
+              <div class="t-small">label no. 02</div>
+            </div>
+          </div>
+          <div class="tag-hang">
+            <span class="string"></span>
+            <div class="hang-tag">
+              <div class="t-big">Dari<br>Trenggalek</div>
+              <div class="t-small">label no. 03</div>
+            </div>
+          </div>
+        </div>
+        <div class="shelf-base"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <div class="wrap strip-in">
+      <span>Erma Souvenir</span>
+      <span>Trenggalek</span>
+      <span>Bisa dikirim</span>
+      <span>@erma.souvenir</span>
+    </div>
+  </div>
+
+  <!-- KATALOG -->
+  <section class="katalog" id="katalog">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Rak katalog</p>
+        <h2>Pilih labelnya, tanya isinya.</h2>
+        <p class="sec-sub">Model souvenir bisa berganti mengikuti stok. Ketuk label yang paling dekat dengan kebutuhanmu — pesan WhatsApp-nya sudah terisi, tinggal kirim.</p>
+      </div>
+      <div class="label-grid">
+        <a class="label-tile reveal" href="https://wa.me/6282257075047?text=Halo%20Erma%20Souvenir%2C%20saya%20mau%20tanya%20souvenir%20untuk%20acara.%20Model%20apa%20saja%20yang%20tersedia%20dan%20harganya%20berapa%3F" target="_blank" rel="noopener">
+          <p class="label-code">ERM-A01</p>
+          <h3>Souvenir untuk acara</h3>
+          <p>Buat dibagikan ke tamu atau peserta acara. Tanya model yang sedang tersedia.</p>
+          <div class="label-foot"><span class="price-tag">Harga tanya WA</span><span class="label-ask">Tanya &rarr;</span></div>
+        </a>
+        <a class="label-tile reveal" href="https://wa.me/6282257075047?text=Halo%20Erma%20Souvenir%2C%20saya%20mau%20tanya%20souvenir%20untuk%20hajatan.%20Model%20apa%20saja%20yang%20tersedia%20dan%20harganya%20berapa%3F" target="_blank" rel="noopener">
+          <p class="label-code">ERM-A02</p>
+          <h3>Souvenir untuk hajatan</h3>
+          <p>Kenang-kenangan buat tamu hajatan di rumah. Sebutkan jumlah yang dibutuhkan.</p>
+          <div class="label-foot"><span class="price-tag">Harga tanya WA</span><span class="label-ask">Tanya &rarr;</span></div>
+        </a>
+        <a class="label-tile reveal" href="https://wa.me/6282257075047?text=Halo%20Erma%20Souvenir%2C%20saya%20mau%20tanya%20souvenir%20kenang-kenangan.%20Model%20apa%20saja%20yang%20tersedia%20dan%20harganya%20berapa%3F" target="_blank" rel="noopener">
+          <p class="label-code">ERM-A03</p>
+          <h3>Souvenir kenang-kenangan</h3>
+          <p>Buat oleh-oleh atau tanda terima kasih. Tanya pilihan yang bisa dikirim.</p>
+          <div class="label-foot"><span class="price-tag">Harga tanya WA</span><span class="label-ask">Tanya &rarr;</span></div>
+        </a>
+        <a class="label-tile reveal" href="https://wa.me/6282257075047?text=Halo%20Erma%20Souvenir%2C%20saya%20belum%20tahu%20mau%20model%20yang%20mana.%20Boleh%20minta%20rekomendasi%20souvenir%20murah%20yang%20tersedia%3F" target="_blank" rel="noopener">
+          <p class="label-code">ERM-A04</p>
+          <h3>Belum tahu pilih yang mana</h3>
+          <p>Ceritakan acaranya dan kisaran jumlahnya, minta rekomendasi yang paling pas.</p>
+          <div class="label-foot"><span class="price-tag">Harga tanya WA</span><span class="label-ask">Tanya &rarr;</span></div>
+        </a>
+      </div>
+      <p class="katalog-note">* Harga, model, dan stok dikonfirmasi di WhatsApp sebelum pesan — tidak ada harga karangan di halaman ini.</p>
+    </div>
+  </section>
+
+  <!-- CARA ORDER : NOTA -->
+  <section id="cara-order">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Cara order</p>
+        <h2>Seperti nota: jelas, urut, tanpa ribet.</h2>
+      </div>
+      <div class="nota-wrap">
+        <div class="nota reveal" role="img" aria-label="Nota cara order Erma Souvenir dalam empat langkah">
+          <div class="nota-head">
+            <p class="n-name">Erma Souvenir</p>
+            <p class="n-sub">Nota cara order &middot; Trenggalek</p>
+          </div>
+          <div class="nota-row">
+            <span class="nota-no">01</span>
+            <div><h3>Chat WhatsApp</h3><p>Kirim pesan ke 082257075047, sebutkan souvenir untuk keperluan apa.</p></div>
+          </div>
+          <div class="nota-row">
+            <span class="nota-no">02</span>
+            <div><h3>Tanya model &amp; harga</h3><p>Tanyakan model yang tersedia, harga, dan stok untuk jumlah yang kamu butuhkan.</p></div>
+          </div>
+          <div class="nota-row">
+            <span class="nota-no">03</span>
+            <div><h3>Sepakati jumlah &amp; kiriman</h3><p>Sampaikan kota tujuan pengiriman supaya ongkirnya bisa dihitung sekalian.</p></div>
+          </div>
+          <div class="nota-row">
+            <span class="nota-no">04</span>
+            <div><h3>Konfirmasi di chat yang sama</h3><p>Pesanan dianggap jalan setelah detailnya disepakati di WhatsApp.</p></div>
+          </div>
+          <div class="nota-total">
+            <span class="t-label">Total harga</span>
+            <span class="t-val">TANYA DI WA</span>
+          </div>
+          <span class="stamp">Tanya dulu</span>
+        </div>
+
+        <div class="checklist reveal">
+          <h3>Siapkan ini sebelum chat</h3>
+          <p>Empat hal ini bikin Erma Souvenir bisa menjawab lebih cepat dan tepat.</p>
+          <div class="check-item"><span class="check-box"></span><div><strong>Jumlah souvenir</strong><span>Kira-kira berapa pcs yang dibutuhkan.</span></div></div>
+          <div class="check-item"><span class="check-box"></span><div><strong>Untuk acara apa</strong><span>Acara, hajatan, atau kenang-kenangan — supaya rekomendasinya pas.</span></div></div>
+          <div class="check-item"><span class="check-box"></span><div><strong>Kota tujuan kirim</strong><span>Souvenirnya bisa dikirim; sebutkan kotanya untuk hitung ongkir.</span></div></div>
+          <div class="check-item"><span class="check-box"></span><div><strong>Kapan dibutuhkan</strong><span>Tanggal acaranya, supaya waktu pengiriman bisa diperkirakan.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TANYA JAWAB -->
+  <section class="faq" id="tanya">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker">Sering ditanyakan</p>
+        <h2>Sebelum kamu chat.</h2>
+      </div>
+      <div class="faq-item reveal">
+        <h3><span class="q">Q1</span> Harganya berapa?</h3>
+        <p>Harga tidak ditulis di halaman ini karena mengikuti model dan jumlah pesanan. <a href="https://wa.me/6282257075047?text=Halo%20Erma%20Souvenir%2C%20souvenirnya%20harganya%20berapa%20saja%3F" target="_blank" rel="noopener">Tanya langsung di WhatsApp</a> supaya dapat harga yang berlaku.</p>
+      </div>
+      <div class="faq-item reveal">
+        <h3><span class="q">Q2</span> Bisa dikirim ke luar Trenggalek?</h3>
+        <p>Bisa dikirim. Sebutkan kota tujuanmu saat chat, nanti ongkir dan perkiraan sampainya diinfokan sekalian.</p>
+      </div>
+      <div class="faq-item reveal">
+        <h3><span class="q">Q3</span> Mau lihat contoh souvenirnya dulu?</h3>
+        <p>Lihat unggahan di TikTok <a href="https://www.tiktok.com/@erma.souvenir" target="_blank" rel="noopener">@erma.souvenir</a>, lalu tanyakan di WhatsApp apakah model itu masih tersedia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA AKHIR -->
+  <section class="cta-final">
+    <div class="wrap">
+      <p class="sec-kicker" style="color:#f3c6bb">Label terakhir di rak</p>
+      <h2>Sudah ada gambaran? Tanyakan sekarang.</h2>
+      <p>Chat Erma Souvenir di WhatsApp untuk tanya model, harga, dan stok souvenir murah yang bisa dikirim dari Trenggalek.</p>
+      <div class="hero-cta" style="margin:0">
+        <a class="btn btn-cream" href="https://wa.me/6282257075047?text=Halo%20Erma%20Souvenir%2C%20saya%20mau%20tanya%20souvenir%20murah%20yang%20bisa%20dikirim.%20Model%20dan%20harganya%20apa%20saja%3F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+          Chat WA 082257075047
+        </a>
+        <a class="btn btn-outline-cream" href="https://www.tiktok.com/@erma.souvenir" target="_blank" rel="noopener">TikTok @erma.souvenir</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Erma Souvenir</p>
+        <p class="foot-line">Souvenir murah dari Trenggalek, bisa dikirim. Harga, model, dan stok dikonfirmasi lewat WhatsApp.</p>
+      </div>
+      <div class="foot-links">
+        <span class="fl-label">Hubungi</span>
+        <a href="https://wa.me/6282257075047?text=Halo%20Erma%20Souvenir%2C%20saya%20mau%20tanya%20souvenir." target="_blank" rel="noopener">WhatsApp 082257075047</a>
+        <a href="https://www.tiktok.com/@erma.souvenir" target="_blank" rel="noopener">TikTok @erma.souvenir</a>
+      </div>
+      <div class="foot-links">
+        <span class="fl-label">Di halaman ini</span>
+        <a href="#katalog">Rak katalog</a>
+        <a href="#cara-order">Cara order</a>
+        <a href="#tanya">Sering ditanyakan</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      DEMO SOLUSIWEB — BUKAN WEBSITE RESMI ERMA SOUVENIR.<br>
+      Halaman demo ini dibuat oleh SolusiWeb. &copy; <span id="year">2026</span> Erma Souvenir, Trenggalek.
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-wa">
+  <p class="s-text"><strong>Erma Souvenir</strong>Harga tanya di WA</p>
+  <a href="https://wa.me/6282257075047?text=Halo%20Erma%20Souvenir%2C%20saya%20mau%20tanya%20model%20dan%20harga%20souvenir%20yang%20tersedia." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+    Tanya harga di WA
+  </a>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  },{threshold:.12});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hantaran Tabalong — Seserahan &amp; Mahar di Tanjung, Tabalong</title>
+<meta name="description" content="Hantaran Tabalong: jasa penyiapan seserahan dan mahar di Tanjung, Tabalong. Tanya harga dan ketersediaan lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terra:#b44e28;        /* warna utama 1: terracotta */
+  --terra-deep:#8f3a1b;
+  --terra-soft:#d98a63;
+  --krem:#f6ead8;         /* warna utama 2: krem coklat */
+  --krem-2:#efdcbf;
+  --krem-3:#e4c99e;
+  --coklat:#3e2417;       /* netral teks */
+  --coklat-2:#6d4a34;
+  --putih:#fffaf2;
+  --line:rgba(62,36,23,.16);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  background:var(--krem);
+  color:var(--coklat);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+/* pola anyaman halus */
+.weave{
+  background-image:
+    repeating-linear-gradient(0deg, rgba(180,78,40,.014) 0 12px, transparent 12px 24px),
+    repeating-linear-gradient(90deg, rgba(62,36,23,.013) 0 12px, transparent 12px 24px);
+}
+.weave-dark{
+  background-image:
+    repeating-linear-gradient(0deg, rgba(246,234,216,.028) 0 10px, transparent 10px 20px),
+    repeating-linear-gradient(90deg, rgba(246,234,216,.035) 0 10px, transparent 10px 20px);
+}
+
+/* label demo */
+.demo-bar{
+  background:var(--coklat);color:var(--krem);
+  text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  padding:9px 16px;
+}
+.demo-bar span{color:var(--terra-soft)}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,234,216,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand-mark{
+  width:42px;height:42px;flex:none;position:relative;
+}
+.brand-mark i{position:absolute;left:0;right:0;border:2px solid var(--coklat);border-radius:5px;background:var(--putih)}
+.brand-mark i:nth-child(1){bottom:0;height:13px}
+.brand-mark i:nth-child(2){bottom:12px;height:12px;margin:0 5px;background:var(--krem-2)}
+.brand-mark i:nth-child(3){bottom:23px;height:12px;margin:0 10px;background:var(--terra)}
+.brand-mark i::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:5px;transform:translateX(-50%);background:var(--terra)}
+.brand-mark i:nth-child(3)::after{background:var(--krem)}
+.brand-name{font-family:"Fraunces",serif;font-weight:800;font-size:1.12rem;line-height:1.1}
+.brand-name small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+.nav-links{display:none;gap:26px;font-weight:600;font-size:.92rem}
+.nav-links a{text-decoration:none}
+.nav-links a:hover{color:var(--terra)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-weight:800;font-size:.95rem;text-decoration:none;
+  padding:14px 24px;border-radius:999px;border:2px solid var(--coklat);
+  transition:transform .15s ease, background .15s ease, color .15s ease;
+  min-height:50px;text-align:center;
+}
+.btn:active{transform:scale(.98)}
+.btn-wa{background:var(--terra);color:var(--putih);box-shadow:0 4px 0 var(--coklat)}
+.btn-wa:hover{background:var(--terra-deep)}
+.btn-ghost{background:transparent;color:var(--coklat)}
+.btn-ghost:hover{background:var(--krem-2)}
+.btn-nav{padding:10px 18px;min-height:44px;font-size:.88rem}
+.btn svg{width:19px;height:19px;flex:none}
+
+/* hero */
+.hero{position:relative;padding:20px 0 48px;overflow:hidden}
+.hero::before{ /* pita diagonal */
+  content:"";position:absolute;top:-38px;right:-96px;width:320px;height:40px;
+  background:repeating-linear-gradient(45deg,var(--terra) 0 14px,var(--terra-deep) 14px 28px);
+  transform:rotate(38deg);opacity:.9;border-radius:6px;
+}
+.hero-grid{display:grid;gap:18px;position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--terra-deep);
+}
+.eyebrow::before{content:"";width:26px;height:3px;background:var(--terra);border-radius:2px}
+h1{
+  font-family:"Fraunces",serif;font-weight:800;
+  font-size:clamp(2.05rem,9vw,4.3rem);line-height:1.06;letter-spacing:-.01em;
+  margin:12px 0 14px;
+}
+h1 em{font-style:italic;font-weight:600;color:var(--terra)}
+.lede{font-size:1rem;color:var(--coklat-2);max-width:34rem}
+.lede strong{color:var(--coklat)}
+.hero-cta{display:flex;flex-wrap:nowrap;gap:10px;margin-top:18px}
+.hero-cta .btn{padding:13px 16px;font-size:.9rem;white-space:nowrap}
+.hero-note{margin-top:14px;justify-content:center;text-align:left;max-width:430px;margin-inline:auto;font-size:.88rem;color:var(--coklat-2);display:flex;gap:8px;align-items:flex-start}
+.hero-note svg{width:17px;height:17px;flex:none;margin-top:3px;color:var(--terra)}
+
+/* tumpukan kotak seserahan (ilustrasi CSS) */
+.stack{position:relative;max-width:430px;margin-inline:auto;width:100%;padding-top:14px}
+.box{
+  position:relative;border:2.5px solid var(--coklat);border-radius:14px;
+  box-shadow:0 6px 0 rgba(62,36,23,.9);
+}
+.box .lid{
+  height:20px;border-bottom:2.5px solid var(--coklat);border-radius:11px 11px 0 0;
+  position:relative;overflow:hidden;
+}
+.box .body{padding:9px 18px 11px;position:relative;overflow:hidden}
+.box .ribbon-v{
+  position:absolute;top:0;bottom:0;width:34px;left:50%;transform:translateX(-50%);
+  border-left:2.5px solid var(--coklat);border-right:2.5px solid var(--coklat);
+}
+.box-tag{
+  position:relative;z-index:2;display:inline-block;max-width:calc(68% - 34px);
+  font-family:"Fraunces",serif;font-weight:800;font-size:1.14rem;line-height:1.15;
+}
+.box-sub{position:relative;z-index:2;font-size:.84rem;max-width:calc(68% - 34px);font-weight:600;opacity:.85;margin-top:2px}
+.box-1{width:100%;background:var(--putih);z-index:1}
+.box-1 .lid{background:var(--krem-2)}
+.box-1 .ribbon-v{background:var(--terra)}
+.box-2{width:84%;margin:-14px 0 0 auto;background:var(--krem-2);z-index:2;transform:rotate(-1.1deg)}
+.box-2 .lid{background:var(--krem-3)}
+.box-2 .ribbon-v{background:var(--terra-deep)}
+.box-3{width:66%;margin:-14px auto 0 4%;background:var(--terra);color:var(--putih);z-index:3;transform:rotate(1.2deg)}
+.box-3 .lid{background:var(--terra-deep)}
+.box-3 .ribbon-v{background:var(--krem)}
+.box-1 .ribbon-v,.box-3 .ribbon-v{left:68%}
+.box-2 .ribbon-v{left:30%}
+.box-2 .body{padding-left:calc(30% + 34px)}
+.box-2 .box-tag,.box-2 .box-sub{max-width:none}
+.box-3 .bow{left:68%}
+.bow{position:absolute;top:-26px;left:50%;transform:translateX(-50%);z-index:4;width:86px;height:40px}
+.stack-caption{
+  text-align:center;margin-top:12px;font-size:.85rem;font-weight:700;color:var(--coklat-2);
+  letter-spacing:.02em;
+}
+
+/* strip pita */
+.ribbon-strip{
+  height:16px;
+  background:repeating-linear-gradient(45deg,var(--terra) 0 16px,var(--krem-3) 16px 32px,var(--terra-deep) 32px 48px,var(--krem-2) 48px 64px);
+  border-top:2px solid var(--coklat);border-bottom:2px solid var(--coklat);
+}
+
+/* section umum */
+section{padding:64px 0}
+.sec-head{max-width:38rem;margin-bottom:36px}
+h2{
+  font-family:"Fraunces",serif;font-weight:800;
+  font-size:clamp(1.8rem,6.5vw,2.7rem);line-height:1.12;margin:12px 0 12px;
+}
+h2 em{font-style:italic;font-weight:600;color:var(--terra)}
+.sec-head p{color:var(--coklat-2)}
+
+/* layanan: kotak bertingkat offset */
+.services{display:grid;gap:22px}
+.svc{
+  position:relative;border:2.5px solid var(--coklat);border-radius:var(--radius);
+  padding:30px 26px 28px;box-shadow:0 6px 0 rgba(62,36,23,.9);overflow:hidden;
+}
+.svc::before{ /* pita diagonal pojok */
+  content:"";position:absolute;top:20px;right:-52px;width:150px;height:26px;
+  transform:rotate(38deg);
+  background:repeating-linear-gradient(45deg,var(--terra) 0 10px,var(--terra-deep) 10px 20px);
+}
+.svc-num{
+  font-family:"Fraunces",serif;font-style:italic;font-weight:600;
+  font-size:1rem;color:var(--terra);
+}
+.svc h3{font-family:"Fraunces",serif;font-weight:800;font-size:1.55rem;line-height:1.15;margin:6px 0 10px;max-width:16rem}
+.svc p{color:var(--coklat-2);max-width:30rem}
+.svc .price{margin-top:18px;font-weight:800;font-size:.92rem}
+.svc .price span{color:var(--terra-deep)}
+.svc-a{background:var(--putih)}
+.svc-b{background:var(--krem-2)}
+.svc-c{background:var(--terra);color:var(--putih)}
+.svc-c p{color:rgba(255,250,242,.88)}
+.svc-c .svc-num{color:var(--krem-2)}
+.svc-c .price span{color:var(--krem)}
+.svc-c::before{background:repeating-linear-gradient(45deg,var(--krem) 0 10px,var(--krem-3) 10px 20px)}
+
+/* cara pesan */
+.steps-sec{background:var(--coklat);color:var(--krem)}
+.steps-sec .eyebrow{color:var(--terra-soft)}
+.steps-sec h2 em{color:var(--terra-soft)}
+.steps-sec .sec-head p{color:rgba(246,234,216,.78)}
+.steps{display:grid;gap:0}
+.step{
+  display:grid;grid-template-columns:64px 1fr;gap:18px;
+  padding:24px 0;border-top:1px solid rgba(246,234,216,.22);
+}
+.step:last-child{border-bottom:1px solid rgba(246,234,216,.22)}
+.step-no{
+  font-family:"Fraunces",serif;font-weight:800;font-size:2rem;line-height:1;
+  color:transparent;-webkit-text-stroke:1.6px var(--terra-soft);
+}
+.step h3{font-family:"Fraunces",serif;font-size:1.22rem;font-weight:700;margin-bottom:5px}
+.step p{color:rgba(246,234,216,.8);font-size:.96rem;max-width:32rem}
+
+/* tanya jawab */
+.faq{display:grid;gap:14px;max-width:760px}
+details{
+  background:var(--putih);border:2px solid var(--coklat);border-radius:14px;
+  padding:18px 20px;box-shadow:0 4px 0 rgba(62,36,23,.9);
+}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"Fraunces",serif;font-size:1.5rem;line-height:1;color:var(--terra);flex:none}
+details[open ] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--coklat-2);font-size:.96rem}
+details a{color:var(--terra-deep);font-weight:700}
+
+/* CTA penutup: kotak besar */
+.closing{padding-top:8px}
+.closing-box{
+  position:relative;overflow:hidden;text-align:center;
+  background:var(--terra);color:var(--putih);
+  border:2.5px solid var(--coklat);border-radius:22px;
+  box-shadow:0 8px 0 rgba(62,36,23,.9);
+  padding:52px 26px 46px;
+}
+.closing-box::before{
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:44px;transform:translateX(-50%);
+  background:rgba(246,234,216,.16);border-left:2px solid rgba(62,36,23,.35);border-right:2px solid rgba(62,36,23,.35);
+}
+.closing-box h2{position:relative;margin-top:0}
+.closing-box h2 em{color:var(--krem)}
+.closing-box p{position:relative;color:rgba(255,250,242,.9);max-width:30rem;margin:0 auto 28px}
+.closing-cta{position:relative;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn-cream{background:var(--krem);color:var(--coklat)}
+.btn-cream:hover{background:var(--putih)}
+.btn-outline-cream{background:transparent;color:var(--putih);border-color:var(--putih)}
+.btn-outline-cream:hover{background:rgba(255,250,242,.14)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:38px 0 110px}
+.foot{display:grid;gap:22px}
+.foot-brand{font-family:"Fraunces",serif;font-weight:800;font-size:1.25rem}
+.foot p{color:var(--coklat-2);font-size:.93rem;max-width:26rem}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 24px;font-weight:700;font-size:.93rem}
+.foot-links a{text-decoration:none}
+.foot-links a:hover{color:var(--terra)}
+.foot-credit{border-top:1px solid var(--line);padding-top:18px;font-size:.84rem;color:var(--coklat-2);display:grid;gap:4px}
+.foot-credit strong{color:var(--coklat)}
+
+/* tombol WA melayang (mobile) */
+.wa-float{
+  position:fixed;left:16px;right:16px;bottom:16px;z-index:30;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--terra);color:var(--putih);text-decoration:none;
+  font-weight:800;font-size:1rem;padding:16px;border-radius:999px;
+  border:2px solid var(--coklat);box-shadow:0 5px 0 var(--coklat);
+}
+.wa-float svg{width:21px;height:21px}
+.wa-float:active{transform:scale(.98)}
+
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
+
+@media (min-width:760px){
+  .nav-links{display:flex}
+  .hero{padding:64px 0 76px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:56px}
+  .stack{margin-inline:0}
+  section{padding:84px 0}
+  .services{grid-template-columns:repeat(12,1fr)}
+  .svc-a{grid-column:1/8}
+  .svc-b{grid-column:6/13;margin-top:-8px}
+  .svc-c{grid-column:2/10}
+  .steps{grid-template-columns:repeat(3,1fr);gap:34px}
+  .step{grid-template-columns:1fr;border-top:none;border-bottom:none;padding:0}
+  .step-no{font-size:2.6rem}
+  .foot{grid-template-columns:1.2fr .8fr;align-items:start}
+  footer{padding-bottom:44px}
+  .wa-float{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.wa-float{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Demo SolusiWeb — <span>bukan website resmi</span></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Hantaran Tabalong">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">Hantaran Tabalong<small>Seserahan &amp; Mahar</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#layanan">Layanan</a>
+      <a href="#cara-pesan">Cara Pesan</a>
+      <a href="#tanya-jawab">Tanya Jawab</a>
+    </nav>
+    <a class="btn btn-wa btn-nav" href="https://wa.me/6285151073035?text=Halo%20Hantaran%20Tabalong%2C%20saya%20mau%20tanya%20tentang%20seserahan%20dan%20mahar." target="_blank" rel="noopener">Chat WA</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero weave">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Tanjung, Tabalong</p>
+        <h1>Seserahan rapi, <em>siap diantar</em> di hari bahagia.</h1>
+        <p class="lede"><strong>Hantaran Tabalong</strong> menyiapkan kotak seserahan dan mahar untuk lamaran dan pernikahanmu. Harga dan ketersediaan ditanyakan langsung di WhatsApp.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" href="https://wa.me/6285151073035?text=Halo%20Hantaran%20Tabalong%2C%20saya%20mau%20tanya%20tentang%20seserahan%20dan%20mahar%20untuk%20acara%20saya." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87Zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41Z"/></svg>
+            Tanya di WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="https://www.tiktok.com/@hantarantabalong" target="_blank" rel="noopener">Lihat TikTok</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="stack" role="img" aria-label="Ilustrasi tiga kotak hantaran bertumpuk dengan pita: mahar, seserahan, dan hantaran">
+          <div class="box box-3">
+            <svg class="bow" viewBox="0 0 86 40" aria-hidden="true">
+              <path d="M43 20 C30 2 6 0 4 12 C2 26 28 30 43 20Z" fill="#f6ead8" stroke="#3e2417" stroke-width="2.5"/>
+              <path d="M43 20 C56 2 80 0 82 12 C84 26 58 30 43 20Z" fill="#f6ead8" stroke="#3e2417" stroke-width="2.5"/>
+              <circle cx="43" cy="20" r="6.5" fill="#b44e28" stroke="#3e2417" stroke-width="2.5"/>
+            </svg>
+            <div class="lid"><span class="ribbon-v"></span></div>
+            <div class="body weave-dark">
+              <span class="ribbon-v"></span>
+              <span class="box-tag">Mahar</span>
+              <p class="box-sub">sesuai permintaanmu</p>
+            </div>
+          </div>
+          <div class="box box-2">
+            <div class="lid"><span class="ribbon-v"></span></div>
+            <div class="body weave">
+              <span class="ribbon-v"></span>
+              <span class="box-tag">Seserahan</span>
+              <p class="box-sub">untuk calon pengantin</p>
+            </div>
+          </div>
+          <div class="box box-1">
+            <div class="lid"><span class="ribbon-v"></span></div>
+            <div class="body weave">
+              <span class="ribbon-v"></span>
+              <span class="box-tag">Hantaran</span>
+              <p class="box-sub">satu paket siap dibawa</p>
+            </div>
+          </div>
+        </div>
+        <p class="stack-caption">Tiga lapis kotak, satu tujuan: hari bahagiamu.</p>
+        <p class="hero-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span>Berbasis di Tanjung, Kabupaten Tabalong. Tulis tanggal acaramu saat chat supaya bisa dicek ketersediaannya.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ribbon-strip" aria-hidden="true"></div>
+
+  <!-- LAYANAN -->
+  <section id="layanan">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Layanan</p>
+        <h2>Yang bisa <em>disiapkan</em> untukmu</h2>
+        <p>Dua layanan utama, tanpa paket membingungkan. Detail isi kotak dan harga dibicarakan langsung lewat WhatsApp, menyesuaikan kebutuhan acaramu.</p>
+      </div>
+      <div class="services">
+        <article class="svc svc-a weave">
+          <p class="svc-num">Kotak pertama</p>
+          <h3>Kotak Seserahan</h3>
+          <p>Penyiapan kotak seserahan untuk lamaran dan pernikahan. Sampaikan barang apa saja yang ingin kamu masukkan, lalu diskusikan susunan dan tampilannya lewat chat.</p>
+          <p class="price">Harga: <span>tanya di WA</span></p>
+        </article>
+        <article class="svc svc-b weave">
+          <p class="svc-num">Kotak kedua</p>
+          <h3>Rangkaian Mahar</h3>
+          <p>Mahar dirangkai dan dikemas rapi untuk diserahkan di hari akad. Ceritakan bentuk mahar yang kamu inginkan, dan tanyakan pilihan rangkaiannya langsung.</p>
+          <p class="price">Harga: <span>tanya di WA</span></p>
+        </article>
+        <article class="svc svc-c weave-dark">
+          <p class="svc-num">Kotak ketiga</p>
+          <h3>Belum tahu mulai dari mana?</h3>
+          <p>Tidak apa-apa. Chat saja dulu — ceritakan tanggal acara dan gambaran kebutuhanmu, nanti dibantu arahkan pilihan seserahan dan mahar yang masuk akal untukmu.</p>
+          <p class="price">Konsultasi awal: <span>lewat WA</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA PESAN -->
+  <section id="cara-pesan" class="steps-sec weave-dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Cara Pesan</p>
+        <h2>Tiga langkah, <em>semua lewat chat</em></h2>
+        <p>Tidak perlu datang dulu untuk bertanya. Mulai dari WhatsApp, sisanya dibicarakan sampai jelas.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <p class="step-no">01</p>
+          <div>
+            <h3>Chat WhatsApp</h3>
+            <p>Klik tombol WhatsApp di halaman ini. Pesannya sudah terisi, kamu tinggal kirim.</p>
+          </div>
+        </div>
+        <div class="step">
+          <p class="step-no">02</p>
+          <div>
+            <h3>Ceritakan kebutuhanmu</h3>
+            <p>Sampaikan tanggal acara, mau seserahan atau mahar, dan gambaran isi kotaknya.</p>
+          </div>
+        </div>
+        <div class="step">
+          <p class="step-no">03</p>
+          <div>
+            <h3>Tanya harga &amp; ketersediaan</h3>
+            <p>Harga dan jadwal kosong untuk tanggal acaramu dikonfirmasi langsung di chat.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TANYA JAWAB -->
+  <section id="tanya-jawab">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Tanya Jawab</p>
+        <h2>Sering <em>ditanyakan</em></h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Berapa harga seserahan dan maharnya?</summary>
+          <p>Harga menyesuaikan kebutuhan tiap acara, jadi tidak dicantumkan di sini. Tanya langsung lewat <a href="https://wa.me/6285151073035?text=Halo%20Hantaran%20Tabalong%2C%20boleh%20info%20harga%20seserahan%20dan%20maharnya%3F" target="_blank" rel="noopener">WhatsApp 0851-5107-3035</a> dengan menyebut tanggal acaramu.</p>
+        </details>
+        <details>
+          <summary>Di mana lokasinya?</summary>
+          <p>Hantaran Tabalong berbasis di Tanjung, Kabupaten Tabalong. Untuk alamat lengkap dan janjian bertemu, tanyakan lewat WhatsApp.</p>
+        </details>
+        <details>
+          <summary>Bisa lihat contoh hasil rangkaiannya dulu?</summary>
+          <p>Bisa. Lihat unggahan terbarunya di TikTok <a href="https://www.tiktok.com/@hantarantabalong" target="_blank" rel="noopener">@hantarantabalong</a>, atau minta contohnya saat chat WhatsApp.</p>
+        </details>
+        <details>
+          <summary>Kapan sebaiknya mulai pesan?</summary>
+          <p>Semakin awal semakin baik supaya tanggal acaramu bisa dicek ketersediaannya. Chat saja dulu untuk menanyakan jadwal kosong, tanpa kewajiban langsung pesan.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENUTUP -->
+  <section class="closing">
+    <div class="wrap">
+      <div class="closing-box weave-dark">
+        <h2>Tanggal acaramu <em>sudah dekat?</em></h2>
+        <p>Cek ketersediaan dan tanya harga seserahan serta mahar untuk tanggalmu. Satu chat saja, dibalas langsung oleh Hantaran Tabalong.</p>
+        <div class="closing-cta">
+          <a class="btn btn-cream" href="https://wa.me/6285151073035?text=Halo%20Hantaran%20Tabalong%2C%20saya%20mau%20cek%20ketersediaan%20seserahan%20dan%20mahar%20untuk%20tanggal%20acara%20saya." target="_blank" rel="noopener">Chat WhatsApp Sekarang</a>
+          <a class="btn btn-outline-cream" href="https://www.tiktok.com/@hantarantabalong" target="_blank" rel="noopener">TikTok @hantarantabalong</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p class="foot-brand">Hantaran Tabalong</p>
+      <p>Seserahan &amp; mahar di Tanjung, Kabupaten Tabalong.</p>
+    </div>
+    <nav class="foot-links" aria-label="Tautan kontak">
+      <a href="https://wa.me/6285151073035?text=Halo%20Hantaran%20Tabalong%2C%20saya%20mau%20tanya%20tentang%20seserahan%20dan%20mahar." target="_blank" rel="noopener">WhatsApp 0851-5107-3035</a>
+      <a href="https://www.tiktok.com/@hantarantabalong" target="_blank" rel="noopener">TikTok @hantarantabalong</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#cara-pesan">Cara Pesan</a>
+    </nav>
+    <div class="foot-credit">
+      <p><strong>Demo SolusiWeb — bukan website resmi</strong> Hantaran Tabalong. Halaman contoh untuk menunjukkan tampilan website usaha.</p>
+      <p>Dibuat oleh <strong>SolusiWeb</strong> — Solusi Website UMKM.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6285151073035?text=Halo%20Hantaran%20Tabalong%2C%20saya%20mau%20tanya%20tentang%20seserahan%20dan%20mahar%20untuk%20acara%20saya." target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87Zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41Z"/></svg>
+  Tanya di WhatsApp
+</a>
+
+<script>
+// Tutup FAQ lain saat satu dibuka (perilaku akordeon sederhana)
+document.querySelectorAll('.faq details').forEach(function (d) {
+  d.addEventListener('toggle', function () {
+    if (d.open) {
+      document.querySelectorAll('.faq details[open]').forEach(function (o) {
+        if (o !== d) o.open = false;
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>

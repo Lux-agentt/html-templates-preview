@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arsi Seserahan Pekalongan — Mahar Aesthetic &amp; Seserahan</title>
+<meta name="description" content="Arsi Seserahan Pekalongan: mahar aesthetic dan rangkaian seserahan untuk hari bahagiamu. Tanya detail dan harga lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lilac:#c9a8e8;
+  --lilac-soft:#e9dcf9;
+  --lilac-pale:#f4ecfd;
+  --lilac-deep:#4a2c7a;
+  --lilac-mid:#7b54b8;
+  --milk:#fff9f2;
+  --milk-2:#fffdf9;
+  --ink:#3d2566;
+  --muted:#6f5a94;
+  --radius:28px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Nunito",system-ui,sans-serif;
+  background:var(--milk);
+  color:var(--ink);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+
+/* ---------- Demo bar ---------- */
+.demo-bar{
+  background:var(--lilac-deep);color:#fff;text-align:center;
+  font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  padding:8px 16px;
+}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,249,242,.92);backdrop-filter:blur(10px);
+  border-bottom:2px dotted var(--lilac-soft);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand-mark{
+  width:44px;height:44px;flex:none;display:grid;place-items:center;
+  background:var(--lilac);
+  border-radius:58% 42% 55% 45% / 48% 56% 44% 52%;
+}
+.brand-name{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.22rem;line-height:1.05;color:var(--lilac-deep)}
+.brand-sub{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:none;gap:26px;font-weight:800;font-size:.95rem}
+.nav-links a{text-decoration:none;color:var(--lilac-deep)}
+.nav-links a:hover{color:var(--lilac-mid)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1rem;
+  text-decoration:none;border-radius:999px;padding:13px 24px;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+  min-height:50px;text-align:center;
+}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:var(--lilac-deep);color:#fff;box-shadow:0 10px 24px rgba(74,44,122,.28)}
+.btn-wa:hover{background:var(--lilac-mid)}
+.btn-ghost{background:transparent;color:var(--lilac-deep);border:2px solid var(--lilac)}
+.btn-ghost:hover{background:var(--lilac-pale)}
+.btn-nav{padding:10px 18px;min-height:44px;font-size:.95rem}
+.btn svg{width:19px;height:19px;flex:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:22px 0 0;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(var(--lilac-soft) 2.2px,transparent 2.3px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(to bottom,black 0%,transparent 72%);
+          mask-image:linear-gradient(to bottom,black 0%,transparent 72%);
+}
+.hero-grid{position:relative;display:grid;gap:20px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.7rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--lilac-mid);background:var(--lilac-pale);
+  border:1.5px dotted var(--lilac);border-radius:999px;padding:5px 12px;white-space:nowrap;
+}
+h1{
+  font-family:"Baloo 2",sans-serif;font-weight:800;
+  font-size:clamp(1.95rem,8vw,3.9rem);line-height:1.12;
+  color:var(--lilac-deep);margin:13px 0 10px;letter-spacing:-.01em;
+}
+h1 .hl{position:relative;white-space:nowrap;color:var(--lilac-mid)}
+h1 .hl svg{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:10px}
+.lead{font-size:1rem;line-height:1.55;color:var(--muted);max-width:34rem;font-weight:600}
+.lead strong{color:var(--lilac-deep)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero-cta .btn{flex:1 1 0;min-width:0;padding:12px 8px;font-size:.92rem}
+.hero-note{margin-top:11px;font-size:.86rem;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:8px}
+.hero-note .dot{width:8px;height:8px;border-radius:50%;background:var(--lilac);flex:none}
+
+/* hero visual: organic blob + batik */
+.hero-visual{position:relative;max-width:330px;width:100%;margin-inline:auto}
+.blob{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,var(--lilac-soft),var(--lilac) 78%);
+  border-radius:62% 38% 46% 54% / 44% 52% 48% 56%;
+  padding:18px 18px 4px;
+  box-shadow:0 24px 48px rgba(123,84,184,.30);
+}
+.blob::before{
+  content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:
+    radial-gradient(rgba(255,255,255,.85) 1.8px,transparent 1.9px),
+    radial-gradient(rgba(74,44,122,.16) 1.4px,transparent 1.5px);
+  background-size:24px 24px,24px 24px;
+  background-position:0 0,12px 12px;
+}
+.blob svg.scene{position:relative;width:100%;height:auto}
+.blob-badge{
+  position:absolute;right:6px;bottom:26px;z-index:2;
+  background:var(--milk-2);color:var(--lilac-deep);
+  font-family:"Baloo 2",sans-serif;font-weight:700;font-size:.88rem;line-height:1.25;
+  padding:10px 16px;border-radius:20px 20px 20px 6px;
+  box-shadow:0 12px 26px rgba(74,44,122,.22);transform:rotate(-3deg);
+}
+.blob-badge small{display:block;font-family:"Nunito",sans-serif;font-weight:800;font-size:.72rem;color:var(--muted);letter-spacing:.05em}
+.wave{display:block;width:100%;height:56px;margin-top:34px}
+
+/* ---------- Sections ---------- */
+section{padding:58px 0}
+.sec-head{max-width:38rem;margin-bottom:32px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.kicker{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lilac-mid)}
+h2{
+  font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--lilac-deep);
+  font-size:clamp(1.75rem,6vw,2.6rem);line-height:1.15;margin:8px 0 10px;
+}
+.sec-head p{color:var(--muted);font-weight:600}
+
+.layanan{background:var(--lilac-pale);position:relative;overflow:hidden}
+.layanan::before{
+  content:"";position:absolute;inset:0;opacity:.45;pointer-events:none;
+  background-image:radial-gradient(var(--lilac-soft) 2px,transparent 2.1px);
+  background-size:28px 28px;
+}
+.layanan .wrap{position:relative}
+.cards{display:grid;gap:20px}
+.card{
+  background:var(--milk-2);padding:30px 26px;
+  border:2px solid var(--lilac-soft);
+}
+.card:nth-child(1){border-radius:36px 36px 36px 10px}
+.card:nth-child(2){border-radius:36px 36px 10px 36px}
+.card-icon{
+  width:62px;height:62px;display:grid;place-items:center;margin-bottom:18px;
+  background:var(--lilac-pale);
+  border-radius:56% 44% 52% 48% / 46% 54% 46% 54%;
+}
+.card h3{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.42rem;color:var(--lilac-deep);margin-bottom:8px}
+.card p{color:var(--muted);font-weight:600}
+.card ul{list-style:none;margin-top:16px;display:grid;gap:9px}
+.card li{display:flex;gap:10px;align-items:flex-start;font-weight:700;color:var(--ink);font-size:.97rem}
+.card li svg{width:19px;height:19px;flex:none;margin-top:3px}
+.card .price{margin-top:18px;font-family:"Baloo 2",sans-serif;font-weight:700;color:var(--lilac-mid)}
+.card .price a{color:var(--lilac-deep)}
+
+/* steps */
+.steps{display:grid;gap:26px;counter-reset:step}
+.step{display:flex;gap:18px;align-items:flex-start}
+.step-num{
+  flex:none;width:56px;height:56px;display:grid;place-items:center;
+  font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.35rem;color:#fff;
+  background:var(--lilac-mid);
+  border-radius:54% 46% 58% 42% / 44% 56% 44% 56%;
+}
+.step:nth-child(2) .step-num{background:var(--lilac);color:var(--lilac-deep);border-radius:44% 56% 42% 58% / 56% 44% 56% 44%}
+.step:nth-child(3) .step-num{background:var(--lilac-deep)}
+.step h3{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.22rem;color:var(--lilac-deep);margin-bottom:4px}
+.step p{color:var(--muted);font-weight:600;max-width:30rem}
+
+/* tiktok strip */
+.tiktok-strip{
+  background:var(--lilac-deep);color:#fff;position:relative;overflow:hidden;
+  border-radius:44px 44px 44px 14px;padding:38px 28px;
+}
+.tiktok-strip::before{
+  content:"";position:absolute;inset:0;opacity:.28;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.8) 1.8px,transparent 1.9px);
+  background-size:24px 24px;
+}
+.tiktok-strip > *{position:relative}
+.tiktok-strip h2{color:#fff}
+.tiktok-strip p{color:var(--lilac-soft);font-weight:600;max-width:32rem}
+.tiktok-strip .handle{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.3rem;color:#fff;margin:14px 0 22px}
+.btn-light{background:var(--milk);color:var(--lilac-deep)}
+.btn-light:hover{background:var(--lilac-soft)}
+
+/* faq */
+.faq{display:grid;gap:14px;max-width:760px;margin-inline:auto}
+details{
+  background:var(--milk-2);border:2px solid var(--lilac-soft);
+  border-radius:24px 24px 24px 8px;padding:18px 22px;
+}
+details:nth-child(even){border-radius:24px 24px 8px 24px}
+summary{
+  cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;
+  font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1.08rem;color:var(--lilac-deep);
+}
+summary::-webkit-details-marker{display:none}
+summary .plus{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--lilac-pale);transition:transform .2s ease}
+details[open] summary .plus{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--muted);font-weight:600}
+details a{color:var(--lilac-mid);font-weight:800}
+
+/* final cta */
+.final{text-align:center;padding-bottom:70px}
+.final .blob-cta{
+  background:linear-gradient(150deg,var(--lilac-soft),var(--lilac));
+  border-radius:52% 48% 46% 54% / 12% 14% 16% 14%;
+  border-radius:48px;padding:46px 26px;position:relative;overflow:hidden;
+}
+.final .blob-cta::before{
+  content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.85) 1.8px,transparent 1.9px);
+  background-size:24px 24px;
+}
+.final .blob-cta > *{position:relative}
+.final p{color:var(--lilac-deep);font-weight:700;max-width:30rem;margin:0 auto 24px}
+
+/* footer */
+footer{background:var(--lilac-deep);color:var(--lilac-soft);padding:40px 0 34px}
+.foot{display:grid;gap:22px}
+.foot .brand-name{color:#fff}
+.foot .brand-sub{color:var(--lilac)}
+.foot p{font-weight:600;font-size:.95rem;max-width:26rem}
+.foot-links{display:flex;flex-wrap:wrap;gap:12px 24px;font-weight:800}
+.foot-links a{color:#fff;text-decoration:none}
+.foot-links a:hover{text-decoration:underline}
+.foot-bottom{
+  border-top:1.5px dotted rgba(201,168,232,.45);margin-top:8px;padding-top:18px;
+  font-size:.86rem;font-weight:700;display:grid;gap:6px;
+}
+.foot-bottom a{color:#fff}
+
+/* floating WA */
+.wa-float{
+  position:fixed;right:16px;bottom:16px;z-index:60;
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--lilac-deep);color:#fff;text-decoration:none;
+  font-family:"Baloo 2",sans-serif;font-weight:700;
+  padding:13px 20px;border-radius:999px;min-height:52px;
+  box-shadow:0 14px 30px rgba(74,44,122,.38);
+  opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease;
+}
+.wa-float.show{opacity:1;pointer-events:auto;transform:none}
+.wa-float svg{width:21px;height:21px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none !important}
+}
+:focus-visible{outline:3px solid var(--lilac-mid);outline-offset:3px;border-radius:8px}
+
+@media (min-width:820px){
+  .nav-links{display:flex}
+  .hero{padding-top:56px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:48px}
+  .cards{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{flex-direction:column}
+  .tiktok-strip{padding:52px 56px}
+  .foot{grid-template-columns:1.2fr .8fr;align-items:start}
+  section{padding:78px 0}
+}
+@media (max-width:420px){
+  .blob-badge{right:2px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Demo SolusiWeb — bukan website resmi</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Arsi Seserahan Pekalongan">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.4" fill="#fff9f2"/><ellipse cx="12" cy="5.6" rx="2.5" ry="3.4" fill="#fff9f2"/><ellipse cx="12" cy="18.4" rx="2.5" ry="3.4" fill="#fff9f2"/><ellipse cx="5.6" cy="12" rx="3.4" ry="2.5" fill="#fff9f2"/><ellipse cx="18.4" cy="12" rx="3.4" ry="2.5" fill="#fff9f2"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">Arsi Seserahan</span><br>
+        <span class="brand-sub">Pekalongan</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#layanan">Layanan</a>
+      <a href="#cara-pesan">Cara Pesan</a>
+      <a href="#tanya">Tanya Jawab</a>
+    </nav>
+    <a class="btn btn-wa btn-nav" href="https://wa.me/6282325285848?text=Halo%20Arsi%20Seserahan%2C%20saya%20mau%20tanya%20mahar%20%2F%20seserahan.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+      Chat WA
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Mahar &amp; Seserahan · Pekalongan</span>
+        <h1>Mahar &amp; hantaran cantik untuk hari <span class="hl">bahagiamu<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 Q 50 2 100 7 T 197 5" fill="none" stroke="#c9a8e8" stroke-width="5" stroke-linecap="round"/></svg></span>.</h1>
+        <p class="lead"><strong>Arsi Seserahan Pekalongan</strong> merangkai mahar aesthetic dan seserahan yang rapi untuk lamaran maupun akad. Ceritakan tema impianmu, sisanya biar kami.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" href="https://wa.me/6282325285848?text=Halo%20Arsi%20Seserahan%2C%20saya%20mau%20tanya%20mahar%20%2F%20seserahan.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+            Pesan di WA
+          </a>
+          <a class="btn btn-ghost" href="https://www.tiktok.com/@arsi_galeri" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4.2-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5 15.4c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.7-1.1 2.7-3V3h3.3Z"/></svg>
+            Lihat di TikTok
+          </a>
+        </div>
+        <p class="hero-note"><span class="dot" aria-hidden="true"></span> Harga &amp; detail rangkaian: tanya di WhatsApp ya.</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="blob">
+          <svg class="scene" viewBox="0 0 360 300" role="img" aria-label="Ilustrasi bingkai mahar dengan cincin, bunga, dan kotak seserahan">
+            <!-- batik dots -->
+            <g fill="#fff9f2" opacity=".75">
+              <circle cx="34" cy="52" r="3"/><circle cx="62" cy="30" r="2.2"/><circle cx="318" cy="44" r="3"/>
+              <circle cx="338" cy="92" r="2.2"/><circle cx="26" cy="128" r="2.2"/><circle cx="332" cy="170" r="2.6"/>
+            </g>
+            <!-- mahar arch frame -->
+            <path d="M118 262 V118 a62 62 0 0 1 124 0 V262 Z" fill="#fff9f2"/>
+            <path d="M118 262 V118 a62 62 0 0 1 124 0 V262" fill="none" stroke="#4a2c7a" stroke-width="5"/>
+            <path d="M132 262 V122 a48 48 0 0 1 96 0 V262" fill="none" stroke="#c9a8e8" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>
+            <!-- rings -->
+            <circle cx="163" cy="158" r="27" fill="none" stroke="#7b54b8" stroke-width="6"/>
+            <circle cx="198" cy="158" r="27" fill="none" stroke="#4a2c7a" stroke-width="6"/>
+            <path d="M180 108 l9 12 -9 10 -9 -10 Z" fill="#c9a8e8" stroke="#4a2c7a" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- flowers inside frame -->
+            <g>
+              <g transform="translate(146 216)"><ellipse cx="0" cy="-11" rx="6" ry="9" fill="#c9a8e8"/><ellipse cx="0" cy="11" rx="6" ry="9" fill="#c9a8e8"/><ellipse cx="-11" cy="0" rx="9" ry="6" fill="#c9a8e8"/><ellipse cx="11" cy="0" rx="9" ry="6" fill="#c9a8e8"/><circle r="5" fill="#4a2c7a"/></g>
+              <g transform="translate(214 216) scale(.82)"><ellipse cx="0" cy="-11" rx="6" ry="9" fill="#e9dcf9"/><ellipse cx="0" cy="11" rx="6" ry="9" fill="#e9dcf9"/><ellipse cx="-11" cy="0" rx="9" ry="6" fill="#e9dcf9"/><ellipse cx="11" cy="0" rx="9" ry="6" fill="#e9dcf9"/><circle r="5" fill="#7b54b8"/></g>
+              <path d="M180 244 q-16 -14 -30 -12 q8 14 30 12Z" fill="#7b54b8"/>
+              <path d="M180 244 q16 -14 30 -12 q-8 14 -30 12Z" fill="#c9a8e8"/>
+            </g>
+            <!-- gift box left -->
+            <g>
+              <rect x="42" y="216" width="76" height="52" rx="9" fill="#7b54b8"/>
+              <rect x="36" y="200" width="88" height="20" rx="8" fill="#4a2c7a"/>
+              <rect x="74" y="200" width="12" height="68" fill="#e9dcf9"/>
+              <path d="M80 200 q-26 -22 -34 -6 q-6 14 34 6Z" fill="#fff9f2"/>
+              <path d="M80 200 q26 -22 34 -6 q6 14 -34 6Z" fill="#fff9f2"/>
+              <circle cx="80" cy="199" r="6" fill="#c9a8e8"/>
+            </g>
+            <!-- gift box right -->
+            <g>
+              <rect x="248" y="228" width="66" height="42" rx="9" fill="#fff9f2"/>
+              <rect x="242" y="214" width="78" height="18" rx="8" fill="#c9a8e8"/>
+              <rect x="275" y="214" width="11" height="56" fill="#7b54b8"/>
+              <g transform="translate(280 196) scale(.9)"><ellipse cx="0" cy="-10" rx="5.5" ry="8.5" fill="#fff9f2"/><ellipse cx="0" cy="10" rx="5.5" ry="8.5" fill="#fff9f2"/><ellipse cx="-10" cy="0" rx="8.5" ry="5.5" fill="#fff9f2"/><ellipse cx="10" cy="0" rx="8.5" ry="5.5" fill="#fff9f2"/><circle r="4.6" fill="#4a2c7a"/></g>
+            </g>
+            <!-- ground wave -->
+            <path d="M18 282 Q 70 268 122 282 T 226 282 T 342 282" fill="none" stroke="#fff9f2" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+          </svg>
+        </div>
+        <div class="blob-badge">Mahar &amp; Seserahan<small>PEKALONGAN</small></div>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q 180 4 360 26 T 720 26 T 1080 26 T 1440 22 V56 H0 Z" fill="#f4ecfd"/></svg>
+  </div>
+
+  <!-- LAYANAN -->
+  <section class="layanan" id="layanan" style="padding-top:26px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Layanan</span>
+        <h2>Dua hal yang kami rangkai untukmu</h2>
+        <p>Fokus kami sederhana: mahar yang berkesan dan seserahan yang rapi, supaya kamu bisa fokus ke hari bahagianya, bukan ke ribetnya persiapan.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4a2c7a" stroke-width="1.8"><circle cx="9" cy="14.5" r="5.5"/><circle cx="15" cy="14.5" r="5.5"/><path d="M12 3.5 14 6l-2 2.2L10 6Z" fill="#c9a8e8" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Mahar Aesthetic</h3>
+          <p>Mahar dirangkai dalam bingkai dengan sentuhan bunga dan detail kecil yang manis — jadi kenang-kenangan yang enak dipajang, bukan cuma formalitas akad.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#7b54b8" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Tema dan warna bisa disesuaikan keinginanmu</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#7b54b8" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Detail isi mahar didiskusikan dulu di WA</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#7b54b8" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Siap dibawa dan diserahkan saat akad</li>
+          </ul>
+          <p class="price">Harga: <a href="https://wa.me/6282325285848?text=Halo%20Arsi%20Seserahan%2C%20saya%20mau%20tanya%20harga%20mahar%20aesthetic." target="_blank" rel="noopener">tanya di WA</a></p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4a2c7a" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><rect x="3" y="6.5" width="18" height="3.5" rx="1.6" fill="#c9a8e8"/><path d="M12 6.5V20M12 6.5c-4 0-5.5-1.2-5-3 .4-1.6 3.4-1.2 5 3Zm0 0c4 0 5.5-1.2 5-3-.4-1.6-3.4-1.2-5 3Z"/></svg>
+          </div>
+          <h3>Seserahan / Hantaran</h3>
+          <p>Isi hantaranmu ditata rapi dalam rangkaian yang serasi warnanya, jadi deretan box saat lamaran atau akad terlihat kompak dan fotogenik.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#7b54b8" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Rangkaian mengikuti tema warna pilihanmu</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#7b54b8" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Jumlah box menyesuaikan kebutuhan hantaran</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#7b54b8" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Detail isi dan jadwal dibahas di WA</li>
+          </ul>
+          <p class="price">Harga: <a href="https://wa.me/6282325285848?text=Halo%20Arsi%20Seserahan%2C%20saya%20mau%20tanya%20harga%20seserahan." target="_blank" rel="noopener">tanya di WA</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA PESAN -->
+  <section id="cara-pesan">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Cara Pesan</span>
+        <h2>Tiga langkah, tanpa ribet</h2>
+        <p>Semua obrolan lewat WhatsApp, jadi kamu bisa tanya-tanya dulu sebelum memutuskan.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Chat WhatsApp</h3>
+            <p>Klik tombol WA di halaman ini, pesanmu sudah terisi otomatis. Tinggal kirim, lalu ceritakan kebutuhanmu: mahar, seserahan, atau dua-duanya.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h3>Diskusi tema &amp; detail</h3>
+            <p>Bahas tema, warna favorit, isi hantaran, dan tanggal acara. Di tahap ini juga kamu dapat info harga dan ketersediaan jadwal.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <h3>Dirangkai &amp; siap dibawa</h3>
+            <p>Setelah sepakat, rangkaianmu dikerjakan. Detail pengambilan atau pengantaran dikonfirmasi langsung lewat WA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIKTOK -->
+  <section style="padding-top:6px">
+    <div class="wrap">
+      <div class="tiktok-strip reveal">
+        <span class="kicker" style="color:var(--lilac)">Lihat Contohnya</span>
+        <h2>Intip hasil rangkaian kami di TikTok</h2>
+        <p>Sebelum pesan, lihat dulu gaya rangkaian Arsi Seserahan lewat video-video di TikTok. Kalau ada yang kamu suka, kirim tangkapan layarnya ke WA sebagai referensi.</p>
+        <p class="handle">@arsi_galeri</p>
+        <a class="btn btn-light" href="https://www.tiktok.com/@arsi_galeri" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4.2-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5 15.4c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.7-1.1 2.7-3V3h3.3Z"/></svg>
+          Buka TikTok @arsi_galeri
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="tanya" style="padding-top:6px">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="kicker">Tanya Jawab</span>
+        <h2>Yang sering ditanyakan</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal">
+          <summary>Berapa harga mahar dan seserahannya?<span class="plus" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4a2c7a" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+          <p>Harga menyesuaikan isi, tema, dan jumlah rangkaian, jadi paling tepat <a href="https://wa.me/6282325285848?text=Halo%20Arsi%20Seserahan%2C%20saya%20mau%20tanya%20harga%20mahar%20%2F%20seserahan." target="_blank" rel="noopener">tanya langsung di WA</a>. Ceritakan kebutuhanmu, nanti diinfokan detailnya.</p>
+        </details>
+        <details class="reveal">
+          <summary>Bisa request tema dan warna tertentu?<span class="plus" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4a2c7a" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+          <p>Bisa didiskusikan. Sampaikan tema dan warna impianmu saat chat WA, atau kirim contoh dari TikTok <a href="https://www.tiktok.com/@arsi_galeri" target="_blank" rel="noopener">@arsi_galeri</a> sebagai referensi.</p>
+        </details>
+        <details class="reveal">
+          <summary>Arsi Seserahan ada di mana?<span class="plus" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4a2c7a" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+          <p>Kami berbasis di Pekalongan. Untuk alamat detail dan cara pengambilan rangkaian, tanyakan langsung lewat WhatsApp ya.</p>
+        </details>
+        <details class="reveal">
+          <summary>Pesan berapa lama sebelum acara?<span class="plus" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4a2c7a" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+          <p>Makin awal makin tenang, apalagi di musim nikah jadwal cepat penuh. Chat WA dan sebutkan tanggal acaramu untuk cek ketersediaan.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final" style="padding-top:6px">
+    <div class="wrap">
+      <div class="blob-cta reveal">
+        <h2>Sudah ada tanggal bahagianya?</h2>
+        <p>Yuk, obrolkan mahar dan seserahan impianmu sekarang. Tanya-tanya dulu juga boleh, tidak harus langsung pesan.</p>
+        <a class="btn btn-wa" href="https://wa.me/6282325285848?text=Halo%20Arsi%20Seserahan%2C%20saya%20mau%20tanya%20mahar%20%2F%20seserahan.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+          Chat WA 0823-2528-5848
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#" aria-label="Arsi Seserahan Pekalongan">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.4" fill="#fff9f2"/><ellipse cx="12" cy="5.6" rx="2.5" ry="3.4" fill="#fff9f2"/><ellipse cx="12" cy="18.4" rx="2.5" ry="3.4" fill="#fff9f2"/><ellipse cx="5.6" cy="12" rx="3.4" ry="2.5" fill="#fff9f2"/><ellipse cx="18.4" cy="12" rx="3.4" ry="2.5" fill="#fff9f2"/></svg>
+          </span>
+          <span>
+            <span class="brand-name">Arsi Seserahan</span><br>
+            <span class="brand-sub">Pekalongan</span>
+          </span>
+        </a>
+        <p style="margin-top:16px">Mahar aesthetic dan rangkaian seserahan dari Pekalongan, dirangkai rapi untuk lamaran dan akadmu.</p>
+      </div>
+      <nav class="foot-links" aria-label="Tautan footer">
+        <a href="#layanan">Layanan</a>
+        <a href="#cara-pesan">Cara Pesan</a>
+        <a href="#tanya">Tanya Jawab</a>
+        <a href="https://wa.me/6282325285848?text=Halo%20Arsi%20Seserahan%2C%20saya%20mau%20tanya%20mahar%20%2F%20seserahan." target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.tiktok.com/@arsi_galeri" target="_blank" rel="noopener">TikTok @arsi_galeri</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>Demo SolusiWeb — bukan website resmi Arsi Seserahan.</span>
+      <span>© <span id="year">2026</span> Arsi Seserahan Pekalongan · Website demo dibuat oleh <strong>SolusiWeb</strong></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6282325285848?text=Halo%20Arsi%20Seserahan%2C%20saya%20mau%20tanya%20mahar%20%2F%20seserahan.%20Boleh%20info%20detailnya%3F" target="_blank" rel="noopener" aria-label="Chat WhatsApp Arsi Seserahan">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+  Chat WA
+</a>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function(){var f=document.querySelector('.wa-float');function t(){f.classList.toggle('show',window.scrollY>520);}window.addEventListener('scroll',t,{passive:true});t();})();
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"client_name":"luxagent-mcp-client","grant_types":["authorization_code","refresh_token"],"redirect_uris":["http://127.0.0.1:8765/callback"],"response_types":["code"],"scope":"read:project","token_endpoint_auth_method":"none"}

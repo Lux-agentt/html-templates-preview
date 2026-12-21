@@ -3,128 +3,400 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wedding by Emaara — Wedding Planner & Organizer</title>
-<meta name="description" content="Wedding by Emaara: Wedding by Emaara membantu merencanakan dan menjalankan acara pernikahanmu, dari persiapan paket sampai hari H Hubungi WhatsApp 0895627345432.">
-<meta property="og:title" content="Wedding by Emaara">
-<meta property="og:description" content="Wedding by Emaara membantu merencanakan dan menjalankan acara pernikahanmu, dari persiapan paket sampai hari H">
-<meta property="og:type" content="website">
+<title>Wedding by Emaara — Wedding Planner &amp; Organizer</title>
+<meta name="description" content="Wedding by Emaara, wedding planner dan organizer dengan paket nikahan. Konsultasi dan pemesanan melalui WhatsApp 0895627345432.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--c1:#5b2333;--c2:#c9a24b;--bg:#faf5ee;--ink:#2e1a20;--muted:#7d626a;--line:#e6d7c3}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden;padding-bottom:76px}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.12;font-weight:700}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--c2);outline-offset:3px}
-.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
-.demo{background:var(--c1);color:#fff;text-align:center;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;padding:9px 14px}
-.demo b{color:var(--c2)}
-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
-.mark{flex:none;width:42px;height:42px;border:1.5px solid var(--c2);border-radius:50% 50% 6px 6px;display:grid;place-items:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;color:var(--c1);background:#fff}
-.bname{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:700;color:var(--c1);line-height:1.15}
-.bsub{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.nav-wa{flex:none;background:var(--c1);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px}
-.hero{position:relative;padding:64px 0 56px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:
- radial-gradient(560px 380px at 88% -10%,color-mix(in srgb,var(--c2) 34%,transparent),transparent 65%),
- radial-gradient(480px 360px at -12% 110%,color-mix(in srgb,var(--c1) 16%,transparent),transparent 65%)}
-.hero::after{content:"";position:absolute;right:-90px;top:70px;width:280px;height:380px;border:1.5px solid color-mix(in srgb,var(--c2) 55%,transparent);border-radius:50% 50% 18px 18px;box-shadow:inset 0 0 0 18px color-mix(in srgb,var(--c2) 10%,transparent),inset 0 0 0 36px color-mix(in srgb,var(--c1) 6%,transparent)}
-.hero .wrap{position:relative;z-index:1}
-.kicker{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--c1);font-weight:600;margin-bottom:18px}
-.kicker::before{content:"";display:inline-block;width:34px;height:1.5px;background:var(--c2);vertical-align:middle;margin-right:12px}
-h1{font-size:clamp(38px,8.5vw,68px);color:var(--c1);max-width:12em}
-h1 em{font-style:italic;color:var(--c2)}
-.lead{margin-top:20px;font-size:17px;color:var(--muted);max-width:34em}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-block;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px;font-size:15.5px}
-.btn-main{background:var(--c1);color:#fff}
-.btn-ghost{border:1.5px solid var(--c1);color:var(--c1)}
-.hero-meta{margin-top:26px;font-size:14px;color:var(--muted)}
-.hero-meta b{color:var(--ink)}
-section{padding:54px 0}
-.sec-head{max-width:36em;margin-bottom:32px}
-.sec-head .kicker{margin-bottom:12px}
-h2{font-size:clamp(28px,5.5vw,42px);color:var(--c1)}
-.svc{border-top:1px solid var(--line)}
-.svc-row{display:grid;grid-template-columns:52px 1fr;gap:6px 18px;padding:24px 0;border-bottom:1px solid var(--line)}
-.svc-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;color:var(--c2);font-weight:700}
-.svc-row h3{font-size:21px;color:var(--c1);margin-bottom:4px}
-.svc-row p{color:var(--muted);max-width:38em}
-.note{background:var(--c1);color:#fff;border-radius:18px;padding:30px 28px}
-.note h2{color:#fff;margin-bottom:10px}
-.note p{opacity:.88;max-width:40em}
-.steps{display:grid;gap:18px}
-.step{display:flex;gap:16px;align-items:flex-start}
-.step-n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--c2);color:var(--c1);display:grid;place-items:center;font-weight:700}
-.step h3{font-size:18px;color:var(--c1)}
-.step p{color:var(--muted)}
-.final{text-align:center;padding:64px 0 30px}
-.final h2{max-width:14em;margin:0 auto 14px}
-.final p{color:var(--muted);max-width:32em;margin:0 auto 28px}
-footer{border-top:1px solid var(--line);padding:26px 0 34px;font-size:13.5px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-.sticky-wa{position:fixed;left:16px;right:16px;bottom:14px;z-index:60;background:var(--c1);color:#fff;text-align:center;text-decoration:none;font-weight:700;font-size:16px;padding:16px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
-@media(min-width:760px){
- .svc-row{grid-template-columns:72px 300px 1fr;align-items:baseline}
- .steps{grid-template-columns:repeat(3,1fr)}
- .sticky-wa{left:auto;right:24px;width:320px}
- body{padding-bottom:0}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  :root{
+    --burgundy:#571c26;
+    --burgundy-deep:#42131c;
+    --gold:#a9823f;
+    --gold-soft:#c3a35f;
+    --cream:#faf4e8;
+    --cream-deep:#f3ead7;
+    --ink:#3d2a24;
+    --ease-out:cubic-bezier(.23,1,.32,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream-deep);
+    color:var(--ink);
+    font-family:"Jost",sans-serif;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--burgundy);color:var(--cream)}
+
+  /* Selembar undangan: bingkai garis ganda emas mengelilingi seluruh halaman */
+  .sheet{
+    max-width:680px;
+    margin:14px auto 0;
+    background:var(--cream);
+    border:1px solid var(--gold-soft);
+    outline:1px solid var(--gold-soft);
+    outline-offset:5px;
+    padding:0 30px;
+    position:relative;
+  }
+  @media (max-width:480px){
+    .sheet{margin:10px 10px 0;padding:0 22px;outline-offset:4px}
+  }
+
+  .demo-tag{
+    text-align:center;
+    padding:26px 0 0;
+    font-size:10px;
+    letter-spacing:.42em;
+    text-indent:.42em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  section{text-align:center}
+
+  /* ---------- Pembuka undangan ---------- */
+  .opening{padding:54px 0 8px}
+  .monogram{
+    width:92px;height:92px;
+    margin:0 auto 34px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .monogram::after{
+    content:"";position:absolute;inset:5px;
+    border:1px solid var(--gold-soft);
+    border-radius:50%;
+  }
+  .monogram span{
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;font-weight:500;
+    font-size:52px;line-height:1;
+    color:var(--burgundy);
+    transform:translateY(-2px);
+  }
+  .invite-line{
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;font-size:21px;
+    color:var(--ink);
+  }
+  h1{
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;font-weight:500;
+    font-size:clamp(52px,14.5vw,84px);
+    line-height:1.04;
+    color:var(--burgundy);
+    margin:18px 0 6px;
+  }
+  h1 .by{font-size:.52em;color:var(--gold)}
+  .role{
+    font-size:12px;letter-spacing:.38em;text-indent:.38em;
+    text-transform:uppercase;color:var(--ink);
+    margin-top:16px;
+  }
+  @media (max-width:480px){
+    .role{font-size:11px;letter-spacing:.28em;text-indent:.28em}
+  }
+
+  /* Ornamen pemisah: garis — belah ketupat — garis */
+  .ornament{
+    display:flex;align-items:center;gap:14px;
+    max-width:280px;margin:44px auto;
+  }
+  .ornament::before,.ornament::after{
+    content:"";flex:1;height:1px;background:var(--gold-soft);
+  }
+  .ornament i{
+    width:7px;height:7px;background:var(--gold);
+    transform:rotate(45deg);flex:none;
+  }
+
+  .letter{
+    font-family:"Cormorant Garamond",serif;
+    font-size:21px;line-height:1.65;
+    max-width:46ch;margin:0 auto;
+  }
+  .letter em{color:var(--burgundy)}
+
+  /* ---------- Judul bagian ala undangan ---------- */
+  .section-title{
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;font-weight:500;
+    font-size:38px;color:var(--burgundy);
+    line-height:1.15;
+  }
+  .section-note{
+    font-size:11px;letter-spacing:.34em;text-indent:.34em;
+    text-transform:uppercase;color:var(--gold);
+    margin-bottom:14px;
+  }
+
+  /* ---------- Daftar layanan: daftar undangan berornamen, tanpa kartu ---------- */
+  .services{padding:6px 0 4px}
+  .service{padding:26px 6px}
+  .service + .service{border-top:1px solid rgba(169,130,63,.35)}
+  .service .mark{
+    display:block;width:6px;height:6px;margin:0 auto 16px;
+    background:var(--gold);transform:rotate(45deg);
+  }
+  .service h3{
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;font-weight:500;
+    font-size:30px;color:var(--burgundy);line-height:1.2;
+  }
+  .service p{
+    font-family:"Cormorant Garamond",serif;
+    font-size:19px;line-height:1.6;
+    max-width:42ch;margin:8px auto 0;
+  }
+
+  /* ---------- Timeline vertikal garis tengah ---------- */
+  .journey{padding:6px 0 10px}
+  .timeline{position:relative;margin-top:48px;padding-bottom:6px}
+  .timeline::before{
+    content:"";position:absolute;top:6px;bottom:6px;left:50%;
+    width:1px;background:linear-gradient(var(--gold-soft),var(--gold),var(--gold-soft));
+    transform:translateX(-.5px);
+  }
+  .stage{position:relative;padding:0 10px 52px}
+  .stage:last-child{padding-bottom:14px}
+  .stage .numeral{
+    width:52px;height:52px;margin:0 auto 20px;
+    border:1px solid var(--gold);border-radius:50%;
+    background:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;font-size:20px;color:var(--burgundy);
+    position:relative;z-index:1;
+  }
+  .stage h3{
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;font-weight:500;
+    font-size:29px;color:var(--burgundy);
+  }
+  .stage p{
+    font-family:"Cormorant Garamond",serif;
+    font-size:19px;line-height:1.6;
+    max-width:40ch;margin:8px auto 0;
+    background:var(--cream);
+  }
+
+  /* ---------- RSVP: halaman dalam undangan, panel burgundy ---------- */
+  .rsvp{
+    background:var(--burgundy);
+    color:var(--cream);
+    margin:44px -30px 0;
+    padding:64px 34px 58px;
+    position:relative;
+  }
+  .rsvp::after{
+    content:"";position:absolute;inset:10px;
+    border:1px solid rgba(195,163,95,.65);
+    pointer-events:none;
+  }
+  @media (max-width:480px){.rsvp{margin-left:-22px;margin-right:-22px;padding-left:30px;padding-right:30px}}
+  .rsvp .section-note{color:var(--gold-soft)}
+  .rsvp .section-title{color:var(--cream);font-size:46px}
+  .rsvp p{
+    font-family:"Cormorant Garamond",serif;
+    font-size:20px;line-height:1.65;
+    max-width:40ch;margin:18px auto 0;
+  }
+  .rsvp p em{color:var(--gold-soft)}
+  .wa-btn{
+    display:inline-block;margin-top:34px;
+    padding:14px 36px;
+    border:1px solid var(--gold-soft);
+    color:var(--cream);text-decoration:none;
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;font-size:22px;
+    transition:background .25s ease,color .25s ease,transform 160ms var(--ease-out);
+  }
+  .wa-btn:active{transform:scale(.97)}
+  @media (hover:hover) and (pointer:fine){
+    .wa-btn:hover{background:var(--cream);color:var(--burgundy-deep)}
+  }
+  .wa-number{
+    margin-top:18px;font-size:13px;
+    letter-spacing:.3em;text-indent:.3em;color:var(--gold-soft);
+  }
+  .tiktok{
+    margin-top:30px;
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;font-size:18px;
+  }
+  .tiktok a{
+    color:var(--cream);text-decoration:none;
+    border-bottom:1px solid var(--gold-soft);
+    padding-bottom:1px;
+  }
+
+  /* ---------- Penutup surat ---------- */
+  .closing{padding:58px 0 30px}
+  .closing p{
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;font-size:20px;line-height:1.65;
+    max-width:42ch;margin:0 auto;
+  }
+  .signature{
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;font-weight:500;
+    font-size:36px;color:var(--burgundy);
+    margin-top:26px;
+  }
+  footer{
+    text-align:center;
+    padding:26px 0 96px;
+    border-top:1px solid rgba(169,130,63,.35);
+    font-size:10px;letter-spacing:.32em;text-indent:.32em;
+    text-transform:uppercase;color:var(--gold);
+    line-height:2;
+  }
+
+  /* ---------- Sticky kecil ---------- */
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:10;
+    background:rgba(250,244,232,.94);
+    backdrop-filter:blur(6px);
+    border-top:1px solid var(--gold-soft);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 20px calc(10px + env(safe-area-inset-bottom));
+  }
+  .sticky .name{
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;font-size:19px;color:var(--burgundy);
+  }
+  .sticky a{
+    font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--burgundy);text-decoration:none;
+    border-bottom:1px solid var(--gold);
+    padding:6px 0 3px;
+    transition:transform 160ms var(--ease-out);
+  }
+  .sticky a:active{transform:scale(.97)}
+
+  /* Satu momen masuk: undangan dibuka perlahan */
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .opening > *{animation:rise .9s var(--ease-out) both}
+  .opening > *:nth-child(2){animation-delay:.12s}
+  .opening > *:nth-child(3){animation-delay:.24s}
+  .opening > *:nth-child(4){animation-delay:.36s}
+  @media (prefers-reduced-motion:reduce){
+    .opening > *{animation:none}
+    html{scroll-behavior:auto}
+  }
+  a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="demo">Contoh Website <b>DEMO</b> · dibuat oleh SolusiWeb</div>
-<header><div class="wrap nav">
-<a class="brand" href="#"><span class="mark">E</span><span><span class="bname">Wedding by Emaara</span><br><span class="bsub">Wedding Planner & Organizer</span></span></a>
-<a class="nav-wa" href="https://wa.me/62895627345432?text=Halo%20Wedding%20by%20Emaara%2C%20saya%20mau%20tanya-tanya%20dulu." target="_blank" rel="noopener">WhatsApp</a>
-</div></header>
+<div class="sheet">
 
-<div class="hero"><div class="wrap">
-<p class="kicker">Paket Nikahan · Planner · Organizer</p>
-<h1>Hari bahagiamu,<br><em>diurus sampai rapi.</em></h1>
-<p class="lead">Wedding by Emaara membantu merencanakan dan menjalankan acara pernikahanmu, dari persiapan paket sampai hari H, supaya kamu bisa fokus menikmati momennya.</p>
-<div class="hero-cta">
-<a class="btn btn-main" href="https://wa.me/62895627345432?text=Halo%20Wedding%20by%20Emaara%2C%20saya%20mau%20tanya-tanya%20dulu." target="_blank" rel="noopener">Chat WhatsApp, tanya paket dulu</a>
-<a class="btn btn-ghost" href="#layanan">Lihat layanan</a>
+  <p class="demo-tag">Demo &mdash; SolusiWeb</p>
+
+  <section class="opening">
+    <div class="monogram" aria-hidden="true"><span>E</span></div>
+    <p class="invite-line">Dengan hormat, kami persembahkan</p>
+    <h1>Wedding <span class="by">by</span> Emaara</h1>
+    <p class="role">Wedding Planner &amp; Organizer</p>
+  </section>
+
+  <div class="ornament" aria-hidden="true"><i></i></div>
+
+  <section>
+    <p class="letter">
+      Hari bahagia Anda layak direncanakan dengan tenang. <em>Wedding by Emaara</em>
+      mendampingi calon pengantin menyusun pernikahannya &mdash; dari rencana pertama
+      hingga acara selesai &mdash; melalui layanan planner, organizer, dan paket nikahan.
+    </p>
+  </section>
+
+  <div class="ornament" aria-hidden="true"><i></i></div>
+
+  <section class="services">
+    <p class="section-note">Yang Kami Siapkan</p>
+    <h2 class="section-title">Layanan</h2>
+
+    <div class="service">
+      <span class="mark" aria-hidden="true"></span>
+      <h3>Paket Nikahan</h3>
+      <p>Pilihan paket pernikahan yang disusun mengikuti kebutuhan dan rencana hari bahagia Anda.</p>
+    </div>
+
+    <div class="service">
+      <span class="mark" aria-hidden="true"></span>
+      <h3>Wedding Planner</h3>
+      <p>Pendampingan merencanakan pernikahan sejak awal: menyusun konsep, kebutuhan, dan jadwal persiapan bersama Anda.</p>
+    </div>
+
+    <div class="service">
+      <span class="mark" aria-hidden="true"></span>
+      <h3>Wedding Organizer</h3>
+      <p>Pendampingan di hari H, memastikan rangkaian acara berjalan tertib sesuai rencana yang telah disusun.</p>
+    </div>
+  </section>
+
+  <div class="ornament" aria-hidden="true"><i></i></div>
+
+  <section class="journey">
+    <p class="section-note">Perjalanan Menuju Hari Bahagia</p>
+    <h2 class="section-title">Tiga Tahapan</h2>
+
+    <div class="timeline">
+      <div class="stage">
+        <div class="numeral" aria-hidden="true">I</div>
+        <h3>Konsultasi</h3>
+        <p>Ceritakan rencana pernikahan Anda melalui WhatsApp. Kami dengarkan kebutuhan dan harapan Anda terlebih dahulu.</p>
+      </div>
+      <div class="stage">
+        <div class="numeral" aria-hidden="true">II</div>
+        <h3>Perencanaan</h3>
+        <p>Konsep, paket, dan jadwal persiapan disusun bersama, langkah demi langkah, hingga semuanya siap.</p>
+      </div>
+      <div class="stage">
+        <div class="numeral" aria-hidden="true">III</div>
+        <h3>Hari H</h3>
+        <p>Di hari bahagia, tim organizer mendampingi jalannya acara agar Anda dapat merayakannya dengan tenang.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsvp">
+    <p class="section-note">Sampaikan Rencana Anda</p>
+    <h2 class="section-title">RSVP</h2>
+    <p>
+      Kami tidak menerima pesan melalui DM. Sampaikan rencana pernikahan Anda
+      langsung melalui <em>WhatsApp</em> &mdash; satu-satunya jalur untuk bertanya
+      dan berkonsultasi.
+    </p>
+    <a class="wa-btn" href="https://wa.me/62895627345432?text=Halo%20Wedding%20by%20Emaara%2C%20saya%20ingin%20konsultasi%20paket%20nikahan.">Hubungi via WhatsApp</a>
+    <p class="wa-number">0895 6273 45432</p>
+    <p class="tiktok">Lihat keseharian kami di TikTok <a href="https://www.tiktok.com/@weddingbyemaara" target="_blank" rel="noopener">@weddingbyemaara</a></p>
+  </section>
+
+  <section class="closing">
+    <p>
+      Merupakan suatu kehormatan bagi kami apabila Anda mempercayakan
+      hari bahagia Anda untuk kami dampingi.
+    </p>
+    <p class="signature">Wedding by Emaara</p>
+  </section>
+
+  <footer>
+    Demo &mdash; dibuat oleh SolusiWeb<br>
+    Wedding by Emaara &middot; @weddingbyemaara
+  </footer>
+
 </div>
-<p class="hero-meta">WhatsApp <b>0895627345432</b> · TikTok <b>@weddingbyemaara</b></p>
-</div></div>
 
-<section id="layanan"><div class="wrap">
-<div class="sec-head"><p class="kicker">Layanan</p><h2>Yang bisa kami bantu</h2></div>
-<div class="svc"><div class="svc-row"><span class="svc-num">01</span><h3>Paket Nikahan</h3><p>Pilihan paket pernikahan yang bisa disesuaikan dengan kebutuhan dan konsep acaramu.</p></div><div class="svc-row"><span class="svc-num">02</span><h3>Wedding Planner</h3><p>Bantuan menyusun rencana acara: konsep, rundown, dan kebutuhan vendor.</p></div><div class="svc-row"><span class="svc-num">03</span><h3>Wedding Organizer</h3><p>Tim yang mengawal jalannya acara di hari H agar sesuai rencana.</p></div></div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
-<div class="note"><h2>Perlu diketahui</h2><p>Di bio TikTok kami tertulis: No DM. Semua pertanyaan dan pemesanan langsung lewat WhatsApp ya.</p></div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
-<div class="sec-head"><p class="kicker">Cara Pesan</p><h2>Tiga langkah saja</h2></div>
-<div class="steps">
-<div class="step"><span class="step-n">1</span><div><h3>Chat WhatsApp</h3><p>Ceritakan kebutuhan dan tanggal acaramu ke 0895627345432.</p></div></div>
-<div class="step"><span class="step-n">2</span><div><h3>Diskusi pilihan</h3><p>Kami bantu pilihkan layanan yang sesuai, termasuk harga dan ketersediaannya.</p></div></div>
-<div class="step"><span class="step-n">3</span><div><h3>Amankan jadwal</h3><p>Sepakat, jadwalmu kami kunci dan persiapan dimulai.</p></div></div>
+<div class="sticky">
+  <span class="name">Wedding by Emaara</span>
+  <a href="https://wa.me/62895627345432?text=Halo%20Wedding%20by%20Emaara%2C%20saya%20ingin%20konsultasi%20paket%20nikahan.">WhatsApp</a>
 </div>
-</div></section>
 
-<div class="final"><div class="wrap">
-<h2>Sudah ada tanggal acara?</h2>
-<p>Tanya-tanya dulu juga boleh. Chat WhatsApp kami, ceritakan rencanamu, nanti kami bantu arahkan pilihan terbaiknya.</p>
-<a class="btn btn-main" href="https://wa.me/62895627345432?text=Halo%20Wedding%20by%20Emaara%2C%20saya%20mau%20tanya-tanya%20dulu." target="_blank" rel="noopener">Chat WhatsApp, tanya paket dulu</a>
-</div></div>
-
-<footer><div class="wrap">
-<span>Wedding by Emaara · 0895627345432 · TikTok @weddingbyemaara</span>
-<span>Contoh website DEMO oleh SolusiWeb — Solusi Website UMKM</span>
-</div></footer>
-
-<a class="sticky-wa" href="https://wa.me/62895627345432?text=Halo%20Wedding%20by%20Emaara%2C%20saya%20mau%20tanya-tanya%20dulu." target="_blank" rel="noopener">Chat WhatsApp 0895627345432</a>
 </body>
 </html>

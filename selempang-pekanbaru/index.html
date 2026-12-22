@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selempang Pekanbaru — SPO Konveksi | Selempang Wisuda Custom</title>
+<meta name="description" content="SPO Konveksi, Panam Pekanbaru. Selempang wisuda custom nama, gelar, dan logo. Order partai satu angkatan, kirim se-Indonesia dan luar negeri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f3a; --navy2:#10294d; --mustard:#e8a812; --paper:#f7f5ef; --white:#fff;
+  --ink:#14213a; --muted:#5b6a82; --line:#ddd8ca;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:'Archivo',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,canvas{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3,.display{font-family:'Oswald',sans-serif;text-transform:uppercase;line-height:.98;letter-spacing:.01em}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+.demo-bar{background:var(--mustard);color:var(--navy);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:8px 16px}
+header{position:absolute;top:37px;left:0;right:0;z-index:5;color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:18px}
+.brand{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.25rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.brand span{color:var(--mustard)}
+nav{display:flex;gap:28px;font-size:.92rem;font-weight:600}
+nav a{text-decoration:none;opacity:.92}
+nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--mustard);text-decoration-thickness:2px}
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;min-height:100svh;display:flex;align-items:center}
+.ribbon-css{position:absolute;right:-30%;width:130%;height:64px;transform:rotate(-24deg);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.3em;text-transform:uppercase;font-size:1rem;box-shadow:0 14px 30px rgba(0,0,0,.35);pointer-events:none}
+.rc1{top:16%;background:linear-gradient(180deg,#16335c,#0b1f3a);color:var(--mustard);border-block:3px solid var(--mustard)}
+.rc2{top:34%;background:var(--mustard);color:var(--navy);border-block:3px solid var(--navy)}
+.rc3{top:52%;background:linear-gradient(180deg,#f4ecd8,#e7dcc0);color:#7a5a10;border-block:3px solid #c9a13b}
+.rc4{top:70%;background:linear-gradient(180deg,#6d1f2c,#4c1420);color:#f0d48a;border-block:3px solid #c9a13b}
+@media(max-width:560px){.ribbon-css{right:-55%;width:170%;height:52px;font-size:.85rem;opacity:.92}}
+#sash3d{position:absolute;inset:0;width:100%;height:100%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(92deg,rgba(11,31,58,.94) 0%,rgba(11,31,58,.82) 46%,rgba(11,31,58,.12) 78%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;padding-block:130px 90px}
+.hero-kicker{font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.82rem;color:var(--mustard);margin-bottom:18px}
+.hero h1{font-size:clamp(3.4rem,11vw,7.6rem);font-weight:700;transform:rotate(-3deg);transform-origin:left bottom}
+.hero h1 .gold{color:var(--mustard)}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2px #fff}
+.hero p{max-width:34rem;font-size:1.08rem;color:#dbe4f2;margin:30px 0 34px}
+.hero p strong{color:#fff}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid var(--mustard);transition:transform 160ms var(--ease),background 160ms ease,color 160ms ease}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:var(--mustard);color:var(--navy)}
+.btn-wa:hover{background:#f5bc2e}
+.btn-ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost:hover{border-color:#fff}
+.hero-facts{display:flex;flex-wrap:wrap;margin-top:52px;border-top:1px solid rgba(255,255,255,.25);max-width:44rem}
+.hero-facts div{padding:16px 26px 0 0;margin-right:26px}
+.hero-facts b{font-family:'Oswald',sans-serif;font-size:1.7rem;color:var(--mustard);display:block;line-height:1}
+.hero-facts span{font-size:.85rem;color:#c4d0e4}
+.strip{background:var(--mustard);color:var(--navy);overflow:hidden;padding:13px 0;transform:rotate(-1.2deg) scale(1.02);margin-top:-26px;position:relative;z-index:3}
+.strip-track{display:flex;gap:44px;white-space:nowrap;font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:1.02rem;animation:slide 26s linear infinite;width:max-content}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:96px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2.3rem,6vw,3.9rem);font-weight:700;color:var(--navy)}
+.sec-head h2 .gold{color:var(--mustard)}
+.sec-head p{max-width:26rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform 200ms var(--ease),box-shadow 200ms ease}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(11,31,58,.14)}}
+.swatch{height:168px;position:relative;overflow:hidden}
+.swatch i{position:absolute;left:-18%;right:-18%;top:50%;height:52px;transform:translateY(-50%) rotate(-24deg);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.92rem;font-style:normal;box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.sw-navy{background:#e9e4d6}.sw-navy i{background:linear-gradient(180deg,#16335c,#0b1f3a);color:var(--mustard);border-block:3px solid var(--mustard)}
+.sw-cream{background:#e4e0d2}.sw-cream i{background:linear-gradient(180deg,#f4ecd8,#e7dcc0);color:#7a5a10;border-block:3px solid #c9a13b}
+.sw-maroon{background:#ece5da}.sw-maroon i{background:linear-gradient(180deg,#6d1f2c,#4c1420);color:#f0d48a;border-block:3px solid #c9a13b}
+.sw-grey{background:#e7e4da}.sw-grey i{background:linear-gradient(180deg,#7d828c,#5d626c);color:#fff;border-block:3px solid #d8dbe0}
+.card-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card h3{font-size:1.32rem;color:var(--navy)}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.card a{font-weight:700;color:var(--navy);text-decoration:none;border-bottom:3px solid var(--mustard);align-self:flex-start;padding-bottom:2px}
+.card a:hover{color:#8a6408}
+.note{margin-top:26px;color:var(--muted);font-size:.95rem}
+.note strong{color:var(--navy)}
+.order{background:var(--navy);color:#fff}
+.order .sec-head h2{color:#fff}
+.order .sec-head p{color:#b9c7dc}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--mustard)}
+.step{padding:34px 30px 6px 0}
+.step + .step{border-left:1px solid rgba(255,255,255,.18);padding-left:30px}
+.step b{font-family:'Oswald',sans-serif;font-size:3.4rem;color:transparent;-webkit-text-stroke:2px var(--mustard);line-height:1;display:block;margin-bottom:16px}
+.step h3{font-size:1.45rem;margin-bottom:10px}
+.step p{color:#c9d5e8;font-size:.98rem;max-width:19rem}
+.proof{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.proof h2{font-size:clamp(2.3rem,6vw,3.9rem);color:var(--navy);font-weight:700}
+.proof h2 .gold{color:var(--mustard)}
+.proof p{color:var(--muted);margin-top:20px;max-width:32rem}
+.proof p strong{color:var(--navy)}
+.big-num{background:var(--navy);color:#fff;padding:44px 40px;transform:rotate(-2deg)}
+.big-num b{font-family:'Oswald',sans-serif;font-size:clamp(4.6rem,12vw,7.5rem);line-height:.9;color:var(--mustard);display:block}
+.big-num span{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:1rem}
+.big-num p{color:#c9d5e8;margin-top:16px;font-size:.96rem}
+.cta{background:var(--mustard);color:var(--navy)}
+.cta h2{font-size:clamp(2.6rem,8vw,5.2rem);font-weight:700;transform:rotate(-2deg);transform-origin:left bottom}
+.cta p{max-width:34rem;margin:26px 0 32px;font-weight:500}
+.btn-navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn-navy:hover{background:var(--navy2)}
+.cta .alt{margin-top:18px;font-size:.95rem;font-weight:600}
+footer{background:var(--navy);color:#aebdd4;padding:44px 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .brand{color:#fff;font-size:1.05rem}
+footer a{color:#fff}
+.wa-float{transform:translateY(160%);position:fixed;right:18px;bottom:18px;z-index:20;background:var(--mustard);color:var(--navy);font-weight:700;text-decoration:none;padding:15px 22px;border:2px solid var(--navy);box-shadow:0 12px 28px rgba(11,31,58,.3);transition:transform 160ms var(--ease)}
+.wa-float.show{transform:translateY(0)}
+.wa-float:active{transform:scale(.96)}
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .step + .step{border-left:none;padding-left:0;border-top:1px solid rgba(255,255,255,.18);margin-top:30px;padding-top:30px}
+  .proof{grid-template-columns:1fr;gap:40px}
+  nav{display:none}
+}
+@media(max-width:560px){
+  section{padding:68px 0}
+  .hero .wrap{padding-block:118px 76px}
+  .hero-shade{background:linear-gradient(180deg,rgba(11,31,58,.58) 0%,rgba(11,31,58,.42) 45%,rgba(11,31,58,.78) 100%)}
+  .hero h1{font-size:3.05rem}
+  .hero p{font-size:1rem;margin:24px 0 28px}
+  .grid{grid-template-columns:1fr}
+  .swatch{height:150px}
+  .cta-row .btn{width:100%;justify-content:center}
+  .hero-facts div{padding-right:18px;margin-right:18px}
+  .wa-float{left:18px;right:18px;text-align:center}
+  body{padding-bottom:74px}
+}
+@media(prefers-reduced-motion:reduce){
+  .strip-track{animation:none}
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo website — contoh tampilan oleh SolusiWeb</div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">SPO <span>Konveksi</span></a>
+    <nav aria-label="Utama">
+      <a href="#katalog">Katalog</a>
+      <a href="#cara-order">Cara Order</a>
+      <a href="#partai">Order Partai</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" style="padding:0">
+    <div class="ribbon-css rc1" aria-hidden="true">Wisuda 2026</div><div class="ribbon-css rc2" aria-hidden="true">SPO Konveksi</div><div class="ribbon-css rc3" aria-hidden="true">Nama, S.T.</div><div class="ribbon-css rc4" aria-hidden="true">Satu Angkatan</div>
+    <canvas id="sash3d" aria-hidden="true"></canvas>
+    <div class="hero-shade"></div>
+    <div class="wrap">
+      <p class="hero-kicker">Selempang Pekanbaru — Panam, Riau</p>
+      <h1>Selempang<br><span class="gold">Satu Angkatan</span><br><span class="outline">Sekaligus</span></h1>
+      <p><strong>SPO Konveksi</strong> membuat selempang wisuda custom nama, gelar, dan logo kampus. Order satuan bisa, order partai untuk satu angkatan juga bisa — desain diatur lewat WhatsApp, kirim se-Indonesia dan luar negeri.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa" href="https://wa.me/6285188595968?text=Halo%20kak%2C%20saya%20mau%20tanya%20selempang%20custom%20untuk%20angkatan%20saya" target="_blank" rel="noopener">Order via WhatsApp</a>
+        <a class="btn btn-ghost" href="#katalog">Lihat Model</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>179 pcs</b><span>satu order partai pesantren</span></div>
+        <div><b>477</b><span>video hasil produksi di TikTok</span></div>
+        <div><b>Se-RI</b><span>+ luar negeri, kirim dari Panam</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="strip" aria-hidden="true"><div class="strip-track" id="stripTrack"></div></div>
+  <section id="katalog">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Model &amp; <span class="gold">Bahan</span></h2>
+        <p>Pilih bahan dan warna, lalu kirim nama, gelar, dan logo yang mau dibordir. Warna lain bisa ditanyakan lewat WhatsApp.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="swatch sw-navy"><i>Nama, S.T.</i></div>
+          <div class="card-body">
+            <h3>Beludru Nama + Gelar</h3>
+            <p>Model paling sering dipesan untuk wisuda: nama dan gelar dibordir di selempang beludru, logo kampus di sisi satunya.</p>
+            <a href="https://wa.me/6285188595968?text=Halo%20kak%2C%20saya%20mau%20selempang%20beludru%20nama%20%2B%20gelar" target="_blank" rel="noopener">Tanya model ini</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="swatch sw-cream"><i>Timbal Balik</i></div>
+          <div class="card-body">
+            <h3>Timbal Balik Dua Sisi</h3>
+            <p>Satu sisi tulisan Indonesia, sisi baliknya tulisan Arab — seperti order 179 pcs untuk angkatan pesantren kemarin.</p>
+            <a href="https://wa.me/6285188595968?text=Halo%20kak%2C%20saya%20mau%20selempang%20timbal%20balik%20dua%20sisi" target="_blank" rel="noopener">Tanya model ini</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="swatch sw-maroon"><i>Custom Tulisan</i></div>
+          <div class="card-body">
+            <h3>Satin Custom Tulisan</h3>
+            <p>Tulisan bebas sesuai request rombonganmu — nama angkatan, kelas, sampai tulisan bahasa asing pernah dibuatkan.</p>
+            <a href="https://wa.me/6285188595968?text=Halo%20kak%2C%20saya%20mau%20selempang%20satin%20custom%20tulisan" target="_blank" rel="noopener">Tanya model ini</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="swatch sw-grey"><i>Satu Angkatan</i></div>
+          <div class="card-body">
+            <h3>Paket Partai Angkatan</h3>
+            <p>Desain sama untuk seluruh angkatan, nama tiap orang tetap beda. Cocok untuk pesantren, sekolah, dan wisuda kampus.</p>
+            <a href="https://wa.me/6285188595968?text=Halo%20kak%2C%20saya%20mau%20tanya%20paket%20partai%20satu%20angkatan" target="_blank" rel="noopener">Tanya model ini</a>
+          </div>
+        </article>
+      </div>
+      <p class="note"><strong>Soal harga:</strong> harga per pcs tergantung bahan dan jumlah. Untuk order partai, tanya langsung via WhatsApp supaya dapat hitungan jumlah angkatanmu.</p>
+    </div>
+  </section>
+  <section class="order" id="cara-order">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Cara Order <span class="gold">Custom</span></h2>
+        <p>Semua diatur lewat WhatsApp, dari desain sampai pengiriman. Kamu tidak perlu datang ke Panam.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>1</b><h3>Kirim Desain</h3><p>Chat WhatsApp, sebutkan bahan, warna, dan tulisan yang mau dibordir. Punya contoh atau logo kampus? Kirim sekalian.</p></div>
+        <div class="step"><b>2</b><h3>Sebutkan Jumlah</h3><p>Satuan atau partai satu angkatan. Untuk partai, kirim daftar nama supaya tiap selempang sesuai pemiliknya.</p></div>
+        <div class="step"><b>3</b><h3>Dikirim ke Kotamu</h3><p>Setelah jadi, selempang dikirim dari Panam, Pekanbaru ke seluruh Indonesia dan luar negeri. Order juga bisa lewat Shopee.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="partai">
+    <div class="wrap proof">
+      <div>
+        <h2>Order Partai <span class="gold">Bukan Sekali</span></h2>
+        <p>Desember 2026, satu angkatan pesantren memesan <strong>179 pcs selempang timbal balik</strong> — beludru abu-abu tulisan Arab di satu sisi, cream tulisan Indonesia di sisi lainnya. Itu repeat order: pemesan sebelumnya kembali lagi membawa order yang jauh lebih besar.</p>
+        <p>Kalau angkatanmu juga butuh desain yang sama untuk semua orang, mulai dari chat WhatsApp. Sebutkan jumlahnya, sisanya biar SPO yang hitung.</p>
+      </div>
+      <div class="big-num">
+        <b>179</b>
+        <span>pcs — satu angkatan</span>
+        <p>Beludru abu-abu + cream, tulisan Arab dan Indonesia, nama tiap santri dibordir satu per satu.</p>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap">
+      <h2>Angkatanmu<br>Berikutnya?</h2>
+      <p>Kirim jumlah dan desain yang kamu mau lewat WhatsApp. Tanya harga partai dulu juga boleh, tidak harus langsung order.</p>
+      <a class="btn btn-navy" href="https://wa.me/6285188595968?text=Halo%20kak%2C%20angkatan%20saya%20mau%20order%20selempang%2C%20jumlahnya%20sekitar" target="_blank" rel="noopener">Chat WhatsApp 0851-8859-5968</a>
+      <p class="alt">SPO Konveksi — Panam, Kota Pekanbaru, Riau. TikTok @selempangpku_official</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="brand">SPO <span style="color:var(--mustard)">Konveksi</span></p>
+      <p>Selempang Pekanbaru — Panam, Kota Pekanbaru, Riau</p>
+    </div>
+    <div>
+      <p>WhatsApp <a href="https://wa.me/6285188595968" target="_blank" rel="noopener">0851-8859-5968</a></p>
+      <p>Demo website oleh SolusiWeb — foto dan harga resmi menyusul dari owner.</p>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/6285188595968?text=Halo%20kak%2C%20saya%20mau%20tanya%20selempang%20custom" target="_blank" rel="noopener">Order via WhatsApp</a>
+<script>
+(function(){
+  var words=['Wisuda','Sidang Skripsi','Pelantikan','Satu Angkatan','Custom Nama + Gelar','Kirim Se-Indonesia'];
+  var html='';
+  for(var r=0;r<2;r++){ words.forEach(function(w){ html+='<span>'+w+'</span><span aria-hidden="true">/</span>'; }); }
+  document.getElementById('stripTrack').innerHTML=html;
+  var wf=document.querySelector('.wa-float');
+  function onScroll(){ wf.classList.toggle('show',window.scrollY>620); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+<script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+<script>
+(function(){
+  var canvas=document.getElementById('sash3d');
+  if(!window.THREE||!canvas) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var renderer;
+  try{ renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true}); }
+  catch(e){ return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(42,1,.1,100);
+  camera.position.set(0,0,11);
+  scene.add(new THREE.AmbientLight(0xffffff,.75));
+  var key=new THREE.DirectionalLight(0xfff2d8,1.1); key.position.set(4,6,8); scene.add(key);
+  var fill=new THREE.DirectionalLight(0xbcd2ff,.45); fill.position.set(-6,-2,6); scene.add(fill);
+  function sashTexture(bg,fg,border,text){
+    var c=document.createElement('canvas'); c.width=1024; c.height=160;
+    var x=c.getContext('2d');
+    x.fillStyle=bg; x.fillRect(0,0,1024,160);
+    var g=x.createLinearGradient(0,0,0,160);
+    g.addColorStop(0,'rgba(255,255,255,.20)'); g.addColorStop(.5,'rgba(255,255,255,0)'); g.addColorStop(1,'rgba(0,0,0,.28)');
+    x.fillStyle=g; x.fillRect(0,0,1024,160);
+    x.fillStyle=border; x.fillRect(0,10,1024,7); x.fillRect(0,143,1024,7);
+    x.fillStyle=fg; x.textAlign='center'; x.textBaseline='middle';
+    x.font='700 74px Oswald, Arial Narrow, sans-serif';
+    x.fillText(text,512,84);
+    var t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+  }
+  function ribbon(bg,fg,border,text,w){
+    var geo=new THREE.PlaneGeometry(w,1.05,64,1);
+    var pos=geo.attributes.position;
+    for(var i=0;i<pos.count;i++){ var px=pos.getX(i); pos.setZ(i,Math.sin(px*1.15)*.22); }
+    geo.computeVertexNormals();
+    var mat=new THREE.MeshStandardMaterial({map:sashTexture(bg,fg,border,text),side:THREE.DoubleSide,roughness:.62,metalness:.05});
+    return new THREE.Mesh(geo,mat);
+  }
+  var group=new THREE.Group();
+  var specs=[
+    ['#122c52','#e8a812','#e8a812','WISUDA 2026',9.5, 2.6, 2.5,-.62],
+    ['#e8a812','#0b1f3a','#0b1f3a','SPO KONVEKSI',10.5, 3.4, .7,-.62],
+    ['#f4ecd8','#7a5a10','#c9a13b','NAMA, S.T.',9, 2.2,-1.2,-.62],
+    ['#5d1420','#f0d48a','#c9a13b','SATU ANGKATAN',10, 3.9,-3.0,-.62]
+  ];
+  var ribbons=specs.map(function(s,i){
+    var m=ribbon(s[0],s[1],s[2],s[3],s[4]);
+    m.position.set(s[5],s[6],-i*.7);
+    m.rotation.z=s[7];
+    m.userData={y:s[6],phase:i*1.3};
+    group.add(m); return m;
+  });
+  scene.add(group);
+  function resize(){
+    var w=canvas.clientWidth||canvas.parentElement.clientWidth;
+    var h=canvas.clientHeight||canvas.parentElement.clientHeight;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h; camera.updateProjectionMatrix();
+    group.position.x = w<640 ? -2.5 : .4;
+    group.scale.setScalar(w<640 ? .85 : 1);
+  }
+  resize(); window.addEventListener('resize',resize);
+  var t0=performance.now();
+  function frame(now){
+    var t=(now-t0)/1000;
+    ribbons.forEach(function(m){
+      m.position.y=m.userData.y+Math.sin(t*.8+m.userData.phase)*.09;
+      m.rotation.x=Math.sin(t*.55+m.userData.phase)*.05;
+    });
+    renderer.render(scene,camera);
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  frame(performance.now());
+})();
+</script>
+</body>
+</html>

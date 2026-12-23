@@ -5,187 +5,245 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Dashboard Admin — Alfatih Organizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --maroon:#6F263D; --maroon-dark:#571D30; --gold:#C6A36A; --gold-soft:#E7D9BE;
-    --ivory:#F5EFE6; --brown:#493A35; --beige:#D8C8B8; --white:#FFFDF9;
-    --danger:#9B2C2C; --ok:#2F6B3C; --radius:14px;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    background:var(--ivory); color:var(--brown); line-height:1.5; font-size:16px;}
-  h1,h2,h3{font-family:Georgia,"Playfair Display","Times New Roman",serif; color:var(--maroon); font-weight:600;}
-  a{color:var(--maroon);}
-  button{font:inherit; cursor:pointer;}
-  input,select,textarea{font:inherit; width:100%; padding:11px 12px; border:1px solid var(--beige);
-    border-radius:10px; background:var(--white); color:var(--brown);}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold); border-color:var(--gold);}
-  label{display:block; font-size:14px; font-weight:600; margin:14px 0 5px;}
-  .hint{font-size:13px; color:#7A6A62; font-weight:400;}
-  .hidden{display:none !important;}
-
-  /* ---------- Login ---------- */
-  .login-wrap{min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:20px;}
-  .login-card{width:100%; max-width:420px; background:var(--white); border:1px solid var(--gold-soft);
-    border-top:5px solid var(--maroon); border-radius:var(--radius); padding:30px 26px;
-    box-shadow:0 14px 40px rgba(73,58,53,.14);}
-  .login-card .brand{text-align:center; margin-bottom:6px;}
-  .login-card .brand .name{font-family:Georgia,serif; font-size:26px; letter-spacing:2px; color:var(--maroon);}
-  .login-card .brand .sub{font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-top:2px;}
-  .login-card h1{font-size:20px; text-align:center; margin:18px 0 4px;}
-  .login-card .desc{text-align:center; font-size:14px; color:#7A6A62; margin-bottom:8px;}
-  .divider{width:56px; height:2px; background:var(--gold); margin:14px auto;}
-
-  /* ---------- Banner mode ---------- */
-  .mode-banner{background:#FFF3D6; border:1px solid var(--gold); color:#6B5312;
-    padding:10px 14px; border-radius:10px; font-size:14px; margin-bottom:16px;}
-  .mode-banner strong{color:#57420C;}
-  .mode-live{background:#EAF3EC; border-color:#B9D4BF; color:#274C30;}
-  .mode-live strong{color:#1E3D26;}
-  .demo-account{background:var(--ivory); border:1px dashed var(--gold); border-radius:10px;
-    padding:14px; margin-bottom:6px; font-size:14px;}
-  .demo-account strong{color:var(--maroon);}
-  .demo-account code{display:block; background:var(--white); border:1px solid var(--gold-soft);
-    border-radius:8px; padding:8px 10px; margin-top:8px; font-size:14px; word-break:break-all;}
-  .demo-account .btn{width:100%; margin-top:10px;}
-
-  /* ---------- Layout dashboard ---------- */
-  header.topbar{background:var(--maroon); color:var(--ivory); padding:14px 18px;
-    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
-  header.topbar .title{font-family:Georgia,serif; font-size:19px; letter-spacing:1px;}
-  header.topbar .title small{display:block; font-family:inherit; font-size:11px; letter-spacing:3px;
-    text-transform:uppercase; color:var(--gold);}
-  .btn{display:inline-block; border:1px solid transparent; border-radius:10px; padding:10px 18px;
-    font-weight:600; font-size:15px; text-decoration:none; text-align:center; transition:background .15s;}
-  .btn-primary{background:var(--maroon); color:var(--ivory); width:100%; margin-top:20px; padding:13px;}
-  .btn-primary:hover{background:var(--maroon-dark);}
-  .btn-gold{background:var(--gold); color:#3D2E12;}
-  .btn-gold:hover{background:#B8935A;}
-  .btn-ghost{background:transparent; border-color:var(--beige); color:var(--brown);}
-  .btn-ghost:hover{background:var(--gold-soft);}
-  .btn-danger{background:transparent; border-color:#E2B8B8; color:var(--danger);}
-  .btn-danger:hover{background:#FBEDED;}
-  .btn-sm{padding:7px 13px; font-size:14px; border-radius:8px;}
-  .btn-wa{background:#1FA855; color:#fff;}
-  .btn-wa:hover{background:#178A45;}
-  .btn[disabled]{opacity:.55; cursor:wait;}
-
-  nav.tabs{display:flex; gap:8px; overflow-x:auto; padding:14px 18px 4px; scrollbar-width:none;}
-  nav.tabs::-webkit-scrollbar{display:none;}
-  nav.tabs button{flex:0 0 auto; background:var(--white); border:1px solid var(--beige);
-    color:var(--brown); border-radius:999px; padding:9px 18px; font-weight:600; font-size:15px;}
-  nav.tabs button.active{background:var(--maroon); border-color:var(--maroon); color:var(--ivory);}
-  nav.tabs .count{display:inline-block; min-width:22px; padding:0 6px; margin-left:6px; border-radius:999px;
-    background:var(--gold); color:#3D2E12; font-size:12px; line-height:20px; text-align:center; vertical-align:1px;}
-
-  main{max-width:880px; margin:0 auto; padding:14px 18px 60px;}
-  .panel-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:10px 0 14px; flex-wrap:wrap;}
-  .panel-head h2{font-size:23px;}
-  .panel-head p{font-size:14px; color:#7A6A62; width:100%;}
-  .card{background:var(--white); border:1px solid var(--gold-soft); border-radius:var(--radius);
-    padding:18px; margin-bottom:14px;}
-  .empty{border:1px dashed var(--beige); border-radius:var(--radius); padding:28px 18px;
-    text-align:center; color:#7A6A62; background:var(--white);}
-  .empty strong{display:block; color:var(--maroon); font-size:17px; margin-bottom:4px;}
-
-  .item{display:flex; gap:14px; align-items:flex-start;}
-  .item .thumb{width:84px; height:84px; flex:0 0 84px; border-radius:10px; object-fit:cover;
-    background:var(--gold-soft); border:1px solid var(--beige);}
-  .item .thumb-placeholder{display:flex; align-items:center; justify-content:center; text-align:center;
-    font-size:11px; color:#8A7663; padding:6px;}
-  .item .body{flex:1; min-width:0;}
-  .item .name{font-weight:700; font-size:17px; color:var(--brown);}
-  .item .meta{font-size:14px; color:#7A6A62; margin-top:2px; word-wrap:break-word;}
-  .item .price{color:var(--maroon); font-weight:700;}
-  .item .actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
-  .badge{display:inline-block; font-size:12px; font-weight:700; padding:2px 10px; border-radius:999px;
-    background:var(--gold-soft); color:#6B5312; vertical-align:2px; margin-left:6px;}
-  .badge.off{background:#EDE6DC; color:#8A7663;}
-  .badge.baru{background:var(--maroon); color:var(--ivory);}
-  .badge.dihubungi{background:#F3E2B8; color:#6B5312;}
-  .badge.deal{background:#D8EBDC; color:var(--ok);}
-  .badge.batal{background:#EDE6DC; color:#8A7663;}
-
-  form.editor{margin-top:6px;}
-  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:0 16px;}
-  @media (max-width:560px){ .grid2{grid-template-columns:1fr;} .item .thumb{width:64px;height:64px;flex-basis:64px;} }
-  .check{display:flex; align-items:center; gap:10px; margin-top:16px; font-weight:600; font-size:15px;}
-  .check input{width:20px; height:20px; accent-color:var(--maroon);}
-  .form-actions{display:flex; gap:10px; margin-top:22px; flex-wrap:wrap;}
-  .form-actions .btn{flex:1; min-width:130px;}
-  .preview-img{max-width:220px; width:100%; border-radius:10px; margin-top:10px; border:1px solid var(--beige);}
-  .file-row{display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap;}
-  .file-row input[type=file]{flex:1; min-width:200px;}
-
-  .lead-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 18px; margin-top:10px; font-size:14px;}
-  .lead-grid dt{color:#8A7663; font-size:12px; text-transform:uppercase; letter-spacing:1px;}
-  .lead-grid dd{font-weight:600; word-wrap:break-word;}
-  .status-row{display:flex; gap:10px; align-items:end; flex-wrap:wrap; margin-top:14px;}
-  .status-row .grow{flex:1; min-width:160px;}
-  .status-row label{margin-top:0;}
-
-  .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px);
-    background:var(--brown); color:var(--ivory); padding:12px 20px; border-radius:999px;
-    font-size:15px; opacity:0; pointer-events:none; transition:.25s; max-width:92vw; text-align:center; z-index:50;
-    box-shadow:0 10px 30px rgba(0,0,0,.25);}
-  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
-  .toast.error{background:var(--danger); color:#fff;}
-  .error-text{color:var(--danger); font-size:14px; margin-top:12px; text-align:center;}
-  footer.note{text-align:center; font-size:13px; color:#8A7663; padding:0 18px 30px;}
+:root{--maroon:#6F263D;--maroon-dark:#571D30;--gold:#C6A36A;--gold-soft:#E7D9BE;--ivory:#F5EFE6;--brown:#493A35;--beige:#D8C8B8;--white:#FFFDF9;--danger:#9B2C2C;--ok:#2F6B3C;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--ivory);color:var(--brown);line-height:1.5;font-size:16px}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif;color:var(--maroon);font-weight:600}
+a{color:var(--maroon)} button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--beige);border-radius:10px;background:var(--white);color:var(--brown)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 5px}
+.hint{font-size:13px;color:#7A6A62;font-weight:400}.hidden{display:none!important}
+.btn{display:inline-block;border:1px solid transparent;border-radius:10px;padding:10px 18px;font-weight:700;font-size:15px;text-decoration:none;text-align:center;transition:background .15s}
+.btn-primary{background:var(--maroon);color:var(--ivory);width:100%;margin-top:20px;padding:14px;letter-spacing:1.5px}
+.btn-primary:hover{background:var(--maroon-dark)}
+.btn-gold{background:var(--gold);color:#3D2E12}.btn-gold:hover{background:#B8935A}
+.btn-maroon{background:var(--maroon);color:var(--ivory)}.btn-maroon:hover{background:var(--maroon-dark)}
+.btn-ghost{background:transparent;border-color:var(--beige);color:var(--brown)}.btn-ghost:hover{background:var(--gold-soft)}
+.btn-danger{background:transparent;border-color:#E2B8B8;color:var(--danger)}.btn-danger:hover{background:#FBEDED}
+.btn-sm{padding:7px 13px;font-size:14px;border-radius:8px}
+.btn-wa{background:#1FA855;color:#fff}.btn-wa:hover{background:#178A45}
+.btn[disabled]{opacity:.55;cursor:wait}
+.mode-banner{background:#FFF3D6;border:1px solid var(--gold);color:#6B5312;padding:10px 14px;border-radius:10px;font-size:13.5px;margin-bottom:14px}
+.mode-banner strong{color:#57420C}.mode-live{background:#EAF3EC;border-color:#B9D4BF;color:#274C30}.mode-live strong{color:#1E3D26}
+/* LOGIN */
+.login-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px 16px;background:radial-gradient(ellipse at 50% 0%,#FBF7EF,var(--ivory) 70%)}
+.login-card{width:100%;max-width:430px;background:#fff;border:1px solid var(--gold-soft);border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(73,58,53,.16)}
+.login-hero{background:linear-gradient(160deg,#7D2D47,var(--maroon) 55%,var(--maroon-dark));color:var(--ivory);text-align:center;padding:38px 26px 32px;position:relative}
+.login-hero .leaf{position:absolute;opacity:.35;color:var(--gold)}
+.login-hero .leaf.l{left:10px;bottom:6px}.login-hero .leaf.r{right:10px;top:6px;transform:scaleX(-1)}
+.login-hero .name{font-family:"Playfair Display",Georgia,serif;font-size:34px;letter-spacing:6px;font-weight:700;color:var(--ivory);text-indent:6px}
+.login-hero .sub{font-size:13px;letter-spacing:9px;text-transform:uppercase;color:var(--gold-soft);margin-top:4px;text-indent:9px}
+.login-hero .gold-line{width:64px;height:2px;background:var(--gold);margin:18px auto}
+.login-hero .welcome{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:600;color:#fff}
+.login-hero .mgmt{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-soft);margin-top:6px}
+.login-body{padding:26px 28px 22px}
+.login-body h1{font-size:22px;text-align:left}
+.login-body .desc{font-size:14px;color:#7A6A62;margin:4px 0 6px}
+.login-copy{text-align:center;font-size:13px;color:#8A7663;padding:0 20px 20px}
+.demo-account{background:var(--ivory);border:1px dashed var(--gold);border-radius:10px;padding:13px 14px;margin-top:18px;font-size:13.5px}
+.demo-account strong{color:var(--maroon)}
+.demo-account code{display:block;background:#fff;border:1px solid var(--gold-soft);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13.5px;word-break:break-all}
+.demo-account .btn{width:100%;margin-top:10px}
+.login-body .mode-banner{margin:16px 0 0}
+/* DASH LAYOUT */
+.dash{display:flex;min-height:100dvh}
+.sidebar{width:262px;flex:0 0 262px;background:linear-gradient(180deg,#7D2D47,var(--maroon) 45%,var(--maroon-dark));color:var(--ivory);display:flex;flex-direction:column;padding:26px 18px 18px;position:sticky;top:0;height:100dvh;z-index:40}
+.sidebar .brand{text-align:center;padding-bottom:18px;border-bottom:1px solid rgba(198,163,106,.45)}
+.sidebar .brand .script{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:27px;font-weight:600;color:var(--ivory);line-height:1.15}
+.sidebar .brand .sub{font-size:10.5px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-top:6px}
+nav.tabs{display:flex;flex-direction:column;gap:6px;margin-top:20px}
+nav.tabs button{display:flex;align-items:center;gap:11px;width:100%;background:transparent;border:0;color:#F1E4D8;border-radius:10px;padding:11px 13px;font-weight:600;font-size:15px;text-align:left}
+nav.tabs button svg{flex:0 0 20px}
+nav.tabs button:hover{background:rgba(245,239,230,.12)}
+nav.tabs button.active{background:var(--gold);color:#3D1F2A}
+nav.tabs .count{margin-left:auto;min-width:23px;padding:0 7px;border-radius:999px;background:var(--ivory);color:var(--maroon);font-size:12px;font-weight:800;line-height:21px;text-align:center}
+nav.tabs button.active .count{background:var(--maroon);color:var(--ivory)}
+.sidebar .orn{margin-top:auto;padding-top:18px;color:var(--gold);opacity:.75;text-align:center}
+.sidebar .orn p{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-soft);margin-top:6px}
+.content{flex:1;min-width:0;display:flex;flex-direction:column}
+header.topbar{background:var(--white);border-bottom:1px solid var(--gold-soft);padding:14px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:30}
+header.topbar h2{font-size:23px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-admin{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;white-space:nowrap}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--maroon);color:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",Georgia,serif;font-weight:700}
+#menuBtn{display:none;background:transparent;border:1px solid var(--beige);border-radius:9px;padding:7px 10px;color:var(--maroon)}
+.scrim{display:none}
+main{width:100%;max-width:980px;margin:0 auto;padding:22px 24px 60px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px;flex-wrap:wrap}
+.panel-head h2{font-size:26px}.panel-head p{font-size:14px;color:#7A6A62;width:100%}
+.card{background:var(--white);border:1px solid var(--gold-soft);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.empty{border:1px dashed var(--beige);border-radius:var(--radius);padding:28px 18px;text-align:center;color:#7A6A62;background:var(--white)}
+.empty strong{display:block;color:var(--maroon);font-size:17px;margin-bottom:4px}
+/* Dashboard home */
+.welcome h2{font-size:32px}
+.welcome p{color:#7A6A62;margin:4px 0 20px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.stat{background:var(--white);border:1px solid var(--gold-soft);border-top:4px solid var(--gold);border-radius:var(--radius);padding:18px 16px;text-align:left;width:100%}
+.stat:hover{border-color:var(--gold)}
+.stat .ic{color:var(--maroon);margin-bottom:8px}
+.stat .num{font-family:"Playfair Display",Georgia,serif;font-size:34px;font-weight:700;color:var(--maroon);line-height:1}
+.stat .lbl{font-size:13.5px;font-weight:700;margin-top:6px}
+.stat .sub{font-size:12px;color:#8A7663;margin-top:2px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--maroon);color:var(--ivory);border:0;border-radius:12px;padding:15px 10px;font-weight:700;font-size:14.5px}
+.quick:nth-child(even){background:var(--white);color:var(--maroon);border:1px solid var(--gold)}
+.quick:hover{filter:brightness(1.07)}
+.section-title{font-size:21px;margin-bottom:12px}
+/* Table paket */
+.table-wrap{overflow-x:auto;background:var(--white);border:1px solid var(--gold-soft);border-radius:var(--radius)}
+table.pkg{width:100%;border-collapse:collapse;min-width:700px;font-size:14.5px}
+table.pkg td:nth-child(2){min-width:190px}table.pkg td:nth-child(3){min-width:120px}table.pkg td:nth-child(4){min-width:170px}
+table.pkg th{background:var(--maroon);color:var(--ivory);text-align:left;padding:12px 14px;font-size:13px;letter-spacing:.5px;white-space:nowrap}
+table.pkg td{padding:13px 14px;border-top:1px solid #EFE4D3;vertical-align:top}
+table.pkg tr:nth-child(even) td{background:#FCF8F1}
+table.pkg .pname{font-weight:800}
+table.pkg .pdesc{font-size:12.5px;color:#8A7663;margin-top:2px;max-width:300px}
+table.pkg .price{color:var(--maroon);font-weight:800}
+table.pkg .acts{display:flex;gap:7px;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 11px;border-radius:999px;background:#EAF3EC;color:var(--ok);white-space:nowrap}
+.pill.off{background:#EDE6DC;color:#8A7663}
+/* Items lama */
+.item{display:flex;gap:14px;align-items:flex-start}
+.item .thumb{width:84px;height:84px;flex:0 0 84px;border-radius:10px;object-fit:cover;background:var(--gold-soft);border:1px solid var(--beige)}
+.item .thumb-placeholder{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#8A7663;padding:6px}
+.item .body{flex:1;min-width:0}.item .name{font-weight:800;font-size:17px}
+.item .meta{font-size:14px;color:#7A6A62;margin-top:2px;word-wrap:break-word}
+.item .price{color:var(--maroon);font-weight:800}
+.item .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--gold-soft);color:#6B5312;vertical-align:2px;margin-left:6px}
+.badge.off{background:#EDE6DC;color:#8A7663}.badge.baru{background:var(--maroon);color:var(--ivory)}
+.badge.dihubungi{background:#F3E2B8;color:#6B5312}.badge.deal{background:#D8EBDC;color:var(--ok)}.badge.batal{background:#EDE6DC;color:#8A7663}
+form.editor{margin-top:6px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.check{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:600;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--maroon)}
+.form-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.form-actions .btn{flex:1;min-width:130px}
+.preview-img{max-width:220px;width:100%;border-radius:10px;margin-top:10px;border:1px solid var(--beige)}
+.file-row{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}.file-row input[type=file]{flex:1;min-width:200px}
+.lead-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 18px;margin-top:10px;font-size:14px}
+.lead-grid dt{color:#8A7663;font-size:12px;text-transform:uppercase;letter-spacing:1px}.lead-grid dd{font-weight:600;word-wrap:break-word}
+.status-row{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:14px}.status-row .grow{flex:1;min-width:160px}.status-row label{margin-top:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--brown);color:var(--ivory);padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.error{background:var(--danger);color:#fff}
+.error-text{color:var(--danger);font-size:14px;margin-top:12px;text-align:center}
+footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
+.info-list{display:grid;gap:12px}.info-list .row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #EFE4D3;padding-bottom:10px;font-size:14.5px}
+.info-list dt{color:#8A7663;font-weight:600}.info-list dd{font-weight:700;text-align:right;word-break:break-word}
+@media(max-width:900px){.stat-grid,.quick-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+ .sidebar{position:fixed;left:0;top:0;width:272px;flex-basis:272px;transform:translateX(-105%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.3)}
+ .sidebar.open{transform:none}
+ .scrim{display:block;position:fixed;inset:0;background:rgba(40,20,28,.5);z-index:35;opacity:0;pointer-events:none;transition:opacity .25s}
+ .scrim.show{opacity:1;pointer-events:auto}
+ #menuBtn{display:inline-flex}
+ header.topbar{padding:12px 16px}header.topbar h2{font-size:19px}
+ .top-admin{gap:7px;font-size:13px}.top-admin .who{white-space:nowrap}#demoBadge{display:none!important}header.topbar{gap:8px}header.topbar h2{font-size:17px}.avatar{display:none}
+ main{padding:18px 16px 50px}.welcome h2{font-size:27px}
+ .grid2{grid-template-columns:1fr}.item .thumb{width:64px;height:64px;flex-basis:64px}
+ .login-body{padding:22px 22px 18px}.login-hero .name{font-size:29px}
+}
 </style>
 </head>
 <body>
-
 <!-- ================= LOGIN ================= -->
 <section id="loginView" class="login-wrap">
   <div class="login-card">
-    <div class="brand">
+    <div class="login-hero">
+      <svg class="leaf l" width="54" height="74" viewBox="0 0 54 74" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 72C10 48 22 24 46 6"/><path d="M14 52c-6-1-9-5-10-11 6 0 10 3 12 8M24 36c-6-1-9-5-10-11 6 0 10 3 12 8M35 21c-5-1-8-5-9-10 5 0 9 3 11 7M20 58c5 1 9-1 12-6-5-1-10 1-13 5M30 42c5 1 9-1 12-6-5-1-10 1-13 5"/></svg>
+      <svg class="leaf r" width="54" height="74" viewBox="0 0 54 74" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 72C10 48 22 24 46 6"/><path d="M14 52c-6-1-9-5-10-11 6 0 10 3 12 8M24 36c-6-1-9-5-10-11 6 0 10 3 12 8M35 21c-5-1-8-5-9-10 5 0 9 3 11 7"/></svg>
       <div class="name">ALFATIH</div>
       <div class="sub">Organizer</div>
+      <div class="gold-line"></div>
+      <div class="welcome">Welcome Back</div>
+      <div class="mgmt">Management System</div>
     </div>
-    <div class="divider"></div>
-    <h1>Dashboard Admin</h1>
-    <p class="desc">Kelola paket, portofolio, testimoni, kontak, dan permintaan calon klien.</p>
-    <div id="loginModeBanner"></div>
-    <div id="demoAccountBox" class="demo-account hidden">
-      <strong>Akun demo untuk melihat dashboard</strong><br>
-      Ini akun demo mode pratinjau lokal, bukan akun admin asli. Isi dashboard-nya data contoh bertanda “Contoh”.
-      <code>Email: demo@alfatih.id<br>Password: demo123</code>
-      <button id="fillDemoBtn" type="button" class="btn btn-gold btn-sm">Isi Akun Demo</button>
+    <div class="login-body">
+      <h1>Login Admin</h1>
+      <p class="desc">Silakan masuk untuk mengelola website Alfatih Organizer.</p>
+      <form id="loginForm">
+        <label for="loginEmail">Email Admin</label>
+        <input id="loginEmail" type="email" autocomplete="username" placeholder="Masukkan email admin">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password">
+        <p id="loginError" class="error-text hidden"></p>
+        <button id="loginBtn" type="submit" class="btn btn-primary">MASUK DASHBOARD</button>
+      </form>
+      <div id="loginModeBanner"></div>
+      <div id="demoAccountBox" class="demo-account hidden">
+        <strong>Akun demo untuk melihat dashboard</strong><br>
+        Ini akun demo mode pratinjau lokal, bukan akun admin asli. Isi dashboard-nya data contoh bertanda “Contoh”.
+        <code>Email: demo@alfatih.id<br>Password: demo123</code>
+        <button id="fillDemoBtn" type="button" class="btn btn-gold btn-sm">Isi Akun Demo</button>
+      </div>
     </div>
-    <form id="loginForm">
-      <label for="loginEmail">Email admin</label>
-      <input id="loginEmail" type="email" autocomplete="username" placeholder="nama@email.com">
-      <label for="loginPassword">Password</label>
-      <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password admin">
-      <p id="loginError" class="error-text hidden"></p>
-      <button id="loginBtn" type="submit" class="btn btn-primary">Masuk Dashboard</button>
-    </form>
+    <p class="login-copy">Alfatih Organizer © 2026</p>
   </div>
 </section>
 
 <!-- ================= DASHBOARD ================= -->
 <div id="dashView" class="hidden">
-  <header class="topbar">
-    <div class="title">Alfatih Organizer<small>Dashboard Admin <span id="demoBadge" class="hidden">— Mode Demo</span></small></div>
-    <button id="logoutBtn" class="btn btn-ghost btn-sm" style="color:var(--ivory);border-color:rgba(245,239,230,.5)">Keluar</button>
-  </header>
+ <div class="dash">
+  <div class="scrim" id="scrim"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="script">Alfatih Organizer</div>
+      <div class="sub">Management System</div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Menu dashboard">
+      <button data-tab="dashboard" class="active"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+      <button data-tab="packages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Kelola Paket</button>
+      <button data-tab="portfolio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>Portofolio</button>
+      <button data-tab="testimonials"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5z"/></svg>Testimoni</button>
+      <button data-tab="leads"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12.5h5"/></svg>Permintaan Klien<span class="count hidden" id="leadCount">0</span></button>
+      <button data-tab="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Kontak &amp; Sosmed</button>
+      <button data-tab="website"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg>Pengaturan Website</button>
+    </nav>
+    <div class="orn" aria-hidden="true">
+      <svg width="120" height="52" viewBox="0 0 120 52" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M60 50C60 34 60 20 60 6"/><path d="M60 38c-9 1-16-3-20-11 9-1 16 3 20 9M60 38c9 1 16-3 20-11-9-1-16 3-20 9M60 24c-7 1-13-2-16-9 7-1 13 2 16 7M60 24c7 1 13-2 16-9-7-1-13 2-16 7M60 12c-5 0-9-3-11-8 5 0 9 3 11 6M60 12c5 0 9-3 11-8-5 0-9 3-11 6"/></svg>
+      <p>Alfatih Organizer</p>
+    </div>
+  </aside>
 
-  <nav class="tabs" id="tabs">
-    <button data-tab="leads" class="active">Permintaan Custom<span class="count hidden" id="leadCount">0</span></button>
-    <button data-tab="packages">Paket</button>
-    <button data-tab="portfolio">Portofolio</button>
-    <button data-tab="testimonials">Testimoni</button>
-    <button data-tab="settings">Kontak &amp; Sosmed</button>
-  </nav>
+  <div class="content">
+  <header class="topbar">
+    <button id="menuBtn" type="button" aria-label="Buka menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <h2 id="pageTitle">Dashboard</h2>
+    <div class="top-admin"><span class="avatar" aria-hidden="true">A</span><span class="who">Admin Alfatih<span id="demoBadge" class="badge hidden">Mode Demo</span></span></div>
+    <button id="logoutBtn" class="btn btn-ghost btn-sm">Keluar</button>
+  </header>
 
   <main>
     <div id="dashModeBanner"></div>
 
-    <!-- ===== Permintaan Custom (leads) ===== -->
-    <section id="tab-leads">
+    <!-- ===== Dashboard ===== -->
+    <section id="tab-dashboard">
+      <div class="welcome">
+        <h2>Selamat Datang, Admin!</h2>
+        <p>Kelola konten website Alfatih Organizer dari satu tempat — paket, portofolio, testimoni, dan permintaan klien.</p>
+      </div>
+      <div class="stat-grid" id="statGrid">
+        <button type="button" class="stat" data-goto="packages"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><div class="num" id="statPackages">–</div><div class="lbl">Paket &amp; Layanan</div><div class="sub" data-stat-sub></div></button>
+        <button type="button" class="stat" data-goto="portfolio"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg></div><div class="num" id="statPortfolio">–</div><div class="lbl">Portofolio</div><div class="sub" data-stat-sub></div></button>
+        <button type="button" class="stat" data-goto="testimonials"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5z"/></svg></div><div class="num" id="statTestimonials">–</div><div class="lbl">Testimoni</div><div class="sub" data-stat-sub></div></button>
+        <button type="button" class="stat" data-goto="leads"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12.5h5"/></svg></div><div class="num" id="statLeads">–</div><div class="lbl">Permintaan Klien</div><div class="sub" id="statLeadsSub"></div></button>
+      </div>
+      <h3 class="section-title">Akses Cepat</h3>
+      <div class="quick-grid">
+        <button type="button" class="quick" data-quick="package"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tambah Paket</button>
+        <button type="button" class="quick" data-quick="portfolio"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>Upload Portofolio</button>
+        <button type="button" class="quick" data-quick="testimonial"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tambah Testimoni</button>
+        <button type="button" class="quick" data-quick="leads"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>Lihat Permintaan</button>
+      </div>
+    </section>
+
+    <!-- ===== Permintaan Klien (leads) ===== -->
+    <section id="tab-leads" class="hidden">
       <div class="panel-head">
-        <h2>Permintaan Custom</h2>
+        <h2>Permintaan Klien</h2>
         <button class="btn btn-ghost btn-sm" data-refresh="leads">Muat Ulang</button>
         <p>Permintaan penawaran dari formulir Custom Paket di website. Ubah status setelah ditindaklanjuti.</p>
       </div>
@@ -195,8 +253,8 @@
     <!-- ===== Paket ===== -->
     <section id="tab-packages" class="hidden">
       <div class="panel-head">
-        <h2>Paket Pernikahan</h2>
-        <button class="btn btn-gold btn-sm" id="addPackageBtn">+ Tambah Paket</button>
+        <h2>Kelola Paket &amp; Layanan</h2>
+        <button class="btn btn-maroon btn-sm" id="addPackageBtn">+ Tambah Paket</button>
         <p>Paket yang tampil di website. Kosongkan harga bila belum ingin ditampilkan — pengunjung akan diarahkan bertanya lewat WhatsApp.</p>
       </div>
       <div id="packageEditor"></div>
@@ -207,7 +265,7 @@
     <section id="tab-portfolio" class="hidden">
       <div class="panel-head">
         <h2>Portofolio</h2>
-        <button class="btn btn-gold btn-sm" id="addPortfolioBtn">+ Tambah Foto / Video</button>
+        <button class="btn btn-maroon btn-sm" id="addPortfolioBtn">+ Tambah Foto / Video</button>
         <p>Galeri hasil pekerjaan asli Alfatih. Gunakan foto/video yang sudah mendapat izin dari klien.</p>
       </div>
       <div id="portfolioEditor"></div>
@@ -218,7 +276,7 @@
     <section id="tab-testimonials" class="hidden">
       <div class="panel-head">
         <h2>Testimoni</h2>
-        <button class="btn btn-gold btn-sm" id="addTestimonialBtn">+ Tambah Testimoni</button>
+        <button class="btn btn-maroon btn-sm" id="addTestimonialBtn">+ Tambah Testimoni</button>
         <p>Ulasan klien asli yang sudah memberi izin untuk ditampilkan.</p>
       </div>
       <div id="testimonialEditor"></div>
@@ -235,39 +293,43 @@
         <label for="setWhatsapp">Nomor WhatsApp resmi</label>
         <input id="setWhatsapp" type="tel" placeholder="Contoh: 0812 3456 7890">
         <div class="hint">Nomor yang menerima konsultasi dan permintaan custom paket.</div>
-
         <div class="grid2">
-          <div>
-            <label for="setInstagram">Link Instagram</label>
-            <input id="setInstagram" type="url" placeholder="https://instagram.com/...">
-          </div>
-          <div>
-            <label for="setTiktok">Link TikTok</label>
-            <input id="setTiktok" type="url" placeholder="https://tiktok.com/@...">
-          </div>
-          <div>
-            <label for="setFacebook">Link Facebook</label>
-            <input id="setFacebook" type="url" placeholder="https://facebook.com/...">
-          </div>
-          <div>
-            <label for="setMaps">Link Google Maps</label>
-            <input id="setMaps" type="url" placeholder="https://maps.app.goo.gl/...">
-          </div>
+          <div><label for="setInstagram">Link Instagram</label><input id="setInstagram" type="url" placeholder="https://instagram.com/..."></div>
+          <div><label for="setTiktok">Link TikTok</label><input id="setTiktok" type="url" placeholder="https://tiktok.com/@..."></div>
+          <div><label for="setFacebook">Link Facebook</label><input id="setFacebook" type="url" placeholder="https://facebook.com/..."></div>
+          <div><label for="setMaps">Link Google Maps</label><input id="setMaps" type="url" placeholder="https://maps.app.goo.gl/..."></div>
         </div>
-
         <label for="setAddress">Alamat / area layanan</label>
         <textarea id="setAddress" rows="2" placeholder="Contoh: Mataram, Lombok — melayani seluruh Lombok"></textarea>
-
         <label for="setHours">Jam konsultasi</label>
         <input id="setHours" type="text" placeholder="Contoh: Senin–Sabtu, 09.00–20.00 WITA">
-
-        <div class="form-actions">
-          <button type="submit" class="btn btn-gold" id="saveSettingsBtn">Simpan Kontak</button>
-        </div>
+        <div class="form-actions"><button type="submit" class="btn btn-maroon" id="saveSettingsBtn">Simpan Kontak</button></div>
       </form>
     </section>
+
+    <!-- ===== Pengaturan Website ===== -->
+    <section id="tab-website" class="hidden">
+      <div class="panel-head">
+        <h2>Pengaturan Website</h2>
+        <p>Status koneksi dan akun yang sedang dipakai dashboard ini.</p>
+      </div>
+      <div class="card">
+        <dl class="info-list">
+          <div class="row"><dt>Mode dashboard</dt><dd id="webMode">–</dd></div>
+          <div class="row"><dt>Database</dt><dd id="webDb">–</dd></div>
+          <div class="row"><dt>Akun yang masuk</dt><dd id="webAccount">–</dd></div>
+        </dl>
+        <p class="hint" id="webNote" style="margin-top:14px"></p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-maroon" data-goto="settings">Buka Kontak &amp; Sosmed</button>
+          <a class="btn btn-ghost" href="index.html" target="_blank" rel="noopener">Lihat Website</a>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="note">Alfatih Organizer — Wedding Organizer &amp; Decoration, Lombok</footer>
+  <footer class="note">Alfatih Organizer © 2026 — Wedding Organizer &amp; Decoration, Lombok</footer>
+  </div>
+ </div>
 </div>
 
 <div id="toast" class="toast" role="status"></div>
@@ -296,6 +358,30 @@
     toastTimer = setTimeout(function () { t.className = "toast"; }, 3400);
   }
   function fail(err) { toast(err && err.message ? err.message : String(err), true); }
+
+  /* Statistik dashboard: selalu dihitung dari data yang benar-benar dimuat. */
+  var counts = { packages: null, portfolio: null, testimonials: null, leads: null, leadsBaru: 0 };
+  function renderStats() {
+    var demo = DB.isDemoSession();
+    var sub = demo ? "Data contoh (Mode Demo)" : "Total data tersimpan";
+    [["statPackages", counts.packages], ["statPortfolio", counts.portfolio],
+     ["statTestimonials", counts.testimonials], ["statLeads", counts.leads]].forEach(function (pair) {
+      $(pair[0]).textContent = pair[1] == null ? "–" : pair[1];
+    });
+    document.querySelectorAll("[data-stat-sub]").forEach(function (el) { el.textContent = sub; });
+    $("statLeadsSub").textContent = counts.leads == null ? sub
+      : counts.leadsBaru + " permintaan baru" + (demo ? " · Contoh (Mode Demo)" : "");
+  }
+  function renderWebsiteInfo() {
+    var preview = DB.mode === "preview";
+    $("webMode").textContent = preview ? "Mode pratinjau (demo)" : "Mode live";
+    $("webDb").textContent = preview ? "Belum terhubung Supabase — data contoh di browser ini" : "Terhubung ke Supabase";
+    $("webAccount").textContent = DB.isDemoSession() && DB.demoAccount
+      ? DB.demoAccount.email + " (akun demo, bukan admin asli)" : "Admin Alfatih";
+    $("webNote").textContent = preview
+      ? "Perubahan di mode pratinjau hanya tersimpan di browser ini dan tidak tampil di website pengunjung. Setelah Supabase terhubung, dashboard yang sama akan memakai data asli."
+      : "Perubahan tersimpan di database Supabase dan langsung tampil di website pengunjung.";
+  }
 
   /* ---------- Banner mode ---------- */
   function modeBannerHTML(context) {
@@ -327,6 +413,7 @@
     $("dashView").classList.remove("hidden");
     $("demoBadge").classList.toggle("hidden", !DB.isDemoSession());
     $("dashModeBanner").innerHTML = modeBannerHTML("dash");
+    renderStats(); renderWebsiteInfo();
     window.scrollTo({ top: 0 });
     loadAll();
   }
@@ -344,7 +431,7 @@
     errBox.classList.add("hidden");
     if (!$("loginEmail").value.trim() || !$("loginPassword").value) {
       errBox.textContent = DB.demoAccount
-        ? "Isi akun demo yang tertera di atas, atau tekan Isi Akun Demo."
+        ? "Isi akun demo yang tertera di bawah, atau tekan Isi Akun Demo."
         : "Isi email dan password admin.";
       errBox.classList.remove("hidden");
       return;
@@ -356,23 +443,48 @@
         errBox.textContent = err.message || "Login gagal.";
         errBox.classList.remove("hidden");
       })
-      .finally(function () { btn.disabled = false; btn.textContent = "Masuk Dashboard"; });
+      .finally(function () { btn.disabled = false; btn.textContent = "MASUK DASHBOARD"; });
   });
 
   $("logoutBtn").addEventListener("click", function () {
     DB.signOut().then(showLogin);
   });
 
-  /* ---------- Tabs ---------- */
+  /* ---------- Tabs / sidebar ---------- */
+  var TAB_TITLES = { dashboard: "Dashboard", packages: "Kelola Paket", portfolio: "Portofolio",
+    testimonials: "Testimoni", leads: "Permintaan Klien", settings: "Kontak & Sosmed",
+    website: "Pengaturan Website" };
+  function closeSidebar() { $("sidebar").classList.remove("open"); $("scrim").classList.remove("show"); }
+  function openTab(name) {
+    document.querySelectorAll("#tabs button").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.tab === name);
+    });
+    Object.keys(TAB_TITLES).forEach(function (n) {
+      $("tab-" + n).classList.toggle("hidden", n !== name);
+    });
+    $("pageTitle").textContent = TAB_TITLES[name] || "Dashboard";
+    closeSidebar();
+    window.scrollTo({ top: 0 });
+  }
   $("tabs").addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-tab]");
-    if (!btn) return;
-    document.querySelectorAll("#tabs button").forEach(function (b) { b.classList.remove("active"); });
-    btn.classList.add("active");
-    ["leads", "packages", "portfolio", "testimonials", "settings"].forEach(function (name) {
-      $("tab-" + name).classList.toggle("hidden", name !== btn.dataset.tab);
+    if (btn) openTab(btn.dataset.tab);
+  });
+  $("menuBtn").addEventListener("click", function () {
+    $("sidebar").classList.add("open"); $("scrim").classList.add("show");
+  });
+  $("scrim").addEventListener("click", closeSidebar);
+  document.querySelectorAll("[data-goto]").forEach(function (el) {
+    el.addEventListener("click", function () { openTab(el.dataset.goto); });
+  });
+  document.querySelectorAll("[data-quick]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var q = el.dataset.quick;
+      if (q === "package") { openTab("packages"); openPackageEditor(null); }
+      else if (q === "portfolio") { openTab("portfolio"); openPortfolioEditor(); }
+      else if (q === "testimonial") { openTab("testimonials"); openTestimonialEditor(null); }
+      else if (q === "leads") { openTab("leads"); }
     });
-    window.scrollTo({ top: 0 });
   });
 
   document.querySelector("[data-refresh='leads']").addEventListener("click", loadLeads);
@@ -399,6 +511,9 @@
 
   function loadLeads() {
     DB.getLeads().then(function (leads) {
+      counts.leads = leads.length;
+      counts.leadsBaru = leads.filter(function (l) { return l.status === "baru"; }).length;
+      renderStats();
       var baru = leads.filter(function (l) { return l.status === "baru"; }).length;
       var badge = $("leadCount");
       badge.textContent = baru;
@@ -465,33 +580,44 @@
      ============================================================ */
   var editingPackage = null;
 
+  /* Kategori paket: pakai field category bila ada; bila tidak, turunkan
+     dari nama/deskripsi; selain itu kategori umum paket pernikahan. */
+  function packageCategory(p) {
+    if (p.category) return p.category;
+    var text = ((p.name || "") + " " + (p.description || "")).toLowerCase();
+    if (text.indexOf("lamaran") >= 0) return "Lamaran";
+    if (text.indexOf("dekorasi") >= 0 && text.indexOf("paket") < 0) return "Dekorasi";
+    if (text.indexOf("akad") >= 0 && text.indexOf("resepsi") < 0) return "Akad";
+    if (text.indexOf("intimate") >= 0) return "Intimate";
+    return "Paket Pernikahan";
+  }
+
   function loadPackages() {
     DB.adminList("packages").then(function (rows) {
+      counts.packages = rows.length; renderStats();
       if (!rows.length) {
         $("packageList").innerHTML = '<div class="empty"><strong>Belum ada paket</strong>' +
           'Tekan "+ Tambah Paket" untuk membuat paket pertama.</div>';
+        $("packageList").dataset.rows = "[]";
         return;
       }
-      $("packageList").innerHTML = rows.map(function (p) {
+      $("packageList").innerHTML = '<div class="table-wrap"><table class="pkg"><thead><tr>' +
+        '<th>No</th><th>Nama Paket</th><th>Kategori</th><th>Harga</th><th>Status</th><th>Aksi</th>' +
+        '</tr></thead><tbody>' + rows.map(function (p, i) {
         var price = p.price == null
           ? esc(p.price_note || "Harga: tanya via WhatsApp")
           : esc((p.price_note ? p.price_note + " " : "") + DB.formatRupiah(p.price));
-        return '<article class="card"><div class="item">' +
-          (p.image_url
-            ? '<img class="thumb" src="' + esc(p.image_url) + '" alt="Foto ' + esc(p.name) + '">'
-            : '<div class="thumb thumb-placeholder">Belum ada foto</div>') +
-          '<div class="body">' +
-            '<div class="name">' + esc(p.name) +
-              (p.is_active ? '' : '<span class="badge off">Nonaktif</span>') + '</div>' +
-            '<div class="meta"><span class="price">' + price + '</span></div>' +
-            (p.description ? '<div class="meta">' + esc(p.description) + '</div>' : '') +
-            (p.facilities.length ? '<div class="meta">Fasilitas: ' + esc(p.facilities.join(" · ")) + '</div>' : '') +
-            '<div class="actions">' +
-              '<button class="btn btn-ghost btn-sm" data-pkg-edit="' + esc(p.id) + '">Edit</button>' +
-              '<button class="btn btn-danger btn-sm" data-pkg-delete="' + esc(p.id) + '">Hapus</button>' +
-            '</div>' +
-          '</div></div></article>';
-      }).join("");
+        return '<tr><td>' + (i + 1) + '</td>' +
+          '<td><div class="pname">' + esc(p.name) + '</div>' +
+            (p.description ? '<div class="pdesc">' + esc(p.description) + '</div>' : '') + '</td>' +
+          '<td>' + esc(packageCategory(p)) + '</td>' +
+          '<td class="price">' + price + '</td>' +
+          '<td><span class="pill' + (p.is_active ? '' : ' off') + '">' + (p.is_active ? 'Aktif' : 'Nonaktif') + '</span></td>' +
+          '<td><div class="acts">' +
+            '<button class="btn btn-ghost btn-sm" data-pkg-edit="' + esc(p.id) + '">Edit</button>' +
+            '<button class="btn btn-danger btn-sm" data-pkg-delete="' + esc(p.id) + '">Hapus</button>' +
+          '</div></td></tr>';
+      }).join("") + '</tbody></table></div>';
       $("packageList").dataset.rows = JSON.stringify(rows);
     }).catch(fail);
   }
@@ -591,6 +717,7 @@
      ============================================================ */
   function loadPortfolio() {
     DB.adminList("portfolio").then(function (rows) {
+      counts.portfolio = rows.length; renderStats();
       if (!rows.length) {
         $("portfolioList").innerHTML = '<div class="empty"><strong>Portofolio masih kosong</strong>' +
           'Menunggu foto/video hasil pekerjaan asli dari Alfatih. Tekan "+ Tambah Foto / Video" untuk mulai mengisi.</div>';
@@ -682,6 +809,7 @@
 
   function loadTestimonials() {
     DB.adminList("testimonials").then(function (rows) {
+      counts.testimonials = rows.length; renderStats();
       if (!rows.length) {
         $("testimonialList").innerHTML = '<div class="empty"><strong>Belum ada testimoni</strong>' +
           'Tambahkan ulasan klien asli yang sudah memberi izin untuk ditampilkan.</div>';

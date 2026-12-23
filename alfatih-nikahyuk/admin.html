@@ -46,6 +46,9 @@ label{display:block;font-size:14px;font-weight:600;margin:14px 0 5px}
 .login-body h1{font-size:22px;text-align:left}
 .login-body .desc{font-size:14px;color:#7A6A62;margin:4px 0 6px}
 .login-copy{text-align:center;font-size:13px;color:#8A7663;padding:0 20px 20px}
+.signup-toggle{width:100%;margin-top:14px;padding:13px;letter-spacing:1px}
+.signup-note{font-size:13px;color:#7A6A62;margin:12px 0 0;line-height:1.55}
+.success-text{color:#1E7A46;font-size:14px;margin-top:12px;text-align:center;line-height:1.55}
 .demo-account{background:var(--ivory);border:1px dashed var(--gold);border-radius:10px;padding:13px 14px;margin-top:18px;font-size:13.5px}
 .demo-account strong{color:var(--maroon)}
 .demo-account code{display:block;background:#fff;border:1px solid var(--gold-soft);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13.5px;word-break:break-all}
@@ -171,6 +174,20 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password">
         <p id="loginError" class="error-text hidden"></p>
         <button id="loginBtn" type="submit" class="btn btn-primary">MASUK DASHBOARD</button>
+      </form>
+      <button id="showSignupBtn" type="button" class="btn btn-ghost signup-toggle">Buat Akun Admin</button>
+      <form id="signupForm" class="hidden">
+        <p class="signup-note">Belum punya akun admin? Buat akun sendiri di sini dengan email dan password pilihan Anda. Pendaftaran hanya dibuka sementara untuk owner Alfatih Organizer.</p>
+        <label for="signupEmail">Email Admin</label>
+        <input id="signupEmail" type="email" autocomplete="username" placeholder="Masukkan email admin">
+        <label for="signupPassword">Password Baru</label>
+        <input id="signupPassword" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter">
+        <label for="signupPassword2">Ulangi Password</label>
+        <input id="signupPassword2" type="password" autocomplete="new-password" placeholder="Ketik ulang password">
+        <p id="signupError" class="error-text hidden"></p>
+        <p id="signupSuccess" class="success-text hidden"></p>
+        <button id="signupBtn" type="submit" class="btn btn-primary">DAFTAR AKUN ADMIN</button>
+        <button id="hideSignupBtn" type="button" class="btn btn-ghost signup-toggle">Kembali ke Login</button>
       </form>
       <div id="loginModeBanner"></div>
       <div id="demoAccountBox" class="demo-account hidden">
@@ -444,6 +461,42 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         errBox.classList.remove("hidden");
       })
       .finally(function () { btn.disabled = false; btn.textContent = "MASUK DASHBOARD"; });
+  });
+
+  /* ---------- Daftar akun admin (sekali pakai) ----------
+     Tombol ini hanya berhasil saat pendaftaran dinyalakan sementara
+     di dashboard Supabase. Sesudah akun owner jadi, pendaftaran
+     dimatikan lagi dan tombol ini menampilkan pesan belum dinyalakan. */
+  function setSignupVisible(show) {
+    $("signupForm").classList.toggle("hidden", !show);
+    $("loginForm").classList.toggle("hidden", show);
+    $("showSignupBtn").classList.toggle("hidden", show);
+    if (show) $("signupEmail").focus(); else $("loginEmail").focus();
+  }
+  $("showSignupBtn").addEventListener("click", function () { setSignupVisible(true); });
+  $("hideSignupBtn").addEventListener("click", function () { setSignupVisible(false); });
+
+  $("signupForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = $("signupBtn"), errBox = $("signupError"), okBox = $("signupSuccess");
+    var email = $("signupEmail").value.trim();
+    var pass = $("signupPassword").value, pass2 = $("signupPassword2").value;
+    errBox.classList.add("hidden"); okBox.classList.add("hidden");
+    function failSignup(msg) { errBox.textContent = msg; errBox.classList.remove("hidden"); }
+    if (!email || !pass) { failSignup("Isi email dan password baru."); return; }
+    if (pass.length < 8) { failSignup("Password minimal 8 karakter, campur huruf dan angka."); return; }
+    if (pass !== pass2) { failSignup("Ulangi password tidak sama. Periksa lagi."); return; }
+    btn.disabled = true; btn.textContent = "Mendaftarkan...";
+    DB.signUp(email, pass)
+      .then(function (result) {
+        if (result && result.session) { showDash(); return; }
+        okBox.textContent = "Akun berhasil dibuat. Cek email " + email +
+          " dan klik tautan konfirmasi dari Supabase, lalu masuk lewat form Login Admin.";
+        okBox.classList.remove("hidden");
+        $("loginEmail").value = email;
+      })
+      .catch(function (err) { failSignup(err.message || "Pendaftaran gagal."); })
+      .finally(function () { btn.disabled = false; btn.textContent = "DAFTAR AKUN ADMIN"; });
   });
 
   $("logoutBtn").addEventListener("click", function () {

@@ -389,6 +389,50 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
     });
   }
 
+  /* signUp(email, password) — daftar akun admin SEKALI PAKAI.
+     Hanya bekerja saat "Allow new users to sign up" dinyalakan
+     sementara di dashboard Supabase (Authentication > Sign In /
+     Providers). Sesudah akun owner jadi, pendaftaran WAJIB
+     dimatikan lagi supaya orang lain tidak bisa daftar jadi admin.
+     Mengembalikan { session } bila langsung login (konfirmasi email
+     mati), atau { needsConfirmation: true } bila harus klik tautan
+     konfirmasi di email dulu. */
+  function signUp(email, password) {
+    if (!CONFIGURED) {
+      return Promise.reject(new Error("Pendaftaran hanya tersedia setelah Supabase terhubung."));
+    }
+    return fetch(SUPABASE_URL.replace(/\/$/, "") + "/auth/v1/signup", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok) {
+          var raw = data.msg || data.message || data.error_description || data.error || "";
+          if (/signup.*not allowed|signups? (are )?disabled|not allowed/i.test(raw)) {
+            throw new Error("Pendaftaran admin belum dinyalakan. Minta pengelola website menyalakan pendaftaran sementara di dashboard Supabase, lalu coba lagi.");
+          }
+          if (/already registered|already exists|user already/i.test(raw)) {
+            throw new Error("Email ini sudah terdaftar. Silakan masuk lewat form Login Admin.");
+          }
+          if (/password/i.test(raw) && /least|short|weak|characters/i.test(raw)) {
+            throw new Error("Password terlalu pendek/lemah. Gunakan minimal 8 karakter, campur huruf dan angka.");
+          }
+          throw new Error(raw || "Pendaftaran gagal. Coba lagi.");
+        }
+        if (data.access_token) {
+          var session = {
+            access_token: data.access_token, refresh_token: data.refresh_token,
+            expires_at: data.expires_at, email: (data.user && data.user.email) || email
+          };
+          saveSession(session);
+          return { session: session, needsConfirmation: false };
+        }
+        return { session: null, needsConfirmation: true };
+      });
+    });
+  }
+
   function signOut() {
     var session = getSession();
     try { localStorage.removeItem(DEMO_SESSION_KEY); } catch (e) { /* abaikan */ }
@@ -569,6 +613,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
     saveLead: saveLead,
     /* admin */
     signIn: signIn,
+    signUp: signUp,
     signOut: signOut,
     getSession: getSession,
     adminList: adminList,

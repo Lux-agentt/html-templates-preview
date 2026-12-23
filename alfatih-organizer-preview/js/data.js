@@ -22,7 +22,28 @@ const SUPABASE_ANON_KEY = "";
   var CONFIGURED = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
   var MODE = CONFIGURED ? "supabase" : "preview";
   var LS_KEY = "alfatih_preview_v1";
+  var LS_DEMO_KEY = "alfatih_demo_v1";
   var SESSION_KEY = "alfatih_admin_session";
+  var DEMO_SESSION_KEY = "alfatih_demo_session";
+  /* Akun demo KHUSUS mode pratinjau lokal untuk melihat dashboard.
+     Ini bukan kredensial asli dan tidak berlaku setelah Supabase aktif. */
+  var DEMO_EMAIL = "demo@alfatih.id";
+  var DEMO_PASSWORD = "demo123";
+
+  function isAdminPage() {
+    return /(^|\/)admin\.html$/.test(window.location.pathname || "");
+  }
+  function isDemoSession() {
+    if (CONFIGURED) return false;
+    try { return localStorage.getItem(DEMO_SESSION_KEY) === "1"; }
+    catch (e) { return false; }
+  }
+  function currentKey() {
+    /* Data contoh demo hanya dipakai di halaman admin. Website publik
+       tetap membaca data pratinjau biasa, jadi contoh tidak tampil
+       seolah-olah data asli Alfatih. */
+    return (isAdminPage() && isDemoSession()) ? LS_DEMO_KEY : LS_KEY;
+  }
 
   /* ---------- Data awal mode pratinjau (jujur, tanpa karangan) ----------
      Nama paket mengikuti kategori di brief (Hemat/Reguler/Premium),
@@ -51,21 +72,100 @@ const SUPABASE_ANON_KEY = "";
     };
   }
 
-  function loadLocal() {
+  /* Data contoh untuk akun demo. Semua diberi tanda "Contoh" supaya
+     tidak dikira paket, harga, portofolio, testimoni, atau calon
+     klien asli Alfatih. */
+  function demoData(existingLeads) {
+    var thumbs = window.AlfatihDemoThumbs || {};
+    function thumb(n) { return thumbs["galeri" + n] || ("assets/galeri-" + n + ".jpg"); }
+    return {
+      demo_seed_version: 1,
+      packages: [
+        { id: "demo-paket-hemat", name: "Contoh Paket Hemat", price: 15000000,
+          price_note: "Contoh harga — mulai dari",
+          description: "Data contoh untuk melihat dashboard. Bukan paket dan harga resmi Alfatih Organizer.",
+          facilities: ["Contoh fasilitas: tim WO hari-H", "Contoh fasilitas: dekorasi akad", "Contoh fasilitas: MC acara"],
+          image_url: thumb(1), is_active: true, sort_order: 1 },
+        { id: "demo-paket-reguler", name: "Contoh Paket Reguler", price: 25000000,
+          price_note: "Contoh harga — mulai dari",
+          description: "Data contoh untuk melihat dashboard. Bukan paket dan harga resmi Alfatih Organizer.",
+          facilities: ["Contoh fasilitas: WO dan dekorasi", "Contoh fasilitas: make up pengantin", "Contoh fasilitas: foto dan video"],
+          image_url: thumb(2), is_active: true, sort_order: 2 },
+        { id: "demo-paket-premium", name: "Contoh Paket Premium", price: 40000000,
+          price_note: "Contoh harga — mulai dari",
+          description: "Data contoh untuk melihat dashboard. Bukan paket dan harga resmi Alfatih Organizer.",
+          facilities: ["Contoh fasilitas: paket lengkap", "Contoh fasilitas: dekorasi premium", "Contoh fasilitas: hiburan acara"],
+          image_url: thumb(3), is_active: true, sort_order: 3 }
+      ],
+      portfolio: [
+        { id: "demo-port-1", title: "Contoh — Dekorasi meja resepsi", category: "Dekorasi",
+          media_type: "photo", url: thumb(1), is_active: true, sort_order: 1 },
+        { id: "demo-port-2", title: "Contoh — Suasana resepsi", category: "Resepsi",
+          media_type: "photo", url: thumb(2), is_active: true, sort_order: 2 },
+        { id: "demo-port-3", title: "Contoh — Momen pasangan", category: "Akad",
+          media_type: "photo", url: thumb(3), is_active: true, sort_order: 3 },
+        { id: "demo-port-4", title: "Contoh — Buket pengantin", category: "Intimate",
+          media_type: "photo", url: thumb(4), is_active: true, sort_order: 4 }
+      ],
+      testimonials: [
+        { id: "demo-testi-1", name: "Contoh — Rina & Dimas", event_label: "Contoh testimoni",
+          quote: "Contoh isi testimoni untuk melihat tampilan dashboard. Ini bukan ulasan klien asli.",
+          rating: 5, is_active: true, sort_order: 1 },
+        { id: "demo-testi-2", name: "Contoh — Sari & Bima", event_label: "Contoh testimoni",
+          quote: "Contoh kedua: nanti diganti testimoni asli yang sudah mendapat izin klien.",
+          rating: 5, is_active: true, sort_order: 2 }
+      ],
+      settings: {
+        id: 1, whatsapp: "083113117123", instagram: "",
+        tiktok: "https://www.tiktok.com/@alfatihwo", facebook: "",
+        maps_url: "", address: "Labuapi, Lombok Barat — melayani area Lombok",
+        consultation_hours: "Contoh: Senin–Sabtu, 09.00–20.00 WITA"
+      },
+      leads: [
+        { id: "demo-lead-1", created_at: "2026-12-23T04:30:00.000Z",
+          name: "Contoh — Calon Pengantin A", whatsapp: "081200000001",
+          event_date: "2027-06-12", location: "Contoh lokasi: Mataram",
+          event_type: "Resepsi", guest_count: 500,
+          services: ["Wedding Organizer", "Dekorasi"], budget: "Contoh anggaran: Rp25–35 juta",
+          notes: "Data contoh permintaan custom, bukan calon klien asli.",
+          package_name: "Contoh Paket Reguler", status: "baru" },
+        { id: "demo-lead-2", created_at: "2026-12-22T03:15:00.000Z",
+          name: "Contoh — Calon Pengantin B", whatsapp: "081200000002",
+          event_date: "2027-08-21", location: "Contoh lokasi: Lombok Barat",
+          event_type: "Akad dan resepsi", guest_count: 300,
+          services: ["Dekorasi", "Make up"], budget: "Contoh anggaran: Rp15–25 juta",
+          notes: "Data contoh untuk melihat status tindak lanjut.",
+          package_name: "", status: "dihubungi" }
+      ].concat(existingLeads || [])
+    };
+  }
+
+  function readLocalKey(key) {
     try {
-      var raw = localStorage.getItem(LS_KEY);
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && parsed.packages && parsed.settings) return parsed;
-      }
-    } catch (e) { /* localStorage tidak tersedia / rusak: pakai seed */ }
-    var seed = seedData();
-    saveLocal(seed);
+      var raw = localStorage.getItem(key);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return (parsed && parsed.packages && parsed.settings) ? parsed : null;
+    } catch (e) { return null; }
+  }
+
+  function loadLocal() {
+    var key = currentKey();
+    var parsed = readLocalKey(key);
+    if (parsed) return parsed;
+    var seed;
+    if (key === LS_DEMO_KEY) {
+      var normal = readLocalKey(LS_KEY);
+      seed = demoData(normal && Array.isArray(normal.leads) ? normal.leads : []);
+    } else {
+      seed = seedData();
+    }
+    saveLocal(seed, key);
     return seed;
   }
 
-  function saveLocal(data) {
-    try { localStorage.setItem(LS_KEY, JSON.stringify(data)); }
+  function saveLocal(data, key) {
+    try { localStorage.setItem(key || currentKey(), JSON.stringify(data)); }
     catch (e) { throw new Error("Penyimpanan browser penuh. Foto yang diunggah di mode pratinjau terlalu besar — gunakan URL foto, atau aktifkan Supabase."); }
   }
 
@@ -75,6 +175,7 @@ const SUPABASE_ANON_KEY = "";
 
   /* ---------- Sesi admin (Supabase Auth) ---------- */
   function getSession() {
+    if (isDemoSession()) return { demo: true, preview: true, email: DEMO_EMAIL };
     try {
       var raw = localStorage.getItem(SESSION_KEY);
       if (!raw) return null;
@@ -246,9 +347,18 @@ const SUPABASE_ANON_KEY = "";
      ============================================================ */
   function signIn(email, password) {
     if (!CONFIGURED) {
-      // Mode pratinjau: tidak ada server, tidak ada pemeriksaan password.
-      // Dashboard menandai ini jelas sebagai pratinjau, bukan produksi.
-      return Promise.resolve({ preview: true, email: email || "" });
+      /* Mode pratinjau hanya menerima akun demo yang ditampilkan di
+         halaman login. Ini bukan keamanan asli dan tidak terhubung
+         ke server; tujuannya hanya melihat isi dashboard. */
+      var cleanEmail = String(email || "").trim().toLowerCase();
+      if (cleanEmail !== DEMO_EMAIL || password !== DEMO_PASSWORD) {
+        return Promise.reject(new Error(
+          "Akun demo tidak cocok. Gunakan email " + DEMO_EMAIL +
+          " dan password " + DEMO_PASSWORD + " yang tertera di halaman login."));
+      }
+      try { localStorage.setItem(DEMO_SESSION_KEY, "1"); } catch (e) { /* sesi tidak tersimpan */ }
+      loadLocal(); /* siapkan data contoh demo */
+      return Promise.resolve({ demo: true, preview: true, email: DEMO_EMAIL });
     }
     return fetch(SUPABASE_URL.replace(/\/$/, "") + "/auth/v1/token?grant_type=password", {
       method: "POST",
@@ -271,6 +381,7 @@ const SUPABASE_ANON_KEY = "";
 
   function signOut() {
     var session = getSession();
+    try { localStorage.removeItem(DEMO_SESSION_KEY); } catch (e) { /* abaikan */ }
     saveSession(null);
     if (!CONFIGURED || !session) return Promise.resolve();
     return fetch(SUPABASE_URL.replace(/\/$/, "") + "/auth/v1/logout", {
@@ -430,6 +541,8 @@ const SUPABASE_ANON_KEY = "";
   window.AlfatihDB = {
     mode: MODE,
     isConfigured: CONFIGURED,
+    demoAccount: CONFIGURED ? null : { email: DEMO_EMAIL, password: DEMO_PASSWORD },
+    isDemoSession: isDemoSession,
     /* publik */
     getPackages: getPackages,
     getPortfolio: getPortfolio,

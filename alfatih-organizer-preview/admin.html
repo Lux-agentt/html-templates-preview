@@ -42,6 +42,12 @@
   .mode-banner strong{color:#57420C;}
   .mode-live{background:#EAF3EC; border-color:#B9D4BF; color:#274C30;}
   .mode-live strong{color:#1E3D26;}
+  .demo-account{background:var(--ivory); border:1px dashed var(--gold); border-radius:10px;
+    padding:14px; margin-bottom:6px; font-size:14px;}
+  .demo-account strong{color:var(--maroon);}
+  .demo-account code{display:block; background:var(--white); border:1px solid var(--gold-soft);
+    border-radius:8px; padding:8px 10px; margin-top:8px; font-size:14px; word-break:break-all;}
+  .demo-account .btn{width:100%; margin-top:10px;}
 
   /* ---------- Layout dashboard ---------- */
   header.topbar{background:var(--maroon); color:var(--ivory); padding:14px 18px;
@@ -141,6 +147,12 @@
     <h1>Dashboard Admin</h1>
     <p class="desc">Kelola paket, portofolio, testimoni, kontak, dan permintaan calon klien.</p>
     <div id="loginModeBanner"></div>
+    <div id="demoAccountBox" class="demo-account hidden">
+      <strong>Akun demo untuk melihat dashboard</strong><br>
+      Ini akun demo mode pratinjau lokal, bukan akun admin asli. Isi dashboard-nya data contoh bertanda “Contoh”.
+      <code>Email: demo@alfatih.id<br>Password: demo123</code>
+      <button id="fillDemoBtn" type="button" class="btn btn-gold btn-sm">Isi Akun Demo</button>
+    </div>
     <form id="loginForm">
       <label for="loginEmail">Email admin</label>
       <input id="loginEmail" type="email" autocomplete="username" placeholder="nama@email.com">
@@ -155,7 +167,7 @@
 <!-- ================= DASHBOARD ================= -->
 <div id="dashView" class="hidden">
   <header class="topbar">
-    <div class="title">Alfatih Organizer<small>Dashboard Admin</small></div>
+    <div class="title">Alfatih Organizer<small>Dashboard Admin <span id="demoBadge" class="hidden">— Mode Demo</span></small></div>
     <button id="logoutBtn" class="btn btn-ghost btn-sm" style="color:var(--ivory);border-color:rgba(245,239,230,.5)">Keluar</button>
   </header>
 
@@ -260,6 +272,7 @@
 
 <div id="toast" class="toast" role="status"></div>
 
+<script src="js/demo-thumbs.js"></script>
 <script src="js/data.js"></script>
 <script>
 (function () {
@@ -285,37 +298,54 @@
   function fail(err) { toast(err && err.message ? err.message : String(err), true); }
 
   /* ---------- Banner mode ---------- */
-  function modeBannerHTML() {
+  function modeBannerHTML(context) {
     if (DB.mode === "preview") {
+      var demoText = context === "dash"
+        ? 'Kamu masuk sebagai akun demo, jadi isi dashboard adalah data contoh bertanda “Contoh”, bukan data asli Alfatih. '
+        : 'Masuk memakai akun demo di bawah untuk melihat dashboard berisi data contoh bertanda “Contoh”. ';
       return '<div class="mode-banner"><strong>Mode pratinjau — belum terhubung Supabase.</strong> ' +
-        'Perubahan hanya tersimpan di browser ini dan tidak tampil di website pengunjung. ' +
-        'Setelah Supabase diaktifkan, dashboard ini terhubung ke database asli.</div>';
+        demoText +
+        'Perubahan hanya tersimpan di browser ini dan tidak tampil di website pengunjung.</div>';
     }
     return '<div class="mode-banner mode-live"><strong>Terhubung ke Supabase.</strong> ' +
       'Perubahan langsung tersimpan di database dan tampil di website.</div>';
   }
-  $("loginModeBanner").innerHTML = modeBannerHTML();
-  $("dashModeBanner").innerHTML = modeBannerHTML();
+  $("loginModeBanner").innerHTML = modeBannerHTML("login");
+  $("dashModeBanner").innerHTML = modeBannerHTML("dash");
+  if (DB.demoAccount) $("demoAccountBox").classList.remove("hidden");
+  $("fillDemoBtn").addEventListener("click", function () {
+    if (!DB.demoAccount) return;
+    $("loginEmail").value = DB.demoAccount.email;
+    $("loginPassword").value = DB.demoAccount.password;
+    $("loginError").classList.add("hidden");
+    $("loginBtn").focus();
+  });
 
   /* ---------- Login / logout ---------- */
   function showDash() {
     $("loginView").classList.add("hidden");
     $("dashView").classList.remove("hidden");
+    $("demoBadge").classList.toggle("hidden", !DB.isDemoSession());
+    $("dashModeBanner").innerHTML = modeBannerHTML("dash");
+    window.scrollTo({ top: 0 });
     loadAll();
   }
   function showLogin() {
     $("dashView").classList.add("hidden");
     $("loginView").classList.remove("hidden");
+    $("demoBadge").classList.add("hidden");
   }
 
-  if (DB.mode === "supabase" && DB.getSession()) showDash();
+  if (DB.getSession()) showDash();
 
   $("loginForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var btn = $("loginBtn"), errBox = $("loginError");
     errBox.classList.add("hidden");
-    if (DB.mode === "supabase" && (!$("loginEmail").value.trim() || !$("loginPassword").value)) {
-      errBox.textContent = "Isi email dan password admin.";
+    if (!$("loginEmail").value.trim() || !$("loginPassword").value) {
+      errBox.textContent = DB.demoAccount
+        ? "Isi akun demo yang tertera di atas, atau tekan Isi Akun Demo."
+        : "Isi email dan password admin.";
       errBox.classList.remove("hidden");
       return;
     }

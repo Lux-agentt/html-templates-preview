@@ -52,15 +52,15 @@ const SUPABASE_ANON_KEY = "";
   function seedData() {
     return {
       packages: [
-        { id: "seed-hemat", name: "Paket Hemat", price: null, price_note: "Harga menyusul",
-          description: "Deskripsi dan fasilitas menunggu materi resmi dari Alfatih Organizer.",
-          facilities: [], image_url: "", is_active: true, sort_order: 1 },
-        { id: "seed-reguler", name: "Paket Reguler", price: null, price_note: "Harga menyusul",
-          description: "Deskripsi dan fasilitas menunggu materi resmi dari Alfatih Organizer.",
-          facilities: [], image_url: "", is_active: true, sort_order: 2 },
-        { id: "seed-premium", name: "Paket Premium", price: null, price_note: "Harga menyusul",
-          description: "Deskripsi dan fasilitas menunggu materi resmi dari Alfatih Organizer.",
-          facilities: [], image_url: "", is_active: true, sort_order: 3 }
+        { id: "seed-friendly", name: "Friendly Package", price: 49000000, price_note: "Mulai dari (500 pax, Gedung 1)",
+          description: "Affordable & Practical. Harga Price List 2026, berbeda tiap venue dan pax.",
+          facilities: ["Dekorasi pelaminan 8 m", "6 Team Wedding Organizer", "Catering, MUA, dokumentasi, MC"], image_url: "assets/paket-friendly.jpg", is_active: true, sort_order: 1 },
+        { id: "seed-regular", name: "Regular Package", price: 57000000, price_note: "Mulai dari (500 pax, Gedung 1)",
+          description: "Complete & Comfortable. Harga Price List 2026, berbeda tiap venue dan pax.",
+          facilities: ["Dekorasi pelaminan 8 m + lighting", "8 Team Wedding Organizer", "Catering, MUA, dokumentasi, MC"], image_url: "assets/paket-regular.jpg", is_active: true, sort_order: 2 },
+        { id: "seed-eksklusif", name: "Eksklusif Package", price: 75000000, price_note: "Mulai dari (500 pax)",
+          description: "Luxurious & Exclusive. Harga Price List 2026, berbeda tiap venue dan pax.",
+          facilities: ["Dekorasi pelaminan 8 m + pergola akad eksklusif", "8 Team Wedding Organizer + tim konten", "Catering, MUA, dokumentasi, 2 MC, band"], image_url: "assets/paket-eksklusif.jpg", is_active: true, sort_order: 3 }
       ],
       portfolio: [],
       testimonials: [],

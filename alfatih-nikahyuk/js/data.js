@@ -1,7 +1,7 @@
 /* ============================================================
    Alfatih Organizer — Data Layer (dipakai website publik + admin)
    ------------------------------------------------------------
-   SUPABASE AKTIF — project "Alfatih Organizers" (ref fqaxqloqinkdjhbdpfkb).
+   SUPABASE AKTIF — project "Alfatih Organizers" region Singapore (ref nehwqcugwbsnjmfaxlgr).
    1. Buat project BARU di supabase.com (jangan pakai project lain).
    2. Jalankan supabase/schema.sql di SQL Editor.
    3. Isi dua baris di bawah ini dari Settings > API:
@@ -13,8 +13,8 @@
    MODE PRATINJAU: data tersimpan di localStorage browser ini saja,
    tidak terhubung ke server mana pun.
    ============================================================ */
-const SUPABASE_URL = "https://fqaxqloqinkdjhbdpfkb.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_ao0FxGzadpa01xCtkAOm4w_DMQXDjny";
+const SUPABASE_URL = "https://nehwqcugwbsnjmfaxlgr.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
 
 (function () {
   "use strict";

@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard Admin — Alfatih Organizer</title>
+<style>
+  :root{
+    --maroon:#6F263D; --maroon-dark:#571D30; --gold:#C6A36A; --gold-soft:#E7D9BE;
+    --ivory:#F5EFE6; --brown:#493A35; --beige:#D8C8B8; --white:#FFFDF9;
+    --danger:#9B2C2C; --ok:#2F6B3C; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--ivory); color:var(--brown); line-height:1.5; font-size:16px;}
+  h1,h2,h3{font-family:Georgia,"Playfair Display","Times New Roman",serif; color:var(--maroon); font-weight:600;}
+  a{color:var(--maroon);}
+  button{font:inherit; cursor:pointer;}
+  input,select,textarea{font:inherit; width:100%; padding:11px 12px; border:1px solid var(--beige);
+    border-radius:10px; background:var(--white); color:var(--brown);}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold); border-color:var(--gold);}
+  label{display:block; font-size:14px; font-weight:600; margin:14px 0 5px;}
+  .hint{font-size:13px; color:#7A6A62; font-weight:400;}
+  .hidden{display:none !important;}
+
+  /* ---------- Login ---------- */
+  .login-wrap{min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:20px;}
+  .login-card{width:100%; max-width:420px; background:var(--white); border:1px solid var(--gold-soft);
+    border-top:5px solid var(--maroon); border-radius:var(--radius); padding:30px 26px;
+    box-shadow:0 14px 40px rgba(73,58,53,.14);}
+  .login-card .brand{text-align:center; margin-bottom:6px;}
+  .login-card .brand .name{font-family:Georgia,serif; font-size:26px; letter-spacing:2px; color:var(--maroon);}
+  .login-card .brand .sub{font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-top:2px;}
+  .login-card h1{font-size:20px; text-align:center; margin:18px 0 4px;}
+  .login-card .desc{text-align:center; font-size:14px; color:#7A6A62; margin-bottom:8px;}
+  .divider{width:56px; height:2px; background:var(--gold); margin:14px auto;}
+
+  /* ---------- Banner mode ---------- */
+  .mode-banner{background:#FFF3D6; border:1px solid var(--gold); color:#6B5312;
+    padding:10px 14px; border-radius:10px; font-size:14px; margin-bottom:16px;}
+  .mode-banner strong{color:#57420C;}
+  .mode-live{background:#EAF3EC; border-color:#B9D4BF; color:#274C30;}
+  .mode-live strong{color:#1E3D26;}
+
+  /* ---------- Layout dashboard ---------- */
+  header.topbar{background:var(--maroon); color:var(--ivory); padding:14px 18px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  header.topbar .title{font-family:Georgia,serif; font-size:19px; letter-spacing:1px;}
+  header.topbar .title small{display:block; font-family:inherit; font-size:11px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--gold);}
+  .btn{display:inline-block; border:1px solid transparent; border-radius:10px; padding:10px 18px;
+    font-weight:600; font-size:15px; text-decoration:none; text-align:center; transition:background .15s;}
+  .btn-primary{background:var(--maroon); color:var(--ivory); width:100%; margin-top:20px; padding:13px;}
+  .btn-primary:hover{background:var(--maroon-dark);}
+  .btn-gold{background:var(--gold); color:#3D2E12;}
+  .btn-gold:hover{background:#B8935A;}
+  .btn-ghost{background:transparent; border-color:var(--beige); color:var(--brown);}
+  .btn-ghost:hover{background:var(--gold-soft);}
+  .btn-danger{background:transparent; border-color:#E2B8B8; color:var(--danger);}
+  .btn-danger:hover{background:#FBEDED;}
+  .btn-sm{padding:7px 13px; font-size:14px; border-radius:8px;}
+  .btn-wa{background:#1FA855; color:#fff;}
+  .btn-wa:hover{background:#178A45;}
+  .btn[disabled]{opacity:.55; cursor:wait;}
+
+  nav.tabs{display:flex; gap:8px; overflow-x:auto; padding:14px 18px 4px; scrollbar-width:none;}
+  nav.tabs::-webkit-scrollbar{display:none;}
+  nav.tabs button{flex:0 0 auto; background:var(--white); border:1px solid var(--beige);
+    color:var(--brown); border-radius:999px; padding:9px 18px; font-weight:600; font-size:15px;}
+  nav.tabs button.active{background:var(--maroon); border-color:var(--maroon); color:var(--ivory);}
+  nav.tabs .count{display:inline-block; min-width:22px; padding:0 6px; margin-left:6px; border-radius:999px;
+    background:var(--gold); color:#3D2E12; font-size:12px; line-height:20px; text-align:center; vertical-align:1px;}
+
+  main{max-width:880px; margin:0 auto; padding:14px 18px 60px;}
+  .panel-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:10px 0 14px; flex-wrap:wrap;}
+  .panel-head h2{font-size:23px;}
+  .panel-head p{font-size:14px; color:#7A6A62; width:100%;}
+  .card{background:var(--white); border:1px solid var(--gold-soft); border-radius:var(--radius);
+    padding:18px; margin-bottom:14px;}
+  .empty{border:1px dashed var(--beige); border-radius:var(--radius); padding:28px 18px;
+    text-align:center; color:#7A6A62; background:var(--white);}
+  .empty strong{display:block; color:var(--maroon); font-size:17px; margin-bottom:4px;}
+
+  .item{display:flex; gap:14px; align-items:flex-start;}
+  .item .thumb{width:84px; height:84px; flex:0 0 84px; border-radius:10px; object-fit:cover;
+    background:var(--gold-soft); border:1px solid var(--beige);}
+  .item .thumb-placeholder{display:flex; align-items:center; justify-content:center; text-align:center;
+    font-size:11px; color:#8A7663; padding:6px;}
+  .item .body{flex:1; min-width:0;}
+  .item .name{font-weight:700; font-size:17px; color:var(--brown);}
+  .item .meta{font-size:14px; color:#7A6A62; margin-top:2px; word-wrap:break-word;}
+  .item .price{color:var(--maroon); font-weight:700;}
+  .item .actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+  .badge{display:inline-block; font-size:12px; font-weight:700; padding:2px 10px; border-radius:999px;
+    background:var(--gold-soft); color:#6B5312; vertical-align:2px; margin-left:6px;}
+  .badge.off{background:#EDE6DC; color:#8A7663;}
+  .badge.baru{background:var(--maroon); color:var(--ivory);}
+  .badge.dihubungi{background:#F3E2B8; color:#6B5312;}
+  .badge.deal{background:#D8EBDC; color:var(--ok);}
+  .badge.batal{background:#EDE6DC; color:#8A7663;}
+
+  form.editor{margin-top:6px;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:0 16px;}
+  @media (max-width:560px){ .grid2{grid-template-columns:1fr;} .item .thumb{width:64px;height:64px;flex-basis:64px;} }
+  .check{display:flex; align-items:center; gap:10px; margin-top:16px; font-weight:600; font-size:15px;}
+  .check input{width:20px; height:20px; accent-color:var(--maroon);}
+  .form-actions{display:flex; gap:10px; margin-top:22px; flex-wrap:wrap;}
+  .form-actions .btn{flex:1; min-width:130px;}
+  .preview-img{max-width:220px; width:100%; border-radius:10px; margin-top:10px; border:1px solid var(--beige);}
+  .file-row{display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap;}
+  .file-row input[type=file]{flex:1; min-width:200px;}
+
+  .lead-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 18px; margin-top:10px; font-size:14px;}
+  .lead-grid dt{color:#8A7663; font-size:12px; text-transform:uppercase; letter-spacing:1px;}
+  .lead-grid dd{font-weight:600; word-wrap:break-word;}
+  .status-row{display:flex; gap:10px; align-items:end; flex-wrap:wrap; margin-top:14px;}
+  .status-row .grow{flex:1; min-width:160px;}
+  .status-row label{margin-top:0;}
+
+  .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px);
+    background:var(--brown); color:var(--ivory); padding:12px 20px; border-radius:999px;
+    font-size:15px; opacity:0; pointer-events:none; transition:.25s; max-width:92vw; text-align:center; z-index:50;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .toast.error{background:var(--danger); color:#fff;}
+  .error-text{color:var(--danger); font-size:14px; margin-top:12px; text-align:center;}
+  footer.note{text-align:center; font-size:13px; color:#8A7663; padding:0 18px 30px;}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="brand">
+      <div class="name">ALFATIH</div>
+      <div class="sub">Organizer</div>
+    </div>
+    <div class="divider"></div>
+    <h1>Dashboard Admin</h1>
+    <p class="desc">Kelola paket, portofolio, testimoni, kontak, dan permintaan calon klien.</p>
+    <div id="loginModeBanner"></div>
+    <form id="loginForm">
+      <label for="loginEmail">Email admin</label>
+      <input id="loginEmail" type="email" autocomplete="username" placeholder="nama@email.com">
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password admin">
+      <p id="loginError" class="error-text hidden"></p>
+      <button id="loginBtn" type="submit" class="btn btn-primary">Masuk Dashboard</button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<div id="dashView" class="hidden">
+  <header class="topbar">
+    <div class="title">Alfatih Organizer<small>Dashboard Admin</small></div>
+    <button id="logoutBtn" class="btn btn-ghost btn-sm" style="color:var(--ivory);border-color:rgba(245,239,230,.5)">Keluar</button>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="leads" class="active">Permintaan Custom<span class="count hidden" id="leadCount">0</span></button>
+    <button data-tab="packages">Paket</button>
+    <button data-tab="portfolio">Portofolio</button>
+    <button data-tab="testimonials">Testimoni</button>
+    <button data-tab="settings">Kontak &amp; Sosmed</button>
+  </nav>
+
+  <main>
+    <div id="dashModeBanner"></div>
+
+    <!-- ===== Permintaan Custom (leads) ===== -->
+    <section id="tab-leads">
+      <div class="panel-head">
+        <h2>Permintaan Custom</h2>
+        <button class="btn btn-ghost btn-sm" data-refresh="leads">Muat Ulang</button>
+        <p>Permintaan penawaran dari formulir Custom Paket di website. Ubah status setelah ditindaklanjuti.</p>
+      </div>
+      <div id="leadList"></div>
+    </section>
+
+    <!-- ===== Paket ===== -->
+    <section id="tab-packages" class="hidden">
+      <div class="panel-head">
+        <h2>Paket Pernikahan</h2>
+        <button class="btn btn-gold btn-sm" id="addPackageBtn">+ Tambah Paket</button>
+        <p>Paket yang tampil di website. Kosongkan harga bila belum ingin ditampilkan — pengunjung akan diarahkan bertanya lewat WhatsApp.</p>
+      </div>
+      <div id="packageEditor"></div>
+      <div id="packageList"></div>
+    </section>
+
+    <!-- ===== Portofolio ===== -->
+    <section id="tab-portfolio" class="hidden">
+      <div class="panel-head">
+        <h2>Portofolio</h2>
+        <button class="btn btn-gold btn-sm" id="addPortfolioBtn">+ Tambah Foto / Video</button>
+        <p>Galeri hasil pekerjaan asli Alfatih. Gunakan foto/video yang sudah mendapat izin dari klien.</p>
+      </div>
+      <div id="portfolioEditor"></div>
+      <div id="portfolioList"></div>
+    </section>
+
+    <!-- ===== Testimoni ===== -->
+    <section id="tab-testimonials" class="hidden">
+      <div class="panel-head">
+        <h2>Testimoni</h2>
+        <button class="btn btn-gold btn-sm" id="addTestimonialBtn">+ Tambah Testimoni</button>
+        <p>Ulasan klien asli yang sudah memberi izin untuk ditampilkan.</p>
+      </div>
+      <div id="testimonialEditor"></div>
+      <div id="testimonialList"></div>
+    </section>
+
+    <!-- ===== Kontak & Sosmed ===== -->
+    <section id="tab-settings" class="hidden">
+      <div class="panel-head">
+        <h2>Kontak &amp; Sosmed</h2>
+        <p>Informasi ini dipakai tombol WhatsApp dan halaman Kontak di website.</p>
+      </div>
+      <form id="settingsForm" class="card">
+        <label for="setWhatsapp">Nomor WhatsApp resmi</label>
+        <input id="setWhatsapp" type="tel" placeholder="Contoh: 0812 3456 7890">
+        <div class="hint">Nomor yang menerima konsultasi dan permintaan custom paket.</div>
+
+        <div class="grid2">
+          <div>
+            <label for="setInstagram">Link Instagram</label>
+            <input id="setInstagram" type="url" placeholder="https://instagram.com/...">
+          </div>
+          <div>
+            <label for="setTiktok">Link TikTok</label>
+            <input id="setTiktok" type="url" placeholder="https://tiktok.com/@...">
+          </div>
+          <div>
+            <label for="setFacebook">Link Facebook</label>
+            <input id="setFacebook" type="url" placeholder="https://facebook.com/...">
+          </div>
+          <div>
+            <label for="setMaps">Link Google Maps</label>
+            <input id="setMaps" type="url" placeholder="https://maps.app.goo.gl/...">
+          </div>
+        </div>
+
+        <label for="setAddress">Alamat / area layanan</label>
+        <textarea id="setAddress" rows="2" placeholder="Contoh: Mataram, Lombok — melayani seluruh Lombok"></textarea>
+
+        <label for="setHours">Jam konsultasi</label>
+        <input id="setHours" type="text" placeholder="Contoh: Senin–Sabtu, 09.00–20.00 WITA">
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-gold" id="saveSettingsBtn">Simpan Kontak</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer class="note">Alfatih Organizer — Wedding Organizer &amp; Decoration, Lombok</footer>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var DB = window.AlfatihDB;
+  var CATEGORIES = ["Dekorasi", "Akad", "Resepsi", "Lamaran", "Intimate"];
+  var STATUS_LABEL = { baru: "Baru", dihubungi: "Sudah dihubungi", deal: "Deal", batal: "Batal" };
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  var toastTimer = null;
+  function toast(msg, isError) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.className = "toast show" + (isError ? " error" : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = "toast"; }, 3400);
+  }
+  function fail(err) { toast(err && err.message ? err.message : String(err), true); }
+
+  /* ---------- Banner mode ---------- */
+  function modeBannerHTML() {
+    if (DB.mode === "preview") {
+      return '<div class="mode-banner"><strong>Mode pratinjau — belum terhubung Supabase.</strong> ' +
+        'Perubahan hanya tersimpan di browser ini dan tidak tampil di website pengunjung. ' +
+        'Setelah Supabase diaktifkan, dashboard ini terhubung ke database asli.</div>';
+    }
+    return '<div class="mode-banner mode-live"><strong>Terhubung ke Supabase.</strong> ' +
+      'Perubahan langsung tersimpan di database dan tampil di website.</div>';
+  }
+  $("loginModeBanner").innerHTML = modeBannerHTML();
+  $("dashModeBanner").innerHTML = modeBannerHTML();
+
+  /* ---------- Login / logout ---------- */
+  function showDash() {
+    $("loginView").classList.add("hidden");
+    $("dashView").classList.remove("hidden");
+    loadAll();
+  }
+  function showLogin() {
+    $("dashView").classList.add("hidden");
+    $("loginView").classList.remove("hidden");
+  }
+
+  if (DB.mode === "supabase" && DB.getSession()) showDash();
+
+  $("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = $("loginBtn"), errBox = $("loginError");
+    errBox.classList.add("hidden");
+    if (DB.mode === "supabase" && (!$("loginEmail").value.trim() || !$("loginPassword").value)) {
+      errBox.textContent = "Isi email dan password admin.";
+      errBox.classList.remove("hidden");
+      return;
+    }
+    btn.disabled = true; btn.textContent = "Memeriksa...";
+    DB.signIn($("loginEmail").value.trim(), $("loginPassword").value)
+      .then(function () { showDash(); })
+      .catch(function (err) {
+        errBox.textContent = err.message || "Login gagal.";
+        errBox.classList.remove("hidden");
+      })
+      .finally(function () { btn.disabled = false; btn.textContent = "Masuk Dashboard"; });
+  });
+
+  $("logoutBtn").addEventListener("click", function () {
+    DB.signOut().then(showLogin);
+  });
+
+  /* ---------- Tabs ---------- */
+  $("tabs").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-tab]");
+    if (!btn) return;
+    document.querySelectorAll("#tabs button").forEach(function (b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    ["leads", "packages", "portfolio", "testimonials", "settings"].forEach(function (name) {
+      $("tab-" + name).classList.toggle("hidden", name !== btn.dataset.tab);
+    });
+    window.scrollTo({ top: 0 });
+  });
+
+  document.querySelector("[data-refresh='leads']").addEventListener("click", loadLeads);
+
+  function loadAll() {
+    loadLeads(); loadPackages(); loadPortfolio(); loadTestimonials(); loadSettings();
+  }
+
+  /* ============================================================
+     PERMINTAAN CUSTOM (leads)
+     ============================================================ */
+  function fmtDateTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return iso || "-";
+    return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) +
+      ", " + d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+  }
+  function fmtDate(v) {
+    if (!v) return "-";
+    var d = new Date(v + (String(v).length === 10 ? "T00:00:00" : ""));
+    if (isNaN(d)) return v;
+    return d.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+
+  function loadLeads() {
+    DB.getLeads().then(function (leads) {
+      var baru = leads.filter(function (l) { return l.status === "baru"; }).length;
+      var badge = $("leadCount");
+      badge.textContent = baru;
+      badge.classList.toggle("hidden", baru === 0);
+
+      if (!leads.length) {
+        $("leadList").innerHTML = '<div class="empty"><strong>Belum ada permintaan masuk</strong>' +
+          'Permintaan dari formulir Custom Paket di website akan muncul di sini.</div>';
+        return;
+      }
+      $("leadList").innerHTML = leads.map(function (l) {
+        var waText = "Assalamu'alaikum " + l.name + ", terima kasih sudah menghubungi Alfatih Organizer. " +
+          "Kami menerima permintaan penawaran paket pernikahan Anda dan ingin membantu menyiapkan yang terbaik.";
+        var wa = DB.waLink(l.whatsapp, waText);
+        var services = (l.services || []).join(", ") || "-";
+        return '<article class="card">' +
+          '<div class="item"><div class="body">' +
+            '<div class="name">' + esc(l.name) +
+              '<span class="badge ' + esc(l.status) + '">' + esc(STATUS_LABEL[l.status] || l.status) + '</span></div>' +
+            '<div class="meta">Masuk ' + esc(fmtDateTime(l.created_at)) + ' &middot; WA ' + esc(l.whatsapp) + '</div>' +
+            '<dl class="lead-grid">' +
+              '<div><dt>Tanggal acara</dt><dd>' + esc(fmtDate(l.event_date)) + '</dd></div>' +
+              '<div><dt>Lokasi</dt><dd>' + esc(l.location || "-") + '</dd></div>' +
+              '<div><dt>Jenis acara</dt><dd>' + esc(l.event_type || "-") + '</dd></div>' +
+              '<div><dt>Estimasi tamu</dt><dd>' + esc(l.guest_count == null ? "-" : l.guest_count + " orang") + '</dd></div>' +
+              '<div><dt>Layanan diminta</dt><dd>' + esc(services) + '</dd></div>' +
+              '<div><dt>Estimasi anggaran</dt><dd>' + esc(l.budget || "-") + '</dd></div>' +
+              (l.package_name ? '<div><dt>Paket dipilih</dt><dd>' + esc(l.package_name) + '</dd></div>' : '') +
+            '</dl>' +
+            (l.notes ? '<div class="meta" style="margin-top:10px">Catatan: ' + esc(l.notes) + '</div>' : '') +
+            '<div class="status-row">' +
+              '<div class="grow"><label for="status-' + esc(l.id) + '">Status tindak lanjut</label>' +
+              '<select id="status-' + esc(l.id) + '" data-lead-status="' + esc(l.id) + '">' +
+                Object.keys(STATUS_LABEL).map(function (s) {
+                  return '<option value="' + s + '"' + (s === l.status ? " selected" : "") + '>' + STATUS_LABEL[s] + '</option>';
+                }).join("") +
+              '</select></div>' +
+              (wa ? '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + esc(wa) + '">Chat WhatsApp</a>' : '') +
+              '<button class="btn btn-danger btn-sm" data-lead-delete="' + esc(l.id) + '">Hapus</button>' +
+            '</div>' +
+          '</div></div></article>';
+      }).join("");
+    }).catch(fail);
+  }
+
+  $("leadList").addEventListener("change", function (e) {
+    var sel = e.target.closest("[data-lead-status]");
+    if (!sel) return;
+    DB.updateLeadStatus(sel.dataset.leadStatus, sel.value)
+      .then(function () { toast("Status diperbarui: " + STATUS_LABEL[sel.value]); loadLeads(); })
+      .catch(function (err) { fail(err); loadLeads(); });
+  });
+  $("leadList").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-lead-delete]");
+    if (!btn) return;
+    if (!confirm("Hapus permintaan ini dari dashboard? Tindakan ini tidak bisa dibatalkan.")) return;
+    DB.deleteLead(btn.dataset.leadDelete)
+      .then(function () { toast("Permintaan dihapus."); loadLeads(); })
+      .catch(fail);
+  });
+
+  /* ============================================================
+     PAKET
+     ============================================================ */
+  var editingPackage = null;
+
+  function loadPackages() {
+    DB.adminList("packages").then(function (rows) {
+      if (!rows.length) {
+        $("packageList").innerHTML = '<div class="empty"><strong>Belum ada paket</strong>' +
+          'Tekan "+ Tambah Paket" untuk membuat paket pertama.</div>';
+        return;
+      }
+      $("packageList").innerHTML = rows.map(function (p) {
+        var price = p.price == null
+          ? esc(p.price_note || "Harga: tanya via WhatsApp")
+          : esc((p.price_note ? p.price_note + " " : "") + DB.formatRupiah(p.price));
+        return '<article class="card"><div class="item">' +
+          (p.image_url
+            ? '<img class="thumb" src="' + esc(p.image_url) + '" alt="Foto ' + esc(p.name) + '">'
+            : '<div class="thumb thumb-placeholder">Belum ada foto</div>') +
+          '<div class="body">' +
+            '<div class="name">' + esc(p.name) +
+              (p.is_active ? '' : '<span class="badge off">Nonaktif</span>') + '</div>' +
+            '<div class="meta"><span class="price">' + price + '</span></div>' +
+            (p.description ? '<div class="meta">' + esc(p.description) + '</div>' : '') +
+            (p.facilities.length ? '<div class="meta">Fasilitas: ' + esc(p.facilities.join(" · ")) + '</div>' : '') +
+            '<div class="actions">' +
+              '<button class="btn btn-ghost btn-sm" data-pkg-edit="' + esc(p.id) + '">Edit</button>' +
+              '<button class="btn btn-danger btn-sm" data-pkg-delete="' + esc(p.id) + '">Hapus</button>' +
+            '</div>' +
+          '</div></div></article>';
+      }).join("");
+      $("packageList").dataset.rows = JSON.stringify(rows);
+    }).catch(fail);
+  }
+
+  function packageEditorHTML(p) {
+    p = p || { name: "", price: null, price_note: "Mulai dari", description: "", facilities: [], image_url: "", is_active: true, sort_order: 0 };
+    return '<form class="card editor" id="packageForm">' +
+      '<h3>' + (p.id ? "Edit Paket" : "Tambah Paket") + '</h3>' +
+      '<label>Nama paket</label>' +
+      '<input id="pkgName" required value="' + esc(p.name) + '" placeholder="Contoh: Paket Reguler">' +
+      '<div class="grid2"><div>' +
+        '<label>Harga (Rp) <span class="hint">— kosongkan bila belum ditampilkan</span></label>' +
+        '<input id="pkgPrice" type="number" min="0" step="1000" value="' + (p.price == null ? "" : p.price) + '" placeholder="Contoh: 15000000">' +
+      '</div><div>' +
+        '<label>Keterangan harga</label>' +
+        '<input id="pkgPriceNote" value="' + esc(p.price_note) + '" placeholder="Contoh: Mulai dari">' +
+      '</div></div>' +
+      '<label>Deskripsi singkat</label>' +
+      '<textarea id="pkgDesc" rows="3" placeholder="Penjelasan singkat paket ini">' + esc(p.description) + '</textarea>' +
+      '<label>Fasilitas <span class="hint">— satu fasilitas per baris</span></label>' +
+      '<textarea id="pkgFacilities" rows="5" placeholder="Wedding Organizer hari-H&#10;Dekorasi pelaminan&#10;Make up pengantin">' +
+        esc((p.facilities || []).join("\n")) + '</textarea>' +
+      '<label>Foto paket — tempel URL foto</label>' +
+      '<input id="pkgImage" type="url" value="' + esc(p.image_url) + '" placeholder="https://...">' +
+      '<div class="file-row"><span class="hint">atau unggah dari HP:</span>' +
+        '<input id="pkgImageFile" type="file" accept="image/*"></div>' +
+      (p.image_url ? '<img class="preview-img" id="pkgPreview" src="' + esc(p.image_url) + '" alt="Pratinjau foto paket">' : '<img class="preview-img hidden" id="pkgPreview" alt="Pratinjau foto paket">') +
+      '<div class="grid2"><div>' +
+        '<label>Urutan tampil <span class="hint">— angka kecil tampil duluan</span></label>' +
+        '<input id="pkgSort" type="number" value="' + esc(p.sort_order || 0) + '">' +
+      '</div><div>' +
+        '<label class="check"><input id="pkgActive" type="checkbox"' + (p.is_active ? " checked" : "") + '> Paket aktif (tampil di website)</label>' +
+      '</div></div>' +
+      '<div class="form-actions">' +
+        '<button type="submit" class="btn btn-gold">Simpan Paket</button>' +
+        '<button type="button" class="btn btn-ghost" id="pkgCancel">Batal</button>' +
+      '</div></form>';
+  }
+
+  function openPackageEditor(p) {
+    editingPackage = p || null;
+    $("packageEditor").innerHTML = packageEditorHTML(p);
+    $("packageEditor").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("pkgCancel").addEventListener("click", function () { $("packageEditor").innerHTML = ""; editingPackage = null; });
+    $("pkgImageFile").addEventListener("change", function (e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      toast("Mengunggah foto...");
+      DB.uploadImage(file).then(function (url) {
+        $("pkgImage").value = url;
+        var img = $("pkgPreview"); img.src = url; img.classList.remove("hidden");
+        toast("Foto siap. Jangan lupa tekan Simpan Paket.");
+      }).catch(fail);
+    });
+    $("packageForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var priceRaw = $("pkgPrice").value.trim();
+      var item = {
+        id: editingPackage ? editingPackage.id : null,
+        name: $("pkgName").value.trim(),
+        price: priceRaw === "" ? null : Number(priceRaw),
+        price_note: $("pkgPriceNote").value.trim(),
+        description: $("pkgDesc").value.trim(),
+        facilities: $("pkgFacilities").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean),
+        image_url: $("pkgImage").value.trim(),
+        is_active: $("pkgActive").checked,
+        sort_order: Number($("pkgSort").value) || 0
+      };
+      if (!item.name) { toast("Nama paket wajib diisi.", true); return; }
+      DB.adminSave("packages", item).then(function () {
+        toast("Paket tersimpan.");
+        $("packageEditor").innerHTML = ""; editingPackage = null;
+        loadPackages();
+      }).catch(fail);
+    });
+  }
+
+  $("addPackageBtn").addEventListener("click", function () { openPackageEditor(null); });
+  $("packageList").addEventListener("click", function (e) {
+    var rows = JSON.parse($("packageList").dataset.rows || "[]");
+    var editBtn = e.target.closest("[data-pkg-edit]");
+    var delBtn = e.target.closest("[data-pkg-delete]");
+    if (editBtn) {
+      var p = rows.find(function (r) { return String(r.id) === editBtn.dataset.pkgEdit; });
+      if (p) openPackageEditor(p);
+    }
+    if (delBtn) {
+      var target = rows.find(function (r) { return String(r.id) === delBtn.dataset.pkgDelete; });
+      if (!confirm('Hapus paket "' + (target ? target.name : "") + '"? Tindakan ini tidak bisa dibatalkan.')) return;
+      DB.adminDelete("packages", delBtn.dataset.pkgDelete)
+        .then(function () { toast("Paket dihapus."); loadPackages(); }).catch(fail);
+    }
+  });
+
+  /* ============================================================
+     PORTOFOLIO
+     ============================================================ */
+  function loadPortfolio() {
+    DB.adminList("portfolio").then(function (rows) {
+      if (!rows.length) {
+        $("portfolioList").innerHTML = '<div class="empty"><strong>Portofolio masih kosong</strong>' +
+          'Menunggu foto/video hasil pekerjaan asli dari Alfatih. Tekan "+ Tambah Foto / Video" untuk mulai mengisi.</div>';
+        return;
+      }
+      $("portfolioList").innerHTML = rows.map(function (p) {
+        var thumb = p.media_type === "video"
+          ? '<div class="thumb thumb-placeholder">Video</div>'
+          : '<img class="thumb" src="' + esc(p.url) + '" alt="' + esc(p.title || p.category) + '">';
+        return '<article class="card"><div class="item">' + thumb +
+          '<div class="body">' +
+            '<div class="name">' + esc(p.title || "(tanpa judul)") +
+              '<span class="badge">' + esc(p.category) + '</span>' +
+              (p.is_active ? '' : '<span class="badge off">Nonaktif</span>') + '</div>' +
+            '<div class="meta">' + (p.media_type === "video" ? "Video" : "Foto") + ' &middot; ' + esc(p.url) + '</div>' +
+            '<div class="actions">' +
+              '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="' + esc(p.url) + '">Lihat</a>' +
+              '<button class="btn btn-danger btn-sm" data-port-delete="' + esc(p.id) + '">Hapus</button>' +
+            '</div>' +
+          '</div></div></article>';
+      }).join("");
+    }).catch(fail);
+  }
+
+  function openPortfolioEditor() {
+    $("portfolioEditor").innerHTML =
+      '<form class="card editor" id="portfolioForm"><h3>Tambah Foto / Video</h3>' +
+      '<div class="grid2"><div>' +
+        '<label>Kategori</label><select id="portCategory">' +
+          CATEGORIES.map(function (c) { return '<option value="' + c + '">' + c + '</option>'; }).join("") +
+        '</select></div><div>' +
+        '<label>Jenis media</label><select id="portType">' +
+          '<option value="photo">Foto</option><option value="video">Video</option></select>' +
+      '</div></div>' +
+      '<label>Judul <span class="hint">— boleh kosong, contoh: Dekorasi akad di Mataram</span></label>' +
+      '<input id="portTitle" placeholder="Judul singkat">' +
+      '<label>URL foto/video</label>' +
+      '<input id="portUrl" type="url" placeholder="https://...">' +
+      '<div class="file-row"><span class="hint">atau unggah foto dari HP:</span>' +
+        '<input id="portFile" type="file" accept="image/*"></div>' +
+      '<img class="preview-img hidden" id="portPreview" alt="Pratinjau foto portofolio">' +
+      '<div class="form-actions">' +
+        '<button type="submit" class="btn btn-gold">Simpan ke Portofolio</button>' +
+        '<button type="button" class="btn btn-ghost" id="portCancel">Batal</button>' +
+      '</div></form>';
+    $("portfolioEditor").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("portCancel").addEventListener("click", function () { $("portfolioEditor").innerHTML = ""; });
+    $("portFile").addEventListener("change", function (e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      toast("Mengunggah foto...");
+      DB.uploadImage(file).then(function (url) {
+        $("portUrl").value = url;
+        $("portType").value = "photo";
+        var img = $("portPreview"); img.src = url; img.classList.remove("hidden");
+        toast("Foto siap. Jangan lupa tekan Simpan.");
+      }).catch(fail);
+    });
+    $("portfolioForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var url = $("portUrl").value.trim();
+      if (!url) { toast("Isi URL foto/video atau unggah foto dulu.", true); return; }
+      DB.adminSave("portfolio", {
+        title: $("portTitle").value.trim(),
+        category: $("portCategory").value,
+        media_type: $("portType").value,
+        url: url, is_active: true, sort_order: 0
+      }).then(function () {
+        toast("Portofolio tersimpan.");
+        $("portfolioEditor").innerHTML = "";
+        loadPortfolio();
+      }).catch(fail);
+    });
+  }
+
+  $("addPortfolioBtn").addEventListener("click", openPortfolioEditor);
+  $("portfolioList").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-port-delete]");
+    if (!btn) return;
+    if (!confirm("Hapus foto/video ini dari portofolio?")) return;
+    DB.adminDelete("portfolio", btn.dataset.portDelete)
+      .then(function () { toast("Portofolio dihapus."); loadPortfolio(); }).catch(fail);
+  });
+
+  /* ============================================================
+     TESTIMONI
+     ============================================================ */
+  var editingTestimonial = null;
+
+  function loadTestimonials() {
+    DB.adminList("testimonials").then(function (rows) {
+      if (!rows.length) {
+        $("testimonialList").innerHTML = '<div class="empty"><strong>Belum ada testimoni</strong>' +
+          'Tambahkan ulasan klien asli yang sudah memberi izin untuk ditampilkan.</div>';
+        return;
+      }
+      $("testimonialList").innerHTML = rows.map(function (t) {
+        return '<article class="card"><div class="item"><div class="body">' +
+          '<div class="name">' + esc(t.name) +
+            (t.event_label ? '<span class="badge">' + esc(t.event_label) + '</span>' : '') +
+            (t.is_active ? '' : '<span class="badge off">Nonaktif</span>') + '</div>' +
+          (t.rating ? '<div class="meta">Rating ' + esc(t.rating) + ' dari 5</div>' : '') +
+          '<div class="meta">&ldquo;' + esc(t.quote) + '&rdquo;</div>' +
+          '<div class="actions">' +
+            '<button class="btn btn-ghost btn-sm" data-testi-edit="' + esc(t.id) + '">Edit</button>' +
+            '<button class="btn btn-danger btn-sm" data-testi-delete="' + esc(t.id) + '">Hapus</button>' +
+          '</div>' +
+        '</div></div></article>';
+      }).join("");
+      $("testimonialList").dataset.rows = JSON.stringify(rows);
+    }).catch(fail);
+  }
+
+  function openTestimonialEditor(t) {
+    editingTestimonial = t || null;
+    t = t || { name: "", event_label: "", quote: "", rating: null, is_active: true };
+    $("testimonialEditor").innerHTML =
+      '<form class="card editor" id="testimonialForm"><h3>' + (t.id ? "Edit Testimoni" : "Tambah Testimoni") + '</h3>' +
+      '<div class="grid2"><div>' +
+        '<label>Nama klien</label><input id="testiName" required value="' + esc(t.name) + '" placeholder="Contoh: Rina &amp; Dimas">' +
+      '</div><div>' +
+        '<label>Keterangan acara <span class="hint">— boleh kosong</span></label>' +
+        '<input id="testiEvent" value="' + esc(t.event_label) + '" placeholder="Contoh: Resepsi di Mataram, 2026">' +
+      '</div></div>' +
+      '<label>Isi testimoni</label>' +
+      '<textarea id="testiQuote" rows="4" required placeholder="Tulis ulasan klien apa adanya">' + esc(t.quote) + '</textarea>' +
+      '<div class="grid2"><div>' +
+        '<label>Rating <span class="hint">— 1 sampai 5, boleh kosong</span></label>' +
+        '<input id="testiRating" type="number" min="1" max="5" step="1" value="' + (t.rating == null ? "" : t.rating) + '">' +
+      '</div><div>' +
+        '<label class="check"><input id="testiActive" type="checkbox"' + (t.is_active ? " checked" : "") + '> Tampil di website</label>' +
+      '</div></div>' +
+      '<div class="form-actions">' +
+        '<button type="submit" class="btn btn-gold">Simpan Testimoni</button>' +
+        '<button type="button" class="btn btn-ghost" id="testiCancel">Batal</button>' +
+      '</div></form>';
+    $("testimonialEditor").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("testiCancel").addEventListener("click", function () { $("testimonialEditor").innerHTML = ""; editingTestimonial = null; });
+    $("testimonialForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ratingRaw = $("testiRating").value.trim();
+      var item = {
+        id: editingTestimonial ? editingTestimonial.id : null,
+        name: $("testiName").value.trim(),
+        event_label: $("testiEvent").value.trim(),
+        quote: $("testiQuote").value.trim(),
+        rating: ratingRaw === "" ? null : Number(ratingRaw),
+        is_active: $("testiActive").checked,
+        sort_order: editingTestimonial ? (editingTestimonial.sort_order || 0) : 0
+      };
+      if (!item.name || !item.quote) { toast("Nama dan isi testimoni wajib diisi.", true); return; }
+      DB.adminSave("testimonials", item).then(function () {
+        toast("Testimoni tersimpan.");
+        $("testimonialEditor").innerHTML = ""; editingTestimonial = null;
+        loadTestimonials();
+      }).catch(fail);
+    });
+  }
+
+  $("addTestimonialBtn").addEventListener("click", function () { openTestimonialEditor(null); });
+  $("testimonialList").addEventListener("click", function (e) {
+    var rows = JSON.parse($("testimonialList").dataset.rows || "[]");
+    var editBtn = e.target.closest("[data-testi-edit]");
+    var delBtn = e.target.closest("[data-testi-delete]");
+    if (editBtn) {
+      var t = rows.find(function (r) { return String(r.id) === editBtn.dataset.testiEdit; });
+      if (t) openTestimonialEditor(t);
+    }
+    if (delBtn) {
+      if (!confirm("Hapus testimoni ini?")) return;
+      DB.adminDelete("testimonials", delBtn.dataset.testiDelete)
+        .then(function () { toast("Testimoni dihapus."); loadTestimonials(); }).catch(fail);
+    }
+  });
+
+  /* ============================================================
+     KONTAK & SOSMED
+     ============================================================ */
+  function loadSettings() {
+    DB.getSettings().then(function (s) {
+      $("setWhatsapp").value = s.whatsapp;
+      $("setInstagram").value = s.instagram;
+      $("setTiktok").value = s.tiktok;
+      $("setFacebook").value = s.facebook;
+      $("setMaps").value = s.maps_url;
+      $("setAddress").value = s.address;
+      $("setHours").value = s.consultation_hours;
+    }).catch(fail);
+  }
+
+  $("settingsForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = $("saveSettingsBtn");
+    btn.disabled = true;
+    DB.adminSaveSettings({
+      whatsapp: $("setWhatsapp").value.trim(),
+      instagram: $("setInstagram").value.trim(),
+      tiktok: $("setTiktok").value.trim(),
+      facebook: $("setFacebook").value.trim(),
+      maps_url: $("setMaps").value.trim(),
+      address: $("setAddress").value.trim(),
+      consultation_hours: $("setHours").value.trim()
+    }).then(function () { toast("Kontak & sosmed tersimpan."); })
+      .catch(fail)
+      .finally(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

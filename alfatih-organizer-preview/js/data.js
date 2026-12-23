@@ -1,0 +1,455 @@
+/* ============================================================
+   Alfatih Organizer — Data Layer (dipakai website publik + admin)
+   ------------------------------------------------------------
+   AKTIVASI SUPABASE (diisi Rizqi setelah project Supabase dibuat):
+   1. Buat project BARU di supabase.com (jangan pakai project lain).
+   2. Jalankan supabase/schema.sql di SQL Editor.
+   3. Isi dua baris di bawah ini dari Settings > API:
+      - SUPABASE_URL      = Project URL
+      - SUPABASE_ANON_KEY = anon public key (AMAN ditampilkan publik,
+                            karena akses dibatasi Row Level Security)
+      JANGAN PERNAH mengisi service_role key di file ini.
+   Selama dua baris ini kosong, website berjalan dalam
+   MODE PRATINJAU: data tersimpan di localStorage browser ini saja,
+   tidak terhubung ke server mana pun.
+   ============================================================ */
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+
+(function () {
+  "use strict";
+
+  var CONFIGURED = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+  var MODE = CONFIGURED ? "supabase" : "preview";
+  var LS_KEY = "alfatih_preview_v1";
+  var SESSION_KEY = "alfatih_admin_session";
+
+  /* ---------- Data awal mode pratinjau (jujur, tanpa karangan) ----------
+     Nama paket mengikuti kategori di brief (Hemat/Reguler/Premium),
+     harga dikosongkan sampai Alfatih memberi harga resmi.
+     Portofolio & testimoni kosong: menunggu foto dan izin klien asli. */
+  function seedData() {
+    return {
+      packages: [
+        { id: "seed-hemat", name: "Paket Hemat", price: null, price_note: "Harga menyusul",
+          description: "Deskripsi dan fasilitas menunggu materi resmi dari Alfatih Organizer.",
+          facilities: [], image_url: "", is_active: true, sort_order: 1 },
+        { id: "seed-reguler", name: "Paket Reguler", price: null, price_note: "Harga menyusul",
+          description: "Deskripsi dan fasilitas menunggu materi resmi dari Alfatih Organizer.",
+          facilities: [], image_url: "", is_active: true, sort_order: 2 },
+        { id: "seed-premium", name: "Paket Premium", price: null, price_note: "Harga menyusul",
+          description: "Deskripsi dan fasilitas menunggu materi resmi dari Alfatih Organizer.",
+          facilities: [], image_url: "", is_active: true, sort_order: 3 }
+      ],
+      portfolio: [],
+      testimonials: [],
+      settings: {
+        id: 1, whatsapp: "", instagram: "", tiktok: "", facebook: "",
+        maps_url: "", address: "", consultation_hours: ""
+      },
+      leads: []
+    };
+  }
+
+  function loadLocal() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.packages && parsed.settings) return parsed;
+      }
+    } catch (e) { /* localStorage tidak tersedia / rusak: pakai seed */ }
+    var seed = seedData();
+    saveLocal(seed);
+    return seed;
+  }
+
+  function saveLocal(data) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(data)); }
+    catch (e) { throw new Error("Penyimpanan browser penuh. Foto yang diunggah di mode pratinjau terlalu besar — gunakan URL foto, atau aktifkan Supabase."); }
+  }
+
+  function uid() {
+    return "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  }
+
+  /* ---------- Sesi admin (Supabase Auth) ---------- */
+  function getSession() {
+    try {
+      var raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !s.access_token) return null;
+      if (s.expires_at && Date.now() / 1000 > s.expires_at) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+
+  function saveSession(s) {
+    if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    else localStorage.removeItem(SESSION_KEY);
+  }
+
+  /* ---------- Helper REST Supabase ---------- */
+  function restHeaders(useAuth) {
+    var session = useAuth ? getSession() : null;
+    return {
+      "apikey": SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + (session ? session.access_token : SUPABASE_ANON_KEY),
+      "Content-Type": "application/json"
+    };
+  }
+
+  function rest(path, options) {
+    options = options || {};
+    var headers = restHeaders(options.auth);
+    if (options.prefer) headers["Prefer"] = options.prefer;
+    return fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/" + path, {
+      method: options.method || "GET",
+      headers: headers,
+      body: options.body ? JSON.stringify(options.body) : undefined
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) { data = text; }
+        if (!res.ok) {
+          var msg = (data && (data.message || data.hint || data.code)) || ("HTTP " + res.status);
+          throw new Error("Supabase: " + msg);
+        }
+        return data;
+      });
+    });
+  }
+
+  /* ---------- Normalisasi bentuk data ----------
+     facilities & services disimpan sebagai array di kedua mode.
+     Di database keduanya kolom jsonb. */
+  function asArray(v) {
+    if (Array.isArray(v)) return v;
+    if (typeof v === "string" && v.trim()) {
+      try { var p = JSON.parse(v); if (Array.isArray(p)) return p; } catch (e) { /* bukan JSON */ }
+      return v.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+    }
+    return [];
+  }
+
+  function normPackage(p) {
+    p = p || {};
+    return {
+      id: p.id, name: p.name || "", price: (p.price === "" || p.price == null) ? null : Number(p.price),
+      price_note: p.price_note || "", description: p.description || "",
+      facilities: asArray(p.facilities), image_url: p.image_url || "",
+      is_active: p.is_active !== false, sort_order: Number(p.sort_order) || 0
+    };
+  }
+  function normPortfolio(p) {
+    p = p || {};
+    return {
+      id: p.id, title: p.title || "", category: p.category || "Dekorasi",
+      media_type: p.media_type === "video" ? "video" : "photo", url: p.url || "",
+      is_active: p.is_active !== false, sort_order: Number(p.sort_order) || 0
+    };
+  }
+  function normTestimonial(t) {
+    t = t || {};
+    return {
+      id: t.id, name: t.name || "", event_label: t.event_label || "",
+      quote: t.quote || "", rating: t.rating == null ? null : Number(t.rating),
+      is_active: t.is_active !== false, sort_order: Number(t.sort_order) || 0
+    };
+  }
+  function normSettings(s) {
+    s = s || {};
+    return {
+      id: 1, whatsapp: s.whatsapp || "", instagram: s.instagram || "",
+      tiktok: s.tiktok || "", facebook: s.facebook || "",
+      maps_url: s.maps_url || "", address: s.address || "",
+      consultation_hours: s.consultation_hours || ""
+    };
+  }
+  function normLead(l) {
+    l = l || {};
+    return {
+      id: l.id, created_at: l.created_at || new Date().toISOString(),
+      name: l.name || "", whatsapp: l.whatsapp || "",
+      event_date: l.event_date || null, location: l.location || "",
+      event_type: l.event_type || "", guest_count: l.guest_count == null || l.guest_count === "" ? null : Number(l.guest_count),
+      services: asArray(l.services), budget: l.budget || "", notes: l.notes || "",
+      package_name: l.package_name || "", status: l.status || "baru"
+    };
+  }
+
+  function bySort(a, b) { return (a.sort_order - b.sort_order) || String(a.id).localeCompare(String(b.id)); }
+
+  /* ============================================================
+     API PUBLIK (website)
+     ============================================================ */
+  function getPackages() {
+    if (!CONFIGURED) {
+      return Promise.resolve(loadLocal().packages.map(normPackage).filter(function (p) { return p.is_active; }).sort(bySort));
+    }
+    return rest("packages?select=*&is_active=eq.true&order=sort_order.asc,created_at.asc")
+      .then(function (rows) { return (rows || []).map(normPackage); })
+      .catch(function (err) { console.error(err); return []; });
+  }
+
+  function getPortfolio() {
+    if (!CONFIGURED) {
+      return Promise.resolve(loadLocal().portfolio.map(normPortfolio).filter(function (p) { return p.is_active; }).sort(bySort));
+    }
+    return rest("portfolio?select=*&is_active=eq.true&order=sort_order.asc,created_at.asc")
+      .then(function (rows) { return (rows || []).map(normPortfolio); })
+      .catch(function (err) { console.error(err); return []; });
+  }
+
+  function getTestimonials() {
+    if (!CONFIGURED) {
+      return Promise.resolve(loadLocal().testimonials.map(normTestimonial).filter(function (t) { return t.is_active; }).sort(bySort));
+    }
+    return rest("testimonials?select=*&is_active=eq.true&order=sort_order.asc,created_at.asc")
+      .then(function (rows) { return (rows || []).map(normTestimonial); })
+      .catch(function (err) { console.error(err); return []; });
+  }
+
+  function getSettings() {
+    if (!CONFIGURED) return Promise.resolve(normSettings(loadLocal().settings));
+    return rest("settings?select=*&id=eq.1")
+      .then(function (rows) { return normSettings(rows && rows[0]); })
+      .catch(function (err) { console.error(err); return normSettings(null); });
+  }
+
+  /* saveLead(data) — dipanggil form Custom Paket.
+     data: { name, whatsapp, event_date, location, event_type,
+             guest_count, services[], budget, notes, package_name }
+     Status selalu mulai "baru". Mengembalikan lead tersimpan. */
+  function saveLead(data) {
+    var lead = normLead(data || {});
+    delete lead.id; delete lead.created_at;
+    lead.status = "baru";
+    if (!lead.name || !lead.whatsapp) {
+      return Promise.reject(new Error("Nama dan nomor WhatsApp wajib diisi."));
+    }
+    if (!CONFIGURED) {
+      var db = loadLocal();
+      lead.id = uid();
+      lead.created_at = new Date().toISOString();
+      db.leads.unshift(lead);
+      saveLocal(db);
+      return Promise.resolve(lead);
+    }
+    return rest("leads", { method: "POST", body: lead, prefer: "return=representation" })
+      .then(function (rows) { return normLead(rows && rows[0]); });
+  }
+
+  /* ============================================================
+     API ADMIN (dashboard) — di mode Supabase butuh login admin
+     ============================================================ */
+  function signIn(email, password) {
+    if (!CONFIGURED) {
+      // Mode pratinjau: tidak ada server, tidak ada pemeriksaan password.
+      // Dashboard menandai ini jelas sebagai pratinjau, bukan produksi.
+      return Promise.resolve({ preview: true, email: email || "" });
+    }
+    return fetch(SUPABASE_URL.replace(/\/$/, "") + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok || !data.access_token) {
+          throw new Error(data.error_description || data.msg || "Login gagal. Periksa email dan password.");
+        }
+        var session = {
+          access_token: data.access_token, refresh_token: data.refresh_token,
+          expires_at: data.expires_at, email: (data.user && data.user.email) || email
+        };
+        saveSession(session);
+        return session;
+      });
+    });
+  }
+
+  function signOut() {
+    var session = getSession();
+    saveSession(null);
+    if (!CONFIGURED || !session) return Promise.resolve();
+    return fetch(SUPABASE_URL.replace(/\/$/, "") + "/auth/v1/logout", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + session.access_token }
+    }).catch(function () { /* sesi lokal sudah dibersihkan */ });
+  }
+
+  /* CRUD generik untuk packages / portfolio / testimonials */
+  var TABLES = { packages: normPackage, portfolio: normPortfolio, testimonials: normTestimonial };
+
+  function adminList(table) {
+    if (!CONFIGURED) {
+      return Promise.resolve(loadLocal()[table].map(TABLES[table]).sort(bySort));
+    }
+    return rest(table + "?select=*&order=sort_order.asc,created_at.asc", { auth: true })
+      .then(function (rows) { return (rows || []).map(TABLES[table]); });
+  }
+
+  function adminSave(table, item) {
+    var clean = TABLES[table](item);
+    if (!CONFIGURED) {
+      var db = loadLocal();
+      if (clean.id) {
+        var idx = db[table].findIndex(function (r) { return r.id === clean.id; });
+        if (idx >= 0) db[table][idx] = clean; else db[table].push(clean);
+      } else {
+        clean.id = uid();
+        db[table].push(clean);
+      }
+      saveLocal(db);
+      return Promise.resolve(clean);
+    }
+    if (clean.id && String(clean.id).indexOf("seed-") !== 0 && String(clean.id).indexOf("id-") !== 0) {
+      var id = clean.id; delete clean.id;
+      return rest(table + "?id=eq." + encodeURIComponent(id),
+        { method: "PATCH", body: clean, auth: true, prefer: "return=representation" })
+        .then(function (rows) { return TABLES[table](rows && rows[0]); });
+    }
+    delete clean.id;
+    return rest(table, { method: "POST", body: clean, auth: true, prefer: "return=representation" })
+      .then(function (rows) { return TABLES[table](rows && rows[0]); });
+  }
+
+  function adminDelete(table, id) {
+    if (!CONFIGURED) {
+      var db = loadLocal();
+      db[table] = db[table].filter(function (r) { return r.id !== id; });
+      saveLocal(db);
+      return Promise.resolve(true);
+    }
+    return rest(table + "?id=eq." + encodeURIComponent(id), { method: "DELETE", auth: true })
+      .then(function () { return true; });
+  }
+
+  function adminSaveSettings(settings) {
+    var clean = normSettings(settings);
+    if (!CONFIGURED) {
+      var db = loadLocal();
+      db.settings = clean;
+      saveLocal(db);
+      return Promise.resolve(clean);
+    }
+    return rest("settings?id=eq.1",
+      { method: "PATCH", body: clean, auth: true, prefer: "return=representation" })
+      .then(function (rows) {
+        if (rows && rows[0]) return normSettings(rows[0]);
+        return rest("settings", { method: "POST", body: clean, auth: true, prefer: "return=representation" })
+          .then(function (r2) { return normSettings(r2 && r2[0]); });
+      });
+  }
+
+  function getLeads() {
+    if (!CONFIGURED) {
+      return Promise.resolve(loadLocal().leads.map(normLead)
+        .sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); }));
+    }
+    return rest("leads?select=*&order=created_at.desc", { auth: true })
+      .then(function (rows) { return (rows || []).map(normLead); });
+  }
+
+  function updateLeadStatus(id, status) {
+    if (["baru", "dihubungi", "deal", "batal"].indexOf(status) < 0) {
+      return Promise.reject(new Error("Status tidak dikenal: " + status));
+    }
+    if (!CONFIGURED) {
+      var db = loadLocal();
+      var lead = db.leads.find(function (l) { return l.id === id; });
+      if (!lead) return Promise.reject(new Error("Lead tidak ditemukan."));
+      lead.status = status;
+      saveLocal(db);
+      return Promise.resolve(normLead(lead));
+    }
+    return rest("leads?id=eq." + encodeURIComponent(id),
+      { method: "PATCH", body: { status: status }, auth: true, prefer: "return=representation" })
+      .then(function (rows) { return normLead(rows && rows[0]); });
+  }
+
+  function deleteLead(id) {
+    if (!CONFIGURED) {
+      var db = loadLocal();
+      db.leads = db.leads.filter(function (l) { return l.id !== id; });
+      saveLocal(db);
+      return Promise.resolve(true);
+    }
+    return rest("leads?id=eq." + encodeURIComponent(id), { method: "DELETE", auth: true })
+      .then(function () { return true; });
+  }
+
+  /* uploadImage(file) — foto paket/portofolio.
+     Supabase: unggah ke Storage bucket "portfolio", kembalikan URL publik.
+     Pratinjau: baca sebagai data URL (tersimpan di browser ini saja,
+     foto besar bisa membuat penyimpanan browser penuh). */
+  function uploadImage(file) {
+    if (!file) return Promise.reject(new Error("Tidak ada file dipilih."));
+    if (!CONFIGURED) {
+      return new Promise(function (resolve, reject) {
+        var reader = new FileReader();
+        reader.onload = function () { resolve(reader.result); };
+        reader.onerror = function () { reject(new Error("Gagal membaca file foto.")); };
+        reader.readAsDataURL(file);
+      });
+    }
+    var session = getSession();
+    if (!session) return Promise.reject(new Error("Sesi admin berakhir. Silakan login ulang."));
+    var safeName = Date.now() + "-" + String(file.name || "foto").replace(/[^a-zA-Z0-9._-]/g, "-");
+    return fetch(SUPABASE_URL.replace(/\/$/, "") + "/storage/v1/object/portfolio/" + safeName, {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + session.access_token,
+        "Content-Type": file.type || "application/octet-stream",
+        "x-upsert": "false"
+      },
+      body: file
+    }).then(function (res) {
+      if (!res.ok) {
+        return res.text().then(function (t) { throw new Error("Upload gagal: " + t); });
+      }
+      return SUPABASE_URL.replace(/\/$/, "") + "/storage/v1/object/public/portfolio/" + safeName;
+    });
+  }
+
+  /* Nomor WA apa pun formatnya -> tautan wa.me (Indonesia: 08xx -> 628xx) */
+  function waLink(number, text) {
+    var digits = String(number || "").replace(/\D/g, "");
+    if (digits.indexOf("0") === 0) digits = "62" + digits.slice(1);
+    if (!digits) return "";
+    return "https://wa.me/" + digits + (text ? "?text=" + encodeURIComponent(text) : "");
+  }
+
+  function formatRupiah(value) {
+    if (value == null || value === "") return "";
+    return "Rp" + Number(value).toLocaleString("id-ID");
+  }
+
+  window.AlfatihDB = {
+    mode: MODE,
+    isConfigured: CONFIGURED,
+    /* publik */
+    getPackages: getPackages,
+    getPortfolio: getPortfolio,
+    getTestimonials: getTestimonials,
+    getSettings: getSettings,
+    saveLead: saveLead,
+    /* admin */
+    signIn: signIn,
+    signOut: signOut,
+    getSession: getSession,
+    adminList: adminList,
+    adminSave: adminSave,
+    adminDelete: adminDelete,
+    adminSaveSettings: adminSaveSettings,
+    getLeads: getLeads,
+    updateLeadStatus: updateLeadStatus,
+    deleteLead: deleteLead,
+    uploadImage: uploadImage,
+    /* helper */
+    waLink: waLink,
+    formatRupiah: formatRupiah
+  };
+})();

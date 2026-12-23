@@ -1,7 +1,7 @@
 /* ============================================================
    Alfatih Organizer — Data Layer (dipakai website publik + admin)
    ------------------------------------------------------------
-   AKTIVASI SUPABASE (diisi Rizqi setelah project Supabase dibuat):
+   SUPABASE AKTIF — project "Alfatih Organizers" (ref fqaxqloqinkdjhbdpfkb).
    1. Buat project BARU di supabase.com (jangan pakai project lain).
    2. Jalankan supabase/schema.sql di SQL Editor.
    3. Isi dua baris di bawah ini dari Settings > API:
@@ -13,8 +13,8 @@
    MODE PRATINJAU: data tersimpan di localStorage browser ini saja,
    tidak terhubung ke server mana pun.
    ============================================================ */
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+const SUPABASE_URL = "https://fqaxqloqinkdjhbdpfkb.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_ao0FxGzadpa01xCtkAOm4w_DMQXDjny";
 
 (function () {
   "use strict";
@@ -240,6 +240,9 @@ const SUPABASE_ANON_KEY = "";
       id: p.id, name: p.name || "", price: (p.price === "" || p.price == null) ? null : Number(p.price),
       price_note: p.price_note || "", description: p.description || "",
       facilities: asArray(p.facilities), image_url: p.image_url || "",
+      slug: p.slug || "", category: p.category || "", venue_name: p.venue_name || "",
+      tier: p.tier || "", prices: (p.prices && typeof p.prices === "object") ? p.prices : {},
+      freebies: asArray(p.freebies),
       is_active: p.is_active !== false, sort_order: Number(p.sort_order) || 0
     };
   }
@@ -276,7 +279,12 @@ const SUPABASE_ANON_KEY = "";
       event_date: l.event_date || null, location: l.location || "",
       event_type: l.event_type || "", guest_count: l.guest_count == null || l.guest_count === "" ? null : Number(l.guest_count),
       services: asArray(l.services), budget: l.budget || "", notes: l.notes || "",
-      package_name: l.package_name || "", status: l.status || "baru"
+      package_name: l.package_name || "", status: l.status || "baru",
+      order_no: l.order_no || null, request_type: l.request_type || "checkout",
+      partner_name: l.partner_name || "", email: l.email || "",
+      akad_time: l.akad_time || "", resepsi_time: l.resepsi_time || "",
+      items: Array.isArray(l.items) ? l.items : [],
+      estimated_total: l.estimated_total == null || l.estimated_total === "" ? null : Number(l.estimated_total)
     };
   }
 
@@ -314,7 +322,7 @@ const SUPABASE_ANON_KEY = "";
 
   function getSettings() {
     if (!CONFIGURED) return Promise.resolve(normSettings(loadLocal().settings));
-    return rest("settings?select=*&id=eq.1")
+    return rest("site_settings?select=*&id=eq.1")
       .then(function (rows) { return normSettings(rows && rows[0]); })
       .catch(function (err) { console.error(err); return normSettings(null); });
   }
@@ -327,9 +335,11 @@ const SUPABASE_ANON_KEY = "";
     var lead = normLead(data || {});
     delete lead.id; delete lead.created_at;
     lead.status = "baru";
-    if (!lead.name || !lead.whatsapp) {
-      return Promise.reject(new Error("Nama dan nomor WhatsApp wajib diisi."));
+    if (!lead.name) {
+      return Promise.reject(new Error("Nama wajib diisi."));
     }
+    if (!lead.event_date) lead.event_date = null;
+    if (lead.guest_count != null && isNaN(lead.guest_count)) lead.guest_count = null;
     if (!CONFIGURED) {
       var db = loadLocal();
       lead.id = uid();
@@ -338,7 +348,7 @@ const SUPABASE_ANON_KEY = "";
       saveLocal(db);
       return Promise.resolve(lead);
     }
-    return rest("leads", { method: "POST", body: lead, prefer: "return=representation" })
+    return rest("client_requests", { method: "POST", body: lead, prefer: "return=representation" })
       .then(function (rows) { return normLead(rows && rows[0]); });
   }
 
@@ -415,6 +425,14 @@ const SUPABASE_ANON_KEY = "";
       saveLocal(db);
       return Promise.resolve(clean);
     }
+    if (table === "packages") {
+      ["slug","category","venue_name","tier"].forEach(function (k) { if (!clean[k]) delete clean[k]; });
+      if (!clean.prices || !Object.keys(clean.prices).length) delete clean.prices;
+      if (!clean.freebies || !clean.freebies.length) delete clean.freebies;
+      if (!clean.slug && !(clean.id && String(clean.id).indexOf("seed-") !== 0)) {
+        clean.slug = "paket-" + Date.now().toString(36);
+      }
+    }
     if (clean.id && String(clean.id).indexOf("seed-") !== 0 && String(clean.id).indexOf("id-") !== 0) {
       var id = clean.id; delete clean.id;
       return rest(table + "?id=eq." + encodeURIComponent(id),
@@ -445,11 +463,11 @@ const SUPABASE_ANON_KEY = "";
       saveLocal(db);
       return Promise.resolve(clean);
     }
-    return rest("settings?id=eq.1",
+    return rest("site_settings?id=eq.1",
       { method: "PATCH", body: clean, auth: true, prefer: "return=representation" })
       .then(function (rows) {
         if (rows && rows[0]) return normSettings(rows[0]);
-        return rest("settings", { method: "POST", body: clean, auth: true, prefer: "return=representation" })
+        return rest("site_settings", { method: "POST", body: clean, auth: true, prefer: "return=representation" })
           .then(function (r2) { return normSettings(r2 && r2[0]); });
       });
   }
@@ -459,7 +477,7 @@ const SUPABASE_ANON_KEY = "";
       return Promise.resolve(loadLocal().leads.map(normLead)
         .sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); }));
     }
-    return rest("leads?select=*&order=created_at.desc", { auth: true })
+    return rest("client_requests?select=*&order=created_at.desc", { auth: true })
       .then(function (rows) { return (rows || []).map(normLead); });
   }
 
@@ -475,7 +493,7 @@ const SUPABASE_ANON_KEY = "";
       saveLocal(db);
       return Promise.resolve(normLead(lead));
     }
-    return rest("leads?id=eq." + encodeURIComponent(id),
+    return rest("client_requests?id=eq." + encodeURIComponent(id),
       { method: "PATCH", body: { status: status }, auth: true, prefer: "return=representation" })
       .then(function (rows) { return normLead(rows && rows[0]); });
   }
@@ -487,7 +505,7 @@ const SUPABASE_ANON_KEY = "";
       saveLocal(db);
       return Promise.resolve(true);
     }
-    return rest("leads?id=eq." + encodeURIComponent(id), { method: "DELETE", auth: true })
+    return rest("client_requests?id=eq." + encodeURIComponent(id), { method: "DELETE", auth: true })
       .then(function () { return true; });
   }
 

@@ -776,6 +776,7 @@ document.documentElement.style.setProperty('--heroimg','url("'+ASSETS['assets/he
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
+<script src="js/data.js"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -942,6 +943,7 @@ document.getElementById('customForm').onsubmit=e=>{
  const val=id=>document.getElementById(id).value.trim()||'-';
  const layanan=[...document.querySelectorAll('#layanan input:checked')].map(x=>x.value).join(', ')||'-';
  const text=`Assalamu'alaikum Alfatih Organizer.\n\nSaya ingin meminta penawaran *Custom Paket* pernikahan.\n\n*DATA CUSTOM PAKET*\nNama calon pengantin: ${val('nama')}\nNomor WhatsApp: ${val('wa')}\nTanggal acara: ${val('tanggal')}\nLokasi / venue: ${val('lokasi')}\nJenis acara: ${val('jenis')}\nEstimasi tamu: ${val('tamu')}\nLayanan yang dibutuhkan: ${layanan}\nEstimasi anggaran: ${val('anggaran')}\nCatatan: ${val('catatan')}\n\nMohon informasi ketersediaan tanggal dan penawaran lebih lanjut. Terima kasih.`;
+ if(window.AlfatihDB)AlfatihDB.saveLead({request_type:'custom',name:val('nama'),whatsapp:val('wa')==='-'?'':val('wa'),event_date:document.getElementById('tanggal').value||null,location:val('lokasi')==='-'?'':val('lokasi'),event_type:val('jenis')==='-'?'':val('jenis'),guest_count:parseInt(val('tamu'),10)||null,services:layanan==='-'?[]:layanan.split(', '),budget:val('anggaran')==='-'?'':val('anggaran'),notes:val('catatan')==='-'?'':val('catatan'),package_name:'Custom Paket'}).catch(function(){});
  window.open('https://wa.me/6283113117123?text='+encodeURIComponent(text),'_blank','noopener');
 };
 let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}
@@ -1070,6 +1072,7 @@ function sendCheckout(){
   return `${i+1}. ${p.name}${p.type==='paket'?' ('+PAX[it.pax]+' pax)':''} x${it.qty} — ${price?money(price*it.qty):'Konsultasi harga'}\n   ${p.type==='paket'?'Venue':'Kategori'}: ${p.meta}`;
  }).join('\n');
  const text=`Assalamu'alaikum Alfatih Organizer. Saya ingin checkout / memesan paket berikut:\n\nNo. Pesanan: ${sentOrderNo}\n\nDATA PEMESANAN\nNama pemesan: ${val('coPemesan')}\nNama calon mempelai: ${val('coMempelai')||'-'}\nNo WhatsApp: ${val('coWa')||'-'}\nEmail: ${val('coEmail')||'-'}\nTanggal acara: ${val('coTanggal')||'-'}\nJam akad: ${val('coJamAkad')}\nJam resepsi: ${val('coJamResepsi')}\nLokasi/kota: ${val('coLokasi')||'-'}\nPerkiraan tamu: ${val('coTamu')||'Belum tahu'}\n\nDAFTAR PAKET\n${lines}\n\nESTIMASI TOTAL: ${total?money(total)+' (Price List 2026)':'Konsultasi harga'}\nCatatan: ${val('coCatatan')||'-'}\n\nMohon informasi ketersediaan tanggal acara saya dan konfirmasi harga finalnya. Terima kasih.`;
+ if(window.AlfatihDB)AlfatihDB.saveLead({request_type:'checkout',order_no:sentOrderNo,name:val('coPemesan'),partner_name:val('coMempelai'),whatsapp:val('coWa'),email:val('coEmail'),event_date:val('coTanggal')||null,akad_time:val('coJamAkad'),resepsi_time:val('coJamResepsi'),location:val('coLokasi'),guest_count:parseInt(val('coTamu'),10)||null,package_name:cart.map(it=>{const p=products.find(x=>x.id===it.id);return p?p.name:it.id}).join('; '),items:cart.map(it=>{const p=products.find(x=>x.id===it.id),pr=itemPrice(it);return {slug:it.id,name:p?p.name:it.id,pax:p&&p.type==='paket'?PAX[it.pax]:null,qty:it.qty,price_juta:pr}}),estimated_total:total?total*1000000:null,notes:val('coCatatan')}).catch(function(){});
  window.open('https://wa.me/6283113117123?text='+encodeURIComponent(text),'_blank','noopener');
  toast('Checkout diteruskan ke WhatsApp');orderNo=genOrderNo();renderCart();
 }
@@ -1249,6 +1252,32 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
  els.forEach(function(el){el.classList.add('rv')});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
  els.forEach(function(el){io.observe(el)});
+})();
+
+// Sinkron Supabase: harga/nama/deskripsi/foto dari database bila tersedia,
+// fallback data lokal Price List 2026 bila offline atau tabel belum dibuat.
+(function(){
+ if(!window.AlfatihDB||!AlfatihDB.isConfigured)return;
+ AlfatihDB.getPackages().then(function(rows){
+  if(!rows||!rows.length)return;
+  var changed=false;
+  rows.forEach(function(r){
+   var p=products.find(function(x){return x.id===r.slug}); if(!p)return;
+   if(r.name)p.name=r.name;
+   if(r.description)p.desc=r.description;
+   if(r.image_url&&r.image_url.indexOf('assets/')!==0)p.img=r.image_url;
+   if(r.freebies&&r.freebies.length)p.free=r.freebies;
+   if(p.type==='paket'&&r.prices){
+    [500,800,1000].forEach(function(pax,j){
+     var v=r.prices[pax]||r.prices[String(pax)];
+     if(v)p.venue.prices[p.ti][j]=Math.round(Number(v)/1000000);
+    });
+    p.price=p.venue.prices[p.ti][0];
+   }else if(r.price){p.price=Math.round(Number(r.price)/1000000)}
+   changed=true;
+  });
+  if(changed){render();renderProducts();renderFeatured();renderCart()}
+ }).catch(function(){});
 })();
 </script>
 <script>document.querySelectorAll('img[data-asset]').forEach(function(i){i.src=ASSETS[i.dataset.asset]});</script>

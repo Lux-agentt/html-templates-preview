@@ -53,13 +53,13 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
     return {
       packages: [
         { id: "seed-friendly", name: "Friendly Package", price: 49000000, price_note: "Mulai dari (500 pax, Gedung 1)",
-          description: "Affordable & Practical. Harga Price List 2026, berbeda tiap venue dan pax.",
+          description: "Affordable & Practical. Harga Price List 2027, berbeda tiap venue dan pax.",
           facilities: ["Dekorasi pelaminan 8 m", "6 Team Wedding Organizer", "Catering, MUA, dokumentasi, MC"], image_url: "assets/paket-friendly.jpg", is_active: true, sort_order: 1 },
         { id: "seed-regular", name: "Regular Package", price: 57000000, price_note: "Mulai dari (500 pax, Gedung 1)",
-          description: "Complete & Comfortable. Harga Price List 2026, berbeda tiap venue dan pax.",
+          description: "Complete & Comfortable. Harga Price List 2027, berbeda tiap venue dan pax.",
           facilities: ["Dekorasi pelaminan 8 m + lighting", "8 Team Wedding Organizer", "Catering, MUA, dokumentasi, MC"], image_url: "assets/paket-regular.jpg", is_active: true, sort_order: 2 },
         { id: "seed-eksklusif", name: "Eksklusif Package", price: 75000000, price_note: "Mulai dari (500 pax)",
-          description: "Luxurious & Exclusive. Harga Price List 2026, berbeda tiap venue dan pax.",
+          description: "Luxurious & Exclusive. Harga Price List 2027, berbeda tiap venue dan pax.",
           facilities: ["Dekorasi pelaminan 8 m + pergola akad eksklusif", "8 Team Wedding Organizer + tim konten", "Catering, MUA, dokumentasi, 2 MC, band"], image_url: "assets/paket-eksklusif.jpg", is_active: true, sort_order: 3 }
       ],
       portfolio: [],
@@ -238,7 +238,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
     p = p || {};
     return {
       id: p.id, name: p.name || "", price: (p.price === "" || p.price == null) ? null : Number(p.price),
-      price_note: p.price_note || "", description: p.description || "",
+      price_note: (p.price_note || "").replace(/Price List 2026/g, "Price List 2027"), description: (p.description || "").replace(/Price List 2026/g, "Price List 2027"),
       facilities: asArray(p.facilities), image_url: p.image_url || "",
       slug: p.slug || "", category: p.category || "", venue_name: p.venue_name || "",
       tier: p.tier || "", prices: (p.prices && typeof p.prices === "object") ? p.prices : {},

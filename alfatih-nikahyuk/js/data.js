@@ -65,7 +65,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       portfolio: [],
       testimonials: [],
       settings: {
-        id: 1, whatsapp: "", instagram: "", tiktok: "", facebook: "",
+        id: 1, whatsapp: "", instagram: "https://www.instagram.com/alfatih_organizer", tiktok: "https://www.tiktok.com/@alfatihwo", facebook: "https://www.facebook.com/Alfatihwo", threads: "https://www.threads.com/@alfatih_organizer",
         maps_url: "", address: "", consultation_hours: ""
       },
       leads: []
@@ -116,8 +116,8 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
           rating: 5, is_active: true, sort_order: 2 }
       ],
       settings: {
-        id: 1, whatsapp: "083113117123", instagram: "",
-        tiktok: "https://www.tiktok.com/@alfatihwo", facebook: "",
+        id: 1, whatsapp: "083113117123", instagram: "https://www.instagram.com/alfatih_organizer",
+        tiktok: "https://www.tiktok.com/@alfatihwo", facebook: "https://www.facebook.com/Alfatihwo", threads: "https://www.threads.com/@alfatih_organizer",
         maps_url: "", address: "Labuapi, Lombok Barat — melayani area Lombok",
         consultation_hours: "Contoh: Senin–Sabtu, 09.00–20.00 WITA"
       },
@@ -265,8 +265,9 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
   function normSettings(s) {
     s = s || {};
     return {
-      id: 1, whatsapp: s.whatsapp || "", instagram: s.instagram || "",
-      tiktok: s.tiktok || "", facebook: s.facebook || "",
+      id: 1, whatsapp: s.whatsapp || "", instagram: s.instagram || "https://www.instagram.com/alfatih_organizer",
+      tiktok: s.tiktok || "https://www.tiktok.com/@alfatihwo", facebook: s.facebook || "https://www.facebook.com/Alfatihwo",
+      threads: s.threads || "https://www.threads.com/@alfatih_organizer",
       maps_url: s.maps_url || "", address: s.address || "",
       consultation_hours: s.consultation_hours || ""
     };
@@ -501,6 +502,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
 
   function adminSaveSettings(settings) {
     var clean = normSettings(settings);
+    var threadsVal = clean.threads; delete clean.threads; // kolom threads belum ada di site_settings, lihat supabase/update-sosmed.sql
     if (!CONFIGURED) {
       var db = loadLocal();
       db.settings = clean;

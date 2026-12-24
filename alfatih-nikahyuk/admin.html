@@ -314,6 +314,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
           <div><label for="setInstagram">Link Instagram</label><input id="setInstagram" type="url" placeholder="https://instagram.com/..."></div>
           <div><label for="setTiktok">Link TikTok</label><input id="setTiktok" type="url" placeholder="https://tiktok.com/@..."></div>
           <div><label for="setFacebook">Link Facebook</label><input id="setFacebook" type="url" placeholder="https://facebook.com/..."></div>
+          <div><label for="setThreads">Link Threads</label><input id="setThreads" type="url" placeholder="https://threads.com/@..."></div>
           <div><label for="setMaps">Link Google Maps</label><input id="setMaps" type="url" placeholder="https://maps.app.goo.gl/..."></div>
         </div>
         <label for="setAddress">Alamat / area layanan</label>
@@ -956,6 +957,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       $("setInstagram").value = s.instagram;
       $("setTiktok").value = s.tiktok;
       $("setFacebook").value = s.facebook;
+      $("setThreads").value = s.threads || "";
       $("setMaps").value = s.maps_url;
       $("setAddress").value = s.address;
       $("setHours").value = s.consultation_hours;
@@ -971,6 +973,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       instagram: $("setInstagram").value.trim(),
       tiktok: $("setTiktok").value.trim(),
       facebook: $("setFacebook").value.trim(),
+      threads: $("setThreads").value.trim(),
       maps_url: $("setMaps").value.trim(),
       address: $("setAddress").value.trim(),
       consultation_hours: $("setHours").value.trim()

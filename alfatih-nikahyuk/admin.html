@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self'">
 <title>Dashboard Admin — Alfatih Organizer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -133,6 +135,16 @@ form.editor{margin-top:6px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--brown);color:var(--ivory);padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.error{background:var(--danger);color:#fff}
 .error-text{color:var(--danger);font-size:14px;margin-top:12px;text-align:center}
+.promo-banner-card{border-top:4px solid var(--gold);background:linear-gradient(180deg,#FFFDF9,#FBF3E4)}
+.promo-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#571D30,#6F263D 60%,#7D2D47);color:#F5EFE6;border:1px solid rgba(198,163,106,.55);border-radius:16px;padding:20px;margin-bottom:14px}
+.promo-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(198,163,106,.35);border-radius:11px;pointer-events:none}
+.promo-card .code{font-family:"Playfair Display",Georgia,serif;font-size:30px;letter-spacing:3px;color:#E8CCA0;font-weight:700}
+.promo-card .meta{color:#EADBC7}
+.promo-card .badge{background:rgba(198,163,106,.22);color:#E8CCA0}
+.promo-card .badge.off{background:rgba(245,239,230,.14);color:#CBB9A6}
+.promo-card .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative}
+.promo-card .btn-ghost{border-color:rgba(232,204,160,.6);color:#F5EFE6}
+.promo-card .btn-danger{border-color:rgba(255,180,180,.5);color:#FFC9C9}
 footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 .info-list{display:grid;gap:12px}.info-list .row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #EFE4D3;padding-bottom:10px;font-size:14.5px}
 .info-list dt{color:#8A7663;font-weight:600}.info-list dd{font-weight:700;text-align:right;word-break:break-word}
@@ -175,7 +187,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         <p id="loginError" class="error-text hidden"></p>
         <button id="loginBtn" type="submit" class="btn btn-primary">MASUK DASHBOARD</button>
       </form>
-      <button id="showSignupBtn" type="button" class="btn btn-ghost signup-toggle">Buat Akun Admin</button>
+      <!-- Pendaftaran admin ditutup: akun owner sudah dibuat, signup server dimatikan. -->
       <form id="signupForm" class="hidden">
         <p class="signup-note">Belum punya akun admin? Buat akun sendiri di sini dengan email dan password pilihan Anda. Pendaftaran hanya dibuka sementara untuk owner Alfatih Organizer.</p>
         <label for="signupEmail">Email Admin</label>
@@ -216,6 +228,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       <button data-tab="portfolio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>Portofolio</button>
       <button data-tab="testimonials"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5z"/></svg>Testimoni</button>
       <button data-tab="leads"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12.5h5"/></svg>Permintaan Klien<span class="count hidden" id="leadCount">0</span></button>
+      <button data-tab="promo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 012-2h4l11 11-6 6L3 9z"/><circle cx="8" cy="8" r="1.8"/></svg>Kode Promo</button>
       <button data-tab="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Kontak &amp; Sosmed</button>
       <button data-tab="website"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg>Pengaturan Website</button>
     </nav>
@@ -298,6 +311,35 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       </div>
       <div id="testimonialEditor"></div>
       <div id="testimonialList"></div>
+    </section>
+
+    <!-- ===== Kode Promo & Promo Terbaru ===== -->
+    <section id="tab-promo" class="hidden">
+      <div class="panel-head">
+        <h2>Kode Promo</h2>
+        <button class="btn btn-maroon btn-sm" id="addPromoBtn">+ Tambah Kode Promo</button>
+        <p>Atur kode diskon yang bisa dipakai pengunjung di keranjang website. Kode huruf besar tanpa spasi, contoh: NIKAH2027.</p>
+      </div>
+      <div id="promoEditor"></div>
+      <div id="promoList"></div>
+      <div class="panel-head" style="margin-top:34px">
+        <h2>Promo Terbaru di Landing Page</h2>
+        <p>Bagian promo mewah di halaman utama. Nyalakan hanya bila ada promo resmi dari owner; matikan dan bagian itu hilang bersih dari website.</p>
+      </div>
+      <form id="promoBannerForm" class="card promo-banner-card">
+        <label class="check"><input id="pbActive" type="checkbox"> Tampilkan Promo Terbaru di landing page</label>
+        <label>Judul promo</label>
+        <input id="pbTitle" maxlength="120" placeholder="Contoh: Promo Musim Nikah 2027">
+        <label>Isi / penjelasan promo</label>
+        <textarea id="pbDesc" rows="3" maxlength="600" placeholder="Contoh: Konsultasi gratis dan penawaran khusus untuk pemesanan bulan ini. Syarat dan ketentuan berlaku."></textarea>
+        <div class="grid2">
+          <div><label>Kode promo terkait <span class="hint">— boleh kosong</span></label>
+          <input id="pbCode" maxlength="40" placeholder="Contoh: NIKAH2027" style="text-transform:uppercase"></div>
+          <div><label>Berlaku sampai <span class="hint">— boleh kosong</span></label>
+          <input id="pbEnd" type="date"></div>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn btn-gold" id="savePromoBannerBtn">Simpan Promo Terbaru</button></div>
+      </form>
     </section>
 
     <!-- ===== Kontak & Sosmed ===== -->
@@ -471,10 +513,10 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
   function setSignupVisible(show) {
     $("signupForm").classList.toggle("hidden", !show);
     $("loginForm").classList.toggle("hidden", show);
-    $("showSignupBtn").classList.toggle("hidden", show);
+    var sb=$("showSignupBtn"); if(sb)sb.classList.toggle("hidden", show);
     if (show) $("signupEmail").focus(); else $("loginEmail").focus();
   }
-  $("showSignupBtn").addEventListener("click", function () { setSignupVisible(true); });
+  if ($("showSignupBtn")) $("showSignupBtn").addEventListener("click", function () { setSignupVisible(true); });
   $("hideSignupBtn").addEventListener("click", function () { setSignupVisible(false); });
 
   $("signupForm").addEventListener("submit", function (e) {
@@ -506,7 +548,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 
   /* ---------- Tabs / sidebar ---------- */
   var TAB_TITLES = { dashboard: "Dashboard", packages: "Kelola Paket", portfolio: "Portofolio",
-    testimonials: "Testimoni", leads: "Permintaan Klien", settings: "Kontak & Sosmed",
+    testimonials: "Testimoni", leads: "Permintaan Klien", promo: "Kode Promo", settings: "Kontak & Sosmed",
     website: "Pengaturan Website" };
   function closeSidebar() { $("sidebar").classList.remove("open"); $("scrim").classList.remove("show"); }
   function openTab(name) {
@@ -544,7 +586,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
   document.querySelector("[data-refresh='leads']").addEventListener("click", loadLeads);
 
   function loadAll() {
-    loadLeads(); loadPackages(); loadPortfolio(); loadTestimonials(); loadSettings();
+    loadLeads(); loadPackages(); loadPortfolio(); loadTestimonials(); loadSettings(); loadPromos();
   }
 
   /* ============================================================
@@ -788,7 +830,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
               (p.is_active ? '' : '<span class="badge off">Nonaktif</span>') + '</div>' +
             '<div class="meta">' + (p.media_type === "video" ? "Video" : "Foto") + ' &middot; ' + esc(p.url) + '</div>' +
             '<div class="actions">' +
-              '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="' + esc(p.url) + '">Lihat</a>' +
+              '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="' + esc(DB.safeUrl(p.url) || "#") + '">Lihat</a>' +
               '<button class="btn btn-danger btn-sm" data-port-delete="' + esc(p.id) + '">Hapus</button>' +
             '</div>' +
           '</div></div></article>';
@@ -949,6 +991,105 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
   });
 
   /* ============================================================
+     KODE PROMO + PROMO TERBARU
+     ============================================================ */
+  var editingPromo = null;
+  function promoValueLabel(p) {
+    return p.discount_type === "persen" ? ("Diskon " + p.discount_value + "%")
+      : ("Potongan " + DB.formatRupiah(p.discount_value));
+  }
+  function loadPromos() {
+    DB.listPromos().then(function (rows) {
+      if (!rows.length) {
+        $("promoList").innerHTML = '<div class="empty"><strong>Belum ada kode promo</strong>' +
+          'Tekan "+ Tambah Kode Promo" untuk membuat kode pertama, contoh NIKAH2027.</div>';
+        $("promoList").dataset.rows = "[]";
+        return;
+      }
+      $("promoList").innerHTML = rows.map(function (p) {
+        var ended = p.ends_at && new Date(p.ends_at + "T23:59:59") < new Date();
+        return '<article class="promo-card"><div class="code">' + esc(p.code) +
+          '<span class="badge' + (p.is_active && !ended ? '' : ' off') + '">' +
+          (ended ? "Berakhir" : p.is_active ? "Aktif" : "Nonaktif") + '</span></div>' +
+          '<div class="meta">' + esc(promoValueLabel(p)) +
+          (p.min_spend ? ' &middot; minimal belanja ' + esc(DB.formatRupiah(p.min_spend)) : '') +
+          (p.ends_at ? ' &middot; berlaku sampai ' + esc(fmtDate(p.ends_at)) : '') + '</div>' +
+          '<div class="actions">' +
+            '<button class="btn btn-ghost btn-sm" data-promo-edit="' + esc(p.id) + '">Edit</button>' +
+            '<button class="btn btn-danger btn-sm" data-promo-delete="' + esc(p.id) + '">Hapus</button>' +
+          '</div></article>';
+      }).join("");
+      $("promoList").dataset.rows = JSON.stringify(rows);
+    }).catch(fail);
+  }
+  function openPromoEditor(p) {
+    editingPromo = p || null;
+    p = p || { code: "", discount_type: "persen", discount_value: "", min_spend: 0, is_active: true, ends_at: "" };
+    $("promoEditor").innerHTML =
+      '<form class="card editor promo-banner-card" id="promoForm"><h3>' + (p.id ? "Edit Kode Promo" : "Tambah Kode Promo") + '</h3>' +
+      '<label>Kode promo</label>' +
+      '<input id="promoCode" required maxlength="40" value="' + esc(p.code) + '" placeholder="Contoh: NIKAH2027" style="text-transform:uppercase">' +
+      '<div class="grid2"><div><label>Jenis diskon</label><select id="promoType">' +
+        '<option value="persen"' + (p.discount_type === "persen" ? " selected" : "") + '>Persen (%)</option>' +
+        '<option value="nominal"' + (p.discount_type === "nominal" ? " selected" : "") + '>Nominal rupiah</option></select></div>' +
+      '<div><label>Nilai diskon</label>' +
+      '<input id="promoValue" type="number" min="1" required value="' + esc(p.discount_value) + '" placeholder="Contoh: 10 untuk 10%, atau 1000000"></div></div>' +
+      '<div class="grid2"><div><label>Minimal belanja (Rp) <span class="hint">— 0 bila tanpa minimal</span></label>' +
+      '<input id="promoMin" type="number" min="0" step="1000" value="' + esc(p.min_spend || 0) + '"></div>' +
+      '<div><label>Berlaku sampai <span class="hint">— boleh kosong</span></label>' +
+      '<input id="promoEnd" type="date" value="' + esc(p.ends_at || "") + '"></div></div>' +
+      '<label class="check"><input id="promoActive" type="checkbox"' + (p.is_active ? " checked" : "") + '> Kode aktif (bisa dipakai pengunjung)</label>' +
+      '<div class="form-actions"><button type="submit" class="btn btn-gold">Simpan Kode Promo</button>' +
+      '<button type="button" class="btn btn-ghost" id="promoCancel">Batal</button></div></form>';
+    $("promoEditor").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("promoCancel").addEventListener("click", function () { $("promoEditor").innerHTML = ""; editingPromo = null; });
+    $("promoForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      DB.savePromo({
+        id: editingPromo ? editingPromo.id : null,
+        code: $("promoCode").value.trim().toUpperCase().replace(/\s+/g, ""),
+        discount_type: $("promoType").value,
+        discount_value: Number($("promoValue").value) || 0,
+        min_spend: Number($("promoMin").value) || 0,
+        ends_at: $("promoEnd").value || "",
+        is_active: $("promoActive").checked
+      }).then(function () {
+        toast("Kode promo tersimpan."); $("promoEditor").innerHTML = ""; editingPromo = null; loadPromos();
+      }).catch(fail);
+    });
+  }
+  $("addPromoBtn").addEventListener("click", function () { openPromoEditor(null); });
+  $("promoList").addEventListener("click", function (e) {
+    var rows = JSON.parse($("promoList").dataset.rows || "[]");
+    var editBtn = e.target.closest("[data-promo-edit]");
+    var delBtn = e.target.closest("[data-promo-delete]");
+    if (editBtn) {
+      var p = rows.find(function (r) { return String(r.id) === editBtn.dataset.promoEdit; });
+      if (p) openPromoEditor(p);
+    }
+    if (delBtn) {
+      if (!confirm("Hapus kode promo ini? Pengunjung tidak bisa memakainya lagi.")) return;
+      DB.deletePromo(delBtn.dataset.promoDelete)
+        .then(function () { toast("Kode promo dihapus."); loadPromos(); }).catch(fail);
+    }
+  });
+  $("promoBannerForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = $("savePromoBannerBtn"); btn.disabled = true;
+    DB.getSettings().then(function (s) {
+      s.promo_active = $("pbActive").checked;
+      s.promo_title = $("pbTitle").value.trim();
+      s.promo_desc = $("pbDesc").value.trim();
+      s.promo_code = $("pbCode").value.trim().toUpperCase().replace(/\s+/g, "");
+      s.promo_end = $("pbEnd").value || "";
+      if (s.promo_active && !s.promo_title) throw new Error("Isi judul promo dulu sebelum ditampilkan.");
+      return DB.adminSaveSettings(s);
+    }).then(function () { toast("Promo Terbaru tersimpan."); })
+      .catch(fail)
+      .finally(function () { btn.disabled = false; });
+  });
+
+  /* ============================================================
      KONTAK & SOSMED
      ============================================================ */
   function loadSettings() {
@@ -961,6 +1102,11 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       $("setMaps").value = s.maps_url;
       $("setAddress").value = s.address;
       $("setHours").value = s.consultation_hours;
+      $("pbActive").checked = !!s.promo_active;
+      $("pbTitle").value = s.promo_title || "";
+      $("pbDesc").value = s.promo_desc || "";
+      $("pbCode").value = s.promo_code || "";
+      $("pbEnd").value = s.promo_end || "";
     }).catch(fail);
   }
 

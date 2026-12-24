@@ -25,6 +25,17 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
   var LS_DEMO_KEY = "alfatih_demo_v1";
   var SESSION_KEY = "alfatih_admin_session";
   var DEMO_SESSION_KEY = "alfatih_demo_session";
+  var PROMO_LOCAL_KEY = "alfatih_promo_codes_local";
+  var PROMO_BANNER_KEY = "alfatih_promo_banner_local";
+  /* URL aman: hanya http/https atau path relatif assets/. Selain itu kosong. */
+  function safeUrl(u) {
+    var v = String(u || "").trim();
+    if (!v) return "";
+    if (/^https?:\/\//i.test(v)) return v;
+    if (/^assets\/[a-zA-Z0-9._\/-]+$/.test(v)) return v;
+    return "";
+  }
+  function clip(v, n) { return String(v == null ? "" : v).slice(0, n); }
   /* Akun demo KHUSUS mode pratinjau lokal untuk melihat dashboard.
      Ini bukan kredensial asli dan tidak berlaku setelah Supabase aktif. */
   var DEMO_EMAIL = "demo@alfatih.id";
@@ -237,9 +248,9 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
   function normPackage(p) {
     p = p || {};
     return {
-      id: p.id, name: p.name || "", price: (p.price === "" || p.price == null) ? null : Number(p.price),
+      id: p.id, name: clip(p.name, 200), price: (p.price === "" || p.price == null) ? null : Number(p.price),
       price_note: (p.price_note || "").replace(/Price List 2026/g, "Price List 2027"), description: (p.description || "").replace(/Price List 2026/g, "Price List 2027"),
-      facilities: asArray(p.facilities), image_url: p.image_url || "",
+      facilities: asArray(p.facilities).map(function (x) { return clip(x, 300); }), image_url: safeUrl(p.image_url),
       slug: p.slug || "", category: p.category || "", venue_name: p.venue_name || "",
       tier: p.tier || "", prices: (p.prices && typeof p.prices === "object") ? p.prices : {},
       freebies: asArray(p.freebies),
@@ -250,7 +261,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
     p = p || {};
     return {
       id: p.id, title: p.title || "", category: p.category || "Dekorasi",
-      media_type: p.media_type === "video" ? "video" : "photo", url: p.url || "",
+      media_type: p.media_type === "video" ? "video" : "photo", url: safeUrl(p.url),
       is_active: p.is_active !== false, sort_order: Number(p.sort_order) || 0
     };
   }
@@ -265,12 +276,34 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
   function normSettings(s) {
     s = s || {};
     return {
-      id: 1, whatsapp: s.whatsapp || "", instagram: s.instagram || "https://www.instagram.com/alfatih_organizer",
-      tiktok: s.tiktok || "https://www.tiktok.com/@alfatihwo", facebook: s.facebook || "https://www.facebook.com/Alfatihwo",
-      threads: s.threads || "https://www.threads.com/@alfatih_organizer",
-      maps_url: s.maps_url || "", address: s.address || "",
-      consultation_hours: s.consultation_hours || ""
+      id: 1, whatsapp: clip(s.whatsapp, 30), instagram: safeUrl(s.instagram) || "https://www.instagram.com/alfatih_organizer",
+      tiktok: safeUrl(s.tiktok) || "https://www.tiktok.com/@alfatihwo", facebook: safeUrl(s.facebook) || "https://www.facebook.com/Alfatihwo",
+      threads: safeUrl(s.threads) || "https://www.threads.com/@alfatih_organizer",
+      maps_url: safeUrl(s.maps_url), address: clip(s.address, 300),
+      consultation_hours: clip(s.consultation_hours, 200),
+      promo_active: s.promo_active === true,
+      promo_title: clip(s.promo_title, 120), promo_desc: clip(s.promo_desc, 600),
+      promo_code: clip(s.promo_code, 40).toUpperCase().replace(/\s+/g, ""),
+      promo_end: s.promo_end || ""
     };
+  }
+  function localBanner() {
+    try { return JSON.parse(localStorage.getItem(PROMO_BANNER_KEY) || "null"); } catch (e) { return null; }
+  }
+  function saveLocalBanner(s) {
+    try { localStorage.setItem(PROMO_BANNER_KEY, JSON.stringify({
+      promo_active: !!s.promo_active, promo_title: s.promo_title || "", promo_desc: s.promo_desc || "",
+      promo_code: s.promo_code || "", promo_end: s.promo_end || "" })); } catch (e) {}
+  }
+  function mergeBanner(settings, row) {
+    /* Bila kolom promo belum ada di database, pakai simpanan lokal browser ini. */
+    if (!row || row.promo_active === undefined) {
+      var b = localBanner();
+      if (b) { settings.promo_active = !!b.promo_active; settings.promo_title = b.promo_title || "";
+        settings.promo_desc = b.promo_desc || ""; settings.promo_code = b.promo_code || "";
+        settings.promo_end = b.promo_end || ""; }
+    }
+    return settings;
   }
   function normLead(l) {
     l = l || {};
@@ -324,8 +357,8 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
   function getSettings() {
     if (!CONFIGURED) return Promise.resolve(normSettings(loadLocal().settings));
     return rest("site_settings?select=*&id=eq.1")
-      .then(function (rows) { return normSettings(rows && rows[0]); })
-      .catch(function (err) { console.error(err); return normSettings(null); });
+      .then(function (rows) { return mergeBanner(normSettings(rows && rows[0]), rows && rows[0]); })
+      .catch(function (err) { console.error(err); return mergeBanner(normSettings(null), null); });
   }
 
   /* saveLead(data) — dipanggil form Custom Paket.
@@ -334,6 +367,14 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
      Status selalu mulai "baru". Mengembalikan lead tersimpan. */
   function saveLead(data) {
     var lead = normLead(data || {});
+    lead.name = clip(lead.name, 120); lead.partner_name = clip(lead.partner_name, 120);
+    lead.whatsapp = clip(lead.whatsapp.replace(/[^0-9+]/g, ""), 20);
+    lead.email = clip(lead.email, 120); lead.location = clip(lead.location, 200);
+    lead.event_type = clip(lead.event_type, 80); lead.budget = clip(lead.budget, 80);
+    lead.package_name = clip(lead.package_name, 300); lead.notes = clip(lead.notes, 1000);
+    lead.services = (lead.services || []).slice(0, 12).map(function (x) { return clip(x, 80); });
+    lead.items = (lead.items || []).slice(0, 20);
+    if (lead.guest_count != null && (lead.guest_count < 0 || lead.guest_count > 100000)) lead.guest_count = null;
     delete lead.id; delete lead.created_at;
     lead.status = "baru";
     if (!lead.name) {
@@ -399,6 +440,9 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
      mati), atau { needsConfirmation: true } bila harus klik tautan
      konfirmasi di email dulu. */
   function signUp(email, password) {
+    /* Pendaftaran admin DITUTUP: akun owner sudah dibuat dan signup
+       server dimatikan. Fungsi ini sengaja menolak semua pendaftaran. */
+    return Promise.reject(new Error("Pendaftaran admin sudah ditutup. Gunakan akun admin yang sudah ada."));
     if (!CONFIGURED) {
       return Promise.reject(new Error("Pendaftaran hanya tersedia setelah Supabase terhubung."));
     }
@@ -502,20 +546,137 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
 
   function adminSaveSettings(settings) {
     var clean = normSettings(settings);
-    var threadsVal = clean.threads; delete clean.threads; // kolom threads belum ada di site_settings, lihat supabase/update-sosmed.sql
+    saveLocalBanner(clean);
     if (!CONFIGURED) {
       var db = loadLocal();
       db.settings = clean;
       saveLocal(db);
       return Promise.resolve(clean);
     }
-    return rest("site_settings?id=eq.1",
-      { method: "PATCH", body: clean, auth: true, prefer: "return=representation" })
+    var full = Object.assign({}, clean);
+    if (!full.promo_end) full.promo_end = null;
+    function stripOptional(o) {
+      var c = Object.assign({}, o);
+      delete c.threads; delete c.promo_active; delete c.promo_title;
+      delete c.promo_desc; delete c.promo_code; delete c.promo_end;
+      return c;
+    }
+    function patch(body) {
+      return rest("site_settings?id=eq.1",
+        { method: "PATCH", body: body, auth: true, prefer: "return=representation" });
+    }
+    return patch(full).catch(function () { return patch(stripOptional(full)); })
       .then(function (rows) {
-        if (rows && rows[0]) return normSettings(rows[0]);
-        return rest("site_settings", { method: "POST", body: clean, auth: true, prefer: "return=representation" })
-          .then(function (r2) { return normSettings(r2 && r2[0]); });
+        if (rows && rows[0]) return mergeBanner(normSettings(rows[0]), rows[0]);
+        return rest("site_settings", { method: "POST", body: stripOptional(full), auth: true, prefer: "return=representation" })
+          .then(function (r2) { return mergeBanner(normSettings(r2 && r2[0]), r2 && r2[0]); });
       });
+  }
+
+  /* ============================================================
+     KODE PROMO — tabel promo_codes (lihat supabase/promo.sql).
+     Bila tabel belum dibuat, fallback simpanan lokal browser ini
+     supaya dashboard tetap bisa dipakai; kode lokal hanya berlaku
+     di browser yang sama sampai SQL dijalankan.
+     ============================================================ */
+  function normPromo(p) {
+    p = p || {};
+    var type = p.discount_type === "nominal" ? "nominal" : "persen";
+    return {
+      id: p.id || null,
+      code: clip(p.code, 40).toUpperCase().replace(/\s+/g, ""),
+      discount_type: type,
+      discount_value: Math.max(0, Number(p.discount_value) || 0),
+      min_spend: Math.max(0, Number(p.min_spend) || 0),
+      is_active: p.is_active !== false,
+      ends_at: p.ends_at || ""
+    };
+  }
+  function localPromos() {
+    try { var v = JSON.parse(localStorage.getItem(PROMO_LOCAL_KEY) || "[]"); return Array.isArray(v) ? v.map(normPromo) : []; }
+    catch (e) { return []; }
+  }
+  function saveLocalPromos(list) {
+    try { localStorage.setItem(PROMO_LOCAL_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function promoTableMissing(err) {
+    return /promo_codes|PGRST|does not exist|schema cache/i.test(String(err && err.message || err));
+  }
+  function listPromos() {
+    if (!CONFIGURED) return Promise.resolve(localPromos());
+    return rest("promo_codes?select=*&order=created_at.desc", { auth: true })
+      .then(function (rows) { return (rows || []).map(normPromo); })
+      .catch(function (err) { if (promoTableMissing(err)) return localPromos(); throw err; });
+  }
+  function savePromo(item) {
+    var clean = normPromo(item);
+    if (!/^[A-Z0-9_-]{3,40}$/.test(clean.code)) {
+      return Promise.reject(new Error("Kode promo 3-40 karakter, huruf besar/angka/strip, tanpa spasi."));
+    }
+    if (clean.discount_type === "persen" && (clean.discount_value < 1 || clean.discount_value > 90)) {
+      return Promise.reject(new Error("Diskon persen harus 1 sampai 90."));
+    }
+    if (clean.discount_type === "nominal" && clean.discount_value < 1000) {
+      return Promise.reject(new Error("Diskon nominal minimal Rp1.000."));
+    }
+    function localSave() {
+      var list = localPromos();
+      var dup = list.find(function (x) { return x.code === clean.code && String(x.id) !== String(clean.id); });
+      if (dup) throw new Error("Kode " + clean.code + " sudah ada.");
+      if (clean.id) {
+        var i = list.findIndex(function (x) { return String(x.id) === String(clean.id); });
+        if (i >= 0) list[i] = clean; else list.unshift(clean);
+      } else { clean.id = uid(); list.unshift(clean); }
+      saveLocalPromos(list);
+      return clean;
+    }
+    if (!CONFIGURED) { try { return Promise.resolve(localSave()); } catch (e) { return Promise.reject(e); } }
+    var body = Object.assign({}, clean); delete body.id;
+    if (!body.ends_at) body.ends_at = null;
+    var req = clean.id && String(clean.id).indexOf("id-") !== 0
+      ? rest("promo_codes?id=eq." + encodeURIComponent(clean.id), { method: "PATCH", body: body, auth: true, prefer: "return=representation" })
+      : rest("promo_codes", { method: "POST", body: body, auth: true, prefer: "return=representation" });
+    return req.then(function (rows) { return normPromo(rows && rows[0]); })
+      .catch(function (err) {
+        if (/duplicate|unique/i.test(String(err.message || ""))) throw new Error("Kode " + clean.code + " sudah ada.");
+        if (promoTableMissing(err)) return localSave();
+        throw err;
+      });
+  }
+  function deletePromo(id) {
+    function localDel() { saveLocalPromos(localPromos().filter(function (x) { return String(x.id) !== String(id); })); return true; }
+    if (!CONFIGURED || String(id).indexOf("id-") === 0) return Promise.resolve(localDel());
+    return rest("promo_codes?id=eq." + encodeURIComponent(id), { method: "DELETE", auth: true })
+      .then(function () { return true; })
+      .catch(function (err) { if (promoTableMissing(err)) return localDel(); throw err; });
+  }
+  /* validatePromo(code, totalRupiah) -> {ok, promo, discount, message} */
+  function validatePromo(code, totalRupiah) {
+    var c = clip(code, 40).toUpperCase().replace(/\s+/g, "");
+    if (!c) return Promise.resolve({ ok: false, message: "Isi kode promo dulu." });
+    function judge(p) {
+      if (!p) return { ok: false, message: "Kode promo tidak ditemukan." };
+      if (!p.is_active) return { ok: false, message: "Kode promo sedang tidak aktif." };
+      if (p.ends_at && new Date(p.ends_at + "T23:59:59") < new Date()) {
+        return { ok: false, message: "Kode promo sudah berakhir." };
+      }
+      if (p.min_spend && totalRupiah < p.min_spend) {
+        return { ok: false, message: "Kode ini berlaku untuk belanja minimal " + formatRupiah(p.min_spend) + "." };
+      }
+      var d = p.discount_type === "persen"
+        ? Math.round(totalRupiah * p.discount_value / 100)
+        : Math.min(p.discount_value, totalRupiah);
+      return { ok: true, promo: p, discount: d,
+        message: "Kode " + p.code + " dipakai, potongan " + formatRupiah(d) + "." };
+    }
+    var local = localPromos().find(function (x) { return x.code === c; });
+    if (!CONFIGURED) return Promise.resolve(judge(local));
+    return rest("promo_codes?select=*&code=eq." + encodeURIComponent(c) + "&is_active=eq.true")
+      .then(function (rows) {
+        var p = rows && rows[0] ? normPromo(rows[0]) : local;
+        return judge(p);
+      })
+      .catch(function () { return judge(local); });
   }
 
   function getLeads() {
@@ -561,6 +722,13 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
      foto besar bisa membuat penyimpanan browser penuh). */
   function uploadImage(file) {
     if (!file) return Promise.reject(new Error("Tidak ada file dipilih."));
+    var okTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+    if (okTypes.indexOf(file.type) < 0) {
+      return Promise.reject(new Error("File harus foto JPG, PNG, WebP, atau GIF."));
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      return Promise.reject(new Error("Foto maksimal 5 MB. Kompres dulu fotonya, lalu unggah lagi."));
+    }
     if (!CONFIGURED) {
       return new Promise(function (resolve, reject) {
         var reader = new FileReader();
@@ -626,6 +794,8 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
     updateLeadStatus: updateLeadStatus,
     deleteLead: deleteLead,
     uploadImage: uploadImage,
+    listPromos: listPromos, savePromo: savePromo, deletePromo: deletePromo,
+    validatePromo: validatePromo, safeUrl: safeUrl,
     /* helper */
     waLink: waLink,
     formatRupiah: formatRupiah

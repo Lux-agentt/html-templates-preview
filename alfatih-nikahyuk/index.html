@@ -856,7 +856,7 @@ html{scroll-padding-top:84px}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop19"></script>
+<script src="js/data.js?v=shop20"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1188,7 +1188,7 @@ function renderFeatured(){
  const cardSet=clone=>FEATURED.map((f,fi)=>{
   const p=products.find(x=>x.id===f.id); if(!p)return '';
   return `<article class="product feat-card" style="--i:${fi}"${clone?' aria-hidden="true"':''}>
-  <div class="product-photo"><img src="${safeImg(p.img)}" alt="${escH(p.name)}" loading="lazy"><span class="badge badge-unggulan">★ Unggulan</span><span class="feat-label">${escH(f.label)}</span></div>
+  <div class="product-photo"><img src="${safeImg(p.img)}" alt="${escH(p.name)}"><span class="badge badge-unggulan">★ Unggulan</span><span class="feat-label">${escH(f.label)}</span></div>
   <div class="product-body"><h3>${escH(p.name)}</h3><p class="meta">${escH(p.meta)}</p><p class="feat-reason">${escH(f.reason)}</p><ul class="hl mini">${highlightsFor(p).slice(0,3).map(x=>`<li>${escH(x)}</li>`).join('')}</ul>
   <div>${priceBlock(p)}</div>
   <div class="product-actions"><button class="btn btn-line" type="button" data-feat-detail="${p.id}">Lihat Detail</button><button class="btn btn-line" type="button" data-feat-cart="${p.id}">+ Keranjang</button><button class="btn btn-maroon span2" type="button" data-feat-checkout="${p.id}">Checkout</button></div>
@@ -1497,17 +1497,18 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
 
 </script>
 <script>
-/* shop18: foto assets tersimpan sebagai teks base64 di repo (push hanya teks),
-   decode jadi gambar asli di browser. */
+/* shop20: foto assets tersimpan sebagai teks base64 di repo (push hanya teks),
+   pasang sebagai data URL (lebih andal di Safari iPhone daripada blob URL,
+   yang membuat foto Paket Unggulan hilang di HP Rizqi pada shop19).
+   loading=lazy juga dilepas sebelum src diganti: Safari menunda gambar lazy
+   di deret geser horizontal dan tidak pernah memuatnya. */
 (function(){
  var cache={};
- function blobUrl(path){
+ function dataUrl(path){
   if(!cache[path])cache[path]=fetch(path).then(function(r){return r.text()}).then(function(t){
    t=t.trim();
    if(t.indexOf('/9j/')!==0&&t.indexOf('iVBOR')!==0)return path;
-   var bin=atob(t),bytes=new Uint8Array(bin.length);
-   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-   return URL.createObjectURL(new Blob([bytes],{type:path.slice(-4)==='.png'?'image/png':'image/jpeg'}));
+   return 'data:'+(path.slice(-4)==='.png'?'image/png':'image/jpeg')+';base64,'+t;
   }).catch(function(){return path});
   return cache[path];
  }
@@ -1515,10 +1516,11 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
   var src=img.getAttribute('src')||'';
   if(src.indexOf('assets/')!==0||img.dataset.fotoFix)return;
   img.dataset.fotoFix='1';
-  blobUrl(src).then(function(u){img.src=u});
+  img.removeAttribute('loading');
+  dataUrl(src).then(function(u){if(img.isConnected)img.src=u});
  }
  function scan(root){(root.querySelectorAll?root.querySelectorAll('img'):[]).forEach(fix)}
- blobUrl('assets/hero-asli.jpg').then(function(u){
+ dataUrl('assets/hero-asli.jpg').then(function(u){
   document.documentElement.style.setProperty('--hero-img','url("'+u+'")');
  });
  scan(document);

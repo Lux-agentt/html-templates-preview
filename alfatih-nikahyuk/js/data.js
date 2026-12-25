@@ -303,6 +303,19 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
         settings.promo_desc = b.promo_desc || ""; settings.promo_code = b.promo_code || "";
         settings.promo_end = b.promo_end || ""; }
     }
+    /* Contoh promo (permintaan Rizqi 25 Des 2026): selama owner belum
+       menyimpan promo apa pun di dashboard (judul kosong), tampilkan
+       contoh berlabel jelas. Begitu owner menyimpan judul promo sendiri
+       di dashboard, data database menang dan contoh ini hilang. Owner
+       mematikan contoh dengan menyimpan judul promo lalu melepas centang
+       "Tampilkan Promo Terbaru". */
+    if (!settings.promo_title && !settings.promo_desc && !settings.promo_code) {
+      settings.promo_active = true;
+      settings.promo_title = "Contoh Promo Musim Nikah 2027";
+      settings.promo_desc = "Ini contoh tampilan promo supaya terlihat bentuknya di halaman utama. Owner bisa mengganti judul, isi, dan kode ini, atau mematikannya, lewat dashboard menu Kode Promo.";
+      settings.promo_code = "CONTOH10";
+      settings.promo_end = "";
+    }
     return settings;
   }
   function normLead(l) {
@@ -670,13 +683,19 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
         message: "Kode " + p.code + " dipakai, potongan " + formatRupiah(d) + "." };
     }
     var local = localPromos().find(function (x) { return x.code === c; });
-    if (!CONFIGURED) return Promise.resolve(judge(local));
+    /* Kode contoh CONTOH10 (diskon 10%) supaya tombol promo contoh di
+       landing page benar-benar berfungsi. Bila owner membuat kode
+       CONTOH10 sendiri di dashboard, data database yang dipakai. */
+    var contoh = c === "CONTOH10"
+      ? { code: "CONTOH10", discount_type: "persen", discount_value: 10, min_spend: 0, is_active: true, ends_at: "" }
+      : null;
+    if (!CONFIGURED) return Promise.resolve(judge(local || contoh));
     return rest("promo_codes?select=*&code=eq." + encodeURIComponent(c) + "&is_active=eq.true")
       .then(function (rows) {
-        var p = rows && rows[0] ? normPromo(rows[0]) : local;
+        var p = rows && rows[0] ? normPromo(rows[0]) : (local || contoh);
         return judge(p);
       })
-      .catch(function () { return judge(local); });
+      .catch(function () { return judge(local || contoh); });
   }
 
   function getLeads() {

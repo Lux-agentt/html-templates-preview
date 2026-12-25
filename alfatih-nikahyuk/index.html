@@ -21,7 +21,7 @@ nav.main{margin-left:auto;display:flex;gap:24px;font-size:14px;font-weight:600}n
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer;transition:.2s}.btn:active{transform:scale(.97)}
 .btn-maroon{background:var(--maroon);color:white}.btn-gold{background:var(--gold);color:#3d2415}.btn-line{background:white;border:1px solid var(--beige);color:var(--maroon)}
 .hero{position:relative;overflow:hidden;background:var(--maroon2);color:white}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(58,15,29,.94) 0%,rgba(84,24,43,.78) 48%,rgba(84,24,43,.18) 100%),url(assets/hero-asli.jpg) center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(58,15,29,.94) 0%,rgba(84,24,43,.78) 48%,rgba(84,24,43,.18) 100%),var(--hero-img,none) center/cover}
 .hero-in{position:relative;padding:72px 0 64px;max-width:720px}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:11px;font-weight:800;color:#E8CCA0}
 h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.05;margin:0}h1{font-size:clamp(44px,7vw,76px);margin:14px 0}h1 em{color:#E8CCA0}
 .hero p{font-size:17px;line-height:1.7;color:#F7EAD9;max-width:620px}
@@ -225,7 +225,7 @@ nav.main a:hover:after{width:100%}
 .btn:hover{transform:translateY(-1px)}
 /* Hero full-bleed foto asli */
 .hero{min-height:min(94svh,880px);display:flex;align-items:flex-end}
-.hero:before{background:linear-gradient(180deg,rgba(42,10,20,.42) 0%,rgba(58,15,29,.18) 34%,rgba(58,15,29,.72) 72%,rgba(42,10,20,.94) 100%),linear-gradient(90deg,rgba(58,15,29,.55),transparent 62%),url(assets/hero-asli.jpg) center 32%/cover;transform:scale(1.04);animation:heroZoom 9s ease-out both}
+.hero:before{background:linear-gradient(180deg,rgba(42,10,20,.42) 0%,rgba(58,15,29,.18) 34%,rgba(58,15,29,.72) 72%,rgba(42,10,20,.94) 100%),linear-gradient(90deg,rgba(58,15,29,.55),transparent 62%),var(--hero-img,none) center 32%/cover;transform:scale(1.04);animation:heroZoom 9s ease-out both}
 @keyframes heroZoom{from{transform:scale(1.10)}to{transform:scale(1.04)}}
 .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold) 22%,var(--gold2) 50%,var(--gold) 78%,transparent)}
 .hero-in{width:min(1180px,100% - 32px);max-width:none;padding:120px 0 54px}
@@ -856,7 +856,7 @@ html{scroll-padding-top:84px}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop17"></script>
+<script src="js/data.js?v=shop18"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1495,6 +1495,38 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
  document.getElementById('shopNext').onclick=()=>grid.scrollBy({left:step(),behavior:'smooth'});
 })();
 
+</script>
+<script>
+/* shop18: foto assets tersimpan sebagai teks base64 di repo (push hanya teks),
+   decode jadi gambar asli di browser. */
+(function(){
+ var cache={};
+ function blobUrl(path){
+  if(!cache[path])cache[path]=fetch(path).then(function(r){return r.text()}).then(function(t){
+   t=t.trim();
+   if(t.indexOf('/9j/')!==0&&t.indexOf('iVBOR')!==0)return path;
+   var bin=atob(t),bytes=new Uint8Array(bin.length);
+   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+   return URL.createObjectURL(new Blob([bytes],{type:path.slice(-4)==='.png'?'image/png':'image/jpeg'}));
+  }).catch(function(){return path});
+  return cache[path];
+ }
+ function fix(img){
+  var src=img.getAttribute('src')||'';
+  if(src.indexOf('assets/')!==0||img.dataset.fotoFix)return;
+  img.dataset.fotoFix='1';
+  blobUrl(src).then(function(u){img.src=u});
+ }
+ function scan(root){(root.querySelectorAll?root.querySelectorAll('img'):[]).forEach(fix)}
+ blobUrl('assets/hero-asli.jpg').then(function(u){
+  document.documentElement.style.setProperty('--hero-img','url("'+u+'")');
+ });
+ scan(document);
+ new MutationObserver(function(ms){ms.forEach(function(m){
+  m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='IMG')fix(n);scan(n)}});
+  if(m.type==='attributes'&&m.target.tagName==='IMG')fix(m.target);
+ })}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+})();
 </script>
 </body>
 </html>

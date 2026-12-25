@@ -637,6 +637,63 @@ html{scroll-padding-top:84px}
 .product-grid{touch-action:pan-x pan-y;scroll-behavior:auto;scroll-snap-type:none}
 .product-grid .product{scroll-snap-align:none;touch-action:pan-x pan-y}
 @media(min-width:901px){.product-grid{scroll-snap-type:x proximity}.product-grid .product{scroll-snap-align:start}}
+
+/* shop21: teks dikecilkan ~10-15% atas permintaan owner (25 Des 2026),
+   layout/fitur/foto/promo/geser tidak berubah. Input form tetap 16px
+   supaya Safari iPhone tidak auto-zoom saat mengetik. */
+body{font-size:15px}
+.brand{font-size:19px}
+nav.main{font-size:13.5px}
+.hero h1{font-size:clamp(46px,8vw,92px)}
+.hero-script{font-size:clamp(26px,4vw,37px)}
+.hero p{font-size:15.5px}
+.hero-stats b{font-size:30px}
+.sec-head h2{font-size:clamp(33px,5vw,51px)}
+.sec-head>p{font-size:14.5px}
+.promo-frame h2{font-size:clamp(36px,6.2vw,56px)}
+.promo-desc{font-size:15px}
+.promo-code{font-size:23px}
+.product h3{font-size:21.5px}
+.product .price{font-size:29px}
+.card h3{font-size:26.5px}
+.estimate strong{font-size:30px}
+.cat h3{font-size:22px}
+.calc h3{font-size:35px}
+.split h2{font-size:clamp(33px,4.4vw,47px)}
+.step b{font-size:35px}
+.step h3{font-size:21.5px}
+.custom-cta h2,.wiz-cta h2{font-size:clamp(30px,4.4vw,46px)}
+.custom-sheet-head h3{font-size:30px}
+footer h2{font-size:clamp(46px,7vw,67px)}
+.reco-main h3{font-size:28px}
+.reco-main .price{font-size:32px}
+.reco-alt h4{font-size:20px}
+.modal-body h3{font-size:32px}
+.request h3{font-size:28px}
+.wiz-q{font-size:clamp(25px,4.4vw,35px)}
+.wiz-sheet .wiz-q{font-size:clamp(24px,5.3vw,32px)}
+.wiz-opt b{font-size:20.5px}
+.wiz-sheet .wiz-opt b{font-size:18px}
+.cart-head h3{font-size:27.5px}
+.total-box strong{font-size:28px}
+.hl-box h4{font-size:20px}
+.hl li{font-size:13.5px}
+.price-pills b{font-size:20px}
+@media(max-width:640px){
+ .custom-sheet-head h3{font-size:26px}
+ .wiz-sheet .wiz-opt b{font-size:16.5px}
+}
+@media(max-width:560px){
+ .hero h1{font-size:44px}
+ .hero p{font-size:14.5px}
+ .hero-stats b{font-size:25px}
+ .cat h3{font-size:19px}
+ .product-grid .product h3{font-size:19.5px}
+ .product-grid .product .price{font-size:24px}
+ .cart-head h3{font-size:23.5px}
+ .total-box strong{font-size:24px}
+ .brand span{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -856,7 +913,7 @@ html{scroll-padding-top:84px}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop20"></script>
+<script src="js/data.js?v=shop21"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[

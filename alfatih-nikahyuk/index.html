@@ -613,6 +613,35 @@ html{scroll-padding-top:84px}
 .unggulan .unggulan-track .product{scroll-snap-align:start}
 .unggulan .unggulan-track .product-photo img{pointer-events:none;-webkit-user-drag:none}
 @media(prefers-reduced-motion:reduce){.unggulan-marquee{scroll-snap-type:x proximity}}
+
+/* shop23: banner Jasa Tim WO Saja + Ambil Dekorasi Saja (permintaan owner, ref nikahyuk) */
+.layanan-saja{padding:34px 0 8px;background:var(--ivory)}
+.layanan-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.layanan-card{position:relative;overflow:hidden;border-radius:26px;padding:34px 30px 30px;border:1px solid rgba(198,163,106,.55)}
+.layanan-card:before{content:"";position:absolute;inset:10px;border:1px solid rgba(198,163,106,.35);border-radius:18px;pointer-events:none}
+.layanan-wo{color:#F5EFE6;background:radial-gradient(ellipse at 85% -30%,#7D2D47,#571B2E 72%);box-shadow:0 24px 60px rgba(87,27,46,.32)}
+.layanan-dekor{color:var(--brown);background:linear-gradient(165deg,#FFFDF8,#FBF3E4);box-shadow:var(--shadow)}
+.layanan-eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:10.5px;font-weight:800;margin:0 0 12px;position:relative}
+.layanan-wo .layanan-eyebrow{color:#E8CCA0}
+.layanan-dekor .layanan-eyebrow{color:var(--gold)}
+.layanan-card h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3.6vw,38px);line-height:1.18;margin:0;position:relative}
+.layanan-wo h2{color:#FFF7EA}
+.layanan-dekor h2{color:var(--maroon)}
+.layanan-card h2 em{font-family:"Pinyon Script","Playfair Display",serif;font-style:normal;font-weight:400;font-size:1.25em}
+.layanan-wo h2 em{color:#E8CCA0}
+.layanan-dekor h2 em{color:var(--gold)}
+.layanan-desc{margin:14px 0 0;line-height:1.75;font-size:14.5px;position:relative}
+.layanan-wo .layanan-desc{color:#EADBC7}
+.layanan-dekor .layanan-desc{color:var(--muted)}
+.layanan-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;position:relative}
+.layanan-harga small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.layanan-wo .layanan-harga small{color:#E8CCA0}
+.layanan-dekor .layanan-harga small{color:var(--gold)}
+.layanan-harga strong{font-family:"Playfair Display",Georgia,serif;font-size:23px}
+.layanan-wo .layanan-harga strong{color:#FFF7EA}
+.layanan-dekor .layanan-harga strong{color:var(--maroon)}
+.layanan-foot .btn{margin-left:auto}
+@media(max-width:820px){.layanan-grid{grid-template-columns:1fr}.layanan-card{padding:28px 24px 26px}.layanan-foot .btn{margin-left:0;width:100%}}
 .promo-terbaru{padding:54px 0 6px;background:var(--ivory)}
 .promo-frame{position:relative;overflow:hidden;text-align:center;color:#F5EFE6;background:radial-gradient(ellipse at 50% -20%,#7D2D47,#571B2E 70%);border:1px solid rgba(198,163,106,.55);border-radius:28px;padding:52px 28px 46px;box-shadow:0 24px 60px rgba(87,27,46,.35)}
 .promo-frame:before{content:"";position:absolute;inset:12px;border:1px solid rgba(198,163,106,.4);border-radius:20px;pointer-events:none}
@@ -739,6 +768,24 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 <button class="btn btn-gold" type="button" id="promoCopy">Salin Kode</button>
 <button class="btn btn-line" type="button" id="promoUse">Pakai di Keranjang</button>
 </div>
+</div>
+</div></section>
+<section class="layanan-saja" id="layananSaja"><div class="wrap">
+<div class="layanan-grid">
+<article class="layanan-card layanan-wo" id="woSajaCard">
+<p class="layanan-eyebrow">Sudah Punya Vendor Sendiri?</p>
+<h2 id="woSajaTitle">Jasa Tim <em>WO Saja</em></h2>
+<p class="layanan-desc" id="woSajaDesc">Vendor sudah dipilih dan anggaran sudah disusun sendiri, tapi belum ada yang mengelola acaranya? Tim Alfatih siap membantu mengatur jalannya acara di hari H, supaya pengantin dan keluarga tinggal menikmati momennya.</p>
+<div class="layanan-foot"><div class="layanan-harga"><small>Harga layanan</small><strong>Konsultasi Harga</strong></div>
+<button class="btn btn-gold" type="button" data-layanan-wa="wo">Konsultasi via WhatsApp</button></div>
+</article>
+<article class="layanan-card layanan-dekor" id="dekorSajaCard">
+<p class="layanan-eyebrow">Tanpa Paket Lengkap</p>
+<h2 id="dekorSajaTitle">Ambil <em>Dekorasi Saja</em></h2>
+<p class="layanan-desc" id="dekorSajaDesc">Sudah punya susunan acara sendiri dan hanya butuh dekorasinya? Client bisa booking dekorasi saja dari Alfatih, tanpa harus mengambil paket lengkap.</p>
+<div class="layanan-foot"><div class="layanan-harga"><small>Harga layanan</small><strong>Konsultasi Harga</strong></div>
+<button class="btn btn-maroon" type="button" data-layanan-wa="dekor">Konsultasi via WhatsApp</button></div>
+</article>
 </div>
 </div></section>
 <section class="unggulan" id="unggulan"><div class="wrap">
@@ -919,7 +966,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop22"></script>
+<script src="js/data.js?v=shop23"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1607,6 +1654,32 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
   m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='IMG')fix(n);scan(n)}});
   if(m.type==='attributes'&&m.target.tagName==='IMG')fix(m.target);
  })}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+})();
+
+// shop23: banner Jasa Tim WO Saja + Ambil Dekorasi Saja
+(function(){
+ var TEMPLATES={
+  wo:'Assalamu\'alaikum Alfatih Organizer, saya mau konsultasi Jasa Tim WO Saja.\n\nNama: \nTanggal acara: \nLokasi acara: \nKebutuhan tim WO: \nVendor yang sudah ada: \n\nMohon info harga dan ketersediaannya ya kak.',
+  dekor:'Assalamu\'alaikum Alfatih Organizer, saya mau konsultasi Ambil Dekorasi Saja.\n\nNama: \nTanggal acara: \nLokasi acara: \nKebutuhan dekorasi: \n\nMohon info harga dan ketersediaannya ya kak.'
+ };
+ document.querySelectorAll('[data-layanan-wa]').forEach(function(b){
+  b.addEventListener('click',function(){
+   window.open('https://wa.me/6283113117123?text='+encodeURIComponent(TEMPLATES[b.dataset.layananWa]),'_blank','noopener');
+  });
+ });
+ if(window.AlfatihDB&&AlfatihDB.getSettings){
+  AlfatihDB.getSettings().then(function(s){
+   if(!s)return;
+   var wo=document.getElementById('woSajaCard'),dk=document.getElementById('dekorSajaCard');
+   if(s.wo_only_active===false)wo.hidden=true;
+   if(s.decor_only_active===false)dk.hidden=true;
+   if(s.wo_only_title)document.getElementById('woSajaTitle').textContent=s.wo_only_title;
+   if(s.wo_only_desc)document.getElementById('woSajaDesc').textContent=s.wo_only_desc;
+   if(s.decor_only_title)document.getElementById('dekorSajaTitle').textContent=s.decor_only_title;
+   if(s.decor_only_desc)document.getElementById('dekorSajaDesc').textContent=s.decor_only_desc;
+   if(wo.hidden&&dk.hidden)document.getElementById('layananSaja').hidden=true;
+  }).catch(function(){});
+ }
 })();
 </script>
 </body>

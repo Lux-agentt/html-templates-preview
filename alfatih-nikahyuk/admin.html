@@ -363,6 +363,18 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         <textarea id="setAddress" rows="2" placeholder="Contoh: Mataram, Lombok — melayani seluruh Lombok"></textarea>
         <label for="setHours">Jam konsultasi</label>
         <input id="setHours" type="text" placeholder="Contoh: Senin–Sabtu, 09.00–20.00 WITA">
+        <h3 style="margin:22px 0 4px">Banner Layanan Saja di Halaman Utama</h3>
+        <p class="hint" style="margin:0 0 10px">Dua banner di bawah Promo Terbaru. Kosongkan judul/isi untuk memakai tulisan bawaan website. Harga tetap Konsultasi Harga.</p>
+        <label class="check"><input id="setWoActive" type="checkbox"> Tampilkan banner Jasa Tim WO Saja</label>
+        <label for="setWoTitle">Judul banner Tim WO</label>
+        <input id="setWoTitle" type="text" maxlength="120" placeholder="Jasa Tim WO Saja">
+        <label for="setWoDesc">Isi banner Tim WO</label>
+        <textarea id="setWoDesc" rows="3" maxlength="600" placeholder="Vendor sudah dipilih dan anggaran sudah disusun sendiri, tapi belum ada yang mengelola acaranya? Tim Alfatih siap membantu mengatur jalannya acara di hari H."></textarea>
+        <label class="check"><input id="setDecorActive" type="checkbox"> Tampilkan banner Ambil Dekorasi Saja</label>
+        <label for="setDecorTitle">Judul banner Dekorasi</label>
+        <input id="setDecorTitle" type="text" maxlength="120" placeholder="Ambil Dekorasi Saja">
+        <label for="setDecorDesc">Isi banner Dekorasi</label>
+        <textarea id="setDecorDesc" rows="3" maxlength="600" placeholder="Client bisa booking dekorasi saja dari Alfatih, tanpa harus mengambil paket lengkap."></textarea>
         <div class="form-actions"><button type="submit" class="btn btn-maroon" id="saveSettingsBtn">Simpan Kontak</button></div>
       </form>
     </section>
@@ -395,7 +407,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 <div id="toast" class="toast" role="status"></div>
 
 <script src="js/demo-thumbs.js"></script>
-<script src="js/data.js?v=shop22"></script>
+<script src="js/data.js?v=shop23"></script>
 <script>
 (function () {
   "use strict";
@@ -1110,6 +1122,12 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       $("pbDesc").value = s.promo_desc || "";
       $("pbCode").value = s.promo_code || "";
       $("pbEnd").value = s.promo_end || "";
+      $("setWoActive").checked = s.wo_only_active !== false;
+      $("setWoTitle").value = s.wo_only_title || "";
+      $("setWoDesc").value = s.wo_only_desc || "";
+      $("setDecorActive").checked = s.decor_only_active !== false;
+      $("setDecorTitle").value = s.decor_only_title || "";
+      $("setDecorDesc").value = s.decor_only_desc || "";
     }).catch(fail);
   }
 
@@ -1117,7 +1135,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
     e.preventDefault();
     var btn = $("saveSettingsBtn");
     btn.disabled = true;
-    DB.adminSaveSettings({
+    DB.getSettings().then(function (cur) { return DB.adminSaveSettings(Object.assign({}, cur, {
       whatsapp: $("setWhatsapp").value.trim(),
       instagram: $("setInstagram").value.trim(),
       tiktok: $("setTiktok").value.trim(),
@@ -1125,8 +1143,14 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       threads: $("setThreads").value.trim(),
       maps_url: $("setMaps").value.trim(),
       address: $("setAddress").value.trim(),
-      consultation_hours: $("setHours").value.trim()
-    }).then(function () { toast("Kontak & sosmed tersimpan."); })
+      consultation_hours: $("setHours").value.trim(),
+      wo_only_active: $("setWoActive").checked,
+      wo_only_title: $("setWoTitle").value.trim(),
+      wo_only_desc: $("setWoDesc").value.trim(),
+      decor_only_active: $("setDecorActive").checked,
+      decor_only_title: $("setDecorTitle").value.trim(),
+      decor_only_desc: $("setDecorDesc").value.trim()
+    })); }).then(function () { toast("Kontak & sosmed tersimpan."); })
       .catch(fail)
       .finally(function () { btn.disabled = false; });
   });

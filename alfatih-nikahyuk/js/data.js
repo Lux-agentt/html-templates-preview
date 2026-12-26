@@ -306,7 +306,11 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       promo_active: s.promo_active === true,
       promo_title: clip(s.promo_title, 120), promo_desc: clip(s.promo_desc, 600),
       promo_code: clip(s.promo_code, 40).toUpperCase().replace(/\s+/g, ""),
-      promo_end: s.promo_end || ""
+      promo_end: s.promo_end || "",
+      wo_only_active: s.wo_only_active !== false,
+      wo_only_title: clip(s.wo_only_title, 120), wo_only_desc: clip(s.wo_only_desc, 600),
+      decor_only_active: s.decor_only_active !== false,
+      decor_only_title: clip(s.decor_only_title, 120), decor_only_desc: clip(s.decor_only_desc, 600)
     };
   }
   function localBanner() {
@@ -315,7 +319,10 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
   function saveLocalBanner(s) {
     try { localStorage.setItem(PROMO_BANNER_KEY, JSON.stringify({
       promo_active: !!s.promo_active, promo_title: s.promo_title || "", promo_desc: s.promo_desc || "",
-      promo_code: s.promo_code || "", promo_end: s.promo_end || "" })); } catch (e) {}
+      promo_code: s.promo_code || "", promo_end: s.promo_end || "",
+      wo_only_active: s.wo_only_active !== false, wo_only_title: s.wo_only_title || "",
+      wo_only_desc: s.wo_only_desc || "", decor_only_active: s.decor_only_active !== false,
+      decor_only_title: s.decor_only_title || "", decor_only_desc: s.decor_only_desc || "" })); } catch (e) {}
   }
   function mergeBanner(settings, row) {
     /* Bila kolom promo belum ada di database, pakai simpanan lokal browser ini. */
@@ -323,7 +330,10 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       var b = localBanner();
       if (b) { settings.promo_active = !!b.promo_active; settings.promo_title = b.promo_title || "";
         settings.promo_desc = b.promo_desc || ""; settings.promo_code = b.promo_code || "";
-        settings.promo_end = b.promo_end || ""; }
+        settings.promo_end = b.promo_end || "";
+        settings.wo_only_active = b.wo_only_active !== false; settings.wo_only_title = b.wo_only_title || "";
+        settings.wo_only_desc = b.wo_only_desc || ""; settings.decor_only_active = b.decor_only_active !== false;
+        settings.decor_only_title = b.decor_only_title || ""; settings.decor_only_desc = b.decor_only_desc || ""; }
     }
     /* Contoh promo (permintaan Rizqi 25 Des 2026): selama owner belum
        menyimpan promo apa pun di dashboard (judul kosong), tampilkan
@@ -619,6 +629,8 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       var c = Object.assign({}, o);
       delete c.threads; delete c.promo_active; delete c.promo_title;
       delete c.promo_desc; delete c.promo_code; delete c.promo_end;
+      delete c.wo_only_active; delete c.wo_only_title; delete c.wo_only_desc;
+      delete c.decor_only_active; delete c.decor_only_title; delete c.decor_only_desc;
       return c;
     }
     function patch(body) {

@@ -776,14 +776,14 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 <p class="layanan-eyebrow">Sudah Punya Vendor Sendiri?</p>
 <h2 id="woSajaTitle">Jasa Tim <em>WO Saja</em></h2>
 <p class="layanan-desc" id="woSajaDesc">Vendor sudah dipilih dan anggaran sudah disusun sendiri, tapi belum ada yang mengelola acaranya? Tim Alfatih siap membantu mengatur jalannya acara di hari H, supaya pengantin dan keluarga tinggal menikmati momennya.</p>
-<div class="layanan-foot"><div class="layanan-harga"><small>Harga layanan</small><strong>Konsultasi Harga</strong></div>
+<div class="layanan-foot"><div class="layanan-harga"><small>Harga layanan</small><strong id="woSajaPrice">Konsultasi Harga</strong></div>
 <button class="btn btn-gold" type="button" data-layanan-wa="wo">Konsultasi via WhatsApp</button></div>
 </article>
 <article class="layanan-card layanan-dekor" id="dekorSajaCard">
 <p class="layanan-eyebrow">Tanpa Paket Lengkap</p>
 <h2 id="dekorSajaTitle">Ambil <em>Dekorasi Saja</em></h2>
 <p class="layanan-desc" id="dekorSajaDesc">Sudah punya susunan acara sendiri dan hanya butuh dekorasinya? Client bisa booking dekorasi saja dari Alfatih, tanpa harus mengambil paket lengkap.</p>
-<div class="layanan-foot"><div class="layanan-harga"><small>Harga layanan</small><strong>Konsultasi Harga</strong></div>
+<div class="layanan-foot"><div class="layanan-harga"><small>Harga layanan</small><strong id="dekorSajaPrice">Konsultasi Harga</strong></div>
 <button class="btn btn-maroon" type="button" data-layanan-wa="dekor">Konsultasi via WhatsApp</button></div>
 </article>
 </div>
@@ -966,7 +966,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop23"></script>
+<script src="js/data.js?v=shop24"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1677,6 +1677,8 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
    if(s.wo_only_desc)document.getElementById('woSajaDesc').textContent=s.wo_only_desc;
    if(s.decor_only_title)document.getElementById('dekorSajaTitle').textContent=s.decor_only_title;
    if(s.decor_only_desc)document.getElementById('dekorSajaDesc').textContent=s.decor_only_desc;
+   if(s.wo_only_price)document.getElementById('woSajaPrice').textContent=s.wo_only_price;
+   if(s.decor_only_price)document.getElementById('dekorSajaPrice').textContent=s.decor_only_price;
    if(wo.hidden&&dk.hidden)document.getElementById('layananSaja').hidden=true;
   }).catch(function(){});
  }

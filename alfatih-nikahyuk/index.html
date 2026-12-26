@@ -870,15 +870,17 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </div></section>
 
 <section id="portofolio"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">Real Wedding</p><h2>Suasana acara Alfatih</h2></div><p>Foto dekorasi dan acara asli Alfatih Organizer dari Price List 2027. Dokumentasi terbaru juga dibagikan di Instagram @alfatih_organizer dan TikTok @alfatihwo.</p></div>
+<div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">Real Wedding</p><h2>Suasana acara Alfatih</h2></div><p>Foto dekorasi asli Alfatih Organizer dari acara pasangan pengantin kami. Dokumentasi terbaru juga dibagikan di Instagram @alfatih_organizer dan TikTok @alfatihwo.</p></div>
 <div class="gallery">
-<figure><img src="assets/gal-3.jpg" alt="Dekorasi pernikahan Alfatih Organizer"></figure>
-<figure><img src="assets/gal-1.jpg" alt="Pelaminan Alfatih Organizer"></figure>
-<figure><img src="assets/gal-2.jpg" alt="Detail dekorasi Alfatih Organizer"></figure>
-<figure><img src="assets/gal-4.jpg" alt="Suasana resepsi Alfatih Organizer"></figure>
-<figure><img src="assets/gal-6.jpg" alt="Dekorasi akad Alfatih Organizer"></figure>
-<figure><img src="assets/gal-8.jpg" alt="Buket dan dekorasi Alfatih Organizer"></figure>
-</div></div></section>
+<figure><img src="assets/dekor-6.jpg" alt="Pelaminan dekorasi asli Alfatih Organizer"></figure>
+<figure><img src="assets/dekor-1.jpg" alt="Dekorasi bunga merah putih Alfatih Organizer"></figure>
+<figure><img src="assets/dekor-3.jpg" alt="Pelaminan bunga biru putih Alfatih Organizer"></figure>
+<figure><img src="assets/dekor-7.jpg" alt="Detail bunga dekorasi Alfatih Organizer"></figure>
+<figure><img src="assets/dekor-2.jpg" alt="Suasana resepsi dekorasi Alfatih Organizer"></figure>
+<figure><img src="assets/dekor-4.jpg" alt="Jalan masuk pelaminan Alfatih Organizer"></figure>
+<figure><img src="assets/dekor-5.jpg" alt="Dekorasi akad Alfatih Organizer"></figure>
+</div>
+</div></section>
 
 <section class="testimoni" id="testimoni"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">Kata Pengantin Kami</p><h2>Testimoni <em>Pasangan</em> Alfatih</h2></div><p>Video asli dari pasangan pengantin yang acaranya didampingi Alfatih Organizer. Tekan tombol putar untuk mendengar langsung cerita mereka.</p></div>
@@ -1030,8 +1032,8 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
-{id:'ballroom1',label:'Paket Ballroom 1',venue:'Ballroom Mandalika Lombok Vaganza',img:'assets/gal-3.jpg',tag:'Ballroom',prices:[[53,70,81],[59,78,89],[75,96,115]]},
-{id:'ballroom2',label:'Paket Ballroom 2',venue:'Imperial Ballroom · Asrama Haji Bir Ali 2 · Islamic Center',img:'assets/gal-4.jpg',tag:'Ballroom',prices:[[85,98,110],[90,115,127],[110,130,145]]},
+{id:'ballroom1',label:'Paket Ballroom 1',venue:'Ballroom Mandalika Lombok Vaganza',img:'assets/dekor-7.jpg',tag:'Ballroom',prices:[[53,70,81],[59,78,89],[75,96,115]]},
+{id:'ballroom2',label:'Paket Ballroom 2',venue:'Imperial Ballroom · Asrama Haji Bir Ali 2 · Islamic Center',img:'assets/dekor-6.jpg',tag:'Ballroom',prices:[[85,98,110],[90,115,127],[110,130,145]]},
 {id:'madani',label:'Grand Madani Hotel',venue:'Grand Madani Hotel',img:'assets/band-asli.jpg',tag:'Hotel',prices:[[70,83,94],[75,89,100],[95,115,134]]},
 {id:'gedung1',label:'Paket Gedung 1',venue:'Gedung BPSDM (Eks. BKD) Prov. NTB · Gedung LPMP Prov. NTB',img:'assets/gal-1.jpg',tag:'Gedung',prices:[[49,65,76],[57,73,85],[75,96,115]]},
 {id:'gedung2',label:'Paket Gedung 2',venue:'Asrama Haji Bir Ali 1 · RTH Pagutan',img:'assets/gal-2.jpg',tag:'Gedung',prices:[[59,73,80],[67,80,92],[80,96,115]]}
@@ -1114,7 +1116,7 @@ function highlightsFor(p){
 }
 const ACC_ICON={'Dekorasi':'✿','Lighting':'✦','Laskar Al-Fatih (Wedding Organizer)':'♡','Make Up Artist':'✧','Entertainment & MC':'♪','Dokumentasi':'◎','Catering':'✦','Undangan':'✉','Souvenir':'❀','Venue':'⌂','Yang kamu dapatkan':'✓'};
 function escH(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
-function safeImg(u){u=String(u||'');return (/^https?:\/\//i.test(u)||/^assets\/[a-zA-Z0-9._\/-]+$/.test(u))?escH(u):'assets/hero-asli.jpg'}
+function safeImg(u){u=String(u||'');return (/^https?:\/\//i.test(u)||/^assets\/[a-zA-Z0-9._\/-]+$/.test(u))?escH(u):'assets/dekor-6.jpg'}
 function facHtml(p){
  const acc=p.groups.map(g=>`<details class="acc"><summary><i>${ACC_ICON[g[0]]||'✓'}</i>${escH(g[0])}<small>${g[1].length} item</small></summary><ul>${g[1].map(x=>`<li>${escH(x)}</li>`).join('')}</ul></details>`).join('');
  return `<details class="allfac"><summary>Lihat semua fasilitas · ${p.groups.length} kategori</summary><div class="allfac-in">${acc}</div></details>`;
@@ -1203,7 +1205,7 @@ let toastTimer;function toast(msg){const t=document.getElementById('toast');t.te
 render();
 
 // E-commerce storefront: 15 paket venue + 3 layanan, checkout via WhatsApp
-const PRODUCT_IMGS=['assets/gal-3.jpg','assets/gal-4.jpg','assets/paket-friendly.jpg','assets/gal-1.jpg','assets/gal-2.jpg','assets/paket-regular.jpg','assets/band-asli.jpg','assets/gal-6.jpg','assets/paket-eksklusif.jpg','assets/gal-7.jpg','assets/gal-8.jpg','assets/hero-asli.jpg','assets/gal-9.jpg','assets/gal-5.jpg','assets/kontak-asli.jpg'];
+const PRODUCT_IMGS=['assets/dekor-1.jpg','assets/dekor-1.jpg','assets/dekor-7.jpg','assets/dekor-4.jpg','assets/dekor-4.jpg','assets/dekor-6.jpg','assets/band-asli.jpg','assets/gal-6.jpg','assets/paket-eksklusif.jpg','assets/gal-7.jpg','assets/gal-8.jpg','assets/hero-asli.jpg','assets/gal-9.jpg','assets/gal-5.jpg','assets/kontak-asli.jpg'];
 const products=[];
 VENUES.forEach((v,vi)=>TIERS.forEach((t,ti)=>products.push({id:'paket-'+vi+'-'+ti,type:'paket',vi,ti,venue:v,tier:t,name:t.name+' '+v.label,price:v.prices[ti][0],img:PRODUCT_IMGS[vi*3+ti],desc:t.desc,groups:t.groups,free:t.free,cat:v.label,meta:v.venue})));
 SERVICES.forEach((sv,i)=>products.push({id:'layanan-'+i,type:'layanan',vi:'layanan',name:sv.name,price:null,img:sv.img,desc:sv.desc,groups:sv.groups,free:sv.free,cat:'Layanan',meta:'Wedding Planner · Consultant · Organizer — Alfatih Organizer, Lombok',tag:sv.tag}));
@@ -1686,7 +1688,7 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
   dataUrl(src).then(function(u){if(img.isConnected)img.src=u});
  }
  function scan(root){(root.querySelectorAll?root.querySelectorAll('img'):[]).forEach(fix)}
- dataUrl('assets/hero-asli.jpg').then(function(u){
+ dataUrl('assets/dekor-6.jpg').then(function(u){
   document.documentElement.style.setProperty('--hero-img','url("'+u+'")');
  });
  scan(document);

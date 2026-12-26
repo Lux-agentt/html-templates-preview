@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self' https://wa.me">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: blob:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self' https://wa.me">
 <title>Alfatih Organizer — Katalog Paket Pernikahan Lombok</title>
 <meta name="description" content="Katalog paket pernikahan Alfatih Organizer Lombok. Pilih venue, estimasi tamu, lihat harga Price List 2027, rincian fasilitas, lalu konsultasi lewat WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -742,6 +742,30 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 .unggulan-marquee.is-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .unggulan-track{animation:none!important;will-change:transform}
 .unggulan .unggulan-track .product{touch-action:pan-y}
+
+/* shop27: area testimoni video mewah maroon/gold */
+.testimoni{background:linear-gradient(160deg,var(--maroon2),var(--maroon) 55%,#7d3049);color:#F7EAD9;overflow:hidden}
+.testimoni .sec-head h2{color:#FFF8EC}.testimoni .sec-head h2 em{color:#E8CCA0;font-style:italic}
+.testimoni .sec-head p{color:#EAD9C4}
+.testi-row{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.testi-row::-webkit-scrollbar{display:none}
+.testi-card{flex:0 0 min(300px,82vw);scroll-snap-align:start;background:var(--paper);color:var(--brown);border:1px solid rgba(198,163,106,.65);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(30,8,16,.35)}
+.testi-media{position:relative;aspect-ratio:4/5;background:#2a0f18}
+.testi-media img,.testi-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.testi-media video{display:none;background:#000}
+.testi-media.playing video{display:block}
+.testi-media.playing img,.testi-media.playing .testi-play{display:none}
+.testi-play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,248,236,.9);background:rgba(87,27,46,.72);color:#E8CCA0;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.testi-play:active{transform:scale(.94)}
+.testi-chip{position:absolute;left:12px;top:12px;background:rgba(87,27,46,.85);color:#E8CCA0;border:1px solid rgba(198,163,106,.7);padding:5px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.testi-body{padding:18px 18px 20px}
+.testi-quote{font-family:"Playfair Display",serif;font-style:italic;font-size:17px;line-height:1.55;color:var(--maroon2);margin:0 0 12px}
+.testi-quote:before{content:"\201C";color:var(--gold);font-size:26px;line-height:0;margin-right:2px}
+.testi-name{font-weight:800;color:var(--maroon);font-size:14px}
+.testi-event{color:var(--muted);font-size:12.5px;margin-top:2px}
+.testi-stars{color:var(--gold);letter-spacing:2px;font-size:13px;margin-bottom:8px}
+.testi-note{color:#EAD9C4;font-size:13px;margin:2px 0 0}
+@media(min-width:1024px){.testi-row{justify-content:center;overflow:visible}}
 </style>
 </head>
 <body>
@@ -856,6 +880,29 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 <figure><img src="assets/gal-8.jpg" alt="Buket dan dekorasi Alfatih Organizer"></figure>
 </div></div></section>
 
+<section class="testimoni" id="testimoni"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow">Kata Pengantin Kami</p><h2>Testimoni <em>Pasangan</em> Alfatih</h2></div><p>Video asli dari pasangan pengantin yang acaranya didampingi Alfatih Organizer. Tekan tombol putar untuk mendengar langsung cerita mereka.</p></div>
+<div class="testi-row" id="testiRow">
+<article class="testi-card">
+<div class="testi-media"><img src="assets/testi-1.jpg" alt="Pasangan pengantin Alfatih Organizer"><span class="testi-chip">Testimoni Video</span><video data-testi-video="assets/testi-1.mp4" poster="assets/testi-1.jpg" controls playsinline preload="none"></video><button class="testi-play" type="button" aria-label="Putar video testimoni">&#9654;</button></div>
+<div class="testi-body"><p class="testi-quote" data-testi-quote>Terima kasih Alfatih Organizer sudah mendampingi hari bahagia kami.</p><div class="testi-name" data-testi-name>Pasangan pengantin Alfatih Organizer</div><div class="testi-event" data-testi-event>Video testimoni asli dari hari bahagia mereka</div></div>
+</article>
+<article class="testi-card">
+<div class="testi-media"><img src="assets/testi-2.jpg" alt="Pasangan pengantin Alfatih Organizer"><span class="testi-chip">Testimoni Video</span><video data-testi-video="assets/testi-2.mp4" poster="assets/testi-2.jpg" controls playsinline preload="none"></video><button class="testi-play" type="button" aria-label="Putar video testimoni">&#9654;</button></div>
+<div class="testi-body"><p class="testi-quote" data-testi-quote>Pokoknya Al Fatih dan krunya semuanya itu... makasih Al Fatih.</p><div class="testi-name" data-testi-name>Pasangan pengantin Alfatih Organizer</div><div class="testi-event" data-testi-event>Video testimoni asli dari hari bahagia mereka</div></div>
+</article>
+<article class="testi-card">
+<div class="testi-media"><img src="assets/testi-3.jpg" alt="Pasangan pengantin Alfatih Organizer"><span class="testi-chip">Testimoni Video</span><video data-testi-video="assets/testi-3.mp4" poster="assets/testi-3.jpg" controls playsinline preload="none"></video><button class="testi-play" type="button" aria-label="Putar video testimoni">&#9654;</button></div>
+<div class="testi-body"><p class="testi-quote" data-testi-quote>Terima kasih Alfatih Organizer, acara kami berjalan lancar dan berkesan.</p><div class="testi-name" data-testi-name>Pasangan pengantin Alfatih Organizer</div><div class="testi-event" data-testi-event>Video testimoni asli dari hari bahagia mereka</div></div>
+</article>
+<article class="testi-card">
+<div class="testi-media"><img src="assets/testi-4.jpg" alt="Pasangan pengantin Alfatih Organizer"><span class="testi-chip">Testimoni Video</span><video data-testi-video="assets/testi-4.mp4" poster="assets/testi-4.jpg" controls playsinline preload="none"></video><button class="testi-play" type="button" aria-label="Putar video testimoni">&#9654;</button></div>
+<div class="testi-body"><p class="testi-quote" data-testi-quote>Semuanya keren. Al Fatih, terima kasih telah membantu.</p><div class="testi-name" data-testi-name>Pasangan pengantin Alfatih Organizer</div><div class="testi-event" data-testi-event>Video testimoni asli dari hari bahagia mereka</div></div>
+</article>
+</div>
+<p class="testi-note">Geser untuk melihat testimoni lainnya.</p>
+</div></section>
+
 <section style="background:var(--paper);border-block:1px solid var(--line)"><div class="wrap split">
 <img src="assets/tim-asli.jpg" alt="Tim Alfatih Organizer">
 <div><p class="eyebrow" style="color:var(--gold)">Tentang Alfatih</p><h2>Sahabat calon pengantin sejak 2020</h2><p>Alfatih Organizer mulai melayani pada 22 Februari 2020 dan berbasis di Labuapi, Lombok Barat. Kami membantu wedding planning, konsultasi, dekorasi, dan koordinasi hari-H dalam satu tim.</p><p><strong>#TogetherWeBetter</strong> — elegant, professional, memorable.</p><a class="btn btn-line" href="https://www.instagram.com/alfatih_organizer" target="_blank" rel="noopener">Instagram @alfatih_organizer</a> <a class="btn btn-line" href="https://www.tiktok.com/@alfatihwo" target="_blank" rel="noopener">TikTok @alfatihwo</a></div>
@@ -884,7 +931,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 
 <footer id="kontak"><div class="wrap foot-grid">
 <div><h2>Alfatih Organizer</h2><p>Together We Better — Elegant · Professional · Memorable.<br>Wedding Organizer & Decoration, Labuapi, Lombok Barat.</p></div>
-<div><h3>Jelajahi</h3><ul><li><a href="#kategori">Kategori Venue</a></li><li><a href="#katalog">Katalog Paket</a></li><li><a href="#portofolio">Real Wedding</a></li><li><a href="#custom">Custom Paket</a></li><li><a href="admin.html">Login Admin</a></li></ul></div>
+<div><h3>Jelajahi</h3><ul><li><a href="#kategori">Kategori Venue</a></li><li><a href="#katalog">Katalog Paket</a></li><li><a href="#portofolio">Real Wedding</a></li><li><a href="#testimoni">Testimoni</a></li><li><a href="#custom">Custom Paket</a></li><li><a href="admin.html">Login Admin</a></li></ul></div>
 <div><h3>Hubungi Kami</h3><ul><li><a href="https://wa.me/6283113117123" target="_blank" rel="noopener">WhatsApp 0831-1311-7123</a></li><li><a href="https://www.instagram.com/alfatih_organizer" target="_blank" rel="noopener">Instagram @alfatih_organizer</a></li><li><a href="https://www.tiktok.com/@alfatihwo" target="_blank" rel="noopener">TikTok @alfatihwo</a></li><li><a href="https://www.facebook.com/Alfatihwo" target="_blank" rel="noopener">Facebook Alfatih Organizer</a></li><li><a href="https://www.threads.com/@alfatih_organizer" target="_blank" rel="noopener">Threads @alfatih_organizer</a></li><li>Area layanan: Lombok</li></ul></div>
 </div><div class="wrap" style="border-top:1px solid rgba(255,255,255,.18);margin-top:28px;padding-top:18px">© 2027 Alfatih Organizer — Wedding Organizer & Decoration, Lombok.</div></footer>
 
@@ -979,7 +1026,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop26"></script>
+<script src="js/data.js?v=shop27"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1673,6 +1720,54 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
    if(s.wo_only_price)document.getElementById('woSajaPrice').textContent=s.wo_only_price;
    if(s.decor_only_price)document.getElementById('dekorSajaPrice').textContent=s.decor_only_price;
    if(wo.hidden&&dk.hidden)document.getElementById('layananSaja').hidden=true;
+  }).catch(function(){});
+ }
+})();
+</script>
+
+<script>
+/* shop27: testimoni video. Video dimuat hanya saat tombol putar ditekan
+   (preload none). File assets di repo tersimpan sebagai teks base64,
+   jadi isi file diperiksa dulu: biner MP4 langsung dipakai, teks base64
+   didekode menjadi blob. Teks testimoni bisa diganti owner dari dashboard
+   (menu Testimoni); bila ada data di sana, teks kartu mengikuti data itu. */
+(function(){
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ document.querySelectorAll('.testi-media').forEach(function(box){
+  var btn=box.querySelector('.testi-play'),vid=box.querySelector('video');
+  btn.addEventListener('click',function(){
+   btn.textContent='\u2026';
+   fetch(vid.dataset.testiVideo).then(function(r){return r.arrayBuffer()}).then(function(buf){
+    var head=new TextDecoder().decode(buf.slice(0,16));
+    var blob;
+    if(head.indexOf('ftyp')>-1){blob=new Blob([buf],{type:'video/mp4'});}
+    else{
+     var b64=new TextDecoder().decode(buf).replace(/\s/g,'');
+     var bin=atob(b64),bytes=new Uint8Array(bin.length);
+     for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+     blob=new Blob([bytes],{type:'video/mp4'});
+    }
+    vid.src=URL.createObjectURL(blob);
+    box.classList.add('playing');
+    vid.play().catch(function(){});
+   }).catch(function(){btn.innerHTML='&#9654;';});
+  });
+ });
+ if(window.AlfatihDB&&AlfatihDB.getTestimonials){
+  AlfatihDB.getTestimonials().then(function(rows){
+   if(!rows||!rows.length)return;
+   var cards=document.querySelectorAll('#testiRow .testi-card');
+   rows.slice(0,cards.length).forEach(function(t,i){
+    var c=cards[i];
+    if(t.quote)c.querySelector('[data-testi-quote]').textContent=t.quote;
+    if(t.name)c.querySelector('[data-testi-name]').textContent=t.name;
+    if(t.event_label)c.querySelector('[data-testi-event]').textContent=t.event_label;
+    if(t.rating){
+     var st=document.createElement('div');st.className='testi-stars';
+     st.textContent='\u2605'.repeat(Math.max(1,Math.min(5,t.rating)));
+     c.querySelector('.testi-body').prepend(st);
+    }
+   });
   }).catch(function(){});
  }
 })();

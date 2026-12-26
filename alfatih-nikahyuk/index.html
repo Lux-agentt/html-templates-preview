@@ -729,6 +729,11 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
    lebih kecil dari shop21, bagian lain tidak berubah. */
 .wiz-cta h2{font-size:clamp(29.5px,4.3vw,45px)}
 .wiz-cta>div>p{font-size:14.2px;line-height:1.7}
+/* shop25: kartu unggulan + reveal TIDAK boleh bergantung IntersectionObserver.
+   Safari iPhone: IO tidak terpicu -> opacity 0 permanen, section kosong
+   (screenshot Rizqi 26 Des 12:11). Semua selalu terlihat. */
+.unggulan .product{opacity:1!important;transform:none!important;transition:box-shadow .45s ease!important;transition-delay:0s!important}
+.rv{opacity:1!important;transform:none!important}
 </style>
 </head>
 <body>
@@ -966,7 +971,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop24"></script>
+<script src="js/data.js?v=shop25"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1318,10 +1323,8 @@ function renderFeatured(){
 renderFeatured();
 (function(){
  var sec=document.getElementById('unggulan'); if(!sec)return;
- function show(){sec.classList.add('in');setTimeout(function(){sec.classList.add('settled')},1700)}
- if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){show();return}
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show();io.disconnect()}})},{threshold:.15});
- io.observe(sec);
+ function show(){sec.classList.add('in');sec.classList.add('settled')}
+ show(); // shop25: langsung terlihat, tanpa menunggu IntersectionObserver
 })();
 
 renderProducts();
@@ -1336,12 +1339,18 @@ renderProducts();
  var interacting=false,hovering=false,offscreen=false,resumeTimer=null,lastTs=null;
  function setWidth(){return track.scrollWidth/3}
  function normalize(){
-  var w=setWidth(); if(!w)return;
-  while(mq.scrollLeft<w)mq.scrollLeft+=w;
-  while(mq.scrollLeft>=2*w)mq.scrollLeft-=w;
+  var w=setWidth(); if(!w||!isFinite(w))return;
+  var x=((mq.scrollLeft-w)%w+w)%w, target=w+x;
+  if(Math.abs(target-mq.scrollLeft)>0.5)mq.scrollLeft=target;
  }
- // mulai dari set tengah supaya bisa swipe kiri-kanan tanpa mentok
- requestAnimationFrame(function(){var w=setWidth(); if(w)mq.scrollLeft=w});
+ function center(){var w=setWidth(); if(w&&(mq.scrollLeft<w||mq.scrollLeft>=2*w))mq.scrollLeft=w}
+ // mulai dari set tengah supaya bisa swipe kiri-kanan tanpa mentok;
+ // ulangi sesudah load/font siap (Safari: lebar berubah belakangan)
+ requestAnimationFrame(center);
+ window.addEventListener('load',function(){if(!interacting)center()});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(!interacting)center()});
+ setTimeout(function(){if(!interacting)center()},400);
+ setTimeout(function(){if(!interacting)center()},1200);
  // shop22: geser manual muter terus — melewati satu set penuh, lompat
  // balik tepat satu set (isi identik, tidak terlihat), tidak pernah mentok
  var normQueued=false;
@@ -1408,7 +1417,7 @@ renderProducts();
   var w=setWidth(); if(!w)return;
   var speed=w/(window.innerWidth<=640?28000:34000); // px per ms, secepat marquee lama
   mq.scrollLeft+=speed*dt;
-  if(mq.scrollLeft>=2*w)mq.scrollLeft-=w;
+  normalize();
  }
  requestAnimationFrame(tick);
  window.addEventListener('resize',function(){if(!interacting)normalize()});
@@ -1518,10 +1527,7 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
 <script>
 (function(){
  var els=document.querySelectorAll('.sec-head,.wiz-cta,.cat,.gallery figure,.split>*,.step,.request,.calc,.custom-cta,.unggulan-note');
- if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- els.forEach(function(el){el.classList.add('rv')});
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
- els.forEach(function(el){io.observe(el)});
+ els.forEach(function(el){el.classList.add('rv');el.classList.add('in')}); // shop25: selalu terlihat
 })();
 
 // Sinkron dashboard: harga/nama/deskripsi/foto/paket unggulan bila tersedia,

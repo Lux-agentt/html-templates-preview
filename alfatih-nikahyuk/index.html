@@ -734,6 +734,14 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
    (screenshot Rizqi 26 Des 12:11). Semua selalu terlihat. */
 .unggulan .product{opacity:1!important;transform:none!important;transition:box-shadow .45s ease!important;transition-delay:0s!important}
 .rv{opacity:1!important;transform:none!important}
+
+/* shop26: Paket Unggulan track transform, BUKAN native scroll.
+   Safari iPhone: momentum scroll melewati koreksi scrollLeft -> kosong
+   (Rizqi 26 Des 12:40). Posisi modulo satu set, tidak bisa kosong. */
+.unggulan-marquee{overflow:hidden!important;touch-action:pan-y;cursor:grab}
+.unggulan-marquee.is-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.unggulan-track{animation:none!important;will-change:transform}
+.unggulan .unggulan-track .product{touch-action:pan-y}
 </style>
 </head>
 <body>
@@ -971,7 +979,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop25"></script>
+<script src="js/data.js?v=shop26"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1311,10 +1319,7 @@ function renderFeatured(){
   <div class="product-actions"><button class="btn btn-line" type="button" data-feat-detail="${p.id}">Lihat Detail</button><button class="btn btn-line" type="button" data-feat-cart="${p.id}">+ Keranjang</button><button class="btn btn-maroon span2" type="button" data-feat-checkout="${p.id}">Checkout</button></div>
   </div></article>`;
  }).join('');
- const mqEl=document.getElementById('unggulanMarquee'); const keepScroll=mqEl?mqEl.scrollLeft:0;
- grid.innerHTML=cardSet(true)+cardSet(false)+cardSet(true);
- if(mqEl){const w=grid.scrollWidth/3;
-  mqEl.scrollLeft=(keepScroll>=w&&keepScroll<2*w)?keepScroll:w;}
+ grid.innerHTML=cardSet(true)+cardSet(false)+cardSet(true); // shop26: 3 set, posisi modulo di track transform
  grid.querySelectorAll('[aria-hidden="true"] button').forEach(b=>b.tabIndex=-1);
  grid.querySelectorAll('[data-feat-detail]').forEach(b=>b.onclick=()=>{openProduct(b.dataset.featDetail);b.blur()});
  grid.querySelectorAll('[data-feat-checkout]').forEach(b=>b.onclick=()=>{openCheckout(b.dataset.featCheckout);b.blur()});
@@ -1329,98 +1334,80 @@ renderFeatured();
 
 renderProducts();
 
-// Paket Unggulan shop14: swipe sentuh + drag mouse, otomatis jalan saat tidak disentuh
+// Paket Unggulan shop26: track transform + drag pointer sendiri.
+// Bukan native scroll: Safari momentum melewati koreksi scrollLeft
+// sehingga deret bisa kosong. Posisi selalu modulo lebar satu set dan
+// track digeser dari set tengah, jadi ruang kosong mustahil ke arah mana pun.
 (function(){
  var mq=document.getElementById('unggulanMarquee');
  var track=document.getElementById('unggulanGrid');
  var sec=document.getElementById('unggulan');
  if(!mq||!track||!sec)return;
  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var interacting=false,hovering=false,offscreen=false,resumeTimer=null,lastTs=null;
+ var pos=0, vel=0, dragging=false, moved=false, suppressClick=false;
+ var startX=0, startY=0, startPos=0, lastX=0, lastT=0, pointerId=null;
+ var hovering=false, offscreen=false, idleAt=0, lastTs=null;
  function setWidth(){return track.scrollWidth/3}
- function normalize(){
+ function apply(){
   var w=setWidth(); if(!w||!isFinite(w))return;
-  var x=((mq.scrollLeft-w)%w+w)%w, target=w+x;
-  if(Math.abs(target-mq.scrollLeft)>0.5)mq.scrollLeft=target;
+  pos=((pos%w)+w)%w;
+  track.style.transform='translate3d('+(-(w+pos))+'px,0,0)';
  }
- function center(){var w=setWidth(); if(w&&(mq.scrollLeft<w||mq.scrollLeft>=2*w))mq.scrollLeft=w}
- // mulai dari set tengah supaya bisa swipe kiri-kanan tanpa mentok;
- // ulangi sesudah load/font siap (Safari: lebar berubah belakangan)
- requestAnimationFrame(center);
- window.addEventListener('load',function(){if(!interacting)center()});
- if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(!interacting)center()});
- setTimeout(function(){if(!interacting)center()},400);
- setTimeout(function(){if(!interacting)center()},1200);
- // shop22: geser manual muter terus — melewati satu set penuh, lompat
- // balik tepat satu set (isi identik, tidak terlihat), tidak pernah mentok
- var normQueued=false;
- mq.addEventListener('scroll',function(){
-  if(normQueued)return; normQueued=true;
-  requestAnimationFrame(function(){normQueued=false;normalize()});
+ window.__unggulanState=function(){return{pos:pos,setWidth:setWidth(),transform:track.style.transform}};
+ mq.addEventListener('pointerdown',function(e){
+  if(pointerId!==null)return;
+  pointerId=e.pointerId; dragging=true; moved=false;
+  startX=lastX=e.clientX; startY=e.clientY; startPos=pos; vel=0; lastT=performance.now();
+  try{mq.setPointerCapture(e.pointerId)}catch(_){}
+ });
+ mq.addEventListener('pointermove',function(e){
+  if(!dragging||e.pointerId!==pointerId)return;
+  var dx=e.clientX-startX, dy=e.clientY-startY;
+  if(!moved&&Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>10){dragging=false;pointerId=null;idleAt=Date.now()+3000;return}
+  if(Math.abs(dx)>6){moved=true;mq.classList.add('is-dragging')}
+  if(!moved)return;
+  var now=performance.now(), dt=Math.max(1,now-lastT);
+  vel=-(e.clientX-lastX)/dt; // px/ms arah pos
+  lastX=e.clientX; lastT=now;
+  pos=startPos-dx; apply();
+ });
+ function endDrag(e){
+  if(e.pointerId!==pointerId)return;
+  dragging=false; pointerId=null; mq.classList.remove('is-dragging');
+  if(moved){suppressClick=true;setTimeout(function(){suppressClick=false},150)}
+  else vel=0;
+  idleAt=Date.now()+3000;
+ }
+ mq.addEventListener('pointerup',endDrag);
+ mq.addEventListener('pointercancel',endDrag);
+ mq.addEventListener('click',function(e){
+  if(suppressClick){e.preventDefault();e.stopPropagation()}
+ },true);
+ mq.addEventListener('wheel',function(e){
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){pos+=e.deltaX;vel=0;idleAt=Date.now()+3000;apply()}
  },{passive:true});
- function hold(){
-  interacting=true; mq.classList.add('is-manual');
-  clearTimeout(resumeTimer);
- }
- function release(ms){
-  clearTimeout(resumeTimer);
-  resumeTimer=setTimeout(function(){
-   interacting=false; mq.classList.remove('is-manual');
-  },ms||3000);
- }
- // sentuh: scroll asli browser yang menggeser, kita hanya menahan otomatisnya
- mq.addEventListener('touchstart',hold,{passive:true});
- mq.addEventListener('touchend',function(){mq.dataset.momentumUntil=Date.now()+3000;release(3000)},{passive:true});
- mq.addEventListener('touchcancel',function(){release(3000)},{passive:true});
- mq.addEventListener('pointercancel',function(){release(3000)},{passive:true});
- mq.addEventListener('wheel',function(){hold();release(3000)},{passive:true});
  mq.addEventListener('mouseenter',function(){hovering=true});
  mq.addEventListener('mouseleave',function(){hovering=false});
  mq.addEventListener('focusin',function(){hovering=true});
  mq.addEventListener('focusout',function(){hovering=false});
- // drag mouse desktop, klik kartu tetap jalan (ambang 6px)
- var down=false,startX=0,startScroll=0,moved=false,suppressClick=false;
- mq.addEventListener('pointerdown',function(e){
-  hold();
-  if(e.pointerType!=='mouse')return;
-  down=true;moved=false;startX=e.clientX;startScroll=mq.scrollLeft;hold();
- });
- window.addEventListener('pointermove',function(e){
-  if(!down)return;
-  var dx=e.clientX-startX;
-  if(Math.abs(dx)>6){moved=true;mq.classList.add('is-dragging')}
-  if(moved)mq.scrollLeft=startScroll-dx;
- });
- window.addEventListener('pointerup',function(e){
-  if(e.pointerType&&e.pointerType!=='mouse'){release(3000);return}
-  if(!down)return; down=false;
-  mq.classList.remove('is-dragging');
-  if(moved){suppressClick=true;setTimeout(function(){suppressClick=false},120)}
-  release(3000);
- });
- mq.addEventListener('click',function(e){
-  if(suppressClick){e.preventDefault();e.stopPropagation()}
- },true);
- document.addEventListener('visibilitychange',function(){offscreen=document.hidden||offscreen});
  if('IntersectionObserver' in window){
-  new IntersectionObserver(function(es){
-   es.forEach(function(e){offscreen=!e.isIntersecting});
-  },{threshold:.05}).observe(sec);
+  new IntersectionObserver(function(es){es.forEach(function(e){offscreen=!e.isIntersecting})},{threshold:.05}).observe(sec);
  }
- // gerak otomatis halus, berhenti saat disentuh/hover/di luar layar
  function tick(ts){
   requestAnimationFrame(tick);
-  if(lastTs===null){lastTs=ts;return}
+  if(lastTs===null){lastTs=ts;apply();return}
   var dt=Math.min(50,ts-lastTs); lastTs=ts;
-  if(reduced||interacting||hovering||offscreen||document.hidden)return;
-  if(mq.dataset.momentumUntil&&Date.now()<+mq.dataset.momentumUntil)return;
+  if(dragging)return;
+  if(Math.abs(vel)>0.01){pos+=vel*dt; vel*=Math.pow(0.95,dt/16.7); apply(); return}
+  vel=0;
+  if(reduced||hovering||offscreen||document.hidden||Date.now()<idleAt)return;
   var w=setWidth(); if(!w)return;
-  var speed=w/(window.innerWidth<=640?28000:34000); // px per ms, secepat marquee lama
-  mq.scrollLeft+=speed*dt;
-  normalize();
+  pos+=w/(window.innerWidth<=640?28000:34000)*dt;
+  apply();
  }
  requestAnimationFrame(tick);
- window.addEventListener('resize',function(){if(!interacting)normalize()});
+ window.addEventListener('resize',apply);
+ apply();
 })();
 
 // Wizard Rekomendasi Paket Impianmu (5 langkah)

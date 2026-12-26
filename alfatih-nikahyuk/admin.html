@@ -203,10 +203,10 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       </form>
       <div id="loginModeBanner"></div>
       <div id="demoAccountBox" class="demo-account hidden">
-        <strong>Akun demo untuk melihat dashboard</strong><br>
-        Ini akun demo mode pratinjau lokal, bukan akun admin asli. Isi dashboard-nya data contoh bertanda “Contoh”.
+        <strong>Akun contoh untuk melihat dashboard</strong><br>
+        Ini akun contoh, bukan akun admin asli. Isi dashboard-nya data contoh bertanda “Contoh” dan belum tampil di website pengunjung.
         <code>Email: demo@alfatih.id<br>Password: demo123</code>
-        <button id="fillDemoBtn" type="button" class="btn btn-gold btn-sm">Isi Akun Demo</button>
+        <button id="fillDemoBtn" type="button" class="btn btn-gold btn-sm">Isi Akun Contoh</button>
       </div>
     </div>
     <p class="login-copy">Alfatih Organizer © 2027</p>
@@ -242,7 +242,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
   <header class="topbar">
     <button id="menuBtn" type="button" aria-label="Buka menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <h2 id="pageTitle">Dashboard</h2>
-    <div class="top-admin"><span class="avatar" aria-hidden="true">A</span><span class="who">Admin Alfatih<span id="demoBadge" class="badge hidden">Mode Demo</span></span></div>
+    <div class="top-admin"><span class="avatar" aria-hidden="true">A</span><span class="who">Admin Alfatih<span id="demoBadge" class="badge hidden">Mode Contoh</span></span></div>
     <button id="logoutBtn" class="btn btn-ghost btn-sm">Keluar</button>
   </header>
 
@@ -376,7 +376,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       <div class="card">
         <dl class="info-list">
           <div class="row"><dt>Mode dashboard</dt><dd id="webMode">–</dd></div>
-          <div class="row"><dt>Database</dt><dd id="webDb">–</dd></div>
+          <div class="row"><dt>Penyimpanan data</dt><dd id="webDb">–</dd></div>
           <div class="row"><dt>Akun yang masuk</dt><dd id="webAccount">–</dd></div>
         </dl>
         <p class="hint" id="webNote" style="margin-top:14px"></p>
@@ -395,7 +395,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 <div id="toast" class="toast" role="status"></div>
 
 <script src="js/demo-thumbs.js"></script>
-<script src="js/data.js"></script>
+<script src="js/data.js?v=shop22"></script>
 <script>
 (function () {
   "use strict";
@@ -423,38 +423,38 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
   var counts = { packages: null, portfolio: null, testimonials: null, leads: null, leadsBaru: 0 };
   function renderStats() {
     var demo = DB.isDemoSession();
-    var sub = demo ? "Data contoh (Mode Demo)" : "Total data tersimpan";
+    var sub = demo ? "Data contoh (Mode Contoh)" : "Total data tersimpan";
     [["statPackages", counts.packages], ["statPortfolio", counts.portfolio],
      ["statTestimonials", counts.testimonials], ["statLeads", counts.leads]].forEach(function (pair) {
       $(pair[0]).textContent = pair[1] == null ? "–" : pair[1];
     });
     document.querySelectorAll("[data-stat-sub]").forEach(function (el) { el.textContent = sub; });
     $("statLeadsSub").textContent = counts.leads == null ? sub
-      : counts.leadsBaru + " permintaan baru" + (demo ? " · Contoh (Mode Demo)" : "");
+      : counts.leadsBaru + " permintaan baru" + (demo ? " · Data contoh" : "");
   }
   function renderWebsiteInfo() {
     var preview = DB.mode === "preview";
-    $("webMode").textContent = preview ? "Mode pratinjau (demo)" : "Mode live";
-    $("webDb").textContent = preview ? "Belum terhubung Supabase — data contoh di browser ini" : "Terhubung ke Supabase";
+    $("webMode").textContent = preview ? "Mode contoh" : "Tampil di website";
+    $("webDb").textContent = preview ? "Data contoh, tersimpan di HP/komputer ini saja" : "Tersimpan otomatis";
     $("webAccount").textContent = DB.isDemoSession() && DB.demoAccount
-      ? DB.demoAccount.email + " (akun demo, bukan admin asli)" : "Admin Alfatih";
+      ? DB.demoAccount.email + " (akun contoh, bukan admin asli)" : "Admin Alfatih";
     $("webNote").textContent = preview
-      ? "Perubahan di mode pratinjau hanya tersimpan di browser ini dan tidak tampil di website pengunjung. Setelah Supabase terhubung, dashboard yang sama akan memakai data asli."
-      : "Perubahan tersimpan di database Supabase dan langsung tampil di website pengunjung.";
+      ? "Perubahan di mode contoh hanya tersimpan di HP/komputer ini dan tidak tampil di website pengunjung."
+      : "Setiap perubahan tersimpan otomatis dan langsung tampil di website pengunjung.";
   }
 
   /* ---------- Banner mode ---------- */
   function modeBannerHTML(context) {
     if (DB.mode === "preview") {
       var demoText = context === "dash"
-        ? 'Kamu masuk sebagai akun demo, jadi isi dashboard adalah data contoh bertanda “Contoh”, bukan data asli Alfatih. '
-        : 'Masuk memakai akun demo di bawah untuk melihat dashboard berisi data contoh bertanda “Contoh”. ';
-      return '<div class="mode-banner"><strong>Mode pratinjau — belum terhubung Supabase.</strong> ' +
+        ? 'Kamu masuk sebagai akun contoh, jadi isi dashboard adalah data contoh bertanda “Contoh”, bukan data asli Alfatih. '
+        : 'Masuk memakai akun contoh di bawah untuk melihat dashboard berisi data contoh bertanda “Contoh”. ';
+      return '<div class="mode-banner"><strong>Mode contoh.</strong> ' +
         demoText +
-        'Perubahan hanya tersimpan di browser ini dan tidak tampil di website pengunjung.</div>';
+        'Perubahan hanya tersimpan di HP/komputer ini dan tidak tampil di website pengunjung.</div>';
     }
-    return '<div class="mode-banner mode-live"><strong>Terhubung ke Supabase.</strong> ' +
-      'Perubahan langsung tersimpan di database dan tampil di website.</div>';
+    return '<div class="mode-banner mode-live"><strong>Data tersimpan otomatis.</strong> ' +
+      'Perubahan langsung tampil di website pengunjung.</div>';
   }
   $("loginModeBanner").innerHTML = modeBannerHTML("login");
   $("dashModeBanner").innerHTML = modeBannerHTML("dash");
@@ -491,7 +491,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
     errBox.classList.add("hidden");
     if (!$("loginEmail").value.trim() || !$("loginPassword").value) {
       errBox.textContent = DB.demoAccount
-        ? "Isi akun demo yang tertera di bawah, atau tekan Isi Akun Demo."
+        ? "Isi akun contoh yang tertera di bawah, atau tekan Isi Akun Contoh."
         : "Isi email dan password admin.";
       errBox.classList.remove("hidden");
       return;
@@ -508,7 +508,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 
   /* ---------- Daftar akun admin (sekali pakai) ----------
      Tombol ini hanya berhasil saat pendaftaran dinyalakan sementara
-     di dashboard Supabase. Sesudah akun owner jadi, pendaftaran
+     sesudah akun owner jadi, pendaftaran
      dimatikan lagi dan tombol ini menampilkan pesan belum dinyalakan. */
   function setSignupVisible(show) {
     $("signupForm").classList.toggle("hidden", !show);
@@ -534,7 +534,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       .then(function (result) {
         if (result && result.session) { showDash(); return; }
         okBox.textContent = "Akun berhasil dibuat. Cek email " + email +
-          " dan klik tautan konfirmasi dari Supabase, lalu masuk lewat form Login Admin.";
+          " dan klik tautan konfirmasi yang masuk ke email, lalu masuk lewat form Login Admin.";
         okBox.classList.remove("hidden");
         $("loginEmail").value = email;
       })
@@ -708,7 +708,8 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
             (p.description ? '<div class="pdesc">' + esc(p.description) + '</div>' : '') + '</td>' +
           '<td>' + esc(packageCategory(p)) + '</td>' +
           '<td class="price">' + price + '</td>' +
-          '<td><span class="pill' + (p.is_active ? '' : ' off') + '">' + (p.is_active ? 'Aktif' : 'Nonaktif') + '</span></td>' +
+          '<td><span class="pill' + (p.is_active ? '' : ' off') + '">' + (p.is_active ? 'Aktif' : 'Nonaktif') + '</span>' +
+            (p.is_featured ? ' <span class="pill">★ Unggulan</span>' : '') + '</td>' +
           '<td><div class="acts">' +
             '<button class="btn btn-ghost btn-sm" data-pkg-edit="' + esc(p.id) + '">Edit</button>' +
             '<button class="btn btn-danger btn-sm" data-pkg-delete="' + esc(p.id) + '">Hapus</button>' +
@@ -746,6 +747,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         '<input id="pkgSort" type="number" value="' + esc(p.sort_order || 0) + '">' +
       '</div><div>' +
         '<label class="check"><input id="pkgActive" type="checkbox"' + (p.is_active ? " checked" : "") + '> Paket aktif (tampil di website)</label>' +
+        '<label class="check"><input id="pkgFeatured" type="checkbox"' + (p.is_featured ? " checked" : "") + '> Jadikan Paket Unggulan (tampil di deret Paket Unggulan halaman utama)</label>' +
       '</div></div>' +
       '<div class="form-actions">' +
         '<button type="submit" class="btn btn-gold">Simpan Paket</button>' +
@@ -780,6 +782,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         facilities: $("pkgFacilities").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean),
         image_url: $("pkgImage").value.trim(),
         is_active: $("pkgActive").checked,
+        is_featured: $("pkgFeatured").checked,
         sort_order: Number($("pkgSort").value) || 0
       };
       if (!item.name) { toast("Nama paket wajib diisi.", true); return; }

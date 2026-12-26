@@ -177,7 +177,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
 
   function saveLocal(data, key) {
     try { localStorage.setItem(key || currentKey(), JSON.stringify(data)); }
-    catch (e) { throw new Error("Penyimpanan browser penuh. Foto yang diunggah di mode pratinjau terlalu besar — gunakan URL foto, atau aktifkan Supabase."); }
+    catch (e) { throw new Error("Penyimpanan penuh. Foto yang diunggah terlalu besar — gunakan foto yang lebih kecil."); }
   }
 
   function uid() {
@@ -226,7 +226,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
         try { data = text ? JSON.parse(text) : null; } catch (e) { data = text; }
         if (!res.ok) {
           var msg = (data && (data.message || data.hint || data.code)) || ("HTTP " + res.status);
-          throw new Error("Supabase: " + msg);
+          throw new Error("Data gagal diproses: " + msg);
         }
         return data;
       });
@@ -254,8 +254,30 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       slug: p.slug || "", category: p.category || "", venue_name: p.venue_name || "",
       tier: p.tier || "", prices: (p.prices && typeof p.prices === "object") ? p.prices : {},
       freebies: asArray(p.freebies),
-      is_active: p.is_active !== false, sort_order: Number(p.sort_order) || 0
+      is_active: p.is_active !== false, is_featured: p.is_featured === true,
+      sort_order: Number(p.sort_order) || 0
     };
+  }
+  /* Tanda Paket Unggulan cadangan di HP/komputer ini, dipakai selama
+     kolom is_featured belum ada di penyimpanan (lihat
+     supabase/paket-unggulan.sql). Begitu kolomnya ada, data resmi
+     yang dipakai dan cadangan ini diabaikan. */
+  var FEATURED_LOCAL_KEY = "alfatih_featured_local";
+  function localFeatured() {
+    try { var v = JSON.parse(localStorage.getItem(FEATURED_LOCAL_KEY) || "{}"); return (v && typeof v === "object") ? v : {}; }
+    catch (e) { return {}; }
+  }
+  function saveLocalFeatured(map) {
+    try { localStorage.setItem(FEATURED_LOCAL_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function mergeFeatured(rows) {
+    var map = localFeatured();
+    (rows || []).forEach(function (p) {
+      if (p.is_featured === undefined || p.is_featured === null) {
+        p.is_featured = Boolean(map[p.slug || p.id]);
+      }
+    });
+    return rows;
   }
   function normPortfolio(p) {
     p = p || {};
@@ -345,7 +367,10 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       return Promise.resolve(loadLocal().packages.map(normPackage).filter(function (p) { return p.is_active; }).sort(bySort));
     }
     return rest("packages?select=*&is_active=eq.true&order=sort_order.asc,created_at.asc")
-      .then(function (rows) { return (rows || []).map(normPackage); })
+      .then(function (rows) {
+        var raw = mergeFeatured(rows || []);
+        return raw.map(function (r, i) { var p = normPackage(r); p.is_featured = raw[i].is_featured === true; return p; });
+      })
       .catch(function (err) { console.error(err); return []; });
   }
 
@@ -418,8 +443,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       var cleanEmail = String(email || "").trim().toLowerCase();
       if (cleanEmail !== DEMO_EMAIL || password !== DEMO_PASSWORD) {
         return Promise.reject(new Error(
-          "Akun demo tidak cocok. Gunakan email " + DEMO_EMAIL +
-          " dan password " + DEMO_PASSWORD + " yang tertera di halaman login."));
+          "Akun contoh tidak cocok. Gunakan email dan password contoh yang tertera di halaman login."));
       }
       try { localStorage.setItem(DEMO_SESSION_KEY, "1"); } catch (e) { /* sesi tidak tersimpan */ }
       loadLocal(); /* siapkan data contoh demo */
@@ -457,7 +481,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
        server dimatikan. Fungsi ini sengaja menolak semua pendaftaran. */
     return Promise.reject(new Error("Pendaftaran admin sudah ditutup. Gunakan akun admin yang sudah ada."));
     if (!CONFIGURED) {
-      return Promise.reject(new Error("Pendaftaran hanya tersedia setelah Supabase terhubung."));
+      return Promise.reject(new Error("Pendaftaran admin sudah ditutup."));
     }
     return fetch(SUPABASE_URL.replace(/\/$/, "") + "/auth/v1/signup", {
       method: "POST",
@@ -468,7 +492,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
         if (!res.ok) {
           var raw = data.msg || data.message || data.error_description || data.error || "";
           if (/signup.*not allowed|signups? (are )?disabled|not allowed/i.test(raw)) {
-            throw new Error("Pendaftaran admin belum dinyalakan. Minta pengelola website menyalakan pendaftaran sementara di dashboard Supabase, lalu coba lagi.");
+            throw new Error("Pendaftaran admin belum dibuka. Minta pengelola website membukanya sementara, lalu coba lagi.");
           }
           if (/already registered|already exists|user already/i.test(raw)) {
             throw new Error("Email ini sudah terdaftar. Silakan masuk lewat form Login Admin.");
@@ -510,7 +534,11 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       return Promise.resolve(loadLocal()[table].map(TABLES[table]).sort(bySort));
     }
     return rest(table + "?select=*&order=sort_order.asc,created_at.asc", { auth: true })
-      .then(function (rows) { return (rows || []).map(TABLES[table]); });
+      .then(function (rows) {
+        if (table !== "packages") return (rows || []).map(TABLES[table]);
+        var raw = mergeFeatured(rows || []);
+        return raw.map(function (r, i) { var p = normPackage(r); p.is_featured = raw[i].is_featured === true; return p; });
+      });
   }
 
   function adminSave(table, item) {
@@ -535,15 +563,34 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
         clean.slug = "paket-" + Date.now().toString(36);
       }
     }
-    if (clean.id && String(clean.id).indexOf("seed-") !== 0 && String(clean.id).indexOf("id-") !== 0) {
-      var id = clean.id; delete clean.id;
-      return rest(table + "?id=eq." + encodeURIComponent(id),
-        { method: "PATCH", body: clean, auth: true, prefer: "return=representation" })
-        .then(function (rows) { return TABLES[table](rows && rows[0]); });
+    var featuredWanted = table === "packages" ? clean.is_featured === true : null;
+    function rememberFeatured(saved) {
+      if (featuredWanted === null) return saved;
+      var key = (saved && saved.slug) || clean.slug || (saved && saved.id) || clean.id;
+      if (key) { var map = localFeatured(); map[key] = featuredWanted; saveLocalFeatured(map); }
+      if (saved) saved.is_featured = featuredWanted;
+      return saved;
     }
-    delete clean.id;
-    return rest(table, { method: "POST", body: clean, auth: true, prefer: "return=representation" })
-      .then(function (rows) { return TABLES[table](rows && rows[0]); });
+    function send(body) {
+      if (body.id && String(body.id).indexOf("seed-") !== 0 && String(body.id).indexOf("id-") !== 0) {
+        var id = body.id; var payload = Object.assign({}, body); delete payload.id;
+        return rest(table + "?id=eq." + encodeURIComponent(id),
+          { method: "PATCH", body: payload, auth: true, prefer: "return=representation" });
+      }
+      var insert = Object.assign({}, body); delete insert.id;
+      return rest(table, { method: "POST", body: insert, auth: true, prefer: "return=representation" });
+    }
+    return send(clean)
+      .then(function (rows) { return rememberFeatured(TABLES[table](rows && rows[0])); })
+      .catch(function (err) {
+        if (table === "packages" && /is_featured/.test(String(err && err.message || err))) {
+          var retry = Object.assign({}, clean); delete retry.is_featured;
+          return send(retry).then(function (rows) {
+            return rememberFeatured(TABLES[table](rows && rows[0]));
+          });
+        }
+        throw err;
+      });
   }
 
   function adminDelete(table, id) {

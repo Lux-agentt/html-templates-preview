@@ -489,7 +489,7 @@ form.custom-form .field input:focus,form.custom-form .field select:focus,form.cu
 .unggulan .product-photo{height:230px}
 .unggulan .badge-unggulan{background:linear-gradient(135deg,#EBD29A,var(--gold));color:#4A2C10;letter-spacing:.08em;text-transform:uppercase}
 .unggulan .feat-label{position:absolute;right:12px;top:12px;z-index:1;background:rgba(53,16,30,.88);color:#F3E2CB;border:1px solid rgba(232,204,160,.7);padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800}
-.unggulan .feat-reason{font-size:13.5px;line-height:1.65;color:#6B554B;margin:0}
+.unggulan .feat-reason{font-size:13.5px;line-height:1.65;color:#6B554B;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .unggulan .product:first-child{outline:2px solid var(--gold);outline-offset:3px}
 .unggulan-note{margin:20px 0 0;text-align:center;color:#EADBC7;font-size:13px}
 .unggulan-note a{color:#E8CCA0;font-weight:800;text-decoration:underline;text-underline-offset:3px}
@@ -695,6 +695,11 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
  .total-box strong{font-size:25.5px}
  .brand span{font-size:14.5px}
 }
+/* shop22: owner melingkari section Cari Paket Impianmu, "kecilin dkit kk"
+   (26 Des 2026) — judul + paragraf section rekomendasi saja ~8-10%
+   lebih kecil dari shop21, bagian lain tidak berubah. */
+.wiz-cta h2{font-size:clamp(29.5px,4.3vw,45px)}
+.wiz-cta>div>p{font-size:14.2px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -914,7 +919,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop21"></script>
+<script src="js/data.js?v=shop22"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1241,9 +1246,11 @@ const FEATURED=[
  {id:'paket-2-1',label:'Seimbang & Lengkap',reason:'Nuansa hotel di Grand Madani dengan fasilitas Regular yang lengkap: 8 tim pendamping, lighting, dan foto prewedding termasuk gratis.'},
  {id:'paket-3-0',label:'Mulai Paling Hemat',reason:'Harga mulai terendah di Price List 2027 untuk gedung pilihan, kebutuhan utama acara tetap lengkap dan tertata rapi.'}
 ];
+let featuredOverride=null; // diisi dari dashboard admin (is_featured), urut sort_order
 function renderFeatured(){
  const grid=document.getElementById('unggulanGrid'); if(!grid)return;
- const cardSet=clone=>FEATURED.map((f,fi)=>{
+ const list=(featuredOverride&&featuredOverride.length)?featuredOverride:FEATURED;
+ const cardSet=clone=>list.map((f,fi)=>{
   const p=products.find(x=>x.id===f.id); if(!p)return '';
   return `<article class="product feat-card" style="--i:${fi}"${clone?' aria-hidden="true"':''}>
   <div class="product-photo"><img src="${safeImg(p.img)}" alt="${escH(p.name)}"><span class="badge badge-unggulan">★ Unggulan</span><span class="feat-label">${escH(f.label)}</span></div>
@@ -1254,7 +1261,8 @@ function renderFeatured(){
  }).join('');
  const mqEl=document.getElementById('unggulanMarquee'); const keepScroll=mqEl?mqEl.scrollLeft:0;
  grid.innerHTML=cardSet(true)+cardSet(false)+cardSet(true);
- if(mqEl&&keepScroll)mqEl.scrollLeft=keepScroll;
+ if(mqEl){const w=grid.scrollWidth/3;
+  mqEl.scrollLeft=(keepScroll>=w&&keepScroll<2*w)?keepScroll:w;}
  grid.querySelectorAll('[aria-hidden="true"] button').forEach(b=>b.tabIndex=-1);
  grid.querySelectorAll('[data-feat-detail]').forEach(b=>b.onclick=()=>{openProduct(b.dataset.featDetail);b.blur()});
  grid.querySelectorAll('[data-feat-checkout]').forEach(b=>b.onclick=()=>{openCheckout(b.dataset.featCheckout);b.blur()});
@@ -1287,6 +1295,13 @@ renderProducts();
  }
  // mulai dari set tengah supaya bisa swipe kiri-kanan tanpa mentok
  requestAnimationFrame(function(){var w=setWidth(); if(w)mq.scrollLeft=w});
+ // shop22: geser manual muter terus — melewati satu set penuh, lompat
+ // balik tepat satu set (isi identik, tidak terlihat), tidak pernah mentok
+ var normQueued=false;
+ mq.addEventListener('scroll',function(){
+  if(normQueued)return; normQueued=true;
+  requestAnimationFrame(function(){normQueued=false;normalize()});
+ },{passive:true});
  function hold(){
   interacting=true; mq.classList.add('is-manual');
   clearTimeout(resumeTimer);
@@ -1462,7 +1477,7 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
  els.forEach(function(el){io.observe(el)});
 })();
 
-// Sinkron Supabase: harga/nama/deskripsi/foto dari database bila tersedia,
+// Sinkron dashboard: harga/nama/deskripsi/foto/paket unggulan bila tersedia,
 // fallback data lokal Price List 2027 bila offline atau tabel belum dibuat.
 (function(){
  if(!window.AlfatihDB||!AlfatihDB.isConfigured)return;
@@ -1484,7 +1499,13 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
    }else if(r.price){p.price=Math.round(Number(r.price)/1000000)}
    changed=true;
   });
-  if(changed){render();renderProducts();renderFeatured();renderCart()}
+  var marked=rows.filter(function(r){return r.is_featured&&products.some(function(x){return x.id===r.slug})})
+   .sort(function(a,b){return (a.sort_order||0)-(b.sort_order||0)});
+  featuredOverride=marked.length?marked.map(function(r){
+   var p=products.find(function(x){return x.id===r.slug});
+   return {id:r.slug,label:'Pilihan Alfatih',reason:(p&&p.desc)||r.description||''};
+  }):null;
+  if(changed||featuredOverride){render();renderProducts();renderFeatured();renderCart()}
  }).catch(function(){});
 })();
 // Kode Promo di keranjang + Promo Terbaru dari dashboard admin

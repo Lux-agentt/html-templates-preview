@@ -816,7 +816,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 <p class="layanan-eyebrow">Sudah Punya Vendor Sendiri?</p>
 <h2 id="woSajaTitle">Jasa Tim <em>WO Saja</em></h2>
 <p class="layanan-desc" id="woSajaDesc">Vendor sudah dipilih dan anggaran sudah disusun sendiri, tapi belum ada yang mengelola acaranya? Tim Alfatih siap membantu mengatur jalannya acara di hari H, supaya pengantin dan keluarga tinggal menikmati momennya.</p>
-<div class="layanan-foot"><div class="layanan-harga"><small>Harga layanan</small><strong id="woSajaPrice">Konsultasi Harga</strong></div>
+<div class="layanan-foot"><div class="layanan-harga"><small>Harga layanan</small><strong id="woSajaPrice">Mulai Rp2 Juta</strong></div>
 <button class="btn btn-gold" type="button" data-layanan-wa="wo">Konsultasi via WhatsApp</button></div>
 </article>
 <article class="layanan-card layanan-dekor" id="dekorSajaCard">
@@ -832,7 +832,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 <div class="sec-head"><div><p class="eyebrow" style="color:#E8CCA0">Paket Unggulan</p><h2>Pilihan <em>Unggulan</em> Alfatih</h2></div><p>Tiga pilihan kurasi dari Price List 2027 untuk membantumu mulai: yang paling mewah, yang seimbang dan lengkap, dan yang mulai paling hemat. Semua harga dan fasilitasnya resmi, tinggal sesuaikan venue dan estimasi tamumu.</p></div>
 <p class="unggulan-swipe">Geser untuk memilih paket unggulan</p>
 <div class="unggulan-marquee" id="unggulanMarquee"><div class="unggulan-track" id="unggulanGrid" aria-label="Paket unggulan, geser untuk memilih"></div></div>
-<p class="unggulan-note">Belum cocok? Lihat semua 15 paket venue, 5 paket engagement, 6 paket rumahan + 3 layanan di <a href="#etalase">Etalase Paket</a>, atau jawab 5 langkah <a href="#rekomendasi">Cari Paket Impianmu</a>.</p>
+<p class="unggulan-note">Belum cocok? Lihat semua 15 paket venue, 5 paket engagement, 6 paket rumahan, 6 paket wedding organizer + 3 layanan di <a href="#etalase">Etalase Paket</a>, atau jawab 5 langkah <a href="#rekomendasi">Cari Paket Impianmu</a>.</p>
 </div></section>
 <section class="reco" id="rekomendasi"><div class="wrap">
 <div class="wiz-cta">
@@ -844,7 +844,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </div>
 </div></section>
 <section class="shop" id="etalase"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">Etalase Paket</p><h2>Produk Paket Pernikahan</h2></div><p>15 paket venue, 5 paket engagement, 6 paket rumahan + 3 layanan. Lihat poin pentingnya, buka detail bila perlu, lalu checkout ke WhatsApp.</p></div>
+<div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">Etalase Paket</p><h2>Produk Paket Pernikahan</h2></div><p>15 paket venue, 5 paket engagement, 6 paket rumahan, 6 paket wedding organizer + 3 layanan. Lihat poin pentingnya, buka detail bila perlu, lalu checkout ke WhatsApp.</p></div>
 <div class="shop-tools">
 <input id="shopSearch" type="search" placeholder="Cari produk, venue, Friendly, Ballroom..." aria-label="Cari produk paket">
 <select id="shopVenue" aria-label="Filter venue"><option value="all">Semua kategori</option></select>
@@ -1245,13 +1245,30 @@ const EXTRA_PRODUCTS=[
 {id:'rumahan-medium-catering',type:'rumahan',vi:'rumahan',badge:'Rumahan + Catering',cat:'Paket Rumahan',name:'Paket Rumahan Medium + Catering 500 Pax',price:50,img:'assets/dekor-3.jpg',meta:'Rumahan dengan catering 500 pax · terop VIP 20 lokal · kursi VIP 250 pcs',desc:'Paket rumahan Medium dengan catering 500 pax: dekorasi pelaminan 6m plus set meja akad, pergola akad, dan aisle, terop VIP 20 lokal full bloking, kursi VIP 250 pcs, make up, dokumentasi, entertainment, MC, undangan hard cover, dan souvenir. Harga sewaktu-waktu dapat berubah, one day service.',groups:[['Catering',['Catering 500 pax']],['Dekorasi',['Dekorasi pelaminan 6m','Photobooth','Gerbang masuk','2 kotak amplop, 2 meja tamu','Gazebo, dekorasi jalan','Welcome gate','Set meja akad','Pergola akad','Aisle']],['Terop VIP',['20 lokal full bloking']],['Kursi VIP',['250 pcs']],['Make Up Artist',['Rias akad & resepsi','Baju akad & resepsi','Rias ortu & baju ortu','Rias 4 pagar ayu & baju pagar ayu']],['Dokumentasi',['Foto','Vidio cinematic','Album']],['Entertainment & MC',['Singer','Keyboardist','Soundsystem','MC akad & resepsi']],['Undangan & Souvenir',['Undangan 250 pcs (hard cover)','Souvenir 250 pcs','Air coller 1 unit']]],free:['Hias mahar','Buku tamu 2','Henna','Tim WO','Foto prewed (studio)']}
 ];
 EXTRA_PRODUCTS.forEach(p=>products.push(p));
+
+// shop29: Paket Wedding Organizer + On The Day, persis price list owner 27 Des 2026
+const OTD_SILVER=['Pendampingan acara H-1 & Hari H','Gladi acara (H-1)','Pengaturan rangkaian acara di Hari H','Briefing tim WO, keluarga, dan MC','Koordinasi alur tamu & area acara'];
+const OTD_GOLD=['Pendampingan acara H-1 & Hari H','Gladi acara (H-1)','Pengaturan rangkaian acara di Hari H','Briefing tim WO, keluarga, dan MC','Pengelolaan alur tamu & area acara','Penanganan situasi & koordinasi teknis selama acara berjalan'];
+const OTD_PLAT=['Pendampingan acara H-1 & Hari H','Gladi acara (H-1)','Pengaturan rangkaian acara di Hari H','Briefing tim WO, keluarga, dan MC','Pengelolaan alur tamu, area acara, dan area VIP','Penanganan situasi & koordinasi teknis selama acara berjalan'];
+const WO_SIAP=['Pendampingan Fitting Busana Pengantin','Pendampingan Test Food Vendor Catering','Konsultasi & Perencanaan Acara','Survey Lokasi Acara','Penyusunan Rundown Acara','Gladi Resik H-1'];
+const WO_PRODUCTS=[
+{id:'wo-ontheday-silver',type:'wo',vi:'wo',badge:'On The Day',cat:'Wedding Organizer On The Day',name:'Paket Silver On The Day',price:2,img:'assets/tim-asli.jpg',meta:'Wedding Organizer On The Day · tim WO 5 orang · maks. 500–600 tamu',desc:'Pendampingan acara H-1 & Hari H. Paket On The Day fokus pada pendampingan dan pengaturan acara di hari pelaksanaan (bukan handling/koordinasi vendor). Layanan berlaku mulai H-1 (gladi) hingga Hari H.',groups:[['Layanan yang Didapat',OTD_SILVER]],free:[]},
+{id:'wo-ontheday-gold',type:'wo',vi:'wo',badge:'On The Day · Most Popular',cat:'Wedding Organizer On The Day',name:'Paket Gold On The Day',price:2.7,img:'assets/tim-asli.jpg',meta:'Wedding Organizer On The Day · tim WO 6–7 orang · maks. 700–800 tamu · most popular',desc:'Pendampingan acara H-1 & Hari H. Paket On The Day fokus pada pendampingan dan pengaturan acara di hari pelaksanaan (bukan handling/koordinasi vendor). Layanan berlaku mulai H-1 (gladi) hingga Hari H.',groups:[['Layanan yang Didapat',OTD_GOLD]],free:[]},
+{id:'wo-ontheday-platinum',type:'wo',vi:'wo',badge:'On The Day',cat:'Wedding Organizer On The Day',name:'Paket Platinum On The Day',price:3.8,img:'assets/tim-asli.jpg',meta:'Wedding Organizer On The Day · tim WO 8 orang · maks. 1.000 tamu',desc:'Pendampingan acara H-1 & Hari H. Paket On The Day fokus pada pendampingan dan pengaturan acara di hari pelaksanaan (bukan handling/koordinasi vendor). Layanan berlaku mulai H-1 (gladi) hingga Hari H.',groups:[['Layanan yang Didapat',OTD_PLAT]],free:[]},
+{id:'wo-silver',type:'wo',vi:'wo',badge:'Wedding Organizer',cat:'Paket Wedding Organizer',name:'Paket Wedding Organizer Silver',price:2.5,img:'assets/band-asli.jpg',meta:'Wedding Organizer · tim WO 5 orang · maks. 500–600 tamu',desc:'Wedding Organizer Silver: pendampingan sejak persiapan hingga Hari H, koordinasi vendor terintegrasi, fokus pada kenyamanan pengantin & keluarga.',groups:[['Persiapan Acara',WO_SIAP],['Hari Pelaksanaan',['Full Arrangement Event Hari H','Vendor Handling & Coordination','Pengawalan Prosesi Akad & Resepsi','Koordinasi Keluarga & Pengisi Acara','Handy Talky Communication System','8 Jam Pendampingan Acara']]],free:['Hand Bouquet Artificial','Bouquet Toss (Lempar Bunga)']},
+{id:'wo-gold',type:'wo',vi:'wo',badge:'Wedding Organizer · Most Popular',cat:'Paket Wedding Organizer',name:'Paket Wedding Organizer Gold',price:3.5,img:'assets/band-asli.jpg',meta:'Wedding Organizer · tim WO 6–7 orang · maks. 700–800 tamu · most popular',desc:'Wedding Organizer Gold: pendampingan sejak persiapan hingga Hari H, koordinasi vendor terintegrasi, fokus pada kenyamanan pengantin & keluarga.',groups:[['Persiapan Acara',[...WO_SIAP,'Technical Meeting Bersama Vendor']],['Hari Pelaksanaan',['Full Arrangement Event Hari H','Vendor Handling & Coordination','Pengawalan Prosesi Akad & Resepsi','Koordinasi Keluarga & Pengisi Acara','Koordinator Penerima Tamu','Koordinator Keluarga Pengantin','Handy Talky Communication System','10 Jam Pendampingan Acara']]],free:['Hand Bouquet Artificial','Bouquet Toss (Lempar Bunga)','Emergency Kit Pengantin']},
+{id:'wo-platinum',type:'wo',vi:'wo',badge:'Wedding Organizer',cat:'Paket Wedding Organizer',name:'Paket Wedding Organizer Platinum',price:5,img:'assets/band-asli.jpg',meta:'Wedding Organizer · tim WO 8 orang · maks. 1.000 tamu',desc:'Wedding Organizer Platinum: pendampingan sejak persiapan hingga Hari H, koordinasi vendor terintegrasi, fokus pada kenyamanan pengantin & keluarga.',groups:[['Persiapan Acara',[...WO_SIAP,'Technical Meeting Bersama Vendor','Perencanaan Konsep & Alur Acara Menyeluruh']],['Hari Pelaksanaan',['Full Wedding Management','Vendor Handling & Coordination','Pengawalan Prosesi Akad & Resepsi','Koordinasi Keluarga & Pengisi Acara','Koordinator Penerima Tamu','Koordinator Keluarga Pengantin','Floor Director','VIP Family Assistant','Handy Talky Communication System','Full Day Service (Sampai Acara Selesai)']]],free:['Hand Bouquet Artificial','Bouquet Toss (Lempar Bunga)','Emergency Kit Pengantin','VIP Hospitality for Family']}
+];
+WO_PRODUCTS.forEach(p=>products.push(p));
 let shopFilter='all';
 const shopVenue=document.getElementById('shopVenue'),shopChips=document.getElementById('shopChips'),productGrid=document.getElementById('productGrid');
-shopVenue.innerHTML='<option value="all">Semua kategori</option>'+VENUES.map((v,i)=>`<option value="${i}">${v.label}</option>`).join('')+'<option value="engagement">Paket Engagement</option><option value="rumahan">Paket Rumahan</option><option value="layanan">Layanan</option>';
+const BASE_CATS=[...VENUES.map((v,i)=>[String(i),v.label]),['engagement','Engagement'],['rumahan','Rumahan'],['wo','Wedding Organizer'],['layanan','Layanan']];
+function allCats(){const seen=new Map(BASE_CATS);products.forEach(p=>{const k=String(p.vi);if(p.id!=='konsultasi'&&!seen.has(k))seen.set(k,p.cat||k)});return [...seen.entries()]}
+function renderVenueOptions(){const cur=shopFilter;shopVenue.innerHTML='<option value="all">Semua kategori</option>'+allCats().map(([id,label])=>`<option value="${escH(id)}">${escH(label)}</option>`).join('');shopVenue.value=[...shopVenue.options].some(o=>o.value===cur)?cur:'all'}
 function renderChips(){
- const cats=[['all','Semua Produk'],...VENUES.map((v,i)=>[String(i),v.label]),['engagement','Engagement'],['rumahan','Rumahan'],['layanan','Layanan']];
+ const cats=[['all','Semua Produk'],...allCats()];
  shopChips.innerHTML=cats.map(([id,label])=>`<button class="chip ${shopFilter===id?'active':''}" type="button" data-chip="${id}">${label}</button>`).join('');
- shopChips.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{shopFilter=b.dataset.chip;shopVenue.value=shopFilter;renderProducts()});
+ shopChips.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>{shopFilter=b.dataset.chip;renderVenueOptions();renderProducts()});
 }
 function productWa(p){
  const harga=p.price?`harga mulai ${money(p.price)} untuk 500 pax sesuai Price List 2027`:'mohon informasi harga dan ketersediaannya';
@@ -1384,6 +1401,7 @@ document.getElementById('modalClose').onclick=()=>document.getElementById('produ
 document.getElementById('productModal').addEventListener('click',e=>{if(e.target.id==='productModal')e.target.classList.remove('open')});
 document.getElementById('shopSearch').addEventListener('input',renderProducts);
 document.getElementById('shopSort').addEventListener('change',renderProducts);
+renderVenueOptions();
 shopVenue.addEventListener('change',()=>{shopFilter=shopVenue.value;renderProducts()});
 
 // Paket Unggulan: kurasi 3 paket dari Price List 2027 (tanpa klaim penjualan/rating)
@@ -1645,11 +1663,26 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
   if(!rows||!rows.length)return;
   var changed=false;
   rows.forEach(function(r){
-   var p=products.find(function(x){return x.id===r.slug}); if(!p)return;
+   var p=products.find(function(x){return x.id===r.slug});
+   if(!p){
+    // shop29: paket yang baru ditambah di dashboard langsung tampil.
+    // Dulu baris tanpa slug lokal dibuang, jadi add paket tidak muncul.
+    var catLabel=(r.category||'').trim()||'Paket Alfatih';
+    var catKey=catLabel.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'paket-alfatih';
+    p={id:r.slug||('db-'+r.id),type:'db',vi:catKey,badge:catLabel,cat:catLabel,
+       name:r.name||'Paket Alfatih',price:r.price?Math.round(Number(r.price)/10000)/100:null,
+       img:r.image_url||'assets/dekor-1.jpg',
+       meta:[r.venue_name,r.tier,r.price_note].filter(Boolean).join(' · ')||catLabel+' — Alfatih Organizer, Lombok',
+       desc:r.description||'',
+       groups:(r.facilities&&r.facilities.length)?[['Fasilitas',r.facilities]]:[],
+       free:r.freebies||[]};
+    products.push(p);changed=true;return;
+   }
    if(r.name)p.name=r.name;
    if(r.description)p.desc=r.description;
    if(r.image_url&&r.image_url.indexOf('assets/')!==0)p.img=r.image_url;
    if(r.freebies&&r.freebies.length)p.free=r.freebies;
+   if(r.facilities&&r.facilities.length&&p.type!=='paket')p.groups=[['Fasilitas',r.facilities]];
    if(p.type==='paket'&&r.prices){
     [500,800,1000].forEach(function(pax,j){
      var v=r.prices[pax]||r.prices[String(pax)];
@@ -1659,13 +1692,13 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
    }else if(r.price){p.price=Math.round(Number(r.price)/10000)/100}
    changed=true;
   });
-  var marked=rows.filter(function(r){return r.is_featured&&products.some(function(x){return x.id===r.slug})})
+  var marked=rows.filter(function(r){return r.is_featured&&products.some(function(x){return x.id===(r.slug||('db-'+r.id))})})
    .sort(function(a,b){return (a.sort_order||0)-(b.sort_order||0)});
   featuredOverride=marked.length?marked.map(function(r){
-   var p=products.find(function(x){return x.id===r.slug});
-   return {id:r.slug,label:'Pilihan Alfatih',reason:(p&&p.desc)||r.description||''};
+   var p=products.find(function(x){return x.id===(r.slug||('db-'+r.id))});
+   return {id:p.id,label:'Pilihan Alfatih',reason:(p&&p.desc)||r.description||''};
   }):null;
-  if(changed||featuredOverride){render();renderProducts();renderFeatured();renderCart()}
+  if(changed||featuredOverride){render();renderVenueOptions();renderProducts();renderFeatured();renderCart()}
  }).catch(function(){});
 })();
 // Kode Promo di keranjang + Promo Terbaru dari dashboard admin

@@ -1164,5 +1164,33 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
   });
 })();
 </script>
+<script>
+/* shop29: foto assets di repo tersimpan teks base64; dashboard dulu
+   memuat path langsung jadi thumbnail/pratinjau rusak. Loader sama
+   seperti landing: fetch, decode jadi data URL. */
+(function(){
+ var cache={};
+ function dataUrl(path){
+  if(!cache[path])cache[path]=fetch(path).then(function(r){return r.text()}).then(function(x){
+   x=x.trim();
+   if(x.indexOf('/9j/')!==0&&x.indexOf('iVBOR')!==0)return path;
+   return 'data:'+(path.slice(-4)==='.png'?'image/png':'image/jpeg')+';base64,'+x;
+  }).catch(function(){return path});
+  return cache[path];
+ }
+ function fix(img){
+  var src=img.getAttribute('src')||'';
+  if(src.indexOf('assets/')!==0||img.dataset.fotoSrc===src)return;
+  img.dataset.fotoSrc=src;
+  dataUrl(src).then(function(u){if(img.isConnected&&img.dataset.fotoSrc===src)img.src=u});
+ }
+ function scan(root){(root.querySelectorAll?root.querySelectorAll('img'):[]).forEach(fix)}
+ scan(document);
+ new MutationObserver(function(ms){ms.forEach(function(m){
+  m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='IMG')fix(n);scan(n)}});
+  if(m.type==='attributes'&&m.target.tagName==='IMG')fix(m.target);
+ })}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+})();
+</script>
 </body>
 </html>

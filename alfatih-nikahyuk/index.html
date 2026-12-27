@@ -875,6 +875,15 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 .pl-close{position:fixed;top:14px;right:14px;z-index:121;width:46px;height:46px;border-radius:50%;border:1px solid rgba(232,204,160,.7);background:rgba(87,27,46,.95);color:#FFF8EC;font-size:24px;cursor:pointer}
 .pl-caption{position:fixed;top:22px;left:18px;z-index:121;color:#FFF8EC;font-weight:800;font-size:14px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 </style>
+<style>
+/* shop40: galeri foto per paket di detail */
+.modal-gal{display:flex;gap:10px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+.modal-gal::-webkit-scrollbar{display:none}
+.modal-thumb{flex:0 0 76px;height:64px;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:#f3e7d7;cursor:pointer}
+.modal-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-thumb.active{border-color:var(--gold)}
+.modal-gal-note{margin:6px 16px 0;font-size:12px;color:var(--muted)}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topin">
@@ -1326,7 +1335,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop39"></script>
+<script src="js/data.js?v=shop40"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1424,6 +1433,8 @@ function summaryHtml(p){
  const free=p.free.length?`<p class="free-label">Sudah termasuk gratis</p><div class="free-chips">${p.free.map(x=>`<span>${escH(x)}</span>`).join('')}</div>`:'';
  return `<div class="hl-box"><h4>Yang paling penting</h4><ul class="hl">${hl}</ul>${free}</div>`;
 }
+/* shop40: semua foto per paket dari PDF price list owner; tiap paket foto sendiri, tidak dipakai paket lain */
+const PRODUCT_GALLERY={"paket-0-0": ["assets/paket-pdf-ballroom1-friendly-2.jpg", "assets/paket-pdf-ballroom1-friendly-3.jpg"], "paket-0-1": ["assets/paket-pdf-ballroom1-regular-2.jpg"], "paket-0-2": ["assets/paket-pdf-ballroom1-eksklusif-2.jpg", "assets/paket-pdf-ballroom1-eksklusif-3.jpg", "assets/paket-pdf-ballroom1-eksklusif-5.jpg", "assets/paket-pdf-ballroom1-eksklusif-6.jpg"], "paket-1-0": ["assets/paket-pdf-ballroom2-friendly-2.jpg", "assets/paket-pdf-ballroom2-friendly-3.jpg"], "paket-1-1": ["assets/paket-pdf-ballroom2-regular-2.jpg", "assets/paket-pdf-ballroom2-regular-3.jpg", "assets/paket-pdf-ballroom2-regular-4.jpg", "assets/paket-pdf-ballroom2-regular-5.jpg"], "paket-1-2": ["assets/paket-pdf-ballroom2-eksklusif-2.jpg", "assets/paket-pdf-ballroom2-eksklusif-3.jpg", "assets/paket-pdf-ballroom2-eksklusif-4.jpg"], "paket-2-0": ["assets/paket-pdf-madani-friendly-2.jpg", "assets/paket-pdf-madani-friendly-3.jpg"], "paket-2-1": ["assets/paket-pdf-madani-regular-2.jpg"], "paket-2-2": ["assets/paket-pdf-madani-eksklusif-2.jpg", "assets/paket-pdf-madani-eksklusif-3.jpg", "assets/paket-pdf-madani-eksklusif-4.jpg"], "paket-3-0": ["assets/paket-pdf-gedung1-friendly-2.jpg", "assets/paket-pdf-gedung1-friendly-3.jpg"], "paket-3-1": ["assets/paket-pdf-gedung1-regular-2.jpg"], "paket-3-2": ["assets/paket-pdf-gedung1-eksklusif-2.jpg", "assets/paket-pdf-gedung1-eksklusif-3.jpg", "assets/paket-pdf-gedung1-eksklusif-4.jpg", "assets/paket-pdf-gedung1-eksklusif-5.jpg"], "paket-4-0": ["assets/paket-pdf-gedung2-friendly-2.jpg", "assets/paket-pdf-gedung2-friendly-3.jpg"], "paket-4-1": ["assets/paket-pdf-gedung2-regular-2.jpg"], "paket-4-2": ["assets/paket-pdf-gedung2-eksklusif-2.jpg", "assets/paket-pdf-gedung2-eksklusif-4.jpg", "assets/paket-pdf-gedung2-eksklusif-5.jpg", "assets/paket-pdf-gedung2-eksklusif-6.jpg", "assets/paket-pdf-gedung2-eksklusif-7.jpg"], "engagement-deisy": ["assets/paket-pdf-engagement-deisy-2.jpg"], "engagement-tulip": ["assets/paket-pdf-engagement-tulip-2.jpg"], "engagement-jasmine": ["assets/paket-pdf-engagement-jasmine-2.jpg"], "engagement-rose": ["assets/paket-pdf-engagement-rose-2.jpg"], "engagement-edelweis": ["assets/paket-pdf-engagement-edelweis-2.jpg", "assets/paket-pdf-engagement-edelweis-3.jpg", "assets/paket-pdf-engagement-edelweis-4.jpg"], "rumahan-15": ["assets/paket-pdf-rumahan-15-2.jpg", "assets/paket-pdf-rumahan-15-3.jpg"], "rumahan-19": ["assets/paket-pdf-rumahan-19-2.jpg", "assets/paket-pdf-rumahan-19-3.jpg"], "rumahan-hemat": ["assets/paket-pdf-rumahan-hemat-2.jpg"], "rumahan-standard": ["assets/paket-pdf-rumahan-standard-2.jpg"], "rumahan-standard-catering": ["assets/paket-pdf-rumahan-standard-catering-2.jpg"], "rumahan-medium-catering": ["assets/paket-pdf-rumahan-medium-catering-2.jpg"], "wo-ontheday-silver": ["assets/paket-pdf-wo-ontheday-silver-2.jpg"], "wo-ontheday-gold": ["assets/paket-pdf-wo-ontheday-gold-2.jpg"], "wo-ontheday-platinum": ["assets/paket-pdf-wo-ontheday-platinum-2.jpg"], "wo-silver": ["assets/paket-pdf-wo-silver-2.jpg"], "wo-gold": ["assets/paket-pdf-wo-gold-2.jpg"], "wo-platinum": ["assets/paket-pdf-wo-platinum-2.jpg"]};
 function openProduct(id){
  const p=products.find(x=>x.id===id); if(!p)return;
  const priceTable=p.type==='paket'
@@ -1432,7 +1443,8 @@ function openProduct(id){
     <p style="color:var(--muted);line-height:1.7">Harga paket sesuai price list Alfatih Organizer. Biaya tambahan dan transportasi menyesuaikan lokasi dan kebutuhan acara, dikonfirmasi tim Alfatih.</p>`
   :`<div class="estimate"><small>Harga layanan</small><strong style="font-size:24px">Konsultasi Harga</strong></div>
     <p style="color:var(--muted);line-height:1.7">Harga layanan disesuaikan dengan tanggal, lokasi, dan kebutuhan acara. Checkout untuk mengirim permintaan penawaran ke WhatsApp Alfatih.</p>`;
- document.getElementById('modalContent').innerHTML=`<img class="heroimg" src="${safeImg(p.img)}" alt="${escH(p.name)}">
+ const gal=[p.img].concat(PRODUCT_GALLERY[p.id]||[]);
+ document.getElementById('modalContent').innerHTML=`<img class="heroimg" id="modalHero" src="${safeImg(p.img)}" alt="${escH(p.name)}">${gal.length>1?`<div class="modal-gal" aria-label="Foto ${escH(p.name)} dari price list Alfatih">${gal.map((src,i)=>`<button type="button" class="modal-thumb${i===0?' active':''}" data-gal="${i}" aria-label="Foto ${i+1} ${escH(p.name)}"><img src="${safeImg(src)}" alt="Foto ${i+1} ${escH(p.name)}"></button>`).join('')}</div><p class="modal-gal-note">${gal.length} foto paket ini dari price list Alfatih Organizer. Ketuk foto untuk memperbesar.</p>`:''}
  <div class="modal-body"><p class="eyebrow" style="color:var(--gold)">${p.type==='layanan'?'Layanan Alfatih':p.type==='paket'?p.venue.tag+' · '+p.tier.tag:escH(p.cat)}</p>
  <h3 id="modalTitle">${escH(p.name)}</h3><p style="color:var(--muted);line-height:1.65;margin:8px 0 0"><strong>${escH(p.meta)}.</strong></p>
  ${priceTable}
@@ -1444,6 +1456,11 @@ function openProduct(id){
  document.getElementById('productModal').classList.add('open');
  document.querySelectorAll('#modalContent [data-checkout]').forEach(b=>b.onclick=()=>{document.getElementById('productModal').classList.remove('open');openCheckout(id)});
  document.querySelectorAll('#modalContent [data-addcart]').forEach(b=>b.onclick=()=>{addToCart(id);toast('Ditambahkan ke keranjang')});
+ document.querySelectorAll('#modalContent [data-gal]').forEach(b=>b.onclick=()=>{
+  const hero=document.getElementById('modalHero'),im=b.querySelector('img');
+  if(hero&&im)hero.src=im.src;
+  document.querySelectorAll('#modalContent .modal-thumb').forEach(x=>x.classList.toggle('active',x===b));
+ });
 }
 const PRODUCT_IMGS=['assets/paket-pdf-ballroom1-friendly.jpg','assets/paket-pdf-ballroom1-regular.jpg','assets/paket-pdf-ballroom1-eksklusif.jpg','assets/paket-pdf-ballroom2-friendly.jpg','assets/paket-pdf-ballroom2-regular.jpg','assets/paket-pdf-ballroom2-eksklusif.jpg','assets/paket-pdf-madani-friendly.jpg','assets/paket-pdf-madani-regular.jpg','assets/paket-pdf-madani-eksklusif.jpg','assets/paket-pdf-gedung1-friendly.jpg','assets/paket-pdf-gedung1-regular.jpg','assets/paket-pdf-gedung1-eksklusif.jpg','assets/paket-pdf-gedung2-friendly.jpg','assets/paket-pdf-gedung2-regular.jpg','assets/paket-pdf-gedung2-eksklusif.jpg']; // shop38: foto tiap paket dari PDF price list owner, semua berbeda
 let venueIdx=0,paxIdx=0;

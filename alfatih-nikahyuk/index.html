@@ -884,6 +884,20 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 .modal-thumb.active{border-color:var(--gold)}
 .modal-gal-note{margin:6px 16px 0;font-size:12px;color:var(--muted)}
 </style>
+<style>
+/* shop41: Portofolio Terbaru deret geser + lightbox; foto paket object-position */
+.porto-row{display:flex!important;align-items:flex-start;gap:14px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.porto-row::-webkit-scrollbar{display:none}
+.porto-row figure{flex:0 0 min(78vw,340px);scroll-snap-align:start;aspect-ratio:4/3;height:auto;cursor:pointer}
+.porto-row figure:first-child{grid-row:auto}
+.porto-row img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.porto-note{color:#EADBC7;font-size:13px;margin:0}
+.porto-lightbox{position:fixed;inset:0;z-index:130;background:rgba(30,8,16,.96);display:none;align-items:center;justify-content:center;padding:18px}
+.porto-lightbox.open{display:flex}
+.porto-lightbox img{max-width:100%;max-height:88dvh;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.porto-close{position:fixed;top:14px;right:14px;z-index:131;width:46px;height:46px;border-radius:50%;border:1px solid rgba(232,204,160,.7);background:rgba(87,27,46,.95);color:#FFF8EC;font-size:24px;cursor:pointer}
+.product-photo img,.pl-photo img,.cat img{object-position:center 35%}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topin">
@@ -1161,9 +1175,10 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 <div class="gallery gallery-single" id="galleryGrid">
 <figure><img src="assets/gal-4.jpg" alt="Suasana pelaminan dekorasi asli Alfatih Organizer"></figure>
 </div>
-<div id="portfolioDbWrap" hidden>
+<div id="portfolioDbWrap">
 <h3 class="portfolio-db-title">Portofolio Terbaru</h3>
-<div class="gallery" id="portfolioDbGrid"></div>
+<div class="gallery porto-row" id="portfolioDbGrid"><figure data-porto-pdf="1"><img src="assets/porto-pdf-1.jpg" alt="Portofolio dekorasi Alfatih Organizer 1"></figure><figure data-porto-pdf="2"><img src="assets/porto-pdf-2.jpg" alt="Portofolio dekorasi Alfatih Organizer 2"></figure><figure data-porto-pdf="3"><img src="assets/porto-pdf-3.jpg" alt="Portofolio dekorasi Alfatih Organizer 3"></figure><figure data-porto-pdf="4"><img src="assets/porto-pdf-4.jpg" alt="Portofolio dekorasi Alfatih Organizer 4"></figure><figure data-porto-pdf="5"><img src="assets/porto-pdf-5.jpg" alt="Portofolio dekorasi Alfatih Organizer 5"></figure><figure data-porto-pdf="6"><img src="assets/porto-pdf-6.jpg" alt="Portofolio dekorasi Alfatih Organizer 6"></figure><figure data-porto-pdf="7"><img src="assets/porto-pdf-7.jpg" alt="Portofolio dekorasi Alfatih Organizer 7"></figure><figure data-porto-pdf="8"><img src="assets/porto-pdf-8.jpg" alt="Portofolio dekorasi Alfatih Organizer 8"></figure><figure data-porto-pdf="9"><img src="assets/porto-pdf-9.jpg" alt="Portofolio dekorasi Alfatih Organizer 9"></figure><figure data-porto-pdf="10"><img src="assets/porto-pdf-10.jpg" alt="Portofolio dekorasi Alfatih Organizer 10"></figure><figure data-porto-pdf="11"><img src="assets/porto-pdf-11.jpg" alt="Portofolio dekorasi Alfatih Organizer 11"></figure><figure data-porto-pdf="12"><img src="assets/porto-pdf-12.jpg" alt="Portofolio dekorasi Alfatih Organizer 12"></figure></div>
+<p class="porto-note">Geser untuk melihat portofolio lainnya. Ketuk foto untuk memperbesar.</p>
 </div>
 </div></section>
 
@@ -1335,7 +1350,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop40"></script>
+<script src="js/data.js?v=shop41"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -2138,7 +2153,7 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
     if(r.media_type==='video')return '<figure><video src="'+esc(r.url)+'" controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></figure>';
     return '<figure><img src="'+esc(r.url)+'" alt="'+esc(r.title||r.category||'Portofolio Alfatih Organizer')+'"></figure>';
    }).join('');
-   if(html){grid.innerHTML=html;document.getElementById('portfolioDbWrap').hidden=false;
+   if(html){grid.insertAdjacentHTML('afterbegin',html);document.getElementById('portfolioDbWrap').hidden=false;
     var statis=document.getElementById('galleryGrid'); if(statis)statis.hidden=true;}
   }).catch(function(){});
  }
@@ -2267,6 +2282,21 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
   close();
  });
  window.__konsulOpen=open;
+})();
+</script>
+<div class="porto-lightbox" id="portoLightbox" role="dialog" aria-modal="true" aria-label="Foto portofolio diperbesar"><button class="porto-close" id="portoClose" aria-label="Tutup foto">&times;</button><img id="portoBig" alt="Portofolio Alfatih Organizer diperbesar"></div>
+<script>
+/* shop41: ketuk foto Portofolio Terbaru untuk memperbesar */
+(function(){
+ var box=document.getElementById('portoLightbox'),big=document.getElementById('portoBig');
+ document.getElementById('portfolioDbGrid').addEventListener('click',function(e){
+  var img=e.target.closest('figure')&&e.target.closest('figure').querySelector('img');
+  if(!img)return; big.src=img.src; box.classList.add('open');
+ });
+ function close(){box.classList.remove('open');big.removeAttribute('src')}
+ document.getElementById('portoClose').addEventListener('click',close);
+ box.addEventListener('click',function(e){if(e.target===box)close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
 </script>
 </body>

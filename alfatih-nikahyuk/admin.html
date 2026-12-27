@@ -115,6 +115,7 @@ table.pkg .acts{display:flex;gap:7px;white-space:nowrap}
 /* Items lama */
 .item{display:flex;gap:14px;align-items:flex-start}
 .item .thumb{width:84px;height:84px;flex:0 0 84px;border-radius:10px;object-fit:cover;background:var(--gold-soft);border:1px solid var(--beige)}
+.thumb-pkg{width:64px;height:64px;flex:none;border-radius:10px;object-fit:cover;background:var(--gold-soft);border:1px solid var(--beige);display:block;margin-bottom:6px}
 .item .thumb-placeholder{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#8A7663;padding:6px}
 .item .body{flex:1;min-width:0}.item .name{font-weight:800;font-size:17px}
 .item .meta{font-size:14px;color:#7A6A62;margin-top:2px;word-wrap:break-word}
@@ -411,7 +412,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 <div id="toast" class="toast" role="status"></div>
 
 <script src="js/demo-thumbs.js"></script>
-<script src="js/data.js?v=shop27"></script>
+<script src="js/data.js?v=shop33"></script>
 <script>
 (function () {
   "use strict";
@@ -424,6 +425,22 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  /* shop33: foto dashboard persis landing page. JANGAN pasang
+     src="assets/..." langsung: file assets di repo isinya teks base64,
+     Safari menampilkan ikon rusak. Render placeholder + data-foto,
+     loader di bawah mengisi src data URL hasil decode. */
+  var FOTO_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84'%3E%3Crect width='84' height='84' fill='%23E7D9BE'/%3E%3C/svg%3E";
+  function fotoPath(url) {
+    var u = String(url || "").trim();
+    var i = u.indexOf("assets/");
+    if (i >= 0 && u.indexOf("supabase.co") < 0) return u.slice(i).split("?")[0];
+    return u;
+  }
+  function fotoImg(url, cls, alt, id) {
+    var path = fotoPath(url);
+    return '<img class="' + cls + '"' + (id ? ' id="' + id + '"' : '') +
+      ' src="' + FOTO_PLACEHOLDER + '" data-foto="' + esc(path) + '" alt="' + esc(alt || "") + '">';
   }
   var toastTimer = null;
   function toast(msg, isError) {
@@ -720,7 +737,8 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
           ? esc(p.price_note || "Harga: tanya via WhatsApp")
           : esc((p.price_note ? p.price_note + " " : "") + DB.formatRupiah(p.price));
         return '<tr><td>' + (i + 1) + '</td>' +
-          '<td><div class="pname">' + esc(p.name) + '</div>' +
+          '<td>' + (p.image_url ? fotoImg(p.image_url, "thumb thumb-pkg", p.name) : '<div class="thumb thumb-pkg thumb-placeholder">Tanpa foto</div>') +
+          '<div class="pname">' + esc(p.name) + '</div>' +
             (p.description ? '<div class="pdesc">' + esc(p.description) + '</div>' : '') + '</td>' +
           '<td>' + esc(packageCategory(p)) + '</td>' +
           '<td class="price">' + price + '</td>' +
@@ -757,7 +775,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       '<input id="pkgImage" type="url" value="' + esc(p.image_url) + '" placeholder="https://...">' +
       '<div class="file-row"><span class="hint">atau unggah dari HP:</span>' +
         '<input id="pkgImageFile" type="file" accept="image/*"></div>' +
-      (p.image_url ? '<img class="preview-img" id="pkgPreview" src="' + esc(p.image_url) + '" alt="Pratinjau foto paket">' : '<img class="preview-img hidden" id="pkgPreview" alt="Pratinjau foto paket">') +
+      (p.image_url ? fotoImg(p.image_url, "preview-img", "Pratinjau foto paket", "pkgPreview") : '<img class="preview-img hidden" id="pkgPreview" alt="Pratinjau foto paket">') +
       '<div class="grid2"><div>' +
         '<label>Urutan tampil <span class="hint">— angka kecil tampil duluan</span></label>' +
         '<input id="pkgSort" type="number" value="' + esc(p.sort_order || 0) + '">' +
@@ -782,7 +800,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       toast("Mengunggah foto...");
       DB.uploadImage(file).then(function (url) {
         $("pkgImage").value = url;
-        var img = $("pkgPreview"); img.src = url; img.classList.remove("hidden");
+        var img = $("pkgPreview"); img.setAttribute("data-foto", url); img.classList.remove("hidden");
         toast("Foto siap. Jangan lupa tekan Simpan Paket.");
       }).catch(fail);
     });
@@ -841,7 +859,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       $("portfolioList").innerHTML = rows.map(function (p) {
         var thumb = p.media_type === "video"
           ? '<div class="thumb thumb-placeholder">Video</div>'
-          : '<img class="thumb" src="' + esc(p.url) + '" alt="' + esc(p.title || p.category) + '">';
+          : fotoImg(p.url, "thumb", p.title || p.category);
         return '<article class="card"><div class="item">' + thumb +
           '<div class="body">' +
             '<div class="name">' + esc(p.title || "(tanpa judul)") +
@@ -887,7 +905,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       DB.uploadImage(file).then(function (url) {
         $("portUrl").value = url;
         $("portType").value = "photo";
-        var img = $("portPreview"); img.src = url; img.classList.remove("hidden");
+        var img = $("portPreview"); img.setAttribute("data-foto", url); img.classList.remove("hidden");
         toast("Foto siap. Jangan lupa tekan Simpan.");
       }).catch(fail);
     });
@@ -932,7 +950,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       }
       $("testimonialList").innerHTML = rows.map(function (t) {
         return '<article class="card"><div class="item">' +
-          (t.photo_url ? '<img class="thumb" src="' + esc(t.photo_url) + '" alt="Foto testimoni">' : (t.video_url ? '<div class="thumb thumb-placeholder">Video</div>' : '')) +
+          (t.photo_url ? fotoImg(t.photo_url, "thumb", "Foto testimoni") : (t.video_url ? '<div class="thumb thumb-placeholder">Video</div>' : '')) +
           '<div class="body">' +
           '<div class="name">' + esc(t.name) +
             (t.event_label ? '<span class="badge">' + esc(t.event_label) + '</span>' : '') +
@@ -1192,40 +1210,54 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 })();
 </script>
 <script>
-/* shop29: foto assets di repo tersimpan teks base64; dashboard dulu
-   memuat path langsung jadi thumbnail/pratinjau rusak. Loader sama
-   seperti landing: fetch, decode jadi data URL. */
+/* shop33: loader foto dashboard = mekanisme landing page persis
+   (shop20): fetch file assets, decode teks base64 jadi data URL,
+   pasang ke img. Bedanya dari shop29-32 yang gagal di iPhone user:
+   img tidak lagi dirender dengan src="assets/..." mentah (Safari
+   menampilkan ikon rusak dan tidak selalu memicu ulang), melainkan
+   placeholder + data-foto; loader mengisi src begitu decode selesai.
+   URL https (upload Supabase) dipasang langsung. */
 (function(){
  var cache={};
  function dataUrl(path){
-  if(!cache[path])cache[path]=fetch(path+'?v=shop31').then(function(r){return r.text()}).then(function(x){
-   x=x.trim();
-   if(x.indexOf('/9j/')!==0&&x.indexOf('iVBOR')!==0)return path;
-   return 'data:'+(path.slice(-4)==='.png'?'image/png':'image/jpeg')+';base64,'+x;
-  }).catch(function(){return path});
+  if(!cache[path])cache[path]=fetch(path).then(function(r){return r.text()}).then(function(t){
+   t=t.trim();
+   if(t.indexOf('/9j/')!==0&&t.indexOf('iVBOR')!==0)return path;
+   return 'data:'+(path.slice(-4)==='.png'?'image/png':'image/jpeg')+';base64,'+t;
+  }).catch(function(){delete cache[path];return path});
   return cache[path];
  }
  function fix(img){
-  var src=img.getAttribute('src')||'';
-  if(src.indexOf('assets/')!==0||img.dataset.fotoSrc===src)return;
-  img.dataset.fotoSrc=src;
-  dataUrl(src).then(function(u){if(img.isConnected&&img.dataset.fotoSrc===src)img.src=u});
+  var path=img.getAttribute('data-foto')||'';
+  if(!path){
+   var src=img.getAttribute('src')||'';
+   var i=src.indexOf('assets/');
+   if(i<0||src.indexOf('supabase.co')>=0)return;
+   path=src.slice(i).split('?')[0];
+   img.setAttribute('data-foto',path);
+  }
+  if(img.dataset.fotoFix===path)return;
+  img.dataset.fotoFix=path;
+  img.removeAttribute('loading');
+  if(path.indexOf('assets/')!==0){img.src=path;return}
+  dataUrl(path).then(function(u){
+   if(img.isConnected&&img.dataset.fotoFix===path&&u!==path)img.src=u;
+   else if(img.isConnected&&img.dataset.fotoFix===path){delete img.dataset.fotoFix}
+  });
  }
  function scan(root){(root.querySelectorAll?root.querySelectorAll('img'):[]).forEach(fix)}
  scan(document);
- /* shop31: jaga-jaga Safari/cache - pindai ulang berkala + retry saat error */
- var tries=0; var iv=setInterval(function(){scan(document);if(++tries>=12)clearInterval(iv)},800);
+ var tries=0; var iv=setInterval(function(){scan(document);if(++tries>=20)clearInterval(iv)},700);
  document.addEventListener('error',function(e){
   var img=e.target; if(!img||img.tagName!=='IMG')return;
-  var src=img.dataset.fotoSrc||img.getAttribute('src')||'';
-  if(src.indexOf('assets/')!==0||img.dataset.fotoRetry)return;
-  img.dataset.fotoRetry='1'; delete cache[src];
-  dataUrl(src).then(function(u){img.src=u});
+  var path=img.getAttribute('data-foto')||'';
+  if(path.indexOf('assets/')!==0)return;
+  delete cache[path]; delete img.dataset.fotoFix; fix(img);
  },true);
  new MutationObserver(function(ms){ms.forEach(function(m){
   m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='IMG')fix(n);scan(n)}});
   if(m.type==='attributes'&&m.target.tagName==='IMG')fix(m.target);
- })}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+ })}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','data-foto']});
 })();
 </script>
 </body>

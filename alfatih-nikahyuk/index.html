@@ -742,6 +742,9 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 .unggulan-marquee.is-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .unggulan-track{animation:none!important;will-change:transform}
 .unggulan .unggulan-track .product{touch-action:pan-y}
+/* shop27: semua anak kartu (termasuk tombol) pan-y saja, Safari tidak
+   mengambil alih gestur horizontal jadi scroll/pointercancel */
+.unggulan-marquee,.unggulan-marquee *{touch-action:pan-y!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 
 /* shop27: area testimoni video mewah maroon/gold */
 .testimoni{background:linear-gradient(160deg,var(--maroon2),var(--maroon) 55%,#7d3049);color:#F7EAD9;overflow:hidden}
@@ -1368,7 +1371,7 @@ function renderFeatured(){
   <div class="product-actions"><button class="btn btn-line" type="button" data-feat-detail="${p.id}">Lihat Detail</button><button class="btn btn-line" type="button" data-feat-cart="${p.id}">+ Keranjang</button><button class="btn btn-maroon span2" type="button" data-feat-checkout="${p.id}">Checkout</button></div>
   </div></article>`;
  }).join('');
- grid.innerHTML=cardSet(true)+cardSet(false)+cardSet(true); // shop26: 3 set, posisi modulo di track transform
+ grid.innerHTML=cardSet(true)+cardSet(true)+cardSet(false)+cardSet(true)+cardSet(true); // shop27: 5 set, posisi modulo, tidak pernah kosong
  grid.querySelectorAll('[aria-hidden="true"] button').forEach(b=>b.tabIndex=-1);
  grid.querySelectorAll('[data-feat-detail]').forEach(b=>b.onclick=()=>{openProduct(b.dataset.featDetail);b.blur()});
  grid.querySelectorAll('[data-feat-checkout]').forEach(b=>b.onclick=()=>{openCheckout(b.dataset.featCheckout);b.blur()});
@@ -1383,10 +1386,12 @@ renderFeatured();
 
 renderProducts();
 
-// Paket Unggulan shop26: track transform + drag pointer sendiri.
-// Bukan native scroll: Safari momentum melewati koreksi scrollLeft
-// sehingga deret bisa kosong. Posisi selalu modulo lebar satu set dan
-// track digeser dari set tengah, jadi ruang kosong mustahil ke arah mana pun.
+// Paket Unggulan shop27: loop transform yang tidak pernah kosong/mental.
+// 5 set kartu, posisi selalu modulo lebar satu set, track digeser dari
+// set tengah. Sentuh ditangani touch event sendiri (Safari iPhone:
+// pointer event + tombol di kartu membuat gestur diambil alih browser
+// -> pointercancel -> deret mental/kosong, laporan Rizqi 27 Des).
+// Momentum dibatasi dan cepat reda; auto-move halus saat diam.
 (function(){
  var mq=document.getElementById('unggulanMarquee');
  var track=document.getElementById('unggulanGrid');
@@ -1394,46 +1399,77 @@ renderProducts();
  if(!mq||!track||!sec)return;
  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var pos=0, vel=0, dragging=false, moved=false, suppressClick=false;
- var startX=0, startY=0, startPos=0, lastX=0, lastT=0, pointerId=null;
+ var startX=0, startY=0, startPos=0, lastX=0, lastT=0, activeId=null;
  var hovering=false, offscreen=false, idleAt=0, lastTs=null;
- function setWidth(){return track.scrollWidth/3}
+ function setWidth(){
+  var cards=track.children;
+  if(cards.length>=6){
+   var perSet=cards.length/5;
+   var w=cards[perSet].offsetLeft-cards[0].offsetLeft;
+   if(w>0)return w;
+  }
+  return track.scrollWidth/5;
+ }
  function apply(){
   var w=setWidth(); if(!w||!isFinite(w))return;
   pos=((pos%w)+w)%w;
-  track.style.transform='translate3d('+(-(w+pos))+'px,0,0)';
+  track.style.transform='translate3d('+(-(2*w+pos))+'px,0,0)';
  }
- window.__unggulanState=function(){return{pos:pos,setWidth:setWidth(),transform:track.style.transform}};
+ window.__unggulanState=function(){return{pos:pos,setWidth:setWidth(),transform:track.style.transform,cards:track.children.length}};
+ function begin(x,y,id){
+  if(activeId!==null)return false;
+  activeId=id; dragging=true; moved=false;
+  startX=lastX=x; startY=y; startPos=pos; vel=0; lastT=performance.now();
+  return true;
+ }
+ function move(x,y){
+  if(!dragging)return false;
+  var dx=x-startX, dy=y-startY;
+  if(!moved&&Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>12){dragging=false;activeId=null;idleAt=Date.now()+2500;return false}
+  if(Math.abs(dx)>6){moved=true;mq.classList.add('is-dragging')}
+  if(!moved)return false;
+  var now=performance.now(), dt=Math.max(8,now-lastT);
+  var v=-(x-lastX)/dt;
+  vel=Math.max(-1.1,Math.min(1.1,v)); // batasi: tidak mental
+  lastX=x; lastT=now;
+  pos=startPos-dx; apply();
+  return true;
+ }
+ function end(id){
+  if(id!==activeId)return;
+  dragging=false; activeId=null; mq.classList.remove('is-dragging');
+  if(moved){suppressClick=true;setTimeout(function(){suppressClick=false},200)}
+  else vel=0;
+  if(Math.abs(vel)<0.08)vel=0;
+  idleAt=Date.now()+2500;
+ }
+ // Sentuh: jalur utama iPhone Safari
+ mq.addEventListener('touchstart',function(e){
+  var t=e.changedTouches[0]; begin(t.clientX,t.clientY,'t'+t.identifier);
+ },{passive:true});
+ mq.addEventListener('touchmove',function(e){
+  var t=e.changedTouches[0];
+  if(activeId!=='t'+t.identifier)return;
+  if(move(t.clientX,t.clientY))e.preventDefault();
+ },{passive:false});
+ mq.addEventListener('touchend',function(e){end('t'+e.changedTouches[0].identifier)},{passive:true});
+ mq.addEventListener('touchcancel',function(e){vel=0;end('t'+e.changedTouches[0].identifier)},{passive:true});
+ // Mouse/pen saja lewat pointer (sentuh sudah di atas, jangan dobel)
  mq.addEventListener('pointerdown',function(e){
-  if(pointerId!==null)return;
-  pointerId=e.pointerId; dragging=true; moved=false;
-  startX=lastX=e.clientX; startY=e.clientY; startPos=pos; vel=0; lastT=performance.now();
-  try{mq.setPointerCapture(e.pointerId)}catch(_){}
+  if(e.pointerType==='touch')return;
+  if(begin(e.clientX,e.clientY,'p'+e.pointerId)){try{mq.setPointerCapture(e.pointerId)}catch(_){}}
  });
  mq.addEventListener('pointermove',function(e){
-  if(!dragging||e.pointerId!==pointerId)return;
-  var dx=e.clientX-startX, dy=e.clientY-startY;
-  if(!moved&&Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>10){dragging=false;pointerId=null;idleAt=Date.now()+3000;return}
-  if(Math.abs(dx)>6){moved=true;mq.classList.add('is-dragging')}
-  if(!moved)return;
-  var now=performance.now(), dt=Math.max(1,now-lastT);
-  vel=-(e.clientX-lastX)/dt; // px/ms arah pos
-  lastX=e.clientX; lastT=now;
-  pos=startPos-dx; apply();
+  if(e.pointerType==='touch'||activeId!=='p'+e.pointerId)return;
+  move(e.clientX,e.clientY);
  });
- function endDrag(e){
-  if(e.pointerId!==pointerId)return;
-  dragging=false; pointerId=null; mq.classList.remove('is-dragging');
-  if(moved){suppressClick=true;setTimeout(function(){suppressClick=false},150)}
-  else vel=0;
-  idleAt=Date.now()+3000;
- }
- mq.addEventListener('pointerup',endDrag);
- mq.addEventListener('pointercancel',endDrag);
+ mq.addEventListener('pointerup',function(e){if(e.pointerType!=='touch')end('p'+e.pointerId)});
+ mq.addEventListener('pointercancel',function(e){if(e.pointerType!=='touch'){vel=0;end('p'+e.pointerId)}});
  mq.addEventListener('click',function(e){
   if(suppressClick){e.preventDefault();e.stopPropagation()}
  },true);
  mq.addEventListener('wheel',function(e){
-  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){pos+=e.deltaX;vel=0;idleAt=Date.now()+3000;apply()}
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){pos+=e.deltaX;vel=0;idleAt=Date.now()+2500;apply()}
  },{passive:true});
  mq.addEventListener('mouseenter',function(){hovering=true});
  mq.addEventListener('mouseleave',function(){hovering=false});
@@ -1447,15 +1483,16 @@ renderProducts();
   if(lastTs===null){lastTs=ts;apply();return}
   var dt=Math.min(50,ts-lastTs); lastTs=ts;
   if(dragging)return;
-  if(Math.abs(vel)>0.01){pos+=vel*dt; vel*=Math.pow(0.95,dt/16.7); apply(); return}
+  if(Math.abs(vel)>0.01){pos+=vel*dt; vel*=Math.pow(0.92,dt/16.7); apply(); return}
   vel=0;
   if(reduced||hovering||offscreen||document.hidden||Date.now()<idleAt)return;
   var w=setWidth(); if(!w)return;
-  pos+=w/(window.innerWidth<=640?28000:34000)*dt;
+  pos+=w/(window.innerWidth<=640?30000:36000)*dt;
   apply();
  }
  requestAnimationFrame(tick);
  window.addEventListener('resize',apply);
+ window.addEventListener('orientationchange',function(){setTimeout(apply,120)});
  apply();
 })();
 

@@ -785,13 +785,44 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 .wo-row .product.wo-gold{outline:3px solid var(--gold);outline-offset:3px;transform:translateY(-8px)}
 .wo-pop{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:2;background:linear-gradient(135deg,#EBD29A,var(--gold));color:#4A2C10;padding:6px 14px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 </style>
+<style>
+/* shop30: Paket Unggulan native scroll-snap, pasti tampil di Safari.
+   Loop transform dimatikan: tampil dulu, geser manual. */
+.unggulan-marquee{overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y!important;cursor:auto;margin:0 -14px;padding:6px 14px 18px;scrollbar-width:none}
+.unggulan-marquee::-webkit-scrollbar{display:none}
+.unggulan-track{display:flex!important;width:max-content;gap:14px;transform:none!important;animation:none!important;will-change:auto}
+.unggulan .unggulan-track .product{flex:0 0 min(82vw,340px)!important;margin-right:0!important;scroll-snap-align:center;opacity:1!important;transform:none!important;touch-action:pan-x pan-y!important}
+.unggulan-marquee *{touch-action:pan-x pan-y!important}
+/* shop30: tombol WA rapi */
+.wa-ico{width:18px;height:18px;flex:0 0 auto}
+.btn .wa-ico{margin-right:7px;vertical-align:-3px}
+.bottom-nav .wa-ico{width:19px;height:19px;margin:0 auto 2px;display:block}
+/* shop30: sheet form konsultasi */
+.konsul-backdrop{position:fixed;inset:0;background:rgba(42,10,20,.55);z-index:90;display:none}
+.konsul-backdrop.open{display:block}
+.konsul-sheet{position:fixed;left:0;right:0;bottom:0;z-index:91;background:var(--paper,#FFFDF8);border-radius:24px 24px 0 0;max-height:92dvh;overflow-y:auto;padding:22px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .35s cubic-bezier(.22,.8,.3,1);box-shadow:0 -18px 50px rgba(42,10,20,.35)}
+.konsul-sheet.open{transform:translateY(0)}
+@media(min-width:700px){.konsul-sheet{left:50%;right:auto;width:min(560px,94vw);transform:translate(-50%,105%);border-radius:24px;bottom:24px}.konsul-sheet.open{transform:translate(-50%,0)}}
+.konsul-sheet h3{font-family:"Playfair Display",Georgia,serif;color:var(--maroon);font-size:24px;margin:0 36px 4px 0}
+.konsul-sub{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 16px}
+.konsul-close{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(198,163,106,.6);background:#fff;color:var(--maroon);font-size:18px;cursor:pointer}
+.konsul-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.konsul-grid .full{grid-column:1/-1}
+.konsul-grid label{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--maroon);margin-bottom:5px}
+.konsul-grid input,.konsul-grid select,.konsul-grid textarea{width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid rgba(198,163,106,.65);border-radius:13px;font:inherit;font-size:15px;background:#fff;color:var(--brown)}
+.konsul-grid textarea{min-height:74px;resize:vertical}
+.konsul-send{width:100%;margin-top:18px;padding:15px;font-size:16px}
+.konsul-note{text-align:center;color:var(--muted);font-size:12.5px;margin:10px 0 0}
+.product-actions [data-tanya]{background:#1FA855;color:#fff;border:1px solid #178a45;box-shadow:0 10px 22px rgba(31,168,85,.25)}
+.konsul-grid input[readonly]{background:#FBF3E7;font-weight:700;color:var(--maroon)}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topin">
 <a class="brand" href="#beranda"><img src="assets/logo-maroon.png" alt="Logo Alfatih Organizer"><span>Alfatih<small>Organizer · Lombok</small></span></a>
 <nav class="main"><a href="#unggulan">Unggulan</a><a href="#etalase">Etalase</a><a href="#kategori">Kategori</a><a href="#katalog">Kalkulator</a><a href="#portofolio">Real Wedding</a><a href="#custom">Custom Paket</a><a href="admin.html">Login Admin</a></nav>
 <button class="cart-btn" type="button" id="headerCart" aria-label="Buka keranjang"><svg class="cart-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span class="cart-count">0</span></button>
-<a class="btn btn-maroon" href="https://wa.me/6283113117123?text=Assalamu%27alaikum%20Alfatih%20Organizer.%20Saya%20ingin%20konsultasi%20paket%20pernikahan." target="_blank" rel="noopener">Chat WhatsApp</a>
+<button class="btn btn-maroon" type="button" data-konsul="umum"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Chat WhatsApp</button>
 </div></header>
 
 <main id="beranda">
@@ -832,14 +863,14 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 <h2 id="woSajaTitle">Jasa Tim <em>WO Saja</em></h2>
 <p class="layanan-desc" id="woSajaDesc">Vendor sudah dipilih dan anggaran sudah disusun sendiri, tapi belum ada yang mengelola acaranya? Tim Alfatih siap membantu mengatur jalannya acara di hari H, supaya pengantin dan keluarga tinggal menikmati momennya.</p>
 <div class="layanan-foot"><div class="layanan-harga"><small>Harga layanan</small><strong id="woSajaPrice">Mulai Rp2 Juta</strong></div>
-<button class="btn btn-gold" type="button" data-layanan-wa="wo">Konsultasi via WhatsApp</button></div>
+<button class="btn btn-gold" type="button" data-konsul="wo"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Konsultasi via WhatsApp</button></div>
 </article>
 <article class="layanan-card layanan-dekor" id="dekorSajaCard">
 <p class="layanan-eyebrow">Tanpa Paket Lengkap</p>
 <h2 id="dekorSajaTitle">Ambil <em>Dekorasi Saja</em></h2>
-<p class="layanan-desc" id="dekorSajaDesc">Sudah punya susunan acara sendiri dan hanya butuh dekorasinya? Client bisa booking dekorasi saja dari Alfatih, tanpa harus mengambil paket lengkap.</p>
+<p class="layanan-desc" id="dekorSajaDesc">Sudah punya susunan acara sendiri dan hanya butuh dekorasinya? Client bisa booking dekorasi saja dari Alfatih, tanpa harus mengambil paket lengkap. Harga dekorasi menyesuaikan jenis dekorasi, tanggal, dan lokasi acara — isi form konsultasi, owner langsung bisa kasih harga tanpa tanya-tanya lagi.</p>
 <div class="layanan-foot"><div class="layanan-harga"><small>Harga layanan</small><strong id="dekorSajaPrice">Konsultasi Harga</strong></div>
-<button class="btn btn-maroon" type="button" data-layanan-wa="dekor">Konsultasi via WhatsApp</button></div>
+<button class="btn btn-maroon" type="button" data-konsul="dekor"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Konsultasi via WhatsApp</button></div>
 </article>
 </div>
 </div></section>
@@ -1056,16 +1087,38 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 <div class="custom-sheet-foot"><button class="btn btn-maroon" type="submit" form="customForm">Kirim Custom Paket via WhatsApp</button>
 <p>Terkirim ke WhatsApp Alfatih Organizer 0831-1311-7123 · belum berarti booking</p></div>
 </aside>
+
+<div class="konsul-backdrop" id="konsulBackdrop"></div>
+<aside class="konsul-sheet" id="konsulSheet" role="dialog" aria-modal="true" aria-labelledby="konsulTitle">
+<button class="konsul-close" type="button" id="konsulClose" aria-label="Tutup">×</button>
+<h3 id="konsulTitle">Konsultasi Alfatih Organizer</h3>
+<p class="konsul-sub" id="konsulSub">Isi lengkap dulu ya kak, supaya owner bisa langsung jawab harga dan ketersediaan tanpa tanya-tanya lagi.</p>
+<form id="konsulForm">
+<div class="konsul-grid">
+<div class="full" id="kPaketWrap" hidden><label for="kPaket">Paket yang ditanyakan</label><input id="kPaket" readonly></div>
+<div class="full"><label for="kNama">Nama kakak *</label><input id="kNama" required placeholder="Nama lengkap" autocomplete="name"></div>
+<div><label for="kTanggal">Tanggal acara *</label><input id="kTanggal" type="date" required></div>
+<div><label for="kTamu">Estimasi tamu</label><select id="kTamu"><option value="">Belum tahu</option><option>Di bawah 300 tamu</option><option>300–500 tamu</option><option>500–700 tamu</option><option>700–1.000 tamu</option><option>Di atas 1.000 tamu</option></select></div>
+<div class="full"><label for="kLokasi">Lokasi acara *</label><input id="kLokasi" required placeholder="Nama gedung / alamat / kota"></div>
+<div class="full" id="kKebutuhanWrap"><label for="kKebutuhan" id="kKebutuhanLabel">Kebutuhan *</label><textarea id="kKebutuhan" required placeholder="Ceritakan kebutuhan kakak"></textarea></div>
+<div class="full" id="kVendorWrap" hidden><label for="kVendor">Vendor yang sudah punya</label><textarea id="kVendor" placeholder="Misalnya: dekorasi sudah ada, catering sudah ada, MUA belum"></textarea></div>
+<div class="full"><label for="kBudget">Budget (bila ada)</label><input id="kBudget" placeholder="Misalnya Rp5 juta"></div>
+<div class="full" id="kTanyaWrap" hidden><label for="kTanya">Pertanyaan</label><textarea id="kTanya" placeholder="Misalnya: tanggal saya masih tersedia? Bisa custom fasilitas?"></textarea></div>
+</div>
+<button class="btn btn-maroon konsul-send" type="submit">Kirim ke WhatsApp Alfatih</button>
+<p class="konsul-note">Pesan terstruktur terbuka di WhatsApp, tinggal tekan kirim.</p>
+</form>
+</aside>
 <nav class="bottom-nav" aria-label="Navigasi bawah">
 <a href="#beranda" class="active"><span>⌂</span>Beranda</a>
 <a href="#etalase"><span>▦</span>Etalase</a>
 <a href="#" id="bottomCart"><span><svg class="cart-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg></span>Keranjang<span class="cart-count">0</span></a>
 <a href="#custom"><span>＋</span>Custom</a>
-<a href="https://wa.me/6283113117123" target="_blank" rel="noopener"><span>◉</span>WhatsApp</a>
+<a href="#" data-konsul="umum"><span><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg></span>Konsultasi</a>
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop27"></script>
+<script src="js/data.js?v=shop30"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1179,7 +1232,7 @@ function openProduct(id){
  <p style="color:var(--muted);line-height:1.7;font-size:14px">${escH(p.desc)}</p>
  ${facHtml(p)}
  <p style="font-size:13px;color:var(--muted)">Harga sesuai price list Alfatih Organizer. Ketersediaan tanggal dan detail akhir dikonfirmasi tim Alfatih setelah konsultasi. Checkout bukan pembayaran online, pesanan diteruskan ke WhatsApp.</p>
- <div class="modal-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn btn-line" type="button" data-addcart="${p.id}">+ Keranjang</button><button class="btn btn-maroon" type="button" data-checkout="${p.id}">Checkout</button></div></div>`;
+ <div class="modal-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn btn-line" type="button" data-addcart="${p.id}">+ Keranjang</button><button class="btn btn-maroon" type="button" data-checkout="${p.id}">Checkout</button><button class="btn" type="button" data-tanya="${p.id}" style="grid-column:1/-1;background:#1FA855;color:#fff"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Tanya via WhatsApp</button></div></div>`;
  document.getElementById('productModal').classList.add('open');
  document.querySelectorAll('#modalContent [data-checkout]').forEach(b=>b.onclick=()=>{document.getElementById('productModal').classList.remove('open');openCheckout(id)});
  document.querySelectorAll('#modalContent [data-addcart]').forEach(b=>b.onclick=()=>{addToCart(id);toast('Ditambahkan ke keranjang')});
@@ -1312,7 +1365,7 @@ function renderProducts(){
   <div class="product-photo"><img src="${safeImg(p.img)}" alt="${escH(p.name)}" loading="lazy"><span class="badge">${p.type==='layanan'?'Layanan':p.type==='paket'?escH(p.venue.tag):escH(p.badge||p.cat)}</span></div>
   <div class="product-body"><h3>${escH(p.name)}</h3><p class="meta">${escH(p.meta)}</p><ul class="hl mini">${highlightsFor(p).slice(0,3).map(x=>`<li>${escH(x)}</li>`).join('')}</ul>
   <div>${priceBlock(p)}</div>
-  <div class="product-actions"><button class="btn btn-line" type="button" data-detail="${p.id}">Lihat Detail</button><button class="btn btn-line" type="button" data-cart="${p.id}">+ Keranjang</button><button class="btn btn-maroon span2" type="button" data-checkout="${p.id}">Checkout</button></div>
+  <div class="product-actions"><button class="btn btn-line" type="button" data-detail="${p.id}">Lihat Detail</button><button class="btn btn-line" type="button" data-cart="${p.id}">+ Keranjang</button><button class="btn btn-maroon" type="button" data-checkout="${p.id}">Checkout</button><button class="btn" type="button" data-tanya="${p.id}"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Tanya via WhatsApp</button></div>
   </div></article>`).join(''):'<div class="empty">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>';
  productGrid.scrollLeft=0;
  productGrid.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>openProduct(b.dataset.detail));
@@ -1440,10 +1493,10 @@ function renderFeatured(){
   <div class="product-photo"><img src="${safeImg(p.img)}" alt="${escH(p.name)}"><span class="badge badge-unggulan">★ Unggulan</span><span class="feat-label">${escH(f.label)}</span></div>
   <div class="product-body"><h3>${escH(p.name)}</h3><p class="meta">${escH(p.meta)}</p><p class="feat-reason">${escH(f.reason)}</p><ul class="hl mini">${highlightsFor(p).slice(0,3).map(x=>`<li>${escH(x)}</li>`).join('')}</ul>
   <div>${priceBlock(p)}</div>
-  <div class="product-actions"><button class="btn btn-line" type="button" data-feat-detail="${p.id}">Lihat Detail</button><button class="btn btn-line" type="button" data-feat-cart="${p.id}">+ Keranjang</button><button class="btn btn-maroon span2" type="button" data-feat-checkout="${p.id}">Checkout</button></div>
+  <div class="product-actions"><button class="btn btn-line" type="button" data-feat-detail="${p.id}">Lihat Detail</button><button class="btn btn-line" type="button" data-feat-cart="${p.id}">+ Keranjang</button><button class="btn btn-maroon" type="button" data-feat-checkout="${p.id}">Checkout</button><button class="btn" type="button" data-tanya="${p.id}"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Tanya via WhatsApp</button></div>
   </div></article>`;
  }).join('');
- grid.innerHTML=cardSet(true)+cardSet(true)+cardSet(false)+cardSet(true)+cardSet(true); // shop27: 5 set, posisi modulo, tidak pernah kosong
+ grid.innerHTML=cardSet(false); // shop30: satu set, native scroll-snap, pasti tampil
  grid.querySelectorAll('[aria-hidden="true"] button').forEach(b=>b.tabIndex=-1);
  grid.querySelectorAll('[data-feat-detail]').forEach(b=>b.onclick=()=>{openProduct(b.dataset.featDetail);b.blur()});
  grid.querySelectorAll('[data-feat-checkout]').forEach(b=>b.onclick=()=>{openCheckout(b.dataset.featCheckout);b.blur()});
@@ -1466,7 +1519,8 @@ renderFeatured();
   +'<div>'+priceBlock(p)+'</div>'
   +'<div class="product-actions"><button class="btn btn-line" type="button" data-wo-detail="'+p.id+'">Lihat Detail</button>'
   +'<button class="btn btn-line" type="button" data-wo-cart="'+p.id+'">+ Keranjang</button>'
-  +'<button class="btn btn-maroon span2" type="button" data-wo-checkout="'+p.id+'">Checkout</button></div></div></article>';
+  +'<button class="btn btn-maroon" type="button" data-wo-checkout="'+p.id+'">Checkout</button>'
+  +'<button class="btn" type="button" data-tanya="'+p.id+'"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Tanya via WhatsApp</button></div></div></article>';
  }).join('');
  grid.querySelectorAll('[data-wo-detail]').forEach(function(b){b.onclick=function(){openProduct(b.dataset.woDetail)}});
  grid.querySelectorAll('[data-wo-cart]').forEach(function(b){b.onclick=function(){addToCart(b.dataset.woCart);toast('Ditambahkan ke keranjang')}});
@@ -1482,115 +1536,7 @@ renderFeatured();
 
 renderProducts();
 
-// Paket Unggulan shop27: loop transform yang tidak pernah kosong/mental.
-// 5 set kartu, posisi selalu modulo lebar satu set, track digeser dari
-// set tengah. Sentuh ditangani touch event sendiri (Safari iPhone:
-// pointer event + tombol di kartu membuat gestur diambil alih browser
-// -> pointercancel -> deret mental/kosong, laporan Rizqi 27 Des).
-// Momentum dibatasi dan cepat reda; auto-move halus saat diam.
-(function(){
- var mq=document.getElementById('unggulanMarquee');
- var track=document.getElementById('unggulanGrid');
- var sec=document.getElementById('unggulan');
- if(!mq||!track||!sec)return;
- var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var pos=0, vel=0, dragging=false, moved=false, suppressClick=false;
- var startX=0, startY=0, startPos=0, lastX=0, lastT=0, activeId=null;
- var hovering=false, offscreen=false, idleAt=0, lastTs=null;
- function setWidth(){
-  var cards=track.children;
-  if(cards.length>=6){
-   var perSet=cards.length/5;
-   var w=cards[perSet].offsetLeft-cards[0].offsetLeft;
-   if(w>0)return w;
-  }
-  return track.scrollWidth/5;
- }
- function apply(){
-  var w=setWidth(); if(!w||!isFinite(w))return;
-  pos=((pos%w)+w)%w;
-  track.style.transform='translate3d('+(-(2*w+pos))+'px,0,0)';
- }
- window.__unggulanState=function(){return{pos:pos,setWidth:setWidth(),transform:track.style.transform,cards:track.children.length}};
- function begin(x,y,id){
-  if(activeId!==null)return false;
-  activeId=id; dragging=true; moved=false;
-  startX=lastX=x; startY=y; startPos=pos; vel=0; lastT=performance.now();
-  return true;
- }
- function move(x,y){
-  if(!dragging)return false;
-  var dx=x-startX, dy=y-startY;
-  if(!moved&&Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>12){dragging=false;activeId=null;idleAt=Date.now()+2500;return false}
-  if(Math.abs(dx)>6){moved=true;mq.classList.add('is-dragging')}
-  if(!moved)return false;
-  var now=performance.now(), dt=Math.max(8,now-lastT);
-  var v=-(x-lastX)/dt;
-  vel=Math.max(-1.1,Math.min(1.1,v)); // batasi: tidak mental
-  lastX=x; lastT=now;
-  pos=startPos-dx; apply();
-  return true;
- }
- function end(id){
-  if(id!==activeId)return;
-  dragging=false; activeId=null; mq.classList.remove('is-dragging');
-  if(moved){suppressClick=true;setTimeout(function(){suppressClick=false},200)}
-  else vel=0;
-  if(Math.abs(vel)<0.08)vel=0;
-  idleAt=Date.now()+2500;
- }
- // Sentuh: jalur utama iPhone Safari
- mq.addEventListener('touchstart',function(e){
-  var t=e.changedTouches[0]; begin(t.clientX,t.clientY,'t'+t.identifier);
- },{passive:true});
- mq.addEventListener('touchmove',function(e){
-  var t=e.changedTouches[0];
-  if(activeId!=='t'+t.identifier)return;
-  if(move(t.clientX,t.clientY))e.preventDefault();
- },{passive:false});
- mq.addEventListener('touchend',function(e){end('t'+e.changedTouches[0].identifier)},{passive:true});
- mq.addEventListener('touchcancel',function(e){vel=0;end('t'+e.changedTouches[0].identifier)},{passive:true});
- // Mouse/pen saja lewat pointer (sentuh sudah di atas, jangan dobel)
- mq.addEventListener('pointerdown',function(e){
-  if(e.pointerType==='touch')return;
-  if(begin(e.clientX,e.clientY,'p'+e.pointerId)){try{mq.setPointerCapture(e.pointerId)}catch(_){}}
- });
- mq.addEventListener('pointermove',function(e){
-  if(e.pointerType==='touch'||activeId!=='p'+e.pointerId)return;
-  move(e.clientX,e.clientY);
- });
- mq.addEventListener('pointerup',function(e){if(e.pointerType!=='touch')end('p'+e.pointerId)});
- mq.addEventListener('pointercancel',function(e){if(e.pointerType!=='touch'){vel=0;end('p'+e.pointerId)}});
- mq.addEventListener('click',function(e){
-  if(suppressClick){e.preventDefault();e.stopPropagation()}
- },true);
- mq.addEventListener('wheel',function(e){
-  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){pos+=e.deltaX;vel=0;idleAt=Date.now()+2500;apply()}
- },{passive:true});
- mq.addEventListener('mouseenter',function(){hovering=true});
- mq.addEventListener('mouseleave',function(){hovering=false});
- mq.addEventListener('focusin',function(){hovering=true});
- mq.addEventListener('focusout',function(){hovering=false});
- if('IntersectionObserver' in window){
-  new IntersectionObserver(function(es){es.forEach(function(e){offscreen=!e.isIntersecting})},{threshold:.05}).observe(sec);
- }
- function tick(ts){
-  requestAnimationFrame(tick);
-  if(lastTs===null){lastTs=ts;apply();return}
-  var dt=Math.min(50,ts-lastTs); lastTs=ts;
-  if(dragging)return;
-  if(Math.abs(vel)>0.01){pos+=vel*dt; vel*=Math.pow(0.92,dt/16.7); apply(); return}
-  vel=0;
-  if(reduced||hovering||offscreen||document.hidden||Date.now()<idleAt)return;
-  var w=setWidth(); if(!w)return;
-  pos+=w/(window.innerWidth<=640?30000:36000)*dt;
-  apply();
- }
- requestAnimationFrame(tick);
- window.addEventListener('resize',apply);
- window.addEventListener('orientationchange',function(){setTimeout(apply,120)});
- apply();
-})();
+// shop30: loop transform dihapus, Paket Unggulan native scroll-snap.
 
 // Wizard Rekomendasi Paket Impianmu (5 langkah)
 const wiz={step:1,venue:'all',pax:0,budget:80,style:1,date:''};
@@ -1962,13 +1908,78 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
     if(st.whatsapp&&a.href.indexOf('wa.me/')>-1){
      var num=String(st.whatsapp).replace(/[^0-9]/g,'');
      if(num){if(num.charAt(0)==='0')num='62'+num.slice(1);a.href='https://wa.me/'+num;
-      if(/WhatsApp/.test(a.textContent))a.textContent='WhatsApp '+st.whatsapp;}
+      /* shop30: teks tombol WA tidak diganti nomor mentah */}
     }
    });
    var area=document.getElementById('footArea');
    if(area&&(st.address||st.consultation_hours))area.textContent=[st.address,st.consultation_hours].filter(Boolean).join(' · ');
   }).catch(function(){});
  }
+})();
+</script>
+
+<script>
+/* shop30: form konsultasi lengkap sebelum WA (WO saja, dekor saja, umum).
+   Owner terima pesan terstruktur, tinggal jawab harga/ketersediaan. */
+(function(){
+ var MODES={
+  wo:{title:'Konsultasi Jasa Tim WO Saja',sub:'Vendor sudah punya sendiri? Isi lengkap dulu ya kak, owner langsung bisa jawab harga tim WO dan ketersediaan tanggalnya.',label:'Kebutuhan tim WO *',ph:'Misalnya: tim WO untuk hari H saja, rundown sudah ada, perlu gladi H-1',vendor:true,head:"Assalamu'alaikum Alfatih Organizer, saya mau konsultasi Jasa Tim WO Saja (Mulai Rp2 Juta)."},
+  dekor:{title:'Konsultasi Ambil Dekorasi Saja',sub:'Harga dekorasi menyesuaikan jenis dekorasi, tanggal, dan lokasi. Isi lengkap dulu ya kak, owner langsung bisa kasih harga tanpa tanya-tanya lagi.',label:'Jenis dekorasi yang dibutuhkan *',ph:'Misalnya: dekorasi pelaminan + aisle + photobooth, tema putih emas',vendor:false,head:"Assalamu'alaikum Alfatih Organizer, saya mau konsultasi Ambil Dekorasi Saja."},
+  paket:{title:'Tanya Paket via WhatsApp',sub:'Boleh tanya dulu sebelum booking. Isi lengkap ya kak, owner langsung bisa jawab harga, ketersediaan tanggal, dan detail paketnya tanpa tanya-tanya lagi.',label:'Kebutuhan tambahan',ph:'Misalnya: tambah photobooth, dekorasi tema tertentu, atau belum ada',vendor:false,head:"Assalamu'alaikum Alfatih Organizer, saya mau tanya paket ini dulu."},
+  umum:{title:'Konsultasi Paket Pernikahan',sub:'Isi lengkap dulu ya kak, supaya owner bisa langsung rekomendasikan paket dan harga yang cocok tanpa tanya-tanya lagi.',label:'Kebutuhan *',ph:'Misalnya: paket lengkap ballroom, atau tanya paket tertentu',vendor:false,head:"Assalamu'alaikum Alfatih Organizer, saya mau konsultasi paket pernikahan."}
+ };
+ var mode='umum';
+ var sheet=document.getElementById('konsulSheet'),bd=document.getElementById('konsulBackdrop');
+ var paketName='';
+ function open(m,paket){
+  mode=MODES[m]?m:'umum'; var cfg=MODES[mode];
+  document.getElementById('konsulTitle').textContent=cfg.title;
+  document.getElementById('konsulSub').textContent=cfg.sub;
+  document.getElementById('kKebutuhanLabel').textContent=cfg.label;
+  document.getElementById('kKebutuhan').placeholder=cfg.ph;
+  document.getElementById('kVendorWrap').hidden=!cfg.vendor;
+  paketName=paket||'';
+  document.getElementById('kPaketWrap').hidden=mode!=='paket';
+  document.getElementById('kTanyaWrap').hidden=mode!=='paket';
+  if(mode==='paket')document.getElementById('kPaket').value=paketName;
+  document.getElementById('kKebutuhan').required=mode!=='paket';
+  sheet.classList.add('open'); bd.classList.add('open');
+  document.body.style.overflow='hidden';
+ }
+ function close(){sheet.classList.remove('open');bd.classList.remove('open');document.body.style.overflow=''}
+ document.querySelectorAll('[data-konsul]').forEach(function(b){
+  b.addEventListener('click',function(e){e.preventDefault();open(b.dataset.konsul)});
+ });
+ document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-tanya]'):null; if(!b)return;
+  var name=b.dataset.tanya;
+  try{var p=products.find(function(x){return x.id===b.dataset.tanya}); if(p)name=p.name+(p.meta?' — '+p.meta:'')}catch(_){}
+  var modal=document.getElementById('productModal'); if(modal)modal.classList.remove('open');
+  open('paket',name);
+ });
+ document.getElementById('konsulClose').addEventListener('click',close);
+ bd.addEventListener('click',close);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+ document.getElementById('konsulForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=function(id){return document.getElementById(id).value.trim()};
+  var tgl=v('kTanggal');
+  if(tgl){try{tgl=new Date(tgl+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(_){}}
+  var lines=[MODES[mode].head,'',
+   'Nama: '+v('kNama'),
+   'Tanggal acara: '+tgl,
+   'Lokasi acara: '+v('kLokasi')];
+  if(v('kTamu'))lines.push('Estimasi tamu: '+v('kTamu'));
+  if(mode==='paket')lines.push('Paket yang ditanyakan: '+v('kPaket'));
+  if(v('kKebutuhan'))lines.push((mode==='wo'?'Kebutuhan tim WO: ':mode==='dekor'?'Jenis dekorasi: ':mode==='paket'?'Kebutuhan tambahan: ':'Kebutuhan: ')+v('kKebutuhan'));
+  if(mode==='paket'&&v('kTanya'))lines.push('Pertanyaan: '+v('kTanya'));
+  if(mode==='wo'&&v('kVendor'))lines.push('Vendor yang sudah punya: '+v('kVendor'));
+  if(v('kBudget'))lines.push('Budget: '+v('kBudget'));
+  lines.push('','Mohon info harga dan ketersediaannya ya kak. Terima kasih.');
+  window.open('https://wa.me/6283113117123?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  close();
+ });
+ window.__konsulOpen=open;
 })();
 </script>
 </body>

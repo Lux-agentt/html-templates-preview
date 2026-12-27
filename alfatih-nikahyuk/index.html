@@ -820,6 +820,16 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 .gallery-single img{width:100%;height:auto;max-height:560px;object-fit:cover;border-radius:22px;display:block}
 .portfolio-db-title{font-family:"Playfair Display",Georgia,serif;color:var(--maroon);font-size:24px;margin:28px 0 14px}
 </style>
+<style>
+/* shop34: Paket Unggulan loop tak berujung native scroll.
+   9 set kartu identik, mulai set tengah, scrollLeft dinormalisasi
+   modulo lebar satu set sebelum mendekati ujung. Tanpa scroll-snap
+   (snap mandatory melawan koreksi scrollLeft di Safari) dan tanpa
+   transform/animasi. Kartu selalu opacity 1, tidak bisa kosong. */
+.unggulan-marquee{overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:none!important;touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.unggulan-track{transform:none!important;animation:none!important}
+.unggulan .unggulan-track .product{scroll-snap-align:none!important;opacity:1!important;transform:none!important;touch-action:pan-x pan-y!important}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topin">
@@ -1120,7 +1130,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop32"></script>
+<script src="js/data.js?v=shop34"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1498,11 +1508,39 @@ function renderFeatured(){
   <div class="product-actions"><button class="btn btn-line" type="button" data-feat-detail="${p.id}">Lihat Detail</button><button class="btn btn-line" type="button" data-feat-cart="${p.id}">+ Keranjang</button><button class="btn btn-maroon" type="button" data-feat-checkout="${p.id}">Checkout</button><button class="btn" type="button" data-tanya="${p.id}"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Tanya via WhatsApp</button></div>
   </div></article>`;
  }).join('');
- grid.innerHTML=cardSet(false); // shop30: satu set, native scroll-snap, pasti tampil
+ // shop34: 9 set identik, set tengah (indeks 4) yang asli untuk
+ // aksesibilitas; loop dinormalisasi modulo satu set, tidak kosong.
+ grid.innerHTML=[0,1,2,3,4,5,6,7,8].map(function(si){return cardSet(si!==4)}).join('');
  grid.querySelectorAll('[aria-hidden="true"] button').forEach(b=>b.tabIndex=-1);
  grid.querySelectorAll('[data-feat-detail]').forEach(b=>b.onclick=()=>{openProduct(b.dataset.featDetail);b.blur()});
  grid.querySelectorAll('[data-feat-checkout]').forEach(b=>b.onclick=()=>{openCheckout(b.dataset.featCheckout);b.blur()});
  grid.querySelectorAll('[data-feat-cart]').forEach(b=>b.onclick=()=>{addToCart(b.dataset.featCart);toast('Ditambahkan ke keranjang');b.blur()});
+ initUnggulanLoop();
+}
+function initUnggulanLoop(){
+ var box=document.getElementById('unggulanMarquee'),grid=document.getElementById('unggulanGrid');
+ if(!box||!grid)return;
+ function setW(){
+  var cs=grid.querySelectorAll('.product'); if(cs.length<18)return 0;
+  var per=Math.round(cs.length/9);
+  return cs[per].offsetLeft-cs[0].offsetLeft;
+ }
+ box._normalize=function(){
+  var w=setW(); if(!w)return;
+  if(box.scrollLeft<w*2)box.scrollLeft+=w*3;
+  else if(box.scrollLeft>w*6)box.scrollLeft-=w*3;
+ };
+ var w=setW(); if(w)box.scrollLeft=w*4;
+ if(box.dataset.loopInit)return; box.dataset.loopInit='1';
+ var lastTouch=0;
+ box.addEventListener('scroll',function(){requestAnimationFrame(function(){box._normalize()})},{passive:true});
+ ['touchstart','touchmove','pointerdown','wheel'].forEach(function(ev){
+  box.addEventListener(ev,function(){lastTouch=Date.now()},{passive:true});
+ });
+ setInterval(function(){
+  box._normalize();
+  if(Date.now()-lastTouch>4000&&!document.hidden)box.scrollLeft+=1;
+ },60);
 }
 renderFeatured();
 // shop29: deret WO seperti Paket Unggulan, Gold menonjol most popular
@@ -1713,6 +1751,18 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
   AlfatihDB.getSettings().then(function(s){
    if(!s||!s.promo_active||!s.promo_title)return;
    if(s.promo_end&&new Date(s.promo_end+'T23:59:59')<new Date())return;
+   // shop34: kode promo di banner wajib masih ada & aktif di dashboard.
+   // Kode dihapus/nonaktif -> section Promo Terbaru ikut hilang,
+   // tidak ada fallback statis yang menampilkannya lagi.
+   if(s.promo_code&&AlfatihDB.validatePromo){
+    AlfatihDB.validatePromo(s.promo_code,1000000000000).then(function(r){
+     if(r&&r.ok)showPromo(s);
+    }).catch(function(){});
+    return;
+   }
+   showPromo(s);
+  }).catch(function(){});
+  function showPromo(s){
    document.getElementById('promoTitle').textContent=s.promo_title;
    document.getElementById('promoDesc').textContent=s.promo_desc||'';
    document.getElementById('promoEnd').textContent=s.promo_end?('Berlaku sampai '+new Date(s.promo_end+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})):'';
@@ -1730,7 +1780,7 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
     };
    }
    document.getElementById('promoTerbaru').hidden=false;
-  }).catch(function(){});
+  }
  }
 })();
 // Geser etalase: drag desktop, klik tetap jalan (shop13)

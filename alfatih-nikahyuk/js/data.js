@@ -343,19 +343,9 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
         settings.decor_only_title = b.decor_only_title || ""; settings.decor_only_desc = b.decor_only_desc || "";
         settings.decor_only_price = b.decor_only_price || ""; }
     }
-    /* Contoh promo (permintaan Rizqi 25 Des 2026): selama owner belum
-       menyimpan promo apa pun di dashboard (judul kosong), tampilkan
-       contoh berlabel jelas. Begitu owner menyimpan judul promo sendiri
-       di dashboard, data database menang dan contoh ini hilang. Owner
-       mematikan contoh dengan menyimpan judul promo lalu melepas centang
-       "Tampilkan Promo Terbaru". */
-    if (!settings.promo_title && !settings.promo_desc && !settings.promo_code) {
-      settings.promo_active = true;
-      settings.promo_title = "Contoh Promo Musim Nikah 2027";
-      settings.promo_desc = "Ini contoh tampilan promo supaya terlihat bentuknya di halaman utama. Owner bisa mengganti judul, isi, dan kode ini, atau mematikannya, lewat dashboard menu Kode Promo.";
-      settings.promo_code = "CONTOH10";
-      settings.promo_end = "";
-    }
+    /* shop34: TIDAK ada fallback promo statis/contoh. Promo Terbaru
+       mengikuti dashboard sepenuhnya: banner kosong/nonaktif atau
+       kode dihapus = section tidak tampil di landing page. */
     return settings;
   }
   function normLead(l) {
@@ -749,20 +739,15 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       return { ok: true, promo: p, discount: d,
         message: "Kode " + p.code + " dipakai, potongan " + formatRupiah(d) + "." };
     }
-    var local = localPromos().find(function (x) { return x.code === c; });
-    /* Kode contoh CONTOH10 (diskon 10%) supaya tombol promo contoh di
-       landing page benar-benar berfungsi. Bila owner membuat kode
-       CONTOH10 sendiri di dashboard, data database yang dipakai. */
-    var contoh = c === "CONTOH10"
-      ? { code: "CONTOH10", discount_type: "persen", discount_value: 10, min_spend: 0, is_active: true, ends_at: "" }
-      : null;
-    if (!CONFIGURED) return Promise.resolve(judge(local || contoh));
+    /* shop34: kode hanya valid bila benar-benar ada & aktif di
+       dashboard. Kode yang dihapus/nonaktif tidak dihidupkan lagi
+       oleh fallback contoh/lokal. */
+    if (!CONFIGURED) return Promise.resolve(judge(localPromos().find(function (x) { return x.code === c; })));
     return rest("promo_codes?select=*&code=eq." + encodeURIComponent(c) + "&is_active=eq.true")
       .then(function (rows) {
-        var p = rows && rows[0] ? normPromo(rows[0]) : (local || contoh);
-        return judge(p);
+        return judge(rows && rows[0] ? normPromo(rows[0]) : null);
       })
-      .catch(function () { return judge(local || contoh); });
+      .catch(function () { return judge(null); });
   }
 
   function getLeads() {

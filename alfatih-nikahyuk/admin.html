@@ -347,7 +347,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
     <section id="tab-settings" class="hidden">
       <div class="panel-head">
         <h2>Kontak &amp; Sosmed</h2>
-        <p>Informasi ini dipakai tombol WhatsApp dan halaman Kontak di website.</p>
+        <p>Informasi ini dipakai tombol WhatsApp dan halaman Kontak di website. Di menu ini juga ada pengaturan <strong>Banner Jasa Tim WO Saja</strong> dan <strong>Banner Ambil Dekorasi Saja</strong> di halaman utama (gulir ke bawah).</p>
       </div>
       <form id="settingsForm" class="card">
         <label for="setWhatsapp">Nomor WhatsApp resmi</label>
@@ -364,8 +364,9 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         <textarea id="setAddress" rows="2" placeholder="Contoh: Mataram, Lombok — melayani seluruh Lombok"></textarea>
         <label for="setHours">Jam konsultasi</label>
         <input id="setHours" type="text" placeholder="Contoh: Senin–Sabtu, 09.00–20.00 WITA">
-        <h3 style="margin:22px 0 4px">Banner Layanan Saja di Halaman Utama</h3>
-        <p class="hint" style="margin:0 0 10px">Dua banner di bawah Promo Terbaru. Kosongkan judul, isi, atau harga untuk memakai tulisan bawaan website. Contoh harga: Konsultasi Harga, atau Mulai Rp6 Juta.</p>
+        <div class="card promo-banner-card" style="margin-top:22px" id="bannerLayananCard">
+        <h3 style="margin:0 0 4px">Banner Jasa Tim WO Saja &amp; Ambil Dekorasi Saja — Halaman Utama</h3>
+        <p class="hint" style="margin:0 0 10px">Pengaturan dua banner layanan saja di halaman utama website, di bawah Promo Terbaru. Centang untuk menampilkan, hilangkan centang untuk menyembunyikan. Kosongkan judul, isi, atau harga untuk memakai tulisan bawaan website. Contoh harga: Konsultasi Harga, atau Mulai Rp2 Juta. Sesudah diubah tekan tombol Simpan Kontak di bawah.</p>
         <label class="check"><input id="setWoActive" type="checkbox"> Tampilkan banner Jasa Tim WO Saja</label>
         <label for="setWoTitle">Judul banner Tim WO</label>
         <input id="setWoTitle" type="text" maxlength="120" placeholder="Jasa Tim WO Saja">
@@ -380,7 +381,8 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         <textarea id="setDecorDesc" rows="3" maxlength="600" placeholder="Client bisa booking dekorasi saja dari Alfatih, tanpa harus mengambil paket lengkap."></textarea>
         <label for="setDecorPrice">Harga banner Dekorasi</label>
         <input id="setDecorPrice" type="text" maxlength="80" placeholder="Konsultasi Harga">
-        <div class="form-actions"><button type="submit" class="btn btn-maroon" id="saveSettingsBtn">Simpan Kontak</button></div>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn btn-maroon" id="saveSettingsBtn">Simpan Kontak &amp; Banner</button></div>
       </form>
     </section>
 
@@ -399,6 +401,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         <p class="hint" id="webNote" style="margin-top:14px"></p>
         <div class="form-actions">
           <button type="button" class="btn btn-maroon" data-goto="settings">Buka Kontak &amp; Sosmed</button>
+          <button type="button" class="btn btn-ghost" data-goto="settings">Atur Banner WO Saja &amp; Dekorasi Saja</button>
           <a class="btn btn-ghost" href="index.html" target="_blank" rel="noopener">Lihat Website</a>
         </div>
       </div>
@@ -412,7 +415,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 <div id="toast" class="toast" role="status"></div>
 
 <script src="js/demo-thumbs.js"></script>
-<script src="js/data.js?v=shop34"></script>
+<script src="js/data.js?v=shop35"></script>
 <script>
 (function () {
   "use strict";
@@ -723,6 +726,15 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 
   function loadPackages() {
     DB.adminList("packages").then(function (rows) {
+      /* shop35: 6 paket Wedding Organizer tampil di landing tapi dulu
+         tidak ada di dashboard. Tampilkan sebagai baris bawaan website;
+         edit + simpan memasukkannya ke database. */
+      var slugs = {};
+      rows.forEach(function (r) { if (r.slug) slugs[r.slug] = 1; });
+      (DB.builtinWoPackages || []).forEach(function (b) {
+        if (!slugs[b.slug]) rows.push(Object.assign({}, b));
+      });
+      rows.sort(function (x, y) { return (x.sort_order || 0) - (y.sort_order || 0); });
       counts.packages = rows.length; renderStats();
       if (!rows.length) {
         $("packageList").innerHTML = '<div class="empty"><strong>Belum ada paket</strong>' +
@@ -743,7 +755,8 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
           '<td>' + esc(packageCategory(p)) + '</td>' +
           '<td class="price">' + price + '</td>' +
           '<td><span class="pill' + (p.is_active ? '' : ' off') + '">' + (p.is_active ? 'Aktif' : 'Nonaktif') + '</span>' +
-            (p.is_featured ? ' <span class="pill">★ Unggulan</span>' : '') + '</td>' +
+            (p.is_featured ? ' <span class="pill">★ Unggulan</span>' : '') +
+            (p.bawaan ? ' <span class="pill">Bawaan website</span>' : '') + '</td>' +
           '<td><div class="acts">' +
             '<button class="btn btn-ghost btn-sm" data-pkg-edit="' + esc(p.id) + '">Edit</button>' +
             '<button class="btn btn-danger btn-sm" data-pkg-delete="' + esc(p.id) + '">Hapus</button>' +
@@ -759,6 +772,8 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       '<h3>' + (p.id ? "Edit Paket" : "Tambah Paket") + '</h3>' +
       '<label>Nama paket</label>' +
       '<input id="pkgName" required value="' + esc(p.name) + '" placeholder="Contoh: Paket Reguler">' +
+      '<label>Kategori <span class="hint">— tampil sebagai filter kategori di etalase</span></label>' +
+      '<input id="pkgCategory" value="' + esc(p.category || "") + '" placeholder="Contoh: Wedding Organizer, Engagement, Rumahan">' +
       '<div class="grid2"><div>' +
         '<label>Harga (Rp) <span class="hint">— kosongkan bila belum ditampilkan</span></label>' +
         '<input id="pkgPrice" type="number" min="0" step="1000" value="' + (p.price == null ? "" : p.price) + '" placeholder="Contoh: 15000000">' +
@@ -772,7 +787,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       '<textarea id="pkgFacilities" rows="5" placeholder="Wedding Organizer hari-H&#10;Dekorasi pelaminan&#10;Make up pengantin">' +
         esc((p.facilities || []).join("\n")) + '</textarea>' +
       '<label>Foto paket — tempel URL foto</label>' +
-      '<input id="pkgImage" type="url" value="' + esc(p.image_url) + '" placeholder="https://...">' +
+      '<input id="pkgImage" type="text" value="' + esc(p.image_url) + '" placeholder="https://... atau assets/dekor-1.jpg">' +
       '<div class="file-row"><span class="hint">atau unggah dari HP:</span>' +
         '<input id="pkgImageFile" type="file" accept="image/*"></div>' +
       (p.image_url ? fotoImg(p.image_url, "preview-img", "Pratinjau foto paket", "pkgPreview") : '<img class="preview-img hidden" id="pkgPreview" alt="Pratinjau foto paket">') +
@@ -809,6 +824,12 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       var priceRaw = $("pkgPrice").value.trim();
       var item = {
         id: editingPackage ? editingPackage.id : null,
+        slug: editingPackage ? (editingPackage.slug || "") : "",
+        category: $("pkgCategory").value.trim(),
+        venue_name: editingPackage ? (editingPackage.venue_name || "") : "",
+        tier: editingPackage ? (editingPackage.tier || "") : "",
+        prices: editingPackage ? (editingPackage.prices || {}) : {},
+        freebies: editingPackage ? (editingPackage.freebies || []) : [],
         name: $("pkgName").value.trim(),
         price: priceRaw === "" ? null : Number(priceRaw),
         price_note: $("pkgPriceNote").value.trim(),
@@ -839,6 +860,10 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
     }
     if (delBtn) {
       var target = rows.find(function (r) { return String(r.id) === delBtn.dataset.pkgDelete; });
+      if (target && target.bawaan) {
+        toast("Paket bawaan website belum ada di database. Edit lalu hilangkan centang aktif untuk menyembunyikannya, atau jalankan SQL shop35 dulu.", true);
+        return;
+      }
       if (!confirm('Hapus paket "' + (target ? target.name : "") + '"? Tindakan ini tidak bisa dibatalkan.')) return;
       DB.adminDelete("packages", delBtn.dataset.pkgDelete)
         .then(function () { toast("Paket dihapus."); loadPackages(); }).catch(fail);
@@ -940,12 +965,32 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
      ============================================================ */
   var editingTestimonial = null;
 
+  function testiBawaanKey(t) {
+    var m = String(t.video_url || "").match(/assets\/testi-(\d+)\.mp4/) ||
+            String(t.photo_url || "").match(/assets\/testi-(\d+)\.jpg/);
+    return m ? m[1] : null;
+  }
   function loadTestimonials() {
-    DB.adminList("testimonials").then(function (rows) {
+    Promise.all([DB.adminList("testimonials"),
+      DB.getSettings ? DB.getSettings().catch(function () { return null; }) : Promise.resolve(null)
+    ]).then(function (res) {
+      var rows = res[0], st = res[1];
+      /* shop35: 4 testimoni video bawaan tampil di landing tapi dulu
+         dashboard kosong. Tampilkan sebagai baris bawaan yang bisa
+         diedit/dihapus, kecuali sudah diatur dari dashboard (flag). */
+      if (!(st && st.testi_bawaan_diatur)) {
+        var ada = {};
+        rows.forEach(function (t) { var k = testiBawaanKey(t); if (k) ada[k] = 1; });
+        (DB.builtinTestimonials || []).forEach(function (b) {
+          if (!ada[testiBawaanKey(b)]) rows.push(Object.assign({}, b));
+        });
+        rows.sort(function (x, y) { return (x.sort_order || 0) - (y.sort_order || 0); });
+      }
       counts.testimonials = rows.length; renderStats();
       if (!rows.length) {
         $("testimonialList").innerHTML = '<div class="empty"><strong>Belum ada testimoni</strong>' +
           'Tambahkan ulasan klien asli yang sudah memberi izin untuk ditampilkan.</div>';
+        $("testimonialList").dataset.rows = "[]";
         return;
       }
       $("testimonialList").innerHTML = rows.map(function (t) {
@@ -954,7 +999,8 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
           '<div class="body">' +
           '<div class="name">' + esc(t.name) +
             (t.event_label ? '<span class="badge">' + esc(t.event_label) + '</span>' : '') +
-            (t.is_active ? '' : '<span class="badge off">Nonaktif</span>') + '</div>' +
+            (t.is_active ? '' : '<span class="badge off">Nonaktif</span>') +
+            (t.bawaan ? '<span class="badge">Bawaan website</span>' : '') + '</div>' +
           (t.rating ? '<div class="meta">Rating ' + esc(t.rating) + ' dari 5</div>' : '') +
           '<div class="meta">&ldquo;' + esc(t.quote) + '&rdquo;</div>' +
           '<div class="actions">' +
@@ -1048,9 +1094,39 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       if (t) openTestimonialEditor(t);
     }
     if (delBtn) {
+      var target = rows.find(function (r) { return String(r.id) === delBtn.dataset.testiDelete; });
       if (!confirm("Hapus testimoni ini?")) return;
-      DB.adminDelete("testimonials", delBtn.dataset.testiDelete)
-        .then(function () { toast("Testimoni dihapus."); loadTestimonials(); }).catch(fail);
+      var key = target ? testiBawaanKey(target) : null;
+      if (!key) {
+        DB.adminDelete("testimonials", delBtn.dataset.testiDelete)
+          .then(function () { toast("Testimoni dihapus."); loadTestimonials(); }).catch(fail);
+        return;
+      }
+      /* shop35 hapus testimoni bawaan: simpan dulu bawaan lain yang
+         belum ada di database, hapus target, nyalakan flag supaya
+         landing tidak menghidupkan kartu bawaannya lagi. */
+      var simpanLain = (DB.builtinTestimonials || [])
+        .filter(function (b) { return testiBawaanKey(b) !== key; })
+        .filter(function (b) {
+          return !rows.some(function (r) { return testiBawaanKey(r) === testiBawaanKey(b) && !r.bawaan; });
+        })
+        .map(function (b) {
+          var item = Object.assign({}, b); delete item.id; delete item.bawaan;
+          return DB.adminSave("testimonials", item);
+        });
+      Promise.all(simpanLain)
+        .then(function () {
+          return (target && !target.bawaan)
+            ? DB.adminDelete("testimonials", target.id) : true;
+        })
+        .then(function () { return DB.getSettings(); })
+        .then(function (s) { s.testi_bawaan_diatur = true; return DB.adminSaveSettings(s); })
+        .then(function () { return DB.getSettings(); })
+        .then(function (s) {
+          if (s && s.testi_bawaan_diatur) toast("Testimoni dihapus dari dashboard dan landing page.");
+          else toast("Testimoni terhapus di sini, tapi penghapusan permanen di landing page menunggu SQL shop35 dijalankan.", true);
+          loadTestimonials();
+        }).catch(fail);
     }
   });
 
@@ -1117,10 +1193,33 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         min_spend: Number($("promoMin").value) || 0,
         ends_at: $("promoEnd").value || "",
         is_active: $("promoActive").checked
-      }).then(function () {
-        toast("Kode promo tersimpan."); $("promoEditor").innerHTML = ""; editingPromo = null; loadPromos();
+      }).then(function (saved) {
+        var janji = (saved && saved.is_active === false)
+          ? matikanBannerBilaKode(saved.code) : Promise.resolve(false);
+        return janji.then(function (bannerMati) {
+          toast(bannerMati
+            ? "Kode promo tersimpan nonaktif. Banner Promo Terbaru ikut dimatikan."
+            : "Kode promo tersimpan.");
+          $("promoEditor").innerHTML = ""; editingPromo = null; loadPromos();
+        });
       }).catch(fail);
     });
+  }
+  /* shop35: banner promo mengikuti dashboard. Kode yang dipakai banner
+     dihapus/dinonaktifkan -> centang banner ikut mati, jadi dashboard
+     dan landing page sama-sama tidak menampilkan promo itu. Promo yang
+     sudah dihapus user tidak dihidupkan lagi. */
+  function matikanBannerBilaKode(code) {
+    var c = String(code || "").trim().toUpperCase().replace(/\s+/g, "");
+    if (!c) return Promise.resolve(false);
+    return DB.getSettings().then(function (s) {
+      if (!s.promo_active || String(s.promo_code || "").toUpperCase() !== c) return false;
+      s.promo_active = false;
+      return DB.adminSaveSettings(s).then(function () {
+        $("pbActive").checked = false;
+        return true;
+      });
+    }).catch(function () { return false; });
   }
   $("addPromoBtn").addEventListener("click", function () { openPromoEditor(null); });
   $("promoList").addEventListener("click", function (e) {
@@ -1133,8 +1232,15 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
     }
     if (delBtn) {
       if (!confirm("Hapus kode promo ini? Pengunjung tidak bisa memakainya lagi.")) return;
+      var targetPromo = rows.find(function (r) { return String(r.id) === delBtn.dataset.promoDelete; });
       DB.deletePromo(delBtn.dataset.promoDelete)
-        .then(function () { toast("Kode promo dihapus."); loadPromos(); }).catch(fail);
+        .then(function () { return matikanBannerBilaKode(targetPromo && targetPromo.code); })
+        .then(function (bannerMati) {
+          toast(bannerMati
+            ? "Kode promo dihapus. Banner Promo Terbaru ikut dimatikan."
+            : "Kode promo dihapus.");
+          loadPromos();
+        }).catch(fail);
     }
   });
   $("promoBannerForm").addEventListener("submit", function (e) {
@@ -1148,7 +1254,17 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       s.promo_end = $("pbEnd").value || "";
       if (s.promo_active && !s.promo_title) throw new Error("Isi judul promo dulu sebelum ditampilkan.");
       return DB.adminSaveSettings(s);
-    }).then(function () { toast("Promo Terbaru tersimpan."); })
+    }).then(function () {
+      var code = $("pbCode").value.trim().toUpperCase().replace(/\s+/g, "");
+      var rows = [];
+      try { rows = JSON.parse($("promoList").dataset.rows || "[]"); } catch (e) { rows = []; }
+      var adaAktif = rows.some(function (r) { return r.code === code && r.is_active; });
+      if ($("pbActive").checked && code && !adaAktif) {
+        toast("Promo Terbaru tersimpan, tapi kode " + code + " belum ada/aktif di daftar Kode Promo, jadi banner belum tampil di landing page. Buat kode itu dulu di atas, atau kosongkan kode terkait.", true);
+      } else {
+        toast("Promo Terbaru tersimpan.");
+      }
+    })
       .catch(fail)
       .finally(function () { btn.disabled = false; });
   });

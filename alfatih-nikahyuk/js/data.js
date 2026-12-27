@@ -297,6 +297,27 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       is_active: t.is_active !== false, sort_order: Number(t.sort_order) || 0
     };
   }
+
+  /* shop35: paket WO + testimoni video bawaan website. Dulu hanya ada
+     di landing page, tidak kelihatan di dashboard. Sekarang dashboard
+     menampilkannya sebagai baris "Bawaan website" yang bisa diedit;
+     sekali diedit/disimpan, barisnya masuk database (slug/video sama)
+     dan landing mengikuti database. Seed permanen: supabase/shop35-*.sql */
+  var BUILTIN_WO = [
+    { id:"seed-wo-ontheday-silver", slug:"wo-ontheday-silver", name:"Paket Silver On The Day", category:"Wedding Organizer On The Day", venue_name:"Wedding Organizer On The Day", tier:"Silver", price:2000000, price_note:"Harga paket", description:"Pendampingan acara H-1 & Hari H. Paket On The Day fokus pada pendampingan dan pengaturan acara di hari pelaksanaan (bukan handling/koordinasi vendor). Layanan berlaku mulai H-1 (gladi) hingga Hari H.", facilities:["Tim WO 5 orang, maks. 500-600 tamu","Pendampingan acara H-1 & Hari H","Gladi acara (H-1)","Pengaturan rangkaian acara di Hari H","Briefing tim WO, keluarga, dan MC","Koordinasi alur tamu & area acara"], freebies:[], image_url:"assets/tim-asli.jpg", is_active:true, sort_order:30, bawaan:true },
+    { id:"seed-wo-ontheday-gold", slug:"wo-ontheday-gold", name:"Paket Gold On The Day", category:"Wedding Organizer On The Day", venue_name:"Wedding Organizer On The Day", tier:"Gold", price:2700000, price_note:"Harga paket", description:"Pendampingan acara H-1 & Hari H. Paket On The Day fokus pada pendampingan dan pengaturan acara di hari pelaksanaan (bukan handling/koordinasi vendor). Layanan berlaku mulai H-1 (gladi) hingga Hari H.", facilities:["Tim WO 6-7 orang, maks. 700-800 tamu, most popular","Pendampingan acara H-1 & Hari H","Gladi acara (H-1)","Pengaturan rangkaian acara di Hari H","Briefing tim WO, keluarga, dan MC","Pengelolaan alur tamu & area acara","Penanganan situasi & koordinasi teknis selama acara berjalan"], freebies:[], image_url:"assets/tim-asli.jpg", is_active:true, sort_order:31, bawaan:true },
+    { id:"seed-wo-ontheday-platinum", slug:"wo-ontheday-platinum", name:"Paket Platinum On The Day", category:"Wedding Organizer On The Day", venue_name:"Wedding Organizer On The Day", tier:"Platinum", price:3800000, price_note:"Harga paket", description:"Pendampingan acara H-1 & Hari H. Paket On The Day fokus pada pendampingan dan pengaturan acara di hari pelaksanaan (bukan handling/koordinasi vendor). Layanan berlaku mulai H-1 (gladi) hingga Hari H.", facilities:["Tim WO 8 orang, maks. 1.000 tamu","Pendampingan acara H-1 & Hari H","Gladi acara (H-1)","Pengaturan rangkaian acara di Hari H","Briefing tim WO, keluarga, dan MC","Pengelolaan alur tamu, area acara, dan area VIP","Penanganan situasi & koordinasi teknis selama acara berjalan"], freebies:[], image_url:"assets/tim-asli.jpg", is_active:true, sort_order:32, bawaan:true },
+    { id:"seed-wo-silver", slug:"wo-silver", name:"Paket Wedding Organizer Silver", category:"Paket Wedding Organizer", venue_name:"Wedding Organizer", tier:"Silver", price:2500000, price_note:"Harga paket", description:"Wedding Organizer Silver: pendampingan sejak persiapan hingga Hari H, koordinasi vendor terintegrasi, fokus pada kenyamanan pengantin & keluarga.", facilities:["Tim WO 5 orang, maks. 500-600 tamu","Pendampingan Fitting Busana Pengantin","Pendampingan Test Food Vendor Catering","Konsultasi & Perencanaan Acara","Survey Lokasi Acara","Penyusunan Rundown Acara","Gladi Resik H-1","Full Arrangement Event Hari H","Vendor Handling & Coordination","Pengawalan Prosesi Akad & Resepsi","Koordinasi Keluarga & Pengisi Acara","Handy Talky Communication System","8 Jam Pendampingan Acara"], freebies:["Hand Bouquet Artificial","Bouquet Toss (Lempar Bunga)"], image_url:"assets/band-asli.jpg", is_active:true, sort_order:33, bawaan:true },
+    { id:"seed-wo-gold", slug:"wo-gold", name:"Paket Wedding Organizer Gold", category:"Paket Wedding Organizer", venue_name:"Wedding Organizer", tier:"Gold", price:3500000, price_note:"Harga paket", description:"Wedding Organizer Gold: pendampingan sejak persiapan hingga Hari H, koordinasi vendor terintegrasi, fokus pada kenyamanan pengantin & keluarga.", facilities:["Tim WO 6-7 orang, maks. 700-800 tamu, most popular","Pendampingan Fitting Busana Pengantin","Pendampingan Test Food Vendor Catering","Konsultasi & Perencanaan Acara","Survey Lokasi Acara","Penyusunan Rundown Acara","Gladi Resik H-1","Technical Meeting Bersama Vendor","Full Arrangement Event Hari H","Vendor Handling & Coordination","Pengawalan Prosesi Akad & Resepsi","Koordinasi Keluarga & Pengisi Acara","Koordinator Penerima Tamu","Koordinator Keluarga Pengantin","Handy Talky Communication System","10 Jam Pendampingan Acara"], freebies:["Hand Bouquet Artificial","Bouquet Toss (Lempar Bunga)","Emergency Kit Pengantin"], image_url:"assets/band-asli.jpg", is_active:true, sort_order:34, bawaan:true },
+    { id:"seed-wo-platinum", slug:"wo-platinum", name:"Paket Wedding Organizer Platinum", category:"Paket Wedding Organizer", venue_name:"Wedding Organizer", tier:"Platinum", price:5000000, price_note:"Harga paket", description:"Wedding Organizer Platinum: pendampingan sejak persiapan hingga Hari H, koordinasi vendor terintegrasi, fokus pada kenyamanan pengantin & keluarga.", facilities:["Tim WO 8 orang, maks. 1.000 tamu","Pendampingan Fitting Busana Pengantin","Pendampingan Test Food Vendor Catering","Konsultasi & Perencanaan Acara","Survey Lokasi Acara","Penyusunan Rundown Acara","Gladi Resik H-1","Technical Meeting Bersama Vendor","Perencanaan Konsep & Alur Acara Menyeluruh","Full Wedding Management","Vendor Handling & Coordination","Pengawalan Prosesi Akad & Resepsi","Koordinasi Keluarga & Pengisi Acara","Koordinator Penerima Tamu","Koordinator Keluarga Pengantin","Floor Director","VIP Family Assistant","Handy Talky Communication System","Full Day Service (Sampai Acara Selesai)"], freebies:["Hand Bouquet Artificial","Bouquet Toss (Lempar Bunga)","Emergency Kit Pengantin","VIP Hospitality for Family"], image_url:"assets/band-asli.jpg", is_active:true, sort_order:35, bawaan:true }
+  ];
+  var BUILTIN_TESTI = [
+    { id:"seed-testi-1", name:"Pasangan pengantin Alfatih Organizer", event_label:"Video testimoni asli dari hari bahagia mereka", quote:"Terima kasih Alfatih Organizer sudah mendampingi hari bahagia kami.", rating:null, photo_url:"assets/testi-1.jpg", video_url:"assets/testi-1.mp4", is_active:true, sort_order:1, bawaan:true },
+    { id:"seed-testi-2", name:"Pasangan pengantin Alfatih Organizer", event_label:"Video testimoni asli dari hari bahagia mereka", quote:"Pokoknya Al Fatih dan krunya semuanya itu... makasih Al Fatih.", rating:null, photo_url:"assets/testi-2.jpg", video_url:"assets/testi-2.mp4", is_active:true, sort_order:2, bawaan:true },
+    { id:"seed-testi-3", name:"Pasangan pengantin Alfatih Organizer", event_label:"Video testimoni asli dari hari bahagia mereka", quote:"Terima kasih Alfatih Organizer, acara kami berjalan lancar dan berkesan.", rating:null, photo_url:"assets/testi-3.jpg", video_url:"assets/testi-3.mp4", is_active:true, sort_order:3, bawaan:true },
+    { id:"seed-testi-4", name:"Pasangan pengantin Alfatih Organizer", event_label:"Video testimoni asli dari hari bahagia mereka", quote:"Semuanya keren. Al Fatih, terima kasih telah membantu.", rating:null, photo_url:"assets/testi-4.jpg", video_url:"assets/testi-4.mp4", is_active:true, sort_order:4, bawaan:true }
+  ];
+
   function normSettings(s) {
     s = s || {};
     return {
@@ -314,7 +335,11 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       wo_only_price: clip(s.wo_only_price, 80),
       decor_only_active: s.decor_only_active !== false,
       decor_only_title: clip(s.decor_only_title, 120), decor_only_desc: clip(s.decor_only_desc, 600),
-      decor_only_price: clip(s.decor_only_price, 80)
+      decor_only_price: clip(s.decor_only_price, 80),
+      /* shop35: true sesudah testimoni bawaan di-seed/dihapus dari
+         dashboard; landing lalu hanya menampilkan testimoni bawaan
+         yang masih ada & aktif di database (hapus = hilang). */
+      testi_bawaan_diatur: s.testi_bawaan_diatur === true
     };
   }
   function localBanner() {
@@ -328,7 +353,8 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       wo_only_desc: s.wo_only_desc || "", wo_only_price: s.wo_only_price || "",
       decor_only_active: s.decor_only_active !== false,
       decor_only_title: s.decor_only_title || "", decor_only_desc: s.decor_only_desc || "",
-      decor_only_price: s.decor_only_price || "" })); } catch (e) {}
+      decor_only_price: s.decor_only_price || "",
+      testi_bawaan_diatur: s.testi_bawaan_diatur === true })); } catch (e) {}
   }
   function mergeBanner(settings, row) {
     /* Bila kolom promo belum ada di database, pakai simpanan lokal browser ini. */
@@ -341,7 +367,8 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
         settings.wo_only_desc = b.wo_only_desc || ""; settings.wo_only_price = b.wo_only_price || "";
         settings.decor_only_active = b.decor_only_active !== false;
         settings.decor_only_title = b.decor_only_title || ""; settings.decor_only_desc = b.decor_only_desc || "";
-        settings.decor_only_price = b.decor_only_price || ""; }
+        settings.decor_only_price = b.decor_only_price || "";
+        settings.testi_bawaan_diatur = b.testi_bawaan_diatur === true; }
     }
     /* shop34: TIDAK ada fallback promo statis/contoh. Promo Terbaru
        mengikuti dashboard sepenuhnya: banner kosong/nonaktif atau
@@ -629,6 +656,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       delete c.promo_desc; delete c.promo_code; delete c.promo_end;
       delete c.wo_only_active; delete c.wo_only_title; delete c.wo_only_desc; delete c.wo_only_price;
       delete c.decor_only_active; delete c.decor_only_title; delete c.decor_only_desc; delete c.decor_only_price;
+      delete c.testi_bawaan_diatur;
       return c;
     }
     function patch(body) {
@@ -867,6 +895,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
     uploadImage: uploadImage,
     listPromos: listPromos, savePromo: savePromo, deletePromo: deletePromo,
     validatePromo: validatePromo, safeUrl: safeUrl,
+    builtinWoPackages: BUILTIN_WO, builtinTestimonials: BUILTIN_TESTI,
     /* helper */
     waLink: waLink,
     formatRupiah: formatRupiah

@@ -818,7 +818,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 .gallery-single{grid-template-columns:1fr!important}
 .gallery-single figure{margin:0}
 .gallery-single img{width:100%;height:auto;max-height:560px;object-fit:cover;border-radius:22px;display:block}
-.portfolio-db-title{font-family:"Playfair Display",Georgia,serif;color:var(--maroon);font-size:24px;margin:28px 0 14px}
+.portfolio-db-title{font-family:"Playfair Display",Georgia,serif;color:#E8CCA0;font-size:24px;margin:28px 0 14px} /* shop35: terbaca di latar maroon */
 </style>
 <style>
 /* shop34: Paket Unggulan loop tak berujung native scroll.
@@ -965,19 +965,19 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 <section class="testimoni" id="testimoni"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow">Kata Pengantin Kami</p><h2>Testimoni <em>Pasangan</em> Alfatih</h2></div><p>Video asli dari pasangan pengantin yang acaranya didampingi Alfatih Organizer. Tekan tombol putar untuk mendengar langsung cerita mereka.</p></div>
 <div class="testi-row" id="testiRow">
-<article class="testi-card">
+<article class="testi-card" data-testi-bawaan="1">
 <div class="testi-media"><img src="assets/testi-1.jpg" alt="Pasangan pengantin Alfatih Organizer"><span class="testi-chip">Testimoni Video</span><video data-testi-video="assets/testi-1.mp4" data-testi-parts="assets/testi-1.mp4.part1,assets/testi-1.mp4.part2,assets/testi-1.mp4.part3,assets/testi-1.mp4.part4,assets/testi-1.mp4.part5" poster="assets/testi-1.jpg" controls playsinline preload="none"></video><button class="testi-play" type="button" aria-label="Putar video testimoni">&#9654;</button></div>
 <div class="testi-body"><p class="testi-quote" data-testi-quote>Terima kasih Alfatih Organizer sudah mendampingi hari bahagia kami.</p><div class="testi-name" data-testi-name>Pasangan pengantin Alfatih Organizer</div><div class="testi-event" data-testi-event>Video testimoni asli dari hari bahagia mereka</div></div>
 </article>
-<article class="testi-card">
+<article class="testi-card" data-testi-bawaan="2">
 <div class="testi-media"><img src="assets/testi-2.jpg" alt="Pasangan pengantin Alfatih Organizer"><span class="testi-chip">Testimoni Video</span><video data-testi-video="assets/testi-2.mp4" data-testi-parts="assets/testi-2.mp4.part1,assets/testi-2.mp4.part2,assets/testi-2.mp4.part3,assets/testi-2.mp4.part4" poster="assets/testi-2.jpg" controls playsinline preload="none"></video><button class="testi-play" type="button" aria-label="Putar video testimoni">&#9654;</button></div>
 <div class="testi-body"><p class="testi-quote" data-testi-quote>Pokoknya Al Fatih dan krunya semuanya itu... makasih Al Fatih.</p><div class="testi-name" data-testi-name>Pasangan pengantin Alfatih Organizer</div><div class="testi-event" data-testi-event>Video testimoni asli dari hari bahagia mereka</div></div>
 </article>
-<article class="testi-card">
+<article class="testi-card" data-testi-bawaan="3">
 <div class="testi-media"><img src="assets/testi-3.jpg" alt="Pasangan pengantin Alfatih Organizer"><span class="testi-chip">Testimoni Video</span><video data-testi-video="assets/testi-3.mp4" data-testi-parts="assets/testi-3.mp4.part1,assets/testi-3.mp4.part2,assets/testi-3.mp4.part3,assets/testi-3.mp4.part4,assets/testi-3.mp4.part5,assets/testi-3.mp4.part6,assets/testi-3.mp4.part7,assets/testi-3.mp4.part8" poster="assets/testi-3.jpg" controls playsinline preload="none"></video><button class="testi-play" type="button" aria-label="Putar video testimoni">&#9654;</button></div>
 <div class="testi-body"><p class="testi-quote" data-testi-quote>Terima kasih Alfatih Organizer, acara kami berjalan lancar dan berkesan.</p><div class="testi-name" data-testi-name>Pasangan pengantin Alfatih Organizer</div><div class="testi-event" data-testi-event>Video testimoni asli dari hari bahagia mereka</div></div>
 </article>
-<article class="testi-card">
+<article class="testi-card" data-testi-bawaan="4">
 <div class="testi-media"><img src="assets/testi-4.jpg" alt="Pasangan pengantin Alfatih Organizer"><span class="testi-chip">Testimoni Video</span><video data-testi-video="assets/testi-4.mp4" data-testi-parts="assets/testi-4.mp4.part1,assets/testi-4.mp4.part2,assets/testi-4.mp4.part3,assets/testi-4.mp4.part4,assets/testi-4.mp4.part5" poster="assets/testi-4.jpg" controls playsinline preload="none"></video><button class="testi-play" type="button" aria-label="Putar video testimoni">&#9654;</button></div>
 <div class="testi-body"><p class="testi-quote" data-testi-quote>Semuanya keren. Al Fatih, terima kasih telah membantu.</p><div class="testi-name" data-testi-name>Pasangan pengantin Alfatih Organizer</div><div class="testi-event" data-testi-event>Video testimoni asli dari hari bahagia mereka</div></div>
 </article>
@@ -1130,7 +1130,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop34"></script>
+<script src="js/data.js?v=shop35"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1751,9 +1751,10 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
   AlfatihDB.getSettings().then(function(s){
    if(!s||!s.promo_active||!s.promo_title)return;
    if(s.promo_end&&new Date(s.promo_end+'T23:59:59')<new Date())return;
-   // shop34: kode promo di banner wajib masih ada & aktif di dashboard.
-   // Kode dihapus/nonaktif -> section Promo Terbaru ikut hilang,
-   // tidak ada fallback statis yang menampilkannya lagi.
+   // shop34/35: banner mengikuti dashboard. Tercentang + judul tampil;
+   // tidak tercentang hilang; kode di banner yang sudah dihapus/nonaktif
+   // di dashboard membuat section ikut hilang (promo yang dihapus user
+   // memang tidak boleh hidup lagi). Banner tanpa kode tetap tampil.
    if(s.promo_code&&AlfatihDB.validatePromo){
     AlfatihDB.validatePromo(s.promo_code,1000000000000).then(function(r){
      if(r&&r.ok)showPromo(s);
@@ -1914,22 +1915,51 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
  if(window.AlfatihDB&&AlfatihDB.getPortfolio){
   AlfatihDB.getPortfolio().then(function(rows){
    var grid=document.getElementById('portfolioDbGrid'); if(!grid||!rows||!rows.length)return;
-   var seen={'assets/gal-4.jpg':1};
-   var html=rows.filter(function(r){if(!r.url||seen[r.url])return false;seen[r.url]=1;return true}).map(function(r){
+   /* shop35: SEMUA portofolio dashboard tampil. Dulu Real Wedding 4
+      (assets/gal-4.jpg) dibuang dedupe karena sama dengan foto Suasana
+      statis. Sekarang foto Suasana statis disembunyikan begitu data
+      dashboard termuat, jadi tidak ada foto double dan tidak ada
+      portofolio yang hilang. Dedupe hanya baris yang persis sama. */
+   var seen={};
+   var html=rows.filter(function(r){if(!r.url)return false;var k=(r.media_type||'')+'|'+r.url+'|'+(r.title||'');if(seen[k])return false;seen[k]=1;return true}).map(function(r){
     if(r.media_type==='video')return '<figure><video src="'+esc(r.url)+'" controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></figure>';
     return '<figure><img src="'+esc(r.url)+'" alt="'+esc(r.title||r.category||'Portofolio Alfatih Organizer')+'"></figure>';
    }).join('');
-   if(html){grid.innerHTML=html;document.getElementById('portfolioDbWrap').hidden=false}
+   if(html){grid.innerHTML=html;document.getElementById('portfolioDbWrap').hidden=false;
+    var statis=document.getElementById('galleryGrid'); if(statis)statis.hidden=true;}
   }).catch(function(){});
  }
  if(window.AlfatihDB&&AlfatihDB.getTestimonials){
-  /* shop32: testimoni dashboard SELALU tampil sebagai kartu tambahan
-     (dulu 4 pertama hanya menimpa teks kartu video statis, jadi
-     testimoni baru tidak kelihatan). Foto/video bila diisi owner. */
-  AlfatihDB.getTestimonials().then(function(rows){
-   var row=document.getElementById('testiRow'); if(!row||!rows||!rows.length)return;
+  /* shop35: sinkron dua arah. Testimoni bawaan (video assets/testi-N.mp4)
+     yang sudah ada di database memperbarui kartu bawaannya, bukan jadi
+     kartu double. Bila flag testi_bawaan_diatur menyala (seed/hapus dari
+     dashboard), kartu bawaan yang tidak ada lagi di database disembunyikan
+     (dihapus di dashboard = hilang di landing). Testimoni lain dari
+     dashboard tampil sebagai kartu tambahan (shop32). */
+  Promise.all([AlfatihDB.getTestimonials(),
+   AlfatihDB.getSettings?AlfatihDB.getSettings().catch(function(){return null}):Promise.resolve(null)
+  ]).then(function(res){
+   var rows=res[0]||[], st=res[1];
+   var row=document.getElementById('testiRow'); if(!row)return;
+   var bawaan={};
+   rows.forEach(function(t){
+    var m=String(t.video_url||'').match(/assets\/testi-(\d+)\.mp4/)||String(t.photo_url||'').match(/assets\/testi-(\d+)\.jpg/);
+    if(m)bawaan[m[1]]=t;
+   });
+   row.querySelectorAll('[data-testi-bawaan]').forEach(function(card){
+    var t=bawaan[card.dataset.testiBawaan];
+    if(t){
+     var q=card.querySelector('[data-testi-quote]'); if(q&&t.quote)q.textContent=t.quote;
+     var n=card.querySelector('[data-testi-name]'); if(n&&t.name)n.textContent=t.name;
+     var e=card.querySelector('[data-testi-event]'); if(e&&t.event_label)e.textContent=t.event_label;
+    }else if(st&&st.testi_bawaan_diatur){
+     card.hidden=true;
+    }
+   });
    var seen={};
    rows.forEach(function(t){
+    var m2=String(t.video_url||'').match(/assets\/testi-\d+\.mp4/)||String(t.photo_url||'').match(/assets\/testi-\d+\.jpg/);
+    if(m2)return; /* sudah tampil sebagai kartu bawaan */
     var key=(t.name||'')+'|'+(t.quote||''); if(seen[key])return; seen[key]=1;
     var media='';
     if(t.video_url)media='<div class="testi-media"><video src="'+esc(t.video_url)+'"'+(t.photo_url?' poster="'+esc(t.photo_url)+'"':'')+' controls playsinline preload="none" style="display:block"></video><span class="testi-chip">Testimoni Video</span></div>';

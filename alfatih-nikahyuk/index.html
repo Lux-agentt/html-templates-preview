@@ -770,6 +770,21 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 .testi-note{color:#EAD9C4;font-size:13px;margin:2px 0 0}
 @media(min-width:1024px){.testi-row{justify-content:center;overflow:visible}}
 </style>
+<style>
+/* shop29: animasi marquee CSS lama menimpa transform JS loop (animation
+   menang atas inline style) -> track jalan ke -50% dari 5 set = kosong.
+   Matikan animasi, posisi murni JS modulo. Kartu selalu opacity 1. */
+.unggulan-track{animation:none!important}
+.unggulan .product{opacity:1!important;transform:none}
+.wo-sec{background:radial-gradient(1100px 480px at 15% -10%,rgba(198,163,106,.28),transparent 60%),linear-gradient(165deg,#4A1425,var(--maroon2) 55%,#3D101F);color:#FBF1DF;border-bottom:3px solid var(--gold);overflow:hidden}
+.wo-sec .sec-head h2{color:#FFF8EC}.wo-sec .sec-head p{color:#EFDFC6}
+.wo-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:14px 2px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wo-row::-webkit-scrollbar{display:none}
+.wo-row .product{flex:0 0 min(82vw,340px);scroll-snap-align:center;border:1px solid rgba(216,184,120,.75);box-shadow:0 22px 48px rgba(20,4,10,.45)}
+.wo-row .product-photo{height:210px}
+.wo-row .product.wo-gold{outline:3px solid var(--gold);outline-offset:3px;transform:translateY(-8px)}
+.wo-pop{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:2;background:linear-gradient(135deg,#EBD29A,var(--gold));color:#4A2C10;padding:6px 14px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topin">
@@ -833,6 +848,11 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 <p class="unggulan-swipe">Geser untuk memilih paket unggulan</p>
 <div class="unggulan-marquee" id="unggulanMarquee"><div class="unggulan-track" id="unggulanGrid" aria-label="Paket unggulan, geser untuk memilih"></div></div>
 <p class="unggulan-note">Belum cocok? Lihat semua 15 paket venue, 5 paket engagement, 6 paket rumahan, 6 paket wedding organizer + 3 layanan di <a href="#etalase">Etalase Paket</a>, atau jawab 5 langkah <a href="#rekomendasi">Cari Paket Impianmu</a>.</p>
+</div></section>
+<section class="wo-sec" id="paketWO"><div class="wrap">
+<div class="sec-head"><div><p class="eyebrow" style="color:#E8CCA0">Wedding Organizer</p><h2>Paket <em>WO</em> Silver · Gold · Platinum</h2></div><p>Sudah punya vendor sendiri? Ambil jasa tim WO saja. Paket On The Day mulai Rp2 juta untuk pendampingan H-1 &amp; Hari H, paket Wedding Organizer mulai Rp2,5 juta untuk pendampingan sejak persiapan. Geser untuk memilih.</p></div>
+<p class="unggulan-swipe">Geser untuk memilih paket wedding organizer</p>
+<div class="wo-row" id="woGrid" aria-label="Paket wedding organizer, geser untuk memilih"></div>
 </div></section>
 <section class="reco" id="rekomendasi"><div class="wrap">
 <div class="wiz-cta">
@@ -1430,6 +1450,30 @@ function renderFeatured(){
  grid.querySelectorAll('[data-feat-cart]').forEach(b=>b.onclick=()=>{addToCart(b.dataset.featCart);toast('Ditambahkan ke keranjang');b.blur()});
 }
 renderFeatured();
+// shop29: deret WO seperti Paket Unggulan, Gold menonjol most popular
+(function(){
+ var grid=document.getElementById('woGrid'); if(!grid)return;
+ var order=['wo-ontheday-silver','wo-ontheday-gold','wo-ontheday-platinum','wo-silver','wo-gold','wo-platinum'];
+ grid.innerHTML=order.map(function(id){
+  var p=products.find(function(x){return x.id===id}); if(!p)return '';
+  var gold=/gold/.test(id);
+  return '<article class="product'+(gold?' wo-gold':'')+'">'
+  +'<div class="product-photo"><img src="'+safeImg(p.img)+'" alt="'+escH(p.name)+'">'
+  +(gold?'<span class="wo-pop">★ Most Popular</span>':'')
+  +'<span class="badge badge-unggulan">'+escH(p.badge)+'</span></div>'
+  +'<div class="product-body"><h3>'+escH(p.name)+'</h3><p class="meta">'+escH(p.meta)+'</p>'
+  +'<ul class="hl mini">'+highlightsFor(p).slice(0,3).map(function(x){return '<li>'+escH(x)+'</li>'}).join('')+'</ul>'
+  +'<div>'+priceBlock(p)+'</div>'
+  +'<div class="product-actions"><button class="btn btn-line" type="button" data-wo-detail="'+p.id+'">Lihat Detail</button>'
+  +'<button class="btn btn-line" type="button" data-wo-cart="'+p.id+'">+ Keranjang</button>'
+  +'<button class="btn btn-maroon span2" type="button" data-wo-checkout="'+p.id+'">Checkout</button></div></div></article>';
+ }).join('');
+ grid.querySelectorAll('[data-wo-detail]').forEach(function(b){b.onclick=function(){openProduct(b.dataset.woDetail)}});
+ grid.querySelectorAll('[data-wo-cart]').forEach(function(b){b.onclick=function(){addToCart(b.dataset.woCart);toast('Ditambahkan ke keranjang')}});
+ grid.querySelectorAll('[data-wo-checkout]').forEach(function(b){b.onclick=function(){openCheckout(b.dataset.woCheckout)}});
+ var goldCard=grid.querySelector('.wo-gold');
+ if(goldCard)grid.scrollLeft=Math.max(0,goldCard.offsetLeft-(grid.clientWidth-goldCard.offsetWidth)/2);
+})();
 (function(){
  var sec=document.getElementById('unggulan'); if(!sec)return;
  function show(){sec.classList.add('in');sec.classList.add('settled')}

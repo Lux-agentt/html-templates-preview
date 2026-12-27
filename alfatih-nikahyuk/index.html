@@ -815,6 +815,10 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 .konsul-note{text-align:center;color:var(--muted);font-size:12.5px;margin:10px 0 0}
 .product-actions [data-tanya]{background:#1FA855;color:#fff;border:1px solid #178a45;box-shadow:0 10px 22px rgba(31,168,85,.25)}
 .konsul-grid input[readonly]{background:#FBF3E7;font-weight:700;color:var(--maroon)}
+.gallery-single{grid-template-columns:1fr!important}
+.gallery-single figure{margin:0}
+.gallery-single img{width:100%;height:auto;max-height:560px;object-fit:cover;border-radius:22px;display:block}
+.portfolio-db-title{font-family:"Playfair Display",Georgia,serif;color:var(--maroon);font-size:24px;margin:28px 0 14px}
 </style>
 </head>
 <body>
@@ -939,14 +943,12 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 
 <section id="portofolio"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">Real Wedding</p><h2>Suasana acara Alfatih</h2></div><p>Foto dekorasi asli Alfatih Organizer dari acara pasangan pengantin kami. Dokumentasi terbaru juga dibagikan di Instagram @alfatih_organizer dan TikTok @alfatihwo.</p></div>
-<div class="gallery" id="galleryGrid">
-<figure><img src="assets/dekor-6.jpg" alt="Pelaminan dekorasi asli Alfatih Organizer"></figure>
-<figure><img src="assets/dekor-1.jpg" alt="Dekorasi bunga merah putih Alfatih Organizer"></figure>
-<figure><img src="assets/dekor-3.jpg" alt="Pelaminan bunga biru putih Alfatih Organizer"></figure>
-<figure><img src="assets/dekor-7.jpg" alt="Detail bunga dekorasi Alfatih Organizer"></figure>
-<figure><img src="assets/dekor-2.jpg" alt="Suasana resepsi dekorasi Alfatih Organizer"></figure>
-<figure><img src="assets/dekor-4.jpg" alt="Jalan masuk pelaminan Alfatih Organizer"></figure>
-<figure><img src="assets/dekor-5.jpg" alt="Dekorasi akad Alfatih Organizer"></figure>
+<div class="gallery gallery-single" id="galleryGrid">
+<figure><img src="assets/gal-4.jpg" alt="Suasana pelaminan dekorasi asli Alfatih Organizer"></figure>
+</div>
+<div id="portfolioDbWrap" hidden>
+<h3 class="portfolio-db-title">Portofolio Terbaru</h3>
+<div class="gallery" id="portfolioDbGrid"></div>
 </div>
 </div></section>
 
@@ -1118,7 +1120,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop30"></script>
+<script src="js/data.js?v=shop31"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1297,7 +1299,7 @@ let toastTimer;function toast(msg){const t=document.getElementById('toast');t.te
 render();
 
 // E-commerce storefront: 15 paket venue + 3 layanan, checkout via WhatsApp
-const PRODUCT_IMGS=['assets/dekor-1.jpg','assets/dekor-1.jpg','assets/dekor-7.jpg','assets/dekor-4.jpg','assets/dekor-4.jpg','assets/dekor-6.jpg','assets/band-asli.jpg','assets/gal-6.jpg','assets/paket-eksklusif.jpg','assets/gal-7.jpg','assets/gal-8.jpg','assets/hero-asli.jpg','assets/gal-9.jpg','assets/gal-5.jpg','assets/kontak-asli.jpg'];
+const PRODUCT_IMGS=['assets/dekor-1.jpg','assets/paket-friendly.jpg','assets/dekor-7.jpg','assets/dekor-4.jpg','assets/paket-regular.jpg','assets/dekor-6.jpg','assets/band-asli.jpg','assets/gal-6.jpg','assets/paket-eksklusif.jpg','assets/gal-7.jpg','assets/gal-8.jpg','assets/hero-asli.jpg','assets/gal-3.jpg','assets/gal-5.jpg','assets/kontak-asli.jpg']; // shop31: tiap kartu venue foto unik
 const products=[];
 VENUES.forEach((v,vi)=>TIERS.forEach((t,ti)=>products.push({id:'paket-'+vi+'-'+ti,type:'paket',vi,ti,venue:v,tier:t,name:t.name+' '+v.label,price:v.prices[ti][0],img:PRODUCT_IMGS[vi*3+ti],desc:t.desc,groups:t.groups,free:t.free,cat:v.label,meta:v.venue})));
 SERVICES.forEach((sv,i)=>products.push({id:'layanan-'+i,type:'layanan',vi:'layanan',name:sv.name,price:null,img:sv.img,desc:sv.desc,groups:sv.groups,free:sv.free,cat:'Layanan',meta:'Wedding Planner · Consultant · Organizer — Alfatih Organizer, Lombok',tag:sv.tag}));
@@ -1308,8 +1310,8 @@ const EXTRA_PRODUCTS=[
 {id:'engagement-deisy',type:'engagement',vi:'engagement',badge:'Engagement',cat:'Paket Engagement',name:'Engagement Package Deisy',price:2,img:'assets/dekor-2.jpg',meta:'Paket lamaran · dekorasi, box seserahan & tempat cincin',desc:'Paket lamaran Deisy: dekorasi elegan, box seserahan akrilik, dan tempat cincin untuk momen istimewa Anda.',groups:[['Dekorasi',ENG_DEKOR],['Box Seserahan',['Box akrilik max 6–10 (sesuai barang)']],['Tempat Cincin',['Tempat cincin']]],free:[]},
 {id:'engagement-tulip',type:'engagement',vi:'engagement',badge:'Engagement',cat:'Paket Engagement',name:'Engagement Package Tulip',price:3.5,img:'assets/dekor-3.jpg',meta:'Paket lamaran · dekorasi, seserahan, cincin & foto',desc:'Paket lamaran Tulip: dekorasi elegan, box seserahan, tempat cincin, dan dokumentasi foto only.',groups:[['Dekorasi',ENG_DEKOR],['Box Seserahan',['Box akrilik max 6–10 (sesuai barang)']],['Tempat Cincin',['Tempat cincin']],['Foto',['Foto only']]],free:[]},
 {id:'engagement-jasmine',type:'engagement',vi:'engagement',badge:'Engagement',cat:'Paket Engagement',name:'Engagement Package Jasmine',price:5,img:'assets/dekor-5.jpg',meta:'Paket lamaran · dekorasi, MUA & foto only',desc:'Paket lamaran Jasmine: dekorasi, box seserahan, tempat cincin, MUA, dan foto only, dengan handbouquet dan tim WO 2 orang gratis.',groups:[['Dekorasi',ENG_DEKOR],['Box Seserahan',['Box akrilik max 6–10 (sesuai barang)']],['Tempat Cincin',['Tempat cincin']],['Make Up Artist',['MUA']],['Dokumentasi',['Foto only']]],free:['Handbouquet','Tim WO 2 orang']},
-{id:'engagement-rose',type:'engagement',vi:'engagement',badge:'Engagement',cat:'Paket Engagement',name:'Engagement Package Rose',price:8.5,img:'assets/dekor-7.jpg',meta:'Paket lamaran · MUA, foto & video, sound, MC',desc:'Paket lamaran Rose: dekorasi, box seserahan, tempat cincin, MUA, photographer foto & video cinematik, sound system, dan master of ceremony.',groups:[['Dekorasi',ENG_DEKOR],['Box Seserahan',['Box akrilik max 6–10 (sesuai barang)']],['Tempat Cincin',['Tempat cincin']],['Make Up Artist',['MUA']],['Dokumentasi',['Photographer — foto & video cinematik']],['Entertainment & MC',['Sound system','Master of ceremony']]],free:['Handbouquet','Tim WO 2 orang']},
-{id:'engagement-edelweis',type:'engagement',vi:'engagement',badge:'Engagement',cat:'Paket Engagement',name:'Engagement Package Edelweis',price:11,img:'assets/dekor-1.jpg',meta:'Paket lamaran eksklusif · dekorasi & seserahan eksklusif',desc:'Paket lamaran Edelweis: dekorasi eksklusif, box seserahan eksklusif, tempat cincin, MUA, photographer foto & video cinematik, sound system, dan master of ceremony.',groups:[['Dekorasi Eksklusif',ENG_DEKOR],['Box Seserahan Eksklusif',['Max 6–10 (sesuai barang)']],['Tempat Cincin',['Tempat cincin']],['Make Up Artist',['MUA']],['Dokumentasi',['Photographer — foto & video cinematik']],['Entertainment & MC',['Sound system','Master of ceremony']]],free:['Fresh bouquet flower','2 tim WO']},
+{id:'engagement-rose',type:'engagement',vi:'engagement',badge:'Engagement',cat:'Paket Engagement',name:'Engagement Package Rose',price:8.5,img:'assets/gal-1.jpg',meta:'Paket lamaran · MUA, foto & video, sound, MC',desc:'Paket lamaran Rose: dekorasi, box seserahan, tempat cincin, MUA, photographer foto & video cinematik, sound system, dan master of ceremony.',groups:[['Dekorasi',ENG_DEKOR],['Box Seserahan',['Box akrilik max 6–10 (sesuai barang)']],['Tempat Cincin',['Tempat cincin']],['Make Up Artist',['MUA']],['Dokumentasi',['Photographer — foto & video cinematik']],['Entertainment & MC',['Sound system','Master of ceremony']]],free:['Handbouquet','Tim WO 2 orang']},
+{id:'engagement-edelweis',type:'engagement',vi:'engagement',badge:'Engagement',cat:'Paket Engagement',name:'Engagement Package Edelweis',price:11,img:'assets/gal-2.jpg',meta:'Paket lamaran eksklusif · dekorasi & seserahan eksklusif',desc:'Paket lamaran Edelweis: dekorasi eksklusif, box seserahan eksklusif, tempat cincin, MUA, photographer foto & video cinematik, sound system, dan master of ceremony.',groups:[['Dekorasi Eksklusif',ENG_DEKOR],['Box Seserahan Eksklusif',['Max 6–10 (sesuai barang)']],['Tempat Cincin',['Tempat cincin']],['Make Up Artist',['MUA']],['Dokumentasi',['Photographer — foto & video cinematik']],['Entertainment & MC',['Sound system','Master of ceremony']]],free:['Fresh bouquet flower','2 tim WO']},
 {id:'rumahan-15',type:'rumahan',vi:'rumahan',badge:'Rumahan',cat:'Paket Rumahan',name:'Paket Rumahan Rp15 Juta (Tanpa Catering)',price:15,img:'assets/dekor-4.jpg',meta:'Rumahan tanpa catering · terop 1+6 lokal · kursi cover 100 pcs',desc:'Paket rumahan tanpa catering: dekorasi panggung 5–6 m, terop, kursi cover 100 pcs, photographer foto only, dan MUA lengkap.',groups:[['Dekorasi',['Dekorasi panggung 5–6 m','Karpet panggung','1 set kursi pelaminan','Lighting standar','Bunga artificial','Karpet jalan','Celengan 2','Gerbang','Meja tamu 2','Photobooth']],['Terop',['1 lokal terop dekorasi','6 lokal terop tamu']],['Kursi Cover',['100 pcs']],['Dokumentasi',['Photographer — foto only','File via G-Drive','6 jam acara','1 tim photographer']],['Make Up Artist',['Rias akad & resepsi','Attire','Aksesories','Sendal akad','Softlens normal','Make up ibu + wardrobe','Make up 4 pagar ayu + wardrobe']]],free:['Henna','Hias mahar','Buku tamu','Tim WO 4 orang']},
 {id:'rumahan-19',type:'rumahan',vi:'rumahan',badge:'Rumahan',cat:'Paket Rumahan',name:'Paket Rumahan Rp19 Juta (Tanpa Catering)',price:19,img:'assets/dekor-6.jpg',meta:'Rumahan tanpa catering · terop 2+7 lokal · kursi cover 150 pcs',desc:'Paket rumahan tanpa catering: dekorasi panggung 5–6 m, terop lebih luas, kursi cover 150 pcs, foto & video cinematik, dan MUA lengkap.',groups:[['Dekorasi',['Dekorasi panggung 5–6 m','Karpet panggung','1 set kursi pelaminan','Lighting standar','Bunga artificial','Karpet jalan','Celengan 2','Gerbang','Meja tamu 2','Photobooth']],['Terop',['2 lokal terop dekorasi','7 lokal terop tamu']],['Kursi Cover',['150 pcs']],['Dokumentasi',['Photographer — foto & video cinematik','File only via G-Drive','6 jam acara','1 tim photographer','1 tim videographer']],['Make Up Artist',['Rias akad & resepsi','Attire','Aksesories','Sendal akad','Softlens normal','Make up ibu + wardrobe','Make up 4 pagar ayu + wardrobe']]],free:['Henna','Hias mahar','Buku tamu','Tim WO 4 orang','Web invitation']},
 {id:'rumahan-hemat',type:'rumahan',vi:'rumahan',badge:'Rumahan',cat:'Paket Rumahan',name:'Paket Rumahan Hemat (Tanpa Catering)',price:25,img:'assets/dekor-1.jpg',meta:'Rumahan tanpa catering · terop VIP 11 lokal · kursi VIP 150 pcs',desc:'Paket rumahan Hemat tanpa catering: dekorasi pelaminan 6m, terop VIP 11 lokal, kursi VIP 150 pcs, make up, dokumentasi, entertainment, MC, undangan, dan souvenir. Harga sewaktu-waktu dapat berubah, one day service.',groups:[['Dekorasi',['Dekorasi pelaminan 6m','Photobooth','Gerbang masuk','2 kotak amplop, 2 meja tamu','Gazebo, dekorasi jalan','Welcome gate']],['Terop VIP',['11 lokal + bloking pelaminan']],['Kursi VIP',['150 pcs']],['Make Up Artist',['Rias akad & resepsi','Baju akad & resepsi','Rias ortu & baju ortu','Rias 4 pagar ayu & baju pagar ayu']],['Dokumentasi',['Foto','Vidio cinematic','Album']],['Entertainment & MC',['Singer','Keyboardist','Soundsystem','MC akad & resepsi']],['Undangan & Souvenir',['Undangan 150 pcs (soft cover)','Souvenir 150 pcs','Air coller 1 unit']]],free:['Hias mahar','Buku tamu 2','Henna','Tim WO']},
@@ -1878,12 +1880,13 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
  function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  if(window.AlfatihDB&&AlfatihDB.getPortfolio){
   AlfatihDB.getPortfolio().then(function(rows){
-   var grid=document.getElementById('galleryGrid'); if(!grid||!rows||!rows.length)return;
-   var html=rows.filter(function(r){return r.url}).map(function(r){
+   var grid=document.getElementById('portfolioDbGrid'); if(!grid||!rows||!rows.length)return;
+   var seen={'assets/gal-4.jpg':1};
+   var html=rows.filter(function(r){if(!r.url||seen[r.url])return false;seen[r.url]=1;return true}).map(function(r){
     if(r.media_type==='video')return '<figure><video src="'+esc(r.url)+'" controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></figure>';
     return '<figure><img src="'+esc(r.url)+'" alt="'+esc(r.title||r.category||'Portofolio Alfatih Organizer')+'"></figure>';
    }).join('');
-   if(html)grid.insertAdjacentHTML('afterbegin',html);
+   if(html){grid.innerHTML=html;document.getElementById('portfolioDbWrap').hidden=false}
   }).catch(function(){});
  }
  if(window.AlfatihDB&&AlfatihDB.getTestimonials){

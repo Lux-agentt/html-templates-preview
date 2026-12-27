@@ -1171,7 +1171,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 (function(){
  var cache={};
  function dataUrl(path){
-  if(!cache[path])cache[path]=fetch(path).then(function(r){return r.text()}).then(function(x){
+  if(!cache[path])cache[path]=fetch(path+'?v=shop31').then(function(r){return r.text()}).then(function(x){
    x=x.trim();
    if(x.indexOf('/9j/')!==0&&x.indexOf('iVBOR')!==0)return path;
    return 'data:'+(path.slice(-4)==='.png'?'image/png':'image/jpeg')+';base64,'+x;
@@ -1186,6 +1186,15 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
  }
  function scan(root){(root.querySelectorAll?root.querySelectorAll('img'):[]).forEach(fix)}
  scan(document);
+ /* shop31: jaga-jaga Safari/cache - pindai ulang berkala + retry saat error */
+ var tries=0; var iv=setInterval(function(){scan(document);if(++tries>=12)clearInterval(iv)},800);
+ document.addEventListener('error',function(e){
+  var img=e.target; if(!img||img.tagName!=='IMG')return;
+  var src=img.dataset.fotoSrc||img.getAttribute('src')||'';
+  if(src.indexOf('assets/')!==0||img.dataset.fotoRetry)return;
+  img.dataset.fotoRetry='1'; delete cache[src];
+  dataUrl(src).then(function(u){img.src=u});
+ },true);
  new MutationObserver(function(ms){ms.forEach(function(m){
   m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='IMG')fix(n);scan(n)}});
   if(m.type==='attributes'&&m.target.tagName==='IMG')fix(m.target);

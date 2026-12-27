@@ -888,7 +888,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 
 <section id="portofolio"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">Real Wedding</p><h2>Suasana acara Alfatih</h2></div><p>Foto dekorasi asli Alfatih Organizer dari acara pasangan pengantin kami. Dokumentasi terbaru juga dibagikan di Instagram @alfatih_organizer dan TikTok @alfatihwo.</p></div>
-<div class="gallery">
+<div class="gallery" id="galleryGrid">
 <figure><img src="assets/dekor-6.jpg" alt="Pelaminan dekorasi asli Alfatih Organizer"></figure>
 <figure><img src="assets/dekor-1.jpg" alt="Dekorasi bunga merah putih Alfatih Organizer"></figure>
 <figure><img src="assets/dekor-3.jpg" alt="Pelaminan bunga biru putih Alfatih Organizer"></figure>
@@ -951,7 +951,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 <footer id="kontak"><div class="wrap foot-grid">
 <div><h2>Alfatih Organizer</h2><p>Together We Better — Elegant · Professional · Memorable.<br>Wedding Organizer & Decoration, Labuapi, Lombok Barat.</p></div>
 <div><h3>Jelajahi</h3><ul><li><a href="#kategori">Kategori Venue</a></li><li><a href="#katalog">Katalog Paket</a></li><li><a href="#portofolio">Real Wedding</a></li><li><a href="#testimoni">Testimoni</a></li><li><a href="#custom">Custom Paket</a></li><li><a href="admin.html">Login Admin</a></li></ul></div>
-<div><h3>Hubungi Kami</h3><ul><li><a href="https://wa.me/6283113117123" target="_blank" rel="noopener">WhatsApp 0831-1311-7123</a></li><li><a href="https://www.instagram.com/alfatih_organizer" target="_blank" rel="noopener">Instagram @alfatih_organizer</a></li><li><a href="https://www.tiktok.com/@alfatihwo" target="_blank" rel="noopener">TikTok @alfatihwo</a></li><li><a href="https://www.facebook.com/Alfatihwo" target="_blank" rel="noopener">Facebook Alfatih Organizer</a></li><li><a href="https://www.threads.com/@alfatih_organizer" target="_blank" rel="noopener">Threads @alfatih_organizer</a></li><li>Area layanan: Lombok</li></ul></div>
+<div><h3>Hubungi Kami</h3><ul><li><a href="https://wa.me/6283113117123" target="_blank" rel="noopener">WhatsApp 0831-1311-7123</a></li><li><a href="https://www.instagram.com/alfatih_organizer" target="_blank" rel="noopener">Instagram @alfatih_organizer</a></li><li><a href="https://www.tiktok.com/@alfatihwo" target="_blank" rel="noopener">TikTok @alfatihwo</a></li><li><a href="https://www.facebook.com/Alfatihwo" target="_blank" rel="noopener">Facebook Alfatih Organizer</a></li><li><a href="https://www.threads.com/@alfatih_organizer" target="_blank" rel="noopener">Threads @alfatih_organizer</a></li><li id="footArea">Area layanan: Lombok</li></ul></div>
 </div><div class="wrap" style="border-top:1px solid rgba(255,255,255,.18);margin-top:28px;padding-top:18px">© 2027 Alfatih Organizer — Wedding Organizer & Decoration, Lombok.</div></footer>
 
 
@@ -1876,6 +1876,53 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
      c.querySelector('.testi-body').prepend(st);
     }
    });
+  }).catch(function(){});
+ }
+})();
+</script>
+<script>
+/* shop29 audit dashboard->landing: portofolio, testimoni, kontak/sosmed.
+   Dulu portofolio database tidak pernah dimuat (galeri statis), testimoni
+   baru di luar 4 kartu video tidak tampil, kontak/sosmed statis. */
+(function(){
+ function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ if(window.AlfatihDB&&AlfatihDB.getPortfolio){
+  AlfatihDB.getPortfolio().then(function(rows){
+   var grid=document.getElementById('galleryGrid'); if(!grid||!rows||!rows.length)return;
+   var html=rows.filter(function(r){return r.url}).map(function(r){
+    if(r.media_type==='video')return '<figure><video src="'+esc(r.url)+'" controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></figure>';
+    return '<figure><img src="'+esc(r.url)+'" alt="'+esc(r.title||r.category||'Portofolio Alfatih Organizer')+'"></figure>';
+   }).join('');
+   if(html)grid.insertAdjacentHTML('afterbegin',html);
+  }).catch(function(){});
+ }
+ if(window.AlfatihDB&&AlfatihDB.getTestimonials){
+  AlfatihDB.getTestimonials().then(function(rows){
+   var row=document.getElementById('testiRow'); if(!row||!rows||rows.length<=4)return;
+   rows.slice(4).forEach(function(t){
+    var card=document.createElement('article');card.className='testi-card';
+    card.innerHTML='<div class="testi-body"><p class="testi-quote">'+esc(t.quote||'')+'</p>'
+      +(t.rating?'<div class="testi-stars">'+'\u2605'.repeat(Math.max(1,Math.min(5,t.rating)))+'</div>':'')
+      +'<div class="testi-name">'+esc(t.name||'Pasangan pengantin Alfatih Organizer')+'</div>'
+      +'<div class="testi-event">'+esc(t.event_label||'')+'</div></div>';
+    row.appendChild(card);
+   });
+  }).catch(function(){});
+ }
+ if(window.AlfatihDB&&AlfatihDB.getSettings){
+  AlfatihDB.getSettings().then(function(st){
+   if(!st)return;
+   var map=[['instagram.com',st.instagram],['tiktok.com',st.tiktok],['facebook.com',st.facebook],['threads.com',st.threads]];
+   document.querySelectorAll('a[href]').forEach(function(a){
+    map.forEach(function(pair){if(pair[1]&&a.href.indexOf(pair[0])>-1)a.href=pair[1]});
+    if(st.whatsapp&&a.href.indexOf('wa.me/')>-1){
+     var num=String(st.whatsapp).replace(/[^0-9]/g,'');
+     if(num){if(num.charAt(0)==='0')num='62'+num.slice(1);a.href='https://wa.me/'+num;
+      if(/WhatsApp/.test(a.textContent))a.textContent='WhatsApp '+st.whatsapp;}
+    }
+   });
+   var area=document.getElementById('footArea');
+   if(area&&(st.address||st.consultation_hours))area.textContent=[st.address,st.consultation_hours].filter(Boolean).join(' · ');
   }).catch(function(){});
  }
 })();

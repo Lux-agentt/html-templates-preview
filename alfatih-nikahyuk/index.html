@@ -1380,7 +1380,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop42"></script>
+<script src="js/data.js?v=shop43"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1412,7 +1412,7 @@ const TIERS=[
   ['Venue',FAC_COMMON.venue]
  ],
  free:['Hias mahar','Buku tamu 2','Undangan web','Qori','Henna']},
-{name:'Regular Package',tag:'Complete & Elegant',badge:'Pilihan Lengkap',img:'assets/paket-pdf-ballroom1-regular.jpg',
+{name:'Regular Package',tag:'Complete & Comfortable',badge:'Pilihan Lengkap',img:'assets/paket-pdf-ballroom1-regular.jpg',
  desc:'Paket pernikahan dengan pilihan fasilitas yang lebih lengkap untuk menunjang kebutuhan acara. Dirancang memberikan kenyamanan, kelancaran, serta tampilan acara yang lebih maksimal dengan perpaduan konsep dan fasilitas yang seimbang.',
  groups:[
   ['Dekorasi',[...FAC_COMMON.dekorasi,'Panggung entertainment 4 x 2 meter','Lighting dekorasi standar','6 standing foto','1 set meja akad duduk (meja & 6 kursi tiffany)','Pergola akad standar']],
@@ -1426,7 +1426,7 @@ const TIERS=[
   ['Souvenir',FAC_COMMON.souvenir],
   ['Venue',FAC_COMMON.venue]
  ],
- free:['Hias mahar','Buku tamu 2','Undangan web','Qori','Henna','Foto prewed 1 pondokan']},
+ free:['Hias mahar','Buku tamu 2','Undangan web','Qori','Henna','Foto prewed','1 pondokan']},
 {name:'Eksklusif Package',tag:'Luxury & Memorable',badge:'Eksklusif',img:'assets/paket-pdf-ballroom1-eksklusif.jpg',
  desc:'Paket premium bagi calon pengantin yang menginginkan pengalaman pernikahan lebih istimewa. Mengutamakan detail, kualitas, dan sentuhan personal dalam setiap elemen acara untuk menciptakan perayaan yang lebih mewah, berkelas, dan berkesan.',
  groups:[
@@ -1436,10 +1436,10 @@ const TIERS=[
   ['Make Up Artist',FAC_COMMON.mua],
   ['Entertainment & MC',['Keyboardist','Singer','Sound system','Band','2 Master of Ceremony']],
   ['Dokumentasi',['2 photographer','2 videographer','6 working hours','Cinematic video 3-4 menit','Teaser video','Edited foto','Album eksklusif','Cetak foto 100 pcs','All file dalam flashdisk']],
-  ['Catering',FAC_COMMON.catering],
+  ['Catering',['Nasi putih','Kerupuk','Olahan daging','Olahan ayam','Olahan seafood','Olahan sayur / sup','Mie goreng','Buah potong','Air mineral','Minuman','2 pondokan','Service: meja dan alat prasmanan, crew, 2 meja VIP']],
   ['Undangan',['Jumlah 1/2 dari pax','Hard cover','Stiker label kosong','Plastik']],
   ['Souvenir',FAC_COMMON.souvenir],
-  ['Venue',[...FAC_COMMON.venue,'2 pondokan']]
+  ['Venue',FAC_COMMON.venue]
  ],
  free:['Hias mahar','Buku tamu 2','Undangan web','Qori','Henna','Foto prewed full','1 pondokan','Box seserahan']}
 ];
@@ -1576,7 +1576,7 @@ render();
 
 // E-commerce storefront: 15 paket venue + 3 layanan, checkout via WhatsApp
 const products=[];
-VENUES.forEach((v,vi)=>TIERS.forEach((t,ti)=>products.push({id:'paket-'+vi+'-'+ti,type:'paket',vi,ti,venue:v,tier:t,name:t.name+' '+v.label,price:v.prices[ti][0],img:PRODUCT_IMGS[vi*3+ti],desc:t.desc,groups:t.groups,free:t.free,cat:v.label,meta:v.venue})));
+VENUES.forEach((v,vi)=>TIERS.forEach((t,ti)=>products.push({id:'paket-'+vi+'-'+ti,type:'paket',vi,ti,venue:v,tier:t,name:t.name+' '+v.label,price:v.prices[ti][0],img:PRODUCT_IMGS[vi*3+ti],desc:t.desc,groups:t.groups,free:(vi===3&&ti===0)?['Hias mahar','Buku tamu 2','Undangan web','Qori']:t.free,cat:v.label,meta:v.venue})));
 SERVICES.forEach((sv,i)=>products.push({id:'layanan-'+i,type:'layanan',vi:'layanan',name:sv.name,price:null,img:sv.img,desc:sv.desc,groups:sv.groups,free:sv.free,cat:'Layanan',meta:'Wedding Planner · Consultant · Organizer — Alfatih Organizer, Lombok',tag:sv.tag}));
 
 // shop28: Paket Engagement + Paket Rumahan, persis price list PDF owner 27 Des 2026
@@ -1986,6 +1986,11 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
     p.price=p.venue.prices[p.ti][0];
    }else if(r.price){p.price=Math.round(Number(r.price)/10000)/100}
    changed=true;
+  });
+  /* shop43 audit PDF: Gedung 1 Friendly FREE tanpa Henna; Regular Foto Prewed + 1 Pondokan terpisah */
+  products.forEach(function(p){
+   if(p.id==='paket-3-0')p.free=['Hias mahar','Buku tamu 2','Undangan web','Qori'];
+   if(p.type==='paket'&&p.ti===1)p.free=['Hias mahar','Buku tamu 2','Undangan web','Qori','Henna','Foto prewed','1 pondokan'];
   });
   var marked=rows.filter(function(r){return r.is_featured&&products.some(function(x){return x.id===(r.slug||('db-'+r.id))})})
    .sort(function(a,b){return (a.sort_order||0)-(b.sort_order||0)});

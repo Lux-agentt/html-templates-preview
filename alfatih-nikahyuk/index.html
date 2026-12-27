@@ -1120,7 +1120,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop31"></script>
+<script src="js/data.js?v=shop32"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1853,23 +1853,6 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
    }).catch(function(){btn.innerHTML='&#9654;';});
   });
  });
- if(window.AlfatihDB&&AlfatihDB.getTestimonials){
-  AlfatihDB.getTestimonials().then(function(rows){
-   if(!rows||!rows.length)return;
-   var cards=document.querySelectorAll('#testiRow .testi-card');
-   rows.slice(0,cards.length).forEach(function(t,i){
-    var c=cards[i];
-    if(t.quote)c.querySelector('[data-testi-quote]').textContent=t.quote;
-    if(t.name)c.querySelector('[data-testi-name]').textContent=t.name;
-    if(t.event_label)c.querySelector('[data-testi-event]').textContent=t.event_label;
-    if(t.rating){
-     var st=document.createElement('div');st.className='testi-stars';
-     st.textContent='\u2605'.repeat(Math.max(1,Math.min(5,t.rating)));
-     c.querySelector('.testi-body').prepend(st);
-    }
-   });
-  }).catch(function(){});
- }
 })();
 </script>
 <script>
@@ -1890,11 +1873,19 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
   }).catch(function(){});
  }
  if(window.AlfatihDB&&AlfatihDB.getTestimonials){
+  /* shop32: testimoni dashboard SELALU tampil sebagai kartu tambahan
+     (dulu 4 pertama hanya menimpa teks kartu video statis, jadi
+     testimoni baru tidak kelihatan). Foto/video bila diisi owner. */
   AlfatihDB.getTestimonials().then(function(rows){
-   var row=document.getElementById('testiRow'); if(!row||!rows||rows.length<=4)return;
-   rows.slice(4).forEach(function(t){
-    var card=document.createElement('article');card.className='testi-card';
-    card.innerHTML='<div class="testi-body"><p class="testi-quote">'+esc(t.quote||'')+'</p>'
+   var row=document.getElementById('testiRow'); if(!row||!rows||!rows.length)return;
+   var seen={};
+   rows.forEach(function(t){
+    var key=(t.name||'')+'|'+(t.quote||''); if(seen[key])return; seen[key]=1;
+    var media='';
+    if(t.video_url)media='<div class="testi-media"><video src="'+esc(t.video_url)+'"'+(t.photo_url?' poster="'+esc(t.photo_url)+'"':'')+' controls playsinline preload="none" style="display:block"></video><span class="testi-chip">Testimoni Video</span></div>';
+    else if(t.photo_url)media='<div class="testi-media"><img src="'+esc(t.photo_url)+'" alt="Foto testimoni '+esc(t.name||'pengantin Alfatih')+'"><span class="testi-chip">Testimoni</span></div>';
+    var card=document.createElement('article');card.className='testi-card';card.dataset.testiDb='1';
+    card.innerHTML=media+'<div class="testi-body"><p class="testi-quote">'+esc(t.quote||'')+'</p>'
       +(t.rating?'<div class="testi-stars">'+'\u2605'.repeat(Math.max(1,Math.min(5,t.rating)))+'</div>':'')
       +'<div class="testi-name">'+esc(t.name||'Pasangan pengantin Alfatih Organizer')+'</div>'
       +'<div class="testi-event">'+esc(t.event_label||'')+'</div></div>';

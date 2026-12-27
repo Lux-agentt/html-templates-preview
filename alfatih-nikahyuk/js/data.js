@@ -292,6 +292,8 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
     return {
       id: t.id, name: t.name || "", event_label: t.event_label || "",
       quote: t.quote || "", rating: t.rating == null ? null : Number(t.rating),
+      photo_url: safeUrl(t.photo_url) || (typeof t.photo_url === "string" && t.photo_url.indexOf("assets/") === 0 ? t.photo_url : ""),
+      video_url: safeUrl(t.video_url) || (typeof t.video_url === "string" && t.video_url.indexOf("assets/") === 0 ? t.video_url : ""),
       is_active: t.is_active !== false, sort_order: Number(t.sort_order) || 0
     };
   }

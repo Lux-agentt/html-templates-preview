@@ -931,7 +931,9 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         return;
       }
       $("testimonialList").innerHTML = rows.map(function (t) {
-        return '<article class="card"><div class="item"><div class="body">' +
+        return '<article class="card"><div class="item">' +
+          (t.photo_url ? '<img class="thumb" src="' + esc(t.photo_url) + '" alt="Foto testimoni">' : (t.video_url ? '<div class="thumb thumb-placeholder">Video</div>' : '')) +
+          '<div class="body">' +
           '<div class="name">' + esc(t.name) +
             (t.event_label ? '<span class="badge">' + esc(t.event_label) + '</span>' : '') +
             (t.is_active ? '' : '<span class="badge off">Nonaktif</span>') + '</div>' +
@@ -958,6 +960,15 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         '<label>Keterangan acara <span class="hint">— boleh kosong</span></label>' +
         '<input id="testiEvent" value="' + esc(t.event_label) + '" placeholder="Contoh: Resepsi di Mataram, 2027">' +
       '</div></div>' +
+      '<div class="grid2"><div>' +
+        '<label>Foto testimoni <span class="hint">— tempel URL foto, boleh kosong</span></label>' +
+        '<input id="testiPhoto" value="' + esc(t.photo_url || "") + '" placeholder="https://...">' +
+        '<label>atau unggah foto dari HP:</label><input id="testiPhotoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">' +
+      '</div><div>' +
+        '<label>Video testimoni <span class="hint">— tempel URL video MP4, boleh kosong</span></label>' +
+        '<input id="testiVideo" value="' + esc(t.video_url || "") + '" placeholder="https://.../video.mp4">' +
+        '<div class="meta">Foto/video yang diisi tampil di kartu testimoni halaman utama.</div>' +
+      '</div></div>' +
       '<label>Isi testimoni</label>' +
       '<textarea id="testiQuote" rows="4" required placeholder="Tulis ulasan klien apa adanya">' + esc(t.quote) + '</textarea>' +
       '<div class="grid2"><div>' +
@@ -972,6 +983,14 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       '</div></form>';
     $("testimonialEditor").scrollIntoView({ behavior: "smooth", block: "start" });
     $("testiCancel").addEventListener("click", function () { $("testimonialEditor").innerHTML = ""; editingTestimonial = null; });
+    $("testiPhotoFile").addEventListener("change", function (e) {
+      var file = e.target.files[0]; if (!file) return;
+      toast("Mengunggah foto testimoni...");
+      DB.uploadImage(file).then(function (url) {
+        $("testiPhoto").value = url;
+        toast("Foto siap. Jangan lupa tekan Simpan Testimoni.");
+      }).catch(fail);
+    });
     $("testimonialForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var ratingRaw = $("testiRating").value.trim();
@@ -981,11 +1000,19 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         event_label: $("testiEvent").value.trim(),
         quote: $("testiQuote").value.trim(),
         rating: ratingRaw === "" ? null : Number(ratingRaw),
+        photo_url: $("testiPhoto").value.trim(),
+        video_url: $("testiVideo").value.trim(),
         is_active: $("testiActive").checked,
         sort_order: editingTestimonial ? (editingTestimonial.sort_order || 0) : 0
       };
       if (!item.name || !item.quote) { toast("Nama dan isi testimoni wajib diisi.", true); return; }
-      DB.adminSave("testimonials", item).then(function () {
+      DB.adminSave("testimonials", item).catch(function (err) {
+        /* kolom foto/video belum ada di database: simpan teksnya dulu */
+        var plain = Object.assign({}, item); delete plain.photo_url; delete plain.video_url;
+        return DB.adminSave("testimonials", plain).then(function () {
+          toast("Testimoni tersimpan. Foto/video menunggu kolom database ditambahkan.", true);
+        });
+      }).then(function () {
         toast("Testimoni tersimpan.");
         $("testimonialEditor").innerHTML = ""; editingTestimonial = null;
         loadTestimonials();

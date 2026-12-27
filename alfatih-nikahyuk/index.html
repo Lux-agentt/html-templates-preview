@@ -1130,7 +1130,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop35"></script>
+<script src="js/data.js?v=shop36"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1302,7 +1302,7 @@ document.getElementById('customForm').onsubmit=e=>{
  const val=id=>document.getElementById(id).value.trim()||'-';
  const layanan=[...document.querySelectorAll('#layanan input:checked')].map(x=>x.value).join(', ')||'-';
  const text=`Assalamu'alaikum Alfatih Organizer.\n\nSaya ingin meminta penawaran *Custom Paket* pernikahan.\n\n*DATA CUSTOM PAKET*\nNama calon pengantin: ${val('nama')}\nNomor WhatsApp: ${val('wa')}\nTanggal acara: ${val('tanggal')}\nLokasi / venue: ${val('lokasi')}\nJenis acara: ${val('jenis')}\nEstimasi tamu: ${val('tamu')}\nLayanan yang dibutuhkan: ${layanan}\nEstimasi anggaran: ${val('anggaran')}\nCatatan: ${val('catatan')}\n\nMohon informasi ketersediaan tanggal dan penawaran lebih lanjut. Terima kasih.`;
- if(window.AlfatihDB)AlfatihDB.saveLead({request_type:'custom',name:val('nama'),whatsapp:val('wa')==='-'?'':val('wa'),event_date:document.getElementById('tanggal').value||null,location:val('lokasi')==='-'?'':val('lokasi'),event_type:val('jenis')==='-'?'':val('jenis'),guest_count:parseInt(val('tamu'),10)||null,services:layanan==='-'?[]:layanan.split(', '),budget:val('anggaran')==='-'?'':val('anggaran'),notes:val('catatan')==='-'?'':val('catatan'),package_name:'Custom Paket'}).catch(function(){});
+ /* shop36: permintaan klien langsung ke WA owner pakai form lengkap, tidak disimpan ke dashboard/client_requests. */
  window.open('https://wa.me/6283113117123?text='+encodeURIComponent(text),'_blank','noopener');
 };
 let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}
@@ -1470,7 +1470,7 @@ function sendCheckout(){
   return `${i+1}. ${p.name}${p.type==='paket'?' ('+PAX[it.pax]+' pax)':''} x${it.qty} — ${price?money(price*it.qty):'Konsultasi harga'}\n   ${p.type==='paket'?'Venue':'Kategori'}: ${p.meta}`;
  }).join('\n');
  const text=`Assalamu'alaikum Alfatih Organizer. Saya ingin checkout / memesan paket berikut:\n\nNo. Pesanan: ${sentOrderNo}\n\nDATA PEMESANAN\nNama pemesan: ${val('coPemesan')}\nNama calon mempelai: ${val('coMempelai')||'-'}\nNo WhatsApp: ${val('coWa')||'-'}\nEmail: ${val('coEmail')||'-'}\nTanggal acara: ${val('coTanggal')||'-'}\nJam akad: ${val('coJamAkad')}\nJam resepsi: ${val('coJamResepsi')}\nLokasi/kota: ${val('coLokasi')||'-'}\nPerkiraan tamu: ${val('coTamu')||'Belum tahu'}\n\nDAFTAR PAKET\n${lines}\n\n${appliedPromo?`Kode Promo: ${appliedPromo.code}\nPotongan promo: -${money(appliedPromo.discountJuta)}\n`:''}ESTIMASI TOTAL: ${total?money(Math.max(0,total-(appliedPromo?appliedPromo.discountJuta:0)))+' (Price List 2027'+(appliedPromo?', sesudah potongan promo':'')+')':'Konsultasi harga'}\nCatatan: ${val('coCatatan')||'-'}\n\nMohon informasi ketersediaan tanggal acara saya dan konfirmasi harga finalnya. Terima kasih.`;
- if(window.AlfatihDB)AlfatihDB.saveLead({request_type:'checkout',order_no:sentOrderNo,name:val('coPemesan'),partner_name:val('coMempelai'),whatsapp:val('coWa'),email:val('coEmail'),event_date:val('coTanggal')||null,akad_time:val('coJamAkad'),resepsi_time:val('coJamResepsi'),location:val('coLokasi'),guest_count:parseInt(val('coTamu'),10)||null,package_name:cart.map(it=>{const p=products.find(x=>x.id===it.id);return p?p.name:it.id}).join('; '),items:cart.map(it=>{const p=products.find(x=>x.id===it.id),pr=itemPrice(it);return {slug:it.id,name:p?p.name:it.id,pax:p&&p.type==='paket'?PAX[it.pax]:null,qty:it.qty,price_juta:pr}}),estimated_total:total?Math.round(Math.max(0,total-(appliedPromo?appliedPromo.discountJuta:0))*1000000):null,notes:val('coCatatan')}).catch(function(){});
+ /* shop36: permintaan klien langsung ke WA owner pakai form lengkap, tidak disimpan ke dashboard/client_requests. */
  window.open('https://wa.me/6283113117123?text='+encodeURIComponent(text),'_blank','noopener');
  toast('Checkout diteruskan ke WhatsApp');orderNo=genOrderNo();renderCart();
 }

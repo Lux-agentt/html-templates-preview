@@ -434,38 +434,8 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       .catch(function (err) { console.error(err); return mergeBanner(normSettings(null), null); });
   }
 
-  /* saveLead(data) — dipanggil form Custom Paket.
-     data: { name, whatsapp, event_date, location, event_type,
-             guest_count, services[], budget, notes, package_name }
-     Status selalu mulai "baru". Mengembalikan lead tersimpan. */
-  function saveLead(data) {
-    var lead = normLead(data || {});
-    lead.name = clip(lead.name, 120); lead.partner_name = clip(lead.partner_name, 120);
-    lead.whatsapp = clip(lead.whatsapp.replace(/[^0-9+]/g, ""), 20);
-    lead.email = clip(lead.email, 120); lead.location = clip(lead.location, 200);
-    lead.event_type = clip(lead.event_type, 80); lead.budget = clip(lead.budget, 80);
-    lead.package_name = clip(lead.package_name, 300); lead.notes = clip(lead.notes, 1000);
-    lead.services = (lead.services || []).slice(0, 12).map(function (x) { return clip(x, 80); });
-    lead.items = (lead.items || []).slice(0, 20);
-    if (lead.guest_count != null && (lead.guest_count < 0 || lead.guest_count > 100000)) lead.guest_count = null;
-    delete lead.id; delete lead.created_at;
-    lead.status = "baru";
-    if (!lead.name) {
-      return Promise.reject(new Error("Nama wajib diisi."));
-    }
-    if (!lead.event_date) lead.event_date = null;
-    if (lead.guest_count != null && isNaN(lead.guest_count)) lead.guest_count = null;
-    if (!CONFIGURED) {
-      var db = loadLocal();
-      lead.id = uid();
-      lead.created_at = new Date().toISOString();
-      db.leads.unshift(lead);
-      saveLocal(db);
-      return Promise.resolve(lead);
-    }
-    return rest("client_requests", { method: "POST", body: lead, prefer: "return=representation" })
-      .then(function (rows) { return normLead(rows && rows[0]); });
-  }
+  /* shop36: permintaan klien langsung ke WA owner pakai form lengkap,
+     tidak disimpan ke dashboard. API leads/client_requests dicabut. */
 
   /* ============================================================
      API ADMIN (dashboard) — di mode Supabase butuh login admin
@@ -778,42 +748,8 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
       .catch(function () { return judge(null); });
   }
 
-  function getLeads() {
-    if (!CONFIGURED) {
-      return Promise.resolve(loadLocal().leads.map(normLead)
-        .sort(function (a, b) { return String(b.created_at).localeCompare(String(a.created_at)); }));
-    }
-    return rest("client_requests?select=*&order=created_at.desc", { auth: true })
-      .then(function (rows) { return (rows || []).map(normLead); });
-  }
 
-  function updateLeadStatus(id, status) {
-    if (["baru", "dihubungi", "deal", "batal"].indexOf(status) < 0) {
-      return Promise.reject(new Error("Status tidak dikenal: " + status));
-    }
-    if (!CONFIGURED) {
-      var db = loadLocal();
-      var lead = db.leads.find(function (l) { return l.id === id; });
-      if (!lead) return Promise.reject(new Error("Lead tidak ditemukan."));
-      lead.status = status;
-      saveLocal(db);
-      return Promise.resolve(normLead(lead));
-    }
-    return rest("client_requests?id=eq." + encodeURIComponent(id),
-      { method: "PATCH", body: { status: status }, auth: true, prefer: "return=representation" })
-      .then(function (rows) { return normLead(rows && rows[0]); });
-  }
 
-  function deleteLead(id) {
-    if (!CONFIGURED) {
-      var db = loadLocal();
-      db.leads = db.leads.filter(function (l) { return l.id !== id; });
-      saveLocal(db);
-      return Promise.resolve(true);
-    }
-    return rest("client_requests?id=eq." + encodeURIComponent(id), { method: "DELETE", auth: true })
-      .then(function () { return true; });
-  }
 
   /* uploadImage(file) — foto paket/portofolio.
      Supabase: unggah ke Storage bucket "portfolio", kembalikan URL publik.
@@ -879,7 +815,6 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
     getPortfolio: getPortfolio,
     getTestimonials: getTestimonials,
     getSettings: getSettings,
-    saveLead: saveLead,
     /* admin */
     signIn: signIn,
     signUp: signUp,
@@ -889,9 +824,6 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
     adminSave: adminSave,
     adminDelete: adminDelete,
     adminSaveSettings: adminSaveSettings,
-    getLeads: getLeads,
-    updateLeadStatus: updateLeadStatus,
-    deleteLead: deleteLead,
     uploadImage: uploadImage,
     listPromos: listPromos, savePromo: savePromo, deletePromo: deletePromo,
     validatePromo: validatePromo, safeUrl: safeUrl,

@@ -130,8 +130,6 @@ form.editor{margin-top:6px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap
 .form-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.form-actions .btn{flex:1;min-width:130px}
 .preview-img{max-width:220px;width:100%;border-radius:10px;margin-top:10px;border:1px solid var(--beige)}
 .file-row{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}.file-row input[type=file]{flex:1;min-width:200px}
-.lead-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 18px;margin-top:10px;font-size:14px}
-.lead-grid dt{color:#8A7663;font-size:12px;text-transform:uppercase;letter-spacing:1px}.lead-grid dd{font-weight:600;word-wrap:break-word}
 .status-row{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:14px}.status-row .grow{flex:1;min-width:160px}.status-row label{margin-top:0}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--brown);color:var(--ivory);padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.toast.error{background:var(--danger);color:#fff}
@@ -228,7 +226,6 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       <button data-tab="packages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Kelola Paket</button>
       <button data-tab="portfolio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>Portofolio</button>
       <button data-tab="testimonials"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5z"/></svg>Testimoni</button>
-      <button data-tab="leads"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12.5h5"/></svg>Permintaan Klien<span class="count hidden" id="leadCount">0</span></button>
       <button data-tab="promo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 012-2h4l11 11-6 6L3 9z"/><circle cx="8" cy="8" r="1.8"/></svg>Kode Promo</button>
       <button data-tab="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Kontak &amp; Sosmed</button>
       <button data-tab="website"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg>Pengaturan Website</button>
@@ -254,31 +251,19 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
     <section id="tab-dashboard">
       <div class="welcome">
         <h2>Selamat Datang, Admin!</h2>
-        <p>Kelola konten website Alfatih Organizer dari satu tempat — paket, portofolio, testimoni, dan permintaan klien.</p>
+        <p>Kelola konten website Alfatih Organizer dari satu tempat — paket, portofolio, dan testimoni. Permintaan klien masuk langsung ke WhatsApp owner lewat form lengkap di website.</p>
       </div>
       <div class="stat-grid" id="statGrid">
         <button type="button" class="stat" data-goto="packages"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><div class="num" id="statPackages">–</div><div class="lbl">Paket &amp; Layanan</div><div class="sub" data-stat-sub></div></button>
         <button type="button" class="stat" data-goto="portfolio"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg></div><div class="num" id="statPortfolio">–</div><div class="lbl">Portofolio</div><div class="sub" data-stat-sub></div></button>
         <button type="button" class="stat" data-goto="testimonials"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5z"/></svg></div><div class="num" id="statTestimonials">–</div><div class="lbl">Testimoni</div><div class="sub" data-stat-sub></div></button>
-        <button type="button" class="stat" data-goto="leads"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12.5h5"/></svg></div><div class="num" id="statLeads">–</div><div class="lbl">Permintaan Klien</div><div class="sub" id="statLeadsSub"></div></button>
       </div>
       <h3 class="section-title">Akses Cepat</h3>
       <div class="quick-grid">
         <button type="button" class="quick" data-quick="package"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tambah Paket</button>
         <button type="button" class="quick" data-quick="portfolio"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>Upload Portofolio</button>
         <button type="button" class="quick" data-quick="testimonial"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tambah Testimoni</button>
-        <button type="button" class="quick" data-quick="leads"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>Lihat Permintaan</button>
       </div>
-    </section>
-
-    <!-- ===== Permintaan Klien (leads) ===== -->
-    <section id="tab-leads" class="hidden">
-      <div class="panel-head">
-        <h2>Permintaan Klien</h2>
-        <button class="btn btn-ghost btn-sm" data-refresh="leads">Muat Ulang</button>
-        <p>Permintaan penawaran dari formulir Custom Paket di website. Ubah status setelah ditindaklanjuti.</p>
-      </div>
-      <div id="leadList"></div>
     </section>
 
     <!-- ===== Paket ===== -->
@@ -415,13 +400,12 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 <div id="toast" class="toast" role="status"></div>
 
 <script src="js/demo-thumbs.js"></script>
-<script src="js/data.js?v=shop35"></script>
+<script src="js/data.js?v=shop36"></script>
 <script>
 (function () {
   "use strict";
   var DB = window.AlfatihDB;
   var CATEGORIES = ["Dekorasi", "Akad", "Resepsi", "Lamaran", "Intimate"];
-  var STATUS_LABEL = { baru: "Baru", dihubungi: "Sudah dihubungi", deal: "Deal", batal: "Batal" };
 
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) {
@@ -456,17 +440,15 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
   function fail(err) { toast(err && err.message ? err.message : String(err), true); }
 
   /* Statistik dashboard: selalu dihitung dari data yang benar-benar dimuat. */
-  var counts = { packages: null, portfolio: null, testimonials: null, leads: null, leadsBaru: 0 };
+  var counts = { packages: null, portfolio: null, testimonials: null };
   function renderStats() {
     var demo = DB.isDemoSession();
     var sub = demo ? "Data contoh (Mode Contoh)" : "Total data tersimpan";
     [["statPackages", counts.packages], ["statPortfolio", counts.portfolio],
-     ["statTestimonials", counts.testimonials], ["statLeads", counts.leads]].forEach(function (pair) {
+     ["statTestimonials", counts.testimonials]].forEach(function (pair) {
       $(pair[0]).textContent = pair[1] == null ? "–" : pair[1];
     });
     document.querySelectorAll("[data-stat-sub]").forEach(function (el) { el.textContent = sub; });
-    $("statLeadsSub").textContent = counts.leads == null ? sub
-      : counts.leadsBaru + " permintaan baru" + (demo ? " · Data contoh" : "");
   }
   function renderWebsiteInfo() {
     var preview = DB.mode === "preview";
@@ -584,7 +566,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 
   /* ---------- Tabs / sidebar ---------- */
   var TAB_TITLES = { dashboard: "Dashboard", packages: "Kelola Paket", portfolio: "Portofolio",
-    testimonials: "Testimoni", leads: "Permintaan Klien", promo: "Kode Promo", settings: "Kontak & Sosmed",
+    testimonials: "Testimoni", promo: "Kode Promo", settings: "Kontak & Sosmed",
     website: "Pengaturan Website" };
   function closeSidebar() { $("sidebar").classList.remove("open"); $("scrim").classList.remove("show"); }
   function openTab(name) {
@@ -615,97 +597,12 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       if (q === "package") { openTab("packages"); openPackageEditor(null); }
       else if (q === "portfolio") { openTab("portfolio"); openPortfolioEditor(); }
       else if (q === "testimonial") { openTab("testimonials"); openTestimonialEditor(null); }
-      else if (q === "leads") { openTab("leads"); }
     });
   });
 
-  document.querySelector("[data-refresh='leads']").addEventListener("click", loadLeads);
-
   function loadAll() {
-    loadLeads(); loadPackages(); loadPortfolio(); loadTestimonials(); loadSettings(); loadPromos();
+    loadPackages(); loadPortfolio(); loadTestimonials(); loadSettings(); loadPromos();
   }
-
-  /* ============================================================
-     PERMINTAAN CUSTOM (leads)
-     ============================================================ */
-  function fmtDateTime(iso) {
-    var d = new Date(iso);
-    if (isNaN(d)) return iso || "-";
-    return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) +
-      ", " + d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-  }
-  function fmtDate(v) {
-    if (!v) return "-";
-    var d = new Date(v + (String(v).length === 10 ? "T00:00:00" : ""));
-    if (isNaN(d)) return v;
-    return d.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  }
-
-  function loadLeads() {
-    DB.getLeads().then(function (leads) {
-      counts.leads = leads.length;
-      counts.leadsBaru = leads.filter(function (l) { return l.status === "baru"; }).length;
-      renderStats();
-      var baru = leads.filter(function (l) { return l.status === "baru"; }).length;
-      var badge = $("leadCount");
-      badge.textContent = baru;
-      badge.classList.toggle("hidden", baru === 0);
-
-      if (!leads.length) {
-        $("leadList").innerHTML = '<div class="empty"><strong>Belum ada permintaan masuk</strong>' +
-          'Permintaan dari formulir Custom Paket di website akan muncul di sini.</div>';
-        return;
-      }
-      $("leadList").innerHTML = leads.map(function (l) {
-        var waText = "Assalamu'alaikum " + l.name + ", terima kasih sudah menghubungi Alfatih Organizer. " +
-          "Kami menerima permintaan penawaran paket pernikahan Anda dan ingin membantu menyiapkan yang terbaik.";
-        var wa = DB.waLink(l.whatsapp, waText);
-        var services = (l.services || []).join(", ") || "-";
-        return '<article class="card">' +
-          '<div class="item"><div class="body">' +
-            '<div class="name">' + esc(l.name) +
-              '<span class="badge ' + esc(l.status) + '">' + esc(STATUS_LABEL[l.status] || l.status) + '</span></div>' +
-            '<div class="meta">Masuk ' + esc(fmtDateTime(l.created_at)) + ' &middot; WA ' + esc(l.whatsapp) + '</div>' +
-            '<dl class="lead-grid">' +
-              '<div><dt>Tanggal acara</dt><dd>' + esc(fmtDate(l.event_date)) + '</dd></div>' +
-              '<div><dt>Lokasi</dt><dd>' + esc(l.location || "-") + '</dd></div>' +
-              '<div><dt>Jenis acara</dt><dd>' + esc(l.event_type || "-") + '</dd></div>' +
-              '<div><dt>Estimasi tamu</dt><dd>' + esc(l.guest_count == null ? "-" : l.guest_count + " orang") + '</dd></div>' +
-              '<div><dt>Layanan diminta</dt><dd>' + esc(services) + '</dd></div>' +
-              '<div><dt>Estimasi anggaran</dt><dd>' + esc(l.budget || "-") + '</dd></div>' +
-              (l.package_name ? '<div><dt>Paket dipilih</dt><dd>' + esc(l.package_name) + '</dd></div>' : '') +
-            '</dl>' +
-            (l.notes ? '<div class="meta" style="margin-top:10px">Catatan: ' + esc(l.notes) + '</div>' : '') +
-            '<div class="status-row">' +
-              '<div class="grow"><label for="status-' + esc(l.id) + '">Status tindak lanjut</label>' +
-              '<select id="status-' + esc(l.id) + '" data-lead-status="' + esc(l.id) + '">' +
-                Object.keys(STATUS_LABEL).map(function (s) {
-                  return '<option value="' + s + '"' + (s === l.status ? " selected" : "") + '>' + STATUS_LABEL[s] + '</option>';
-                }).join("") +
-              '</select></div>' +
-              (wa ? '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + esc(wa) + '">Chat WhatsApp</a>' : '') +
-              '<button class="btn btn-danger btn-sm" data-lead-delete="' + esc(l.id) + '">Hapus</button>' +
-            '</div>' +
-          '</div></div></article>';
-      }).join("");
-    }).catch(fail);
-  }
-
-  $("leadList").addEventListener("change", function (e) {
-    var sel = e.target.closest("[data-lead-status]");
-    if (!sel) return;
-    DB.updateLeadStatus(sel.dataset.leadStatus, sel.value)
-      .then(function () { toast("Status diperbarui: " + STATUS_LABEL[sel.value]); loadLeads(); })
-      .catch(function (err) { fail(err); loadLeads(); });
-  });
-  $("leadList").addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-lead-delete]");
-    if (!btn) return;
-    if (!confirm("Hapus permintaan ini dari dashboard? Tindakan ini tidak bisa dibatalkan.")) return;
-    DB.deleteLead(btn.dataset.leadDelete)
-      .then(function () { toast("Permintaan dihapus."); loadLeads(); })
-      .catch(fail);
-  });
 
   /* ============================================================
      PAKET

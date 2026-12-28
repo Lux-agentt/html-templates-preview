@@ -116,6 +116,8 @@ table.pkg .acts{display:flex;gap:7px;white-space:nowrap}
 .item{display:flex;gap:14px;align-items:flex-start}
 .item .thumb{width:84px;height:84px;flex:0 0 84px;border-radius:10px;object-fit:cover;background:var(--gold-soft);border:1px solid var(--beige)}
 .thumb-pkg{width:64px;height:64px;flex:none;border-radius:10px;object-fit:cover;background:var(--gold-soft);border:1px solid var(--beige);display:block;margin-bottom:6px}
+.pkg-thumbs{display:flex;gap:6px;margin-bottom:6px}.pkg-thumbs .thumb-pkg{width:52px;height:52px;margin-bottom:0}
+.pkg-photo-row{margin-bottom:14px}.pkg-photo-row .preview-img{max-width:220px}
 .item .thumb-placeholder{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#8A7663;padding:6px}
 .item .body{flex:1;min-width:0}.item .name{font-weight:800;font-size:17px}
 .item .meta{font-size:14px;color:#7A6A62;margin-top:2px;word-wrap:break-word}
@@ -400,7 +402,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 <div id="toast" class="toast" role="status"></div>
 
 <script src="js/demo-thumbs.js"></script>
-<script src="js/data.js?v=shop44"></script>
+<script src="js/data.js?v=shop49"></script>
 <script>
 (function () {
   "use strict";
@@ -621,6 +623,22 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
     return "Paket Pernikahan";
   }
 
+  /* shop49: 3 foto paket persis landing (utama + galeri). Urutan:
+     gallery_urls database, lalu peta bawaan website, lalu foto utama. */
+  function packageGallery(p) {
+    if (p && p.gallery_urls && p.gallery_urls.length) return p.gallery_urls.slice();
+    var bawaan = (DB.builtinPackageGallery || {})[p && p.slug];
+    if (bawaan && bawaan.length) return bawaan.slice();
+    return p && p.image_url ? [p.image_url] : [];
+  }
+  function packagePhotosHTML(p) {
+    var fotos = packageGallery(p);
+    if (!fotos.length) return '<div class="thumb thumb-pkg thumb-placeholder">Tanpa foto</div>';
+    return '<div class="pkg-thumbs">' + fotos.map(function (u, i) {
+      return fotoImg(u, "thumb thumb-pkg", (p.name || "Paket") + " foto " + (i + 1));
+    }).join("") + '</div>';
+  }
+
   function loadPackages() {
     DB.adminList("packages").then(function (rows) {
       /* shop35: 6 paket Wedding Organizer tampil di landing tapi dulu
@@ -646,7 +664,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
           ? esc(p.price_note || "Harga: tanya via WhatsApp")
           : esc((p.price_note ? p.price_note + " " : "") + DB.formatRupiah(p.price));
         return '<tr><td>' + (i + 1) + '</td>' +
-          '<td>' + (p.image_url ? fotoImg(p.image_url, "thumb thumb-pkg", p.name) : '<div class="thumb thumb-pkg thumb-placeholder">Tanpa foto</div>') +
+          '<td>' + packagePhotosHTML(p) +
           '<div class="pname">' + esc(p.name) + '</div>' +
             (p.description ? '<div class="pdesc">' + esc(p.description) + '</div>' : '') + '</td>' +
           '<td>' + esc(packageCategory(p)) + '</td>' +
@@ -665,6 +683,19 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 
   function packageEditorHTML(p) {
     p = p || { name: "", price: null, price_note: "Mulai dari", description: "", facilities: [], image_url: "", is_active: true, sort_order: 0 };
+    var galeri = packageGallery(p);
+    while (galeri.length < 3) galeri.push("");
+    var fotoFields = galeri.map(function (u, i) {
+      return '<div class="pkg-photo-row">' +
+        '<label>Foto ' + (i + 1) + (i === 0 ? ' (utama, tampil di kartu paket)' : ' (galeri detail paket)') +
+        ' — tempel URL foto</label>' +
+        '<input class="pkgImage" type="text" value="' + esc(u) + '" placeholder="https://... atau assets/dekor-1.jpg">' +
+        '<div class="file-row"><span class="hint">atau unggah dari HP:</span>' +
+          '<input class="pkgImageFile" data-idx="' + i + '" type="file" accept="image/*"></div>' +
+        (u ? fotoImg(u, "preview-img", "Pratinjau foto paket " + (i + 1), "pkgPreview" + i)
+           : '<img class="preview-img hidden" id="pkgPreview' + i + '" alt="Pratinjau foto paket ' + (i + 1) + '">') +
+        '</div>';
+    }).join("");
     return '<form class="card editor" id="packageForm">' +
       '<h3>' + (p.id ? "Edit Paket" : "Tambah Paket") + '</h3>' +
       '<label>Nama paket</label>' +
@@ -683,11 +714,8 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       '<label>Fasilitas <span class="hint">— satu fasilitas per baris</span></label>' +
       '<textarea id="pkgFacilities" rows="5" placeholder="Wedding Organizer hari-H&#10;Dekorasi pelaminan&#10;Make up pengantin">' +
         esc((p.facilities || []).join("\n")) + '</textarea>' +
-      '<label>Foto paket — tempel URL foto</label>' +
-      '<input id="pkgImage" type="text" value="' + esc(p.image_url) + '" placeholder="https://... atau assets/dekor-1.jpg">' +
-      '<div class="file-row"><span class="hint">atau unggah dari HP:</span>' +
-        '<input id="pkgImageFile" type="file" accept="image/*"></div>' +
-      (p.image_url ? fotoImg(p.image_url, "preview-img", "Pratinjau foto paket", "pkgPreview") : '<img class="preview-img hidden" id="pkgPreview" alt="Pratinjau foto paket">') +
+      '<label>Foto paket <span class="hint">— 3 foto tampil di detail paket website, sama seperti halaman pengunjung</span></label>' +
+      fotoFields +
       '<div class="grid2"><div>' +
         '<label>Urutan tampil <span class="hint">— angka kecil tampil duluan</span></label>' +
         '<input id="pkgSort" type="number" value="' + esc(p.sort_order || 0) + '">' +
@@ -706,15 +734,19 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
     $("packageEditor").innerHTML = packageEditorHTML(p);
     $("packageEditor").scrollIntoView({ behavior: "smooth", block: "start" });
     $("pkgCancel").addEventListener("click", function () { $("packageEditor").innerHTML = ""; editingPackage = null; });
-    $("pkgImageFile").addEventListener("change", function (e) {
-      var file = e.target.files[0];
-      if (!file) return;
-      toast("Mengunggah foto...");
-      DB.uploadImage(file).then(function (url) {
-        $("pkgImage").value = url;
-        var img = $("pkgPreview"); img.setAttribute("data-foto", url); img.classList.remove("hidden");
-        toast("Foto siap. Jangan lupa tekan Simpan Paket.");
-      }).catch(fail);
+    document.querySelectorAll(".pkgImageFile").forEach(function (input) {
+      input.addEventListener("change", function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        var idx = Number(input.dataset.idx) || 0;
+        toast("Mengunggah foto " + (idx + 1) + "...");
+        DB.uploadImage(file).then(function (url) {
+          document.querySelectorAll(".pkgImage")[idx].value = url;
+          var img = $("pkgPreview" + idx);
+          img.setAttribute("data-foto", url); img.classList.remove("hidden");
+          toast("Foto " + (idx + 1) + " siap. Jangan lupa tekan Simpan Paket.");
+        }).catch(fail);
+      });
     });
     $("packageForm").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -732,7 +764,8 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         price_note: $("pkgPriceNote").value.trim(),
         description: $("pkgDesc").value.trim(),
         facilities: $("pkgFacilities").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean),
-        image_url: $("pkgImage").value.trim(),
+        image_url: (document.querySelectorAll(".pkgImage")[0] || {}).value ? document.querySelectorAll(".pkgImage")[0].value.trim() : "",
+        gallery_urls: Array.prototype.map.call(document.querySelectorAll(".pkgImage"), function (el) { return el.value.trim(); }).filter(Boolean),
         is_active: $("pkgActive").checked,
         is_featured: $("pkgFeatured").checked,
         sort_order: Number($("pkgSort").value) || 0

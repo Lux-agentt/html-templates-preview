@@ -1394,7 +1394,7 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
-<script src="js/data.js?v=shop44"></script>
+<script src="js/data.js?v=shop49"></script>
 <script>
 const PAX=[500,800,1000];
 const VENUES=[
@@ -1986,11 +1986,15 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
        desc:r.description||'',
        groups:(r.facilities&&r.facilities.length)?[['Fasilitas',r.facilities]]:[],
        free:r.freebies||[]};
+    if(r.gallery_urls&&r.gallery_urls.length){p.img=r.gallery_urls[0];PRODUCT_GALLERY[p.id]=r.gallery_urls.slice(1)}
     products.push(p);changed=true;return;
    }
    if(r.name)p.name=r.name;
    if(r.description)p.desc=r.description;
    if(r.image_url&&r.image_url.indexOf('assets/')!==0)p.img=r.image_url;
+   /* shop49: 3 foto paket dari dashboard (gallery_urls) sync ke landing,
+      termasuk foto utama assets/... yang diedit owner. */
+   if(r.gallery_urls&&r.gallery_urls.length){p.img=r.gallery_urls[0];PRODUCT_GALLERY[p.id]=r.gallery_urls.slice(1)}
    if(r.freebies&&r.freebies.length)p.free=r.freebies;
    if(r.facilities&&r.facilities.length&&p.type!=='paket')p.groups=[['Fasilitas',r.facilities]];
    if(p.type==='paket'&&r.prices){

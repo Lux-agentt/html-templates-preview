@@ -2198,19 +2198,42 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
  function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  if(window.AlfatihDB&&AlfatihDB.getPortfolio){
   AlfatihDB.getPortfolio().then(function(rows){
-   var grid=document.getElementById('portfolioDbGrid'); if(!grid||!rows||!rows.length)return;
-   /* shop35: SEMUA portofolio dashboard tampil. Dulu Real Wedding 4
-      (assets/gal-4.jpg) dibuang dedupe karena sama dengan foto Suasana
-      statis. Sekarang foto Suasana statis disembunyikan begitu data
-      dashboard termuat, jadi tidak ada foto double dan tidak ada
-      portofolio yang hilang. Dedupe hanya baris yang persis sama. */
+   if(!rows||!rows.length)return;
+   /* shop46: foto/video asli diatur dari dashboard. Bila database sudah
+      berisi foto asli (assets/asli-*) tampilan foto mengikuti database;
+      bila berisi video Suasana (link Drive) deret video mengikuti
+      database. Sebelum SQL shop46 dijalankan, fallback statis tetap
+      tampil. Baris tambahan dari dashboard tetap ikut tampil. */
    var seen={};
-   var html=rows.filter(function(r){if(!r.url)return false;var k=(r.media_type||'')+'|'+r.url+'|'+(r.title||'');if(seen[k])return false;seen[k]=1;return true}).map(function(r){
-    if(r.media_type==='video')return '<figure><video src="'+esc(r.url)+'" controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></figure>';
-    return '<figure><img src="'+esc(r.url)+'" alt="'+esc(r.title||r.category||'Portofolio Alfatih Organizer')+'"></figure>';
-   }).join('');
-   if(html){grid.insertAdjacentHTML('afterbegin',html);document.getElementById('portfolioDbWrap').hidden=false;
-    var statis=document.getElementById('galleryGrid'); if(statis)statis.hidden=true;}
+   rows=rows.filter(function(r){if(!r.url)return false;var k=(r.media_type||'')+'|'+r.url;if(seen[k])return false;seen[k]=1;return true});
+   var photos=rows.filter(function(r){return r.media_type!=='video'});
+   var videos=rows.filter(function(r){return r.media_type==='video'});
+   var grid=document.getElementById('portfolioDbGrid');
+   if(grid&&photos.length){
+    var adaAsli=photos.some(function(r){return r.url.indexOf('assets/asli-')===0});
+    var htmlFoto=photos.map(function(r){
+     return '<figure><img src="'+esc(r.url)+'" alt="'+esc(r.title||r.category||'Portofolio Alfatih Organizer')+'"></figure>';
+    }).join('');
+    if(adaAsli)grid.innerHTML=htmlFoto; else grid.insertAdjacentHTML('afterbegin',htmlFoto);
+    document.getElementById('portfolioDbWrap').hidden=false;
+    var statis=document.getElementById('galleryGrid'); if(statis)statis.hidden=true;
+   }
+   var vrow=document.getElementById('suasanaVideoRow');
+   if(vrow&&videos.length){
+    var adaDrive=videos.some(function(r){return r.url.indexOf('drive.google.com')>-1});
+    if(adaDrive){
+     vrow.innerHTML=videos.map(function(r,idx){
+      var m=String(r.url).match(/\/file\/d\/([A-Za-z0-9_-]+)/);
+      var num=(String(r.title||'').match(/(\d+)\s*$/)||[])[1]||(idx+1);
+      if(m)return '<figure class="vid-card"><img src="assets/suasana-vid-'+num+'.jpg" alt="'+esc(r.title||'Video suasana Alfatih')+'">'
+       +'<button type="button" class="vid-play" data-drive-video="'+esc(m[1])+'" aria-label="Putar '+esc(r.title||'video suasana')+'">'
+       +'<span class="tri">&#9654;</span><span class="cap">'+esc(r.title||'Suasana Acara')
+       +'<small>Video HD asli</small></span></button></figure>';
+      return '<figure class="vid-card"><video src="'+esc(r.url)+'" controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></figure>';
+     }).join('');
+     bindDriveVideo(vrow);
+    }
+   }
   }).catch(function(){});
  }
  if(window.AlfatihDB&&AlfatihDB.getTestimonials){
@@ -2358,16 +2381,20 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
 <script>
 /* shop45: video Suasana dimuat hanya saat diketuk, diputar dari file asli HD
    (tanpa re-encode/kompresi, kualitas tidak rusak). */
-document.querySelectorAll('[data-drive-video]').forEach(function(btn){
- btn.addEventListener('click',function(){
+function bindDriveVideo(root){
+ (root||document).querySelectorAll('[data-drive-video]').forEach(function(btn){
+  if(btn.dataset.bound)return; btn.dataset.bound='1';
+  btn.addEventListener('click',function(){
   var card=btn.closest('.vid-card');
   var f=document.createElement('iframe');
   f.src='https://drive.google.com/file/d/'+btn.dataset.driveVideo+'/preview?autoplay=1';
   f.allow='autoplay; fullscreen'; f.allowFullscreen=true;
   f.title='Video suasana acara Alfatih Organizer';
   card.appendChild(f); btn.remove();
+  });
  });
-});
+}
+bindDriveVideo(document);
 </script>
 </body>
 </html>

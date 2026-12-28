@@ -405,7 +405,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 (function () {
   "use strict";
   var DB = window.AlfatihDB;
-  var CATEGORIES = ["Dekorasi", "Akad", "Resepsi", "Lamaran", "Intimate"];
+  var CATEGORIES = ["Dekorasi", "Akad", "Resepsi", "Lamaran", "Intimate", "Suasana"];
 
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) {
@@ -770,8 +770,10 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
   /* ============================================================
      PORTOFOLIO
      ============================================================ */
+  var portfolioRows = [];
   function loadPortfolio() {
     DB.adminList("portfolio").then(function (rows) {
+      portfolioRows = rows;
       counts.portfolio = rows.length; renderStats();
       if (!rows.length) {
         $("portfolioList").innerHTML = '<div class="empty"><strong>Portofolio masih kosong</strong>' +
@@ -779,8 +781,12 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         return;
       }
       $("portfolioList").innerHTML = rows.map(function (p) {
+        /* shop46: video Suasana tampil poster frame aslinya */
+        var vidNum = (String(p.title || "").match(/(\d+)\s*$/) || [])[1];
         var thumb = p.media_type === "video"
-          ? '<div class="thumb thumb-placeholder">Video</div>'
+          ? (p.url.indexOf("drive.google.com") > -1 && vidNum
+              ? fotoImg("assets/suasana-vid-" + vidNum + ".jpg", "thumb", p.title)
+              : '<div class="thumb thumb-placeholder">Video</div>')
           : fotoImg(p.url, "thumb", p.title || p.category);
         return '<article class="card"><div class="item">' + thumb +
           '<div class="body">' +
@@ -790,6 +796,8 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
             '<div class="meta">' + (p.media_type === "video" ? "Video" : "Foto") + ' &middot; ' + esc(p.url) + '</div>' +
             '<div class="actions">' +
               '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="' + esc(DB.safeUrl(p.url) || "#") + '">Lihat</a>' +
+              '<button class="btn btn-ghost btn-sm" data-port-edit="' + esc(p.id) + '">Edit</button>' +
+              '<button class="btn btn-ghost btn-sm" data-port-toggle="' + esc(p.id) + '">' + (p.is_active ? "Nonaktifkan" : "Aktifkan") + '</button>' +
               '<button class="btn btn-danger btn-sm" data-port-delete="' + esc(p.id) + '">Hapus</button>' +
             '</div>' +
           '</div></div></article>';
@@ -797,9 +805,9 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
     }).catch(fail);
   }
 
-  function openPortfolioEditor() {
+  function openPortfolioEditor(editing) {
     $("portfolioEditor").innerHTML =
-      '<form class="card editor" id="portfolioForm"><h3>Tambah Foto / Video</h3>' +
+      '<form class="card editor" id="portfolioForm"><h3>' + (editing ? "Edit Foto / Video" : "Tambah Foto / Video") + '</h3>' +
       '<div class="grid2"><div>' +
         '<label>Kategori</label><select id="portCategory">' +
           CATEGORIES.map(function (c) { return '<option value="' + c + '">' + c + '</option>'; }).join("") +
@@ -814,10 +822,22 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       '<div class="file-row"><span class="hint">atau unggah foto dari HP:</span>' +
         '<input id="portFile" type="file" accept="image/*"></div>' +
       '<img class="preview-img hidden" id="portPreview" alt="Pratinjau foto portofolio">' +
+      '<div class="grid2"><div><label>Urutan tampil <span class="hint">— kecil tampil dulu</span></label>' +
+        '<input id="portSort" type="number" value="' + (editing ? editing.sort_order : 0) + '"></div>' +
+        '<div><label>Status</label><select id="portActive">' +
+          '<option value="1"' + (!editing || editing.is_active ? " selected" : "") + '>Aktif (tampil di website)</option>' +
+          '<option value="0"' + (editing && !editing.is_active ? " selected" : "") + '>Nonaktif (disembunyikan)</option>' +
+        '</select></div></div>' +
       '<div class="form-actions">' +
         '<button type="submit" class="btn btn-gold">Simpan ke Portofolio</button>' +
         '<button type="button" class="btn btn-ghost" id="portCancel">Batal</button>' +
       '</div></form>';
+    if (editing) {
+      $("portCategory").value = editing.category || "Dekorasi";
+      $("portType").value = editing.media_type || "photo";
+      $("portTitle").value = editing.title || "";
+      $("portUrl").value = editing.url || "";
+    }
     $("portfolioEditor").scrollIntoView({ behavior: "smooth", block: "start" });
     $("portCancel").addEventListener("click", function () { $("portfolioEditor").innerHTML = ""; });
     $("portFile").addEventListener("change", function (e) {
@@ -835,12 +855,15 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       e.preventDefault();
       var url = $("portUrl").value.trim();
       if (!url) { toast("Isi URL foto/video atau unggah foto dulu.", true); return; }
-      DB.adminSave("portfolio", {
+      var item = {
         title: $("portTitle").value.trim(),
         category: $("portCategory").value,
         media_type: $("portType").value,
-        url: url, is_active: true, sort_order: 0
-      }).then(function () {
+        url: url, is_active: $("portActive").value === "1",
+        sort_order: Number($("portSort").value) || 0
+      };
+      if (editing) item.id = editing.id;
+      DB.adminSave("portfolio", item).then(function () {
         toast("Portofolio tersimpan.");
         $("portfolioEditor").innerHTML = "";
         loadPortfolio();
@@ -850,6 +873,21 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 
   $("addPortfolioBtn").addEventListener("click", openPortfolioEditor);
   $("portfolioList").addEventListener("click", function (e) {
+    var editBtn = e.target.closest("[data-port-edit]");
+    if (editBtn) {
+      var row = portfolioRows.filter(function (r) { return String(r.id) === editBtn.dataset.portEdit; })[0];
+      if (row) openPortfolioEditor(row);
+      return;
+    }
+    var togBtn = e.target.closest("[data-port-toggle]");
+    if (togBtn) {
+      var trow = portfolioRows.filter(function (r) { return String(r.id) === togBtn.dataset.portToggle; })[0];
+      if (!trow) return;
+      DB.adminSave("portfolio", Object.assign({}, trow, { is_active: !trow.is_active }))
+        .then(function () { toast(trow.is_active ? "Disembunyikan dari website." : "Ditampilkan di website."); loadPortfolio(); })
+        .catch(fail);
+      return;
+    }
     var btn = e.target.closest("[data-port-delete]");
     if (!btn) return;
     if (!confirm("Hapus foto/video ini dari portofolio?")) return;

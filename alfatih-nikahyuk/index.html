@@ -1085,7 +1085,7 @@ body{padding-bottom:92px}
 <body>
 <header class="topbar"><div class="wrap topin"><a class="burger" href="#kotakKategori" aria-label="Menu layanan"><span></span><span></span><span></span></a>
 <a class="brand" href="#beranda"><img loading="eager" fetchpriority="high" decoding="async" src="assets/logo-maroon.png" alt="Logo Alfatih Organizer"><span>Alfatih<small>Organizer · Lombok</small></span></a>
-<nav class="main"><a href="#unggulan">Unggulan</a><a href="#etalase" data-product="engagement-deisy">Etalase</a><a href="#kategori">Kategori</a><a href="#katalog">Kalkulator</a><a href="#portofolio">Real Wedding</a><a href="#custom">Custom Paket</a><a href="admin.html">Login Admin</a></nav>
+<nav class="main"><a href="#unggulan">Unggulan</a><a href="#etalase" data-product="engagement-deisy">Etalase</a><a href="#katalog">Katalog</a><a href="#katalog">Kalkulator</a><a href="#portofolio">Real Wedding</a><a href="#custom">Custom Paket</a><a href="admin.html">Login Admin</a></nav>
 <button class="cart-btn" type="button" id="headerCart" aria-label="Buka keranjang"><svg class="cart-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span class="cart-count">0</span></button>
 <button class="btn btn-maroon" type="button" data-konsul="umum"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Konsultasi</button>
 </div></header>
@@ -1163,20 +1163,6 @@ document.querySelectorAll('.kat-panel [data-product]').forEach(function(a){a.add
 <div class="unggulan-marquee" id="unggulanMarquee"><div class="unggulan-track" id="unggulanGrid" aria-label="Paket unggulan, geser untuk memilih"></div></div>
 <p class="unggulan-note">Belum cocok? Lihat semua 15 paket venue, 5 paket engagement, 6 paket rumahan, 6 paket wedding organizer + 3 layanan di <a href="#etalase">Etalase Paket</a>, atau jawab 5 langkah <a href="#" data-open-wizard>Cari Paket Impianmu</a>.</p>
 </div></section>
-<section class="rencana-banner"><div class="wrap"><div class="rencana-in">
-<div><p class="eyebrow" style="color:#E8CCA0">Mulai dari Sini</p><h2>Rencanakan <em>Pernikahanmu</em></h2>
-<p>Ceritakan tanggal, lokasi, dan estimasi tamumu. Tim Alfatih bantu pilihkan paket yang paling cocok, tanpa harus bingung mulai dari mana.</p></div>
-<button class="btn btn-gold" type="button" data-konsul="umum">Konsultasi via WhatsApp</button>
-</div></div></section>
-<section class="wo-sec" id="paketWO"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow" style="color:#E8CCA0">Wedding Organizer</p><h2>Paket <em>WO</em></h2></div><p>Sudah punya vendor sendiri? Ambil jasa tim WO saja, mulai Rp2 juta. Ketuk tombol di bawah untuk melihat paket, detail, dan gambarnya.</p></div>
-<button class="btn btn-gold" type="button" id="woToggle" aria-expanded="false" aria-controls="woPanel">Lihat Paket WO</button>
-<div id="woPanel" hidden>
-<p class="unggulan-swipe">Geser untuk memilih paket wedding organizer</p>
-<div class="wo-row" id="woGrid" aria-label="Paket wedding organizer, geser untuk memilih"></div>
-</div>
-</div></section>
-<script>document.getElementById('woToggle').addEventListener('click',function(){var p=document.getElementById('woPanel'),open=p.hidden;p.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');this.textContent=open?'Tutup Paket WO':'Lihat Paket WO';});</script>
 <section class="shop" id="etalase"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">Etalase Paket</p><h2>Produk Paket Pernikahan</h2></div><p>15 paket venue, 5 paket engagement, 6 paket rumahan, 6 paket wedding organizer + 3 layanan. Lihat poin pentingnya, buka detail bila perlu, lalu checkout ke WhatsApp.</p></div>
 <div class="shop-tools">
@@ -1350,11 +1336,6 @@ document.querySelectorAll('.kat-panel [data-product]').forEach(function(a){a.add
 })();
 </script>
 
-<section id="kategori"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">Langkah 1 · Pilih Kategori</p><h2>Mau menikah di mana?</h2></div><p>Setiap kategori berisi tiga pilihan paket: Friendly, Regular, dan Eksklusif. Harga mengikuti venue dan estimasi jumlah tamu.</p></div>
-<div class="cat-grid" id="catGrid"></div>
-</div></section>
-
 <section class="catalog" id="katalog"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">Langkah 2 · Estimasi Tamu & Harga</p><h2>Katalog Paket</h2></div><p>Ubah jumlah tamu untuk melihat estimasi harga Price List 2027. Detail fasilitas dan ketersediaan tanggal dikonfirmasi tim Alfatih.</p></div>
 <div class="calc">
@@ -1443,7 +1424,7 @@ document.querySelectorAll('.kat-panel [data-product]').forEach(function(a){a.add
 
 <footer id="kontak"><div class="wrap foot-grid">
 <div><h2>Alfatih Organizer</h2><p>Together We Better — Elegant · Professional · Memorable.<br>Wedding Organizer & Decoration, Labuapi, Lombok Barat.</p></div>
-<div><h3>Jelajahi</h3><ul><li><a href="#kategori">Kategori Venue</a></li><li><a href="#katalog">Katalog Paket</a></li><li><a href="#portofolio">Real Wedding</a></li><li><a href="#testimoni">Testimoni</a></li><li><a href="#custom">Custom Paket</a></li><li><a href="admin.html">Login Admin</a></li></ul></div>
+<div><h3>Jelajahi</h3><ul><li><a href="#etalase">Etalase Paket</a></li><li><a href="#katalog">Katalog Paket</a></li><li><a href="#portofolio">Real Wedding</a></li><li><a href="#testimoni">Testimoni</a></li><li><a href="#custom">Custom Paket</a></li><li><a href="admin.html">Login Admin</a></li></ul></div>
 <div><h3>Hubungi Kami</h3><ul><li><a href="https://wa.me/6283113117123" target="_blank" rel="noopener">WhatsApp 0831-1311-7123</a></li><li><a href="https://www.instagram.com/alfatih_organizer" target="_blank" rel="noopener">Instagram @alfatih_organizer</a></li><li><a href="https://www.tiktok.com/@alfatihwo" target="_blank" rel="noopener">TikTok @alfatihwo</a></li><li><a href="https://www.facebook.com/Alfatihwo" target="_blank" rel="noopener">Facebook Alfatih Organizer</a></li><li><a href="https://www.threads.com/@alfatih_organizer" target="_blank" rel="noopener">Threads @alfatih_organizer</a></li><li id="footArea">Area layanan: Lombok</li></ul></div>
 </div><div class="wrap" style="border-top:1px solid rgba(255,255,255,.18);margin-top:28px;padding-top:18px">© 2027 Alfatih Organizer — Wedding Organizer & Decoration, Lombok.</div></footer>
 
@@ -1705,6 +1686,7 @@ function waLink(tier){
  return 'https://wa.me/6283113117123?text='+encodeURIComponent(text);
 }
 function renderCats(){
+ if(!catGrid)return;
  catGrid.innerHTML=VENUES.map((v,i)=>`<button class="cat ${i===venueIdx?'active':''}" type="button" data-venue="${i}" aria-pressed="${i===venueIdx}"><img loading="lazy" decoding="async" src="${safeImg(v.img)}" alt="${escH(v.label)}"><span class="tag">${escH(v.tag)}</span><h3>${escH(v.label)}</h3><p>Mulai ${money(v.prices[0][0])} · ${escH(v.venue)}</p></button>`).join('');
  catGrid.querySelectorAll('[data-venue]').forEach(b=>b.onclick=()=>{venueIdx=+b.dataset.venue;render();toast(VENUES[venueIdx].label+' dipilih');document.getElementById('katalog').scrollIntoView({behavior:'smooth'})});
 }

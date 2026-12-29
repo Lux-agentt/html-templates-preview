@@ -651,18 +651,38 @@ async function loadModel(){
     spin.attach(node);
     wheels.push({steer,spin,front:wc.x>0});
   });
-  // headlight beams + spotlights (nose faces +x in wrap space)
-  [-1,1].forEach(s=>{
+  // headlight beams anchored to real lamp meshes; wrap-local nose is +z, lateral is x
+  const lampPts=[];
+  car.traverse(o=>{
+    if(!o.isMesh) return;
+    const n=((o.material&&o.material.name)||'').toLowerCase();
+    if(n.includes('runningy')||n.includes('highbeam')){
+      const lb=new THREE.Box3().setFromObject(o);
+      const lc=lb.getCenter(new THREE.Vector3());
+      wrap.worldToLocal(lc);
+      lampPts.push(lc);
+    }
+  });
+  const lampSides=[-1,1].map(s=>{
+    const pts=lampPts.filter(p=>Math.sign(p.x)===s);
+    if(!pts.length) return new THREE.Vector3(s*.6,.68,2.0);
+    const avg=pts.reduce((a,p)=>a.add(p),new THREE.Vector3()).multiplyScalar(1/pts.length);
+    return avg;
+  });
+  window.__lampAnchors=lampSides.map(p=>({x:+p.x.toFixed(3),y:+p.y.toFixed(3),z:+p.z.toFixed(3)}));
+  lampSides.forEach(lamp=>{
+    const s=Math.sign(lamp.x)||1;
     const cone=new THREE.Mesh(new THREE.ConeGeometry(.62,3.6,24,1,true),
       new THREE.MeshBasicMaterial({color:0xffe2a8,transparent:true,opacity:0,
         blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
-    cone.rotation.z=Math.PI/2; cone.position.set(4.0,.68,s*.58); wrap.add(cone); beams.push(cone);
-    const glow=new THREE.Mesh(new THREE.PlaneGeometry(.8,.4),
+    cone.rotation.x=-Math.PI/2+.045; // apex at the lamp, beam tips slightly down to the road
+    cone.position.set(lamp.x*1.03,lamp.y-.08,lamp.z+1.74); wrap.add(cone); beams.push(cone);
+    const glow=new THREE.Mesh(new THREE.PlaneGeometry(.62,.3),
       new THREE.MeshBasicMaterial({color:0xffdf9e,transparent:true,opacity:0,
         blending:THREE.AdditiveBlending,depthWrite:false}));
-    glow.position.set(2.32,.68,s*.58); glow.rotation.y=Math.PI/2; wrap.add(glow); beams.push(glow);
+    glow.position.set(lamp.x,lamp.y,lamp.z+.05); wrap.add(glow); beams.push(glow);
     const sp=new THREE.SpotLight(0xffe9b8,0,12,.44,.6,1.4);
-    sp.position.set(2.3,.7,s*.58); sp.target.position.set(9,.05,s*1.0);
+    sp.position.set(lamp.x,lamp.y,lamp.z+.05); sp.target.position.set(lamp.x*1.7,.02,lamp.z+7);
     wrap.add(sp); wrap.add(sp.target); spots.push(sp);
   });
   loaded=true;

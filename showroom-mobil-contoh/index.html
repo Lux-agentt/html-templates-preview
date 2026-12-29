@@ -670,17 +670,29 @@ async function loadModel(){
     return avg;
   });
   window.__lampAnchors=lampSides.map(p=>({x:+p.x.toFixed(3),y:+p.y.toFixed(3),z:+p.z.toFixed(3)}));
+  // soft radial glow texture: a solid plane reads as a hard-edged light box on the lamp
+  const glowCanvas=document.createElement('canvas'); glowCanvas.width=glowCanvas.height=128;
+  const gctx=glowCanvas.getContext('2d');
+  const grad=gctx.createRadialGradient(64,64,0,64,64,64);
+  grad.addColorStop(0,'rgba(255,242,205,1)');
+  grad.addColorStop(.25,'rgba(255,216,124,.55)');
+  grad.addColorStop(.6,'rgba(255,192,82,.16)');
+  grad.addColorStop(1,'rgba(255,180,60,0)');
+  gctx.fillStyle=grad; gctx.fillRect(0,0,128,128);
+  const glowTex=new THREE.CanvasTexture(glowCanvas);
   lampSides.forEach(lamp=>{
     const s=Math.sign(lamp.x)||1;
-    const cone=new THREE.Mesh(new THREE.ConeGeometry(.62,3.6,24,1,true),
+    const cone=new THREE.Mesh(new THREE.ConeGeometry(.55,3.6,24,1,true),
       new THREE.MeshBasicMaterial({color:0xffe2a8,transparent:true,opacity:0,
         blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
     cone.rotation.x=-Math.PI/2+.045; // apex at the lamp, beam tips slightly down to the road
-    cone.position.set(lamp.x*1.03,lamp.y-.08,lamp.z+1.74); wrap.add(cone); beams.push(cone);
-    const glow=new THREE.Mesh(new THREE.PlaneGeometry(.62,.3),
-      new THREE.MeshBasicMaterial({color:0xffdf9e,transparent:true,opacity:0,
-        blending:THREE.AdditiveBlending,depthWrite:false}));
-    glow.position.set(lamp.x,lamp.y,lamp.z+.05); wrap.add(glow); beams.push(glow);
+    cone.position.set(lamp.x*1.03,lamp.y-.08,lamp.z+1.74);
+    cone.userData.maxOpacity=.055; wrap.add(cone); beams.push(cone);
+    const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,opacity:0,
+      blending:THREE.AdditiveBlending,depthWrite:false}));
+    glow.scale.set(.8,.46,1);
+    glow.position.set(lamp.x,lamp.y,lamp.z+.08);
+    glow.userData.maxOpacity=.5; wrap.add(glow); beams.push(glow);
     const sp=new THREE.SpotLight(0xffe9b8,0,12,.44,.6,1.4);
     sp.position.set(lamp.x,lamp.y,lamp.z+.05); sp.target.position.set(lamp.x*1.7,.02,lamp.z+7);
     wrap.add(sp); wrap.add(sp.target); spots.push(sp);
@@ -749,7 +761,7 @@ function frame(now){
   const target=lightsOverride===null?auto:(lightsOverride?1:0);
   lightLevel=stillQA?target:lightLevel+(target-lightLevel)*.08;
   lightMats.forEach(o=>{ o.m.emissiveIntensity=o.base*lightLevel; });
-  beams.forEach(b=>{ b.material.opacity=(b.geometry.type==='ConeGeometry'?.1:.5)*lightLevel; });
+  beams.forEach(b=>{ b.material.opacity=(b.userData.maxOpacity??.1)*lightLevel; });
   spots.forEach(s=>{ s.intensity=lightLevel*38; });
   const dashSpeed=drive*9;
   dashes.forEach(d=>{

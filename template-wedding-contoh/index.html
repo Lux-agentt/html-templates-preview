@@ -7,32 +7,31 @@
 :root{--canvas:#f2f4f5;--white:#fff;--ink:#000;--muted:#787574;--border:#ebebeb;--violet:#5433eb;--violet-shadow:rgba(69,36,219,.34);--shadow:rgba(0,0,0,.1) 0 4px 6px -1px,rgba(0,0,0,.1) 0 2px 4px -2px;--shadow-sm:rgba(0,0,0,.06) 0 2px 8px}
 *{box-sizing:border-box;margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.031em}
 body{background:var(--canvas);color:var(--ink);padding-bottom:92px;font-size:16px;line-height:1.33}
-.demo{background:#000;color:#fff;text-align:center;padding:9px 6px;font-size:11px;white-space:nowrap;overflow:hidden;letter-spacing:.06em}
+.demo{background:#000;color:#fff;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;white-space:nowrap;overflow:hidden;letter-spacing:-.023em}.demo small{font-size:10px;color:#acb0aa}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:12px 16px;gap:10px}
-.brand{font-size:17px;line-height:1.1;font-weight:600;letter-spacing:-.05em}.brand i{color:var(--violet);font-style:normal}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.02em}
-.headbtns{display:flex;gap:8px;align-items:center}
+.brand{font-size:20px;line-height:1.1;font-weight:600;letter-spacing:-.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand i{color:var(--violet);font-style:normal}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+.headbtns{display:flex;gap:8px;align-items:center;flex:none}.pillbtn{white-space:nowrap}
 .pillbtn{background:var(--white);border:1px solid var(--border);border-radius:9999px;padding:9px 14px;font-size:14px;cursor:pointer;box-shadow:var(--shadow-sm)}
-.pillbtn.primary{background:var(--violet);color:#fff;border-color:var(--violet);box-shadow:0 4px 24px var(--violet-shadow)}
-.badge{background:var(--violet);color:#fff;border-radius:9999px;padding:1px 7px;font-size:12px;font-weight:600}
+.pillbtn.primary{background:#000;color:#fff;border-color:#000;box-shadow:var(--shadow-sm)}
+.badge{background:#000;color:#fff;border-radius:9999px;padding:1px 7px;font-size:12px;font-weight:600}
 main{max-width:1200px;margin:0 auto;padding:0 16px}
-.hero{padding:40px 0 8px;text-align:center;overflow:hidden}
-.constellation{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin-bottom:26px}
-.floatcard{background:var(--white);border-radius:28px;box-shadow:var(--shadow);padding:8px;width:31%;max-width:230px;text-align:left}
+.hero{padding:64px 0 8px;text-align:center;overflow:hidden}
+.constellation{display:flex;justify-content:center;align-items:flex-end;margin-bottom:8px}
+.floatcard{background:var(--white);border-radius:28px;box-shadow:var(--shadow);padding:8px;width:30%;max-width:210px;text-align:left;margin:0 -7px;position:relative}
 .floatcard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block}
 .floatcard b{display:block;font-size:14px;font-weight:600;padding:10px 6px 2px}.floatcard span{font-size:11px;color:var(--muted);padding:0 6px 8px;display:block}
-.floatcard:nth-child(1){transform:rotate(-4deg) translateY(14px)}.floatcard:nth-child(2){transform:translateY(-8px);z-index:2}.floatcard:nth-child(3){transform:rotate(4deg) translateY(14px)}
-h1{font-size:clamp(34px,8vw,64px);font-weight:600;letter-spacing:-.05em;line-height:1.05}
-h1 i{color:var(--violet);font-style:normal}
-.hero p{color:var(--muted);max-width:560px;margin:14px auto 22px}
-.search{display:flex;align-items:center;background:var(--white);border:1px solid rgba(0,0,0,.1);border-radius:9999px;padding:4px 4px 4px 20px;max-width:620px;margin:0 auto;box-shadow:var(--shadow-sm)}
+.floatcard:nth-child(1){transform:rotate(-7deg) translateY(20px);z-index:1}.floatcard:nth-child(2){transform:rotate(-3deg) translateY(4px);z-index:2}.floatcard:nth-child(3){transform:translateY(-12px);z-index:3;width:34%}.floatcard:nth-child(4){transform:rotate(3deg) translateY(4px);z-index:2}.floatcard:nth-child(5){transform:rotate(7deg) translateY(20px);z-index:1}.floatcard.extra{display:none}@media(min-width:760px){.floatcard{width:19%}.floatcard:nth-child(3){width:22%}.floatcard.extra{display:block}}.stars{font-size:9px;letter-spacing:-.5px;color:#000;padding:0 6px 8px;display:block}.stars span{color:var(--muted);letter-spacing:-.017em}.wordmark{font-size:clamp(38px,8.5vw,68px);font-weight:600;letter-spacing:-.05em;line-height:1.05;text-transform:lowercase}.wordmark i{color:var(--violet);font-style:normal}
+h1{font-size:20px;font-weight:600;letter-spacing:-1px;line-height:1.33;margin-top:18px}
+.hero p{color:var(--muted);font-size:14px;max-width:560px;margin:6px auto 24px}
+.search{display:flex;align-items:center;background:var(--white);border:1px solid rgba(5,41,77,.1);border-radius:9999px;padding:4px 4px 4px 20px;max-width:620px;margin:0 auto;box-shadow:var(--shadow-sm)}
 .search input{flex:1;border:0;outline:0;font-size:16px;min-width:0;background:transparent}.search input::placeholder{color:var(--muted)}
-.search button{width:48px;height:48px;flex:0 0 48px;border:0;border-radius:50%;background:var(--violet);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 24px var(--violet-shadow)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 2px 6px;justify-content:flex-start;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.search button{width:48px;height:48px;flex:0 0 48px;border:0;border-radius:50%;background:var(--violet);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 24px var(--violet-shadow),0 0 0 6px rgba(192,181,243,.35)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:20px 2px 6px;justify-content:flex-start;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 @media(min-width:760px){.chips{justify-content:center}}
-.chip{white-space:nowrap;background:var(--white);border:1px solid var(--border);border-radius:9999px;padding:8px 16px;font-size:14px;cursor:pointer;box-shadow:var(--shadow-sm)}
+.chip{white-space:nowrap;background:var(--white);border:1px solid var(--border);border-radius:9999px;padding:6px 16px 6px 6px;font-size:14px;cursor:pointer;box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;gap:8px}.chip .ic{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px}.chip .ic svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.chip.on .ic{background:#fff!important}.chip.on .ic svg{stroke:#000}
 .chip.on{background:#000;color:#fff}
-section{padding:56px 0 8px}
-h2{font-size:20px;font-weight:600;letter-spacing:-.05em}h2:after{content:" ›"}
+section{padding:64px 0 8px}
+h2{font-size:20px;font-weight:600;letter-spacing:-1px}h2:after{content:" ›"}
 .sub{color:var(--muted);font-size:14px;margin:4px 0 20px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}}
@@ -56,9 +55,9 @@ h2{font-size:20px;font-weight:600;letter-spacing:-.05em}h2:after{content:" ›"}
 .quote b{display:block;margin-top:14px;font-size:14px}.quote span{color:var(--muted);font-size:12px}
 .about{background:var(--white);border-radius:28px;box-shadow:var(--shadow);padding:28px;color:var(--muted)}
 .about b{color:#000}
-footer{background:#000;color:#fff;margin-top:64px;padding:40px 20px 110px;text-align:center}
+footer{background:#000;color:#fff;margin-top:80px;padding:48px 20px 110px}footer .cols{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:32px;text-align:left}@media(min-width:760px){footer .cols{grid-template-columns:2fr 1fr 1fr}}footer h4{font-size:14px;font-weight:600;margin-bottom:12px}footer a{color:#acb0aa;text-decoration:none;display:block;font-size:14px;padding:4px 0}
 footer .brand{color:#fff}footer p{color:#acb0aa;font-size:13px;margin-top:8px}
-nav{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:9999px;box-shadow:var(--shadow);display:flex;justify-content:space-around;padding:8px 4px}
+.rail{display:none}@media(min-width:760px){.rail{display:flex;flex-direction:column;align-items:center;gap:6px;position:fixed;left:0;top:48px;bottom:0;width:64px;background:#fff;z-index:30;padding:16px 0}.rail a{width:48px;height:48px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#000;text-decoration:none}.rail a.on{background:var(--canvas)}.rail svg{width:24px;height:24px;stroke:#000;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.rail .avatar{margin-top:auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--canvas);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}header,main,footer{margin-left:64px}nav{display:none!important}.floatcard{margin:0 -2px}}nav{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:9999px;box-shadow:var(--shadow);display:flex;justify-content:space-around;padding:8px 4px}
 nav a{color:#000;text-decoration:none;font-size:13px;font-weight:500;padding:8px 10px;border-radius:9999px}nav a.on{background:var(--canvas)}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}.sheet{background:#fff;border-radius:28px 28px 0 0;padding:24px;width:100%;max-width:560px;max-height:92vh;overflow:auto}
@@ -70,10 +69,18 @@ nav a{color:#000;text-decoration:none;font-size:13px;font-weight:500;padding:8px
 .fly{position:fixed;width:72px;height:72px;border-radius:20px;object-fit:cover;z-index:99;transition:all .8s cubic-bezier(.2,.7,.3,1);pointer-events:none;box-shadow:var(--shadow)}
 @media(prefers-reduced-motion:reduce){.fly{transition:none}}
 </style></head><body>
-<div class="demo">DEMO TEMPLATE · SOLUSIWEB · HARGA &amp; FOTO CONTOH</div>
+<div class="demo">Demo template SolusiWeb <small>harga &amp; foto contoh</small> <span aria-hidden="true">→</span></div>
+<aside class="rail" aria-label="Navigasi">
+<a class="on" href="#" aria-label="Beranda"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+<a href="#layanan" aria-label="Katalog"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></a>
+<a href="#" onclick="openForm('Package Custom');return false" aria-label="Custom"><svg viewBox="0 0 24 24"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2"/><circle cx="10" cy="16" r="2"/></svg></a>
+<a href="#galeri" aria-label="Galeri"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg></a>
+<a href="#" onclick="openForm('Konsultasi');return false" aria-label="Konsultasi"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></a>
+<div class="avatar" id="avatar">W</div></aside>
 <header><div class="brand" id="brand"></div><div class="headbtns"><button class="pillbtn" id="cartBtn">Keranjang <span class="badge" id="badge">0</span></button><button class="pillbtn primary" onclick="openForm('Konsultasi')">Konsultasi</button></div></header>
 <main>
 <div class="hero"><div class="constellation" id="constellation"></div>
+<div class="wordmark" id="wordmark"></div>
 <h1 id="headline"></h1><p id="tagline"></p>
 <form class="search" onsubmit="return doSearch(event)"><input id="q" placeholder="Cari paket apa hari ini?"><button aria-label="Cari">→</button></form>
 <div class="chips" id="chips"></div><div class="panel" id="searchPanel"></div></div>
@@ -126,29 +133,29 @@ const CONFIG={
  ]};
 let cart=0,formTopic="Konsultasi";
 const $=id=>document.getElementById(id);
-brand.innerHTML=CONFIG.nama.replace(/(\S+)$/,'$1<i>.</i>')+'<small>'+CONFIG.kota.toUpperCase()+'</small>';
-headline.innerHTML=CONFIG.headline.replace(/(\S+)$/,'<i>$1</i>');
+brand.innerHTML=(window.innerWidth<760?CONFIG.nama.split(' ')[0].toLowerCase():CONFIG.nama.toLowerCase())+'<i>.</i><small>'+CONFIG.kota.toUpperCase()+'</small>';wordmark.innerHTML=CONFIG.nama.toLowerCase()+'<i>.</i>';avatar.textContent=CONFIG.nama.charAt(0);
+headline.textContent=CONFIG.headline;
 tagline.textContent=CONFIG.tagline+" Di "+CONFIG.kota+".";
-["pengantin","hero","meja"].forEach((k,i)=>{const d=document.createElement('div');d.className='floatcard';
- d.innerHTML='<img src="'+CONFIG.foto[k]+'"><b>'+CONFIG.unggulan[i][0]+'</b><span>Konsultasi Harga</span>';constellation.appendChild(d);});
+[["tangan","Engagement Package",1],["hero","Friendly Package",0],["pengantin","Regular Package",0],["meja","Exclusive Package",0],["tangan","Decoration Only",1]].forEach(a=>{const d=document.createElement('div');d.className='floatcard'+(a[2]?' extra':'');
+ d.innerHTML='<img src="'+CONFIG.foto[a[0]]+'" alt="Foto pernikahan contoh"><b>'+a[1]+'</b><span class="stars">★★★★★ <span>contoh</span></span>';constellation.appendChild(d);});
 function paketList(k){return '<h3>'+k.nama+'</h3><p class="note">Klik + Keranjang, paket terbang masuk keranjang. Harga contoh template.</p><ul>'+
  k.paket.map(p=>'<li><span><b>'+p[0]+'</b><small>'+k.nama+'</small></span><span class="price">'+p[1]+'</span><button class="add" onclick="addCart(this,\''+CONFIG.foto[k.foto]+'\')">+ Keranjang</button></li>').join('')+'</ul>';}
 CONFIG.kategori.forEach((k,i)=>{
- const c=document.createElement('button');c.className='chip';c.textContent=k.nama;c.onclick=()=>openCat(i,c);chips.appendChild(c);
+ const ICONS=[['#a26769','<circle cx="12" cy="14" r="6"/><path d="M9 5l3 3 3-3"/>'],['#7f8c5c','<path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/>'],['#5c7c8a','<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 20v-5h6v5"/>'],['#b08968','<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'],['#665a54','<path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2"/><circle cx="10" cy="16" r="2"/>'],['#332f2d','<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 12l2 2 4-4"/>'],['#ac7a7a','<circle cx="12" cy="12" r="3"/><circle cx="12" cy="5" r="2.4"/><circle cx="19" cy="12" r="2.4"/><circle cx="12" cy="19" r="2.4"/><circle cx="5" cy="12" r="2.4"/>']];const c=document.createElement('button');c.className='chip';const ic=ICONS[i%ICONS.length];c.innerHTML='<span class="ic" style="background:'+ic[0]+'"><svg viewBox="0 0 24 24">'+ic[1]+'</svg></span>'+k.nama;c.onclick=()=>openCat(i,c);chips.appendChild(c);
  const d=document.createElement('button');d.className='card';
- d.innerHTML='<img src="'+CONFIG.foto[k.foto]+'"><b>'+k.nama+'</b><span class="meta">'+k.paket.length+' pilihan paket</span><span class="cta">Lihat Paket →</span>';
+ d.innerHTML='<img src="'+CONFIG.foto[k.foto]+'" alt="Foto '+k.nama+' contoh"><b>'+k.nama+'</b><span class="stars">★★★★★ <span>'+k.paket.length+' pilihan paket</span></span><span class="cta">Lihat Paket →</span>';
  d.onclick=()=>openCat(i);cats.appendChild(d);});
 function openCat(i,chip){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));if(chip)chip.classList.add('on');
  panel.className='panel open';panel.innerHTML=paketList(CONFIG.kategori[i]);
  panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
 CONFIG.unggulan.forEach(u=>{const d=document.createElement('button');d.className='card';
- d.innerHTML='<img src="'+CONFIG.foto[u[2]]+'"><b>'+u[0]+'</b><span class="meta">'+u[1]+'</span><span class="meta">Mulai dari <b style="display:inline;padding:0">Konsultasi Harga</b></span><span class="cta">Lihat Detail →</span>';
+ d.innerHTML='<img src="'+CONFIG.foto[u[2]]+'" alt="Foto '+u[0]+' contoh"><b>'+u[0]+'</b><span class="stars">★★★★★ <span>contoh</span></span><span class="meta">'+u[1]+'</span><span class="meta">Mulai dari <b style="display:inline;padding:0">Konsultasi Harga</b></span><span class="cta">Lihat Detail →</span>';
  d.onclick=()=>openForm(u[0]);featured.appendChild(d);});
 CONFIG.keunggulan.forEach(u=>{const d=document.createElement('div');d.innerHTML=u[0]+'<span>'+u[1]+'</span>';strip.appendChild(d);});
 ["hero","meja","pengantin","tangan"].forEach(k=>{const im=document.createElement('img');im.src=CONFIG.foto[k];im.alt="Foto pernikahan contoh";gallery.appendChild(im);});
 quote.innerHTML='“'+CONFIG.testimoni.teks+'”<b>— '+CONFIG.testimoni.nama+'</b><span>Testimoni contoh, ganti testimoni asli klien</span>';
 about.innerHTML='<b>'+CONFIG.nama+'</b> merupakan wedding organizer &amp; decoration di '+CONFIG.kota+' yang siap mendampingi setiap momen pentingmu dengan layanan lengkap, profesional, dan sesuai kebutuhan.';
-foot.innerHTML='<div class="brand">'+CONFIG.nama+'<i>.</i></div><p>'+CONFIG.kota+' · Contoh template SolusiWeb · Foto stok bebas, ganti foto asli pemilik</p>';
+foot.innerHTML='<div class="cols"><div><div class="brand">'+CONFIG.nama.toLowerCase()+'<i>.</i></div><p>'+CONFIG.kota+' · Contoh template SolusiWeb · Foto stok bebas, ganti foto asli pemilik</p></div><div><h4>Jelajahi</h4><a href="#layanan">Pilih Layanan</a><a href="#galeri">Real Wedding</a></div><div><h4>Bantuan</h4><a href="#" onclick="openForm(\'Konsultasi\');return false">Konsultasi</a><a href="#" onclick="openForm(\'Package Custom\');return false">Package Custom</a></div></div>';
 function doSearch(e){e.preventDefault();const q=$('q').value.trim().toLowerCase();if(!q)return false;
  const hits=[];CONFIG.kategori.forEach(k=>k.paket.forEach(p=>{if((k.nama+' '+p[0]).toLowerCase().includes(q))hits.push([k,p]);}));
  searchPanel.className='panel open';

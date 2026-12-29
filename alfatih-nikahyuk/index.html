@@ -769,6 +769,131 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 .testi-stars{color:var(--gold);letter-spacing:2px;font-size:13px;margin-bottom:8px}
 .testi-note{color:#EAD9C4;font-size:13px;margin:2px 0 0}
 @media(min-width:1024px){.testi-row{justify-content:center;overflow:visible}}
+
+/* ===== shop59: layout awal persis screenshot owner 29 Des 2026 ===== */
+.burger{display:none;flex-direction:column;gap:5px;padding:8px 4px}
+.burger span{display:block;width:24px;height:2.5px;border-radius:2px;background:var(--maroon)}
+.hero{min-height:0}
+.hero:before{background:linear-gradient(90deg,rgba(43,18,16,.96) 0%,rgba(63,26,24,.88) 38%,rgba(63,26,24,.35) 68%,rgba(63,26,24,.08) 100%),var(--hero-img,none) right center/cover;animation:none;transform:none}
+.hero-in{padding:34px 0 58px}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.04;margin:0}
+.hero h1 em{font-size:1.18em}
+.hero-script{font-size:clamp(24px,3.4vw,36px);margin:6px 0 10px}
+.hero-desc{font-size:15px;line-height:1.55;max-width:340px;margin:0;color:#FFF6E8}
+.hero-cta{margin-top:18px;padding:13px 26px;font-size:15px;background:linear-gradient(135deg,#F0D9A4,#E3C078);color:#4A2E12}
+.hero-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-38px;position:relative;z-index:5}
+.duo-card{display:flex;align-items:center;gap:12px;text-align:left;border-radius:18px;padding:16px 14px;cursor:pointer;font:inherit;box-shadow:0 16px 34px rgba(73,38,48,.16)}
+.duo-cream{background:#FFFBF2;border:1px solid #EFE0C4;color:var(--maroon)}
+.duo-maroon{background:linear-gradient(140deg,#7E2C46,#571B2E);border:1px solid #7E2C46;color:#fff}
+.duo-ico{flex:none;width:38px;height:38px;display:grid;place-items:center}
+.duo-ico svg{width:34px;height:34px}
+.duo-cream .duo-ico{color:#A97F45}.duo-maroon .duo-ico{color:#E8CCA0}
+.duo-txt{flex:1;min-width:0}
+.duo-txt b{display:block;font-size:16.5px;line-height:1.2}
+.duo-txt small{display:block;margin-top:4px;font-size:12px;line-height:1.45;opacity:.85}
+.duo-arrow{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:800}
+.duo-arrow-maroon{background:#571B2E;color:#fff}
+.duo-arrow-white{background:#fff;color:#571B2E}
+#kotakKategori{padding:30px 0 8px}
+.layanan-head{text-align:center;margin-bottom:18px}
+.layanan-head h2{display:flex;align-items:center;justify-content:center;gap:16px;font-size:clamp(26px,4vw,40px);color:var(--maroon)}
+.lh-line{height:1px;width:min(150px,18vw);background:linear-gradient(90deg,transparent,#C6A36A)}
+.lh-line:last-child{background:linear-gradient(90deg,#C6A36A,transparent)}
+.layanan-head p{margin:8px 0 0;color:#55443C;font-size:14.5px}
+.kat-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.kat-box{background:#FFFBF2;border:1px solid #EFE0C4;border-radius:18px;overflow:hidden;box-shadow:0 12px 26px rgba(87,27,46,.08)}
+.kat-top{grid-column:span 4}
+.kat-wo{grid-column:span 7;background:linear-gradient(140deg,#7E2C46,#571B2E);border-color:#7E2C46}
+.kat-dekor{grid-column:span 5}
+.kat-box:has(.kat-panel:not([hidden])){grid-column:1/-1}
+.kat-head{width:100%;display:flex;flex-direction:column;align-items:stretch;background:none;border:0;padding:0 0 12px;text-align:left;cursor:pointer;font:inherit;position:relative}
+.kat-photo{display:block}
+.kat-photo img{width:100%;height:118px;object-fit:cover;display:block}
+.kat-body{display:flex;align-items:center;gap:9px;padding:11px 12px 9px}
+.kat-ico{flex:none;width:30px;height:30px;color:#A97F45;display:grid;place-items:center}
+.kat-ico svg{width:28px;height:28px}
+.kat-ico-gold{color:#E8CCA0}
+.kat-body b{font-size:15.5px;line-height:1.18;color:var(--maroon)}
+.kat-plus{margin:0 12px;text-align:center;font-size:12.5px;font-weight:800;color:#4A2E12;background:linear-gradient(135deg,#F0D9A4,#E3C078);padding:9px 6px;border-radius:999px;white-space:nowrap}
+.kat-plus-white{background:#fff;color:#571B2E}
+.kat-wo .kat-head{padding:16px 16px 14px;min-height:100%}
+.kat-wo-bg{position:absolute;inset:0;opacity:.28}
+.kat-wo-bg img{width:100%;height:100%;object-fit:cover}
+.kat-wo-in{position:relative;display:flex;gap:12px;align-items:flex-start}
+.kat-wo-txt b{display:block;color:#fff;font-size:19px;line-height:1.2}
+.kat-wo-txt small{display:block;color:#F3E2CB;font-size:12.5px;line-height:1.5;margin-top:6px;max-width:230px}
+.kat-wo .kat-plus{position:relative;margin:14px 0 0;align-self:flex-start;padding:10px 26px}
+.kat-panel{padding:4px 16px 16px;background:#FFFBF2}
+.kat-panel ul{list-style:none;margin:0;padding:0}
+.kat-panel li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #F0E4CC;font-size:14px}
+.kat-panel a{color:inherit;text-decoration:none;font-weight:600}
+.kat-panel span{color:var(--maroon);font-weight:700;white-space:nowrap}
+.reko-strip{margin-top:26px;background:#FFFBF2;border:1px solid #EFE0C4;border-radius:18px;padding:30px 10px 16px;position:relative;box-shadow:0 12px 26px rgba(87,27,46,.06)}
+.reko-pill{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:linear-gradient(140deg,#7E2C46,#571B2E);color:#fff;font-weight:800;font-size:13.5px;padding:8px 20px;border-radius:999px;white-space:nowrap}
+.reko-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.reko-grid>div{text-align:center;padding:0 6px;color:#A97F45}
+.reko-grid>div+div{border-left:1px solid #EFE0C4}
+.reko-grid svg{width:30px;height:30px;margin:0 auto 7px}
+.reko-grid b{display:block;color:#3E2A33;font-size:12.5px;line-height:1.35}
+.bottom-nav{left:0;right:0;bottom:0;border-radius:22px 22px 0 0;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#571B2E,#431222);border:0}
+.bottom-nav a{font-size:11.5px;padding:7px 2px;border-radius:14px;color:#F3E2CB}
+.bottom-nav a span{display:block;margin-bottom:3px}
+.bottom-nav a svg{width:23px;height:23px;margin:auto}
+.bottom-nav a.active{background:rgba(255,255,255,.10);color:#E8CCA0}
+body{padding-bottom:92px}
+@media(max-width:900px){
+ .burger{display:flex}
+ .topin{gap:12px}
+ .brand{margin-right:auto}
+ .brand img{width:34px;height:34px}
+ .brand{font-size:15px}
+ .brand small{font-size:8.5px}
+ .topbar .btn{padding:11px 16px;font-size:13.5px}
+ .hero-in{padding:26px 0 54px}
+ .hero h1{font-size:41px}
+ .hero-desc{font-size:13.5px;max-width:255px}
+ .hero-cta{padding:12px 22px;font-size:14px}
+ .duo-card{padding:13px 11px;gap:9px;border-radius:16px}
+ .duo-ico{width:30px;height:30px}.duo-ico svg{width:28px;height:28px}
+ .duo-txt b{font-size:14px}.duo-txt small{font-size:10.5px}
+ .duo-arrow{width:29px;height:29px;font-size:15px}
+ .kat-grid{gap:9px}
+ .kat-photo img{height:72px}
+ .kat-body{gap:6px;padding:9px 8px 7px}
+ .kat-ico{width:23px;height:23px}.kat-ico svg{width:22px;height:22px}
+ .kat-body b{font-size:12.5px}
+ .kat-plus{margin:0 8px;font-size:11px;padding:8px 4px}
+ .kat-wo .kat-head{padding:13px 12px 12px}
+ .kat-wo-txt b{font-size:16px}.kat-wo-txt small{font-size:11px}
+ .kat-wo .kat-plus{padding:9px 20px}
+ .reko-pill{font-size:12px;padding:7px 14px}
+ .reko-grid b{font-size:11px}
+ .reko-grid svg{width:26px;height:26px}
+}
+
+/* shop59b: rapikan teks duo + engagement di HP */
+@media(max-width:900px){
+ .hero-desc{max-width:238px}
+ .duo-card{gap:7px;padding:12px 9px}
+ .duo-ico{width:25px;height:25px}.duo-ico svg{width:24px;height:24px}
+ .duo-txt b{font-size:13px}
+ .duo-txt small{font-size:10px;line-height:1.4}
+ .duo-arrow{width:26px;height:26px;font-size:14px}
+ .kat-body b{font-size:11.5px;letter-spacing:-.01em}
+}
+
+/* shop59c */
+@media(max-width:900px){
+ .hero .hero-desc{max-width:235px;font-size:13px}
+ .duo-card{gap:6px;padding:11px 8px}
+ .duo-ico{width:21px;height:21px}.duo-ico svg{width:20px;height:20px}
+ .duo-txt b{font-size:12.5px}
+ .duo-txt small{font-size:9.5px}
+ .duo-arrow{width:24px;height:24px;font-size:13px}
+ .kat-body{gap:5px;padding:9px 7px 7px}
+ .kat-body b{font-size:11px}
+ .kat-ico{width:20px;height:20px}.kat-ico svg{width:19px;height:19px}
+}
 </style>
 <style>
 /* shop29: animasi marquee CSS lama menimpa transform JS loop (animation
@@ -943,56 +1068,60 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="wrap topin">
+<header class="topbar"><div class="wrap topin"><a class="burger" href="#kotakKategori" aria-label="Menu layanan"><span></span><span></span><span></span></a>
 <a class="brand" href="#beranda"><img loading="eager" fetchpriority="high" decoding="async" src="assets/logo-maroon.png" alt="Logo Alfatih Organizer"><span>Alfatih<small>Organizer · Lombok</small></span></a>
 <nav class="main"><a href="#unggulan">Unggulan</a><a href="#etalase" data-product="engagement-deisy">Etalase</a><a href="#kategori">Kategori</a><a href="#katalog">Kalkulator</a><a href="#portofolio">Real Wedding</a><a href="#custom">Custom Paket</a><a href="admin.html">Login Admin</a></nav>
 <button class="cart-btn" type="button" id="headerCart" aria-label="Buka keranjang"><svg class="cart-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span class="cart-count">0</span></button>
-<button class="btn btn-maroon" type="button" data-konsul="umum"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Chat WhatsApp</button>
+<button class="btn btn-maroon" type="button" data-konsul="umum"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Konsultasi</button>
 </div></header>
 
 <main id="beranda">
 <section class="hero" style="padding:0"><div class="wrap hero-in">
-<p class="eyebrow">Katalog Paket Pernikahan · Price List 2027</p>
-<h1>Wujudkan Pernikahan <em>Impianmu</em></h1>
+<h1>Wujudkan<br>Pernikahan<br><em>Impianmu</em></h1>
 <p class="hero-script">Together We Better</p>
-<p>Dari ballroom hotel sampai gedung pilihan di Lombok. Pilih venue, tentukan estimasi tamu, lihat harga dan rincian fasilitasnya, lalu konsultasikan tanggalmu bersama Alfatih Organizer.</p>
-<!-- shop54: hero tanpa kotak cari venue/500 pax, cuma tombol Lihat Katalog (revisi owner 29 Des 2026) -->
-<a class="btn btn-gold" href="#katalog" style="margin-top:28px;padding:16px 38px;font-size:17px">Lihat Katalog</a>
-<div class="hero-stats"><div><b>5</b><span>Kelompok venue</span></div><div><b>18</b><span>Produk & layanan</span></div><div><b>Rp49 Jt</b><span>Harga mulai</span></div><div><b>2020</b><span>Melayani sejak</span></div></div>
+<p class="hero-desc">Dari perencanaan, dekorasi, hingga hari bahagia, kami siap mendampingi pernikahan impianmu di Lombok.</p>
+<a class="btn btn-gold hero-cta" href="#etalase">Lihat Katalog Paket <span aria-hidden="true">&rarr;</span></a>
 </div></section>
+<div class="wrap hero-duo">
+<button type="button" class="duo-card duo-cream" data-open-wizard>
+<span class="duo-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg></span>
+<span class="duo-txt"><b>Cari Paket Impianmu</b><small>Jawab 5 pertanyaan singkat untuk rekomendasi paket terbaik.</small></span>
+<span class="duo-arrow duo-arrow-maroon">&rarr;</span></button>
+<button type="button" class="duo-card duo-maroon" data-open-custom>
+<span class="duo-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+<span class="duo-txt"><b>Buat Paket <u>Sendiri</u></b><small>Pilih sendiri vendor &amp; layanan sesuai kebutuhanmu.</small></span>
+<span class="duo-arrow duo-arrow-white">&rarr;</span></button>
+</div>
 <section id="kotakKategori"><div class="wrap">
-<style>
-/* shop55: Pilih Layanan langsung bawah hero, 3 kotak per baris kayak referensi owner */
-#kotakKategori .sec-head{display:block;text-align:center}
-#kotakKategori .sec-head p{margin:8px auto 0;max-width:520px}
-.kat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.kat-box{background:#FFFDF8;border:1px solid var(--line,#E7D8BE);border-radius:16px;overflow:hidden;box-shadow:0 10px 24px rgba(87,27,46,.08)}
-.kat-box:has(.kat-panel:not([hidden])){grid-column:1/-1}
-.kat-head{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:8px;background:none;border:0;padding:0 0 10px;text-align:left;cursor:pointer;font:inherit}
-.kat-head>span:first-child{display:block}
-.kat-head img{width:100%!important;height:82px!important;object-fit:cover;border-radius:0!important;margin:0 0 8px!important;display:block}
-.kat-head b{display:block;font-family:"Playfair Display",serif;font-size:14px;line-height:1.2;color:var(--maroon);padding:0 10px}
-.kat-head small{display:block;color:#8A7355;margin-top:3px;font-size:10.5px;line-height:1.3;padding:0 10px}
-.kat-plus{margin:0 10px;text-align:center;font-size:11px;font-weight:800;color:var(--maroon);background:linear-gradient(135deg,#E4C98F,#C9A96A);padding:8px 4px;border-radius:999px;white-space:nowrap}
-.kat-panel{padding:0 16px 16px}
-.kat-panel ul{list-style:none;margin:0;padding:0}
-.kat-panel li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #F0E4CC;font-size:14px}
-.kat-panel a{color:inherit;text-decoration:none;font-weight:600}
-.kat-panel span{color:var(--maroon);font-weight:700;white-space:nowrap}
-@media(min-width:821px){.kat-grid{gap:16px}.kat-head img{height:180px!important}.kat-head b{font-size:20px;padding:0 16px}.kat-head small{font-size:13px;padding:0 16px}.kat-plus{margin:0 16px;font-size:13px;padding:11px 8px}}
-#etalase,#custom{scroll-margin-top:84px}
-</style>
-<div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">Layanan Alfatih</p><h2>Pilih <em>Layanan</em></h2></div><p>Ketuk kotak kategorinya, lalu ketuk nama paketnya untuk langsung melihat paket yang dipilih.</p></div>
-<div class="kat-grid"><div class="kat-box"><button type="button" class="kat-head" data-go="engagement" aria-label="Lihat menu paket"><span><img loading="lazy" decoding="async" src="assets/asli-5.jpg" alt="Foto asli Alfatih Organizer Engagement Package" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px"><b>Engagement Package</b><small>5 paket lamaran</small></span><span class="kat-plus">Lihat Paket</span></button><div class="kat-panel" hidden><ul><li><a href="#etalase" data-product="engagement-tulip">Deisy</a><span>Rp2 Jt</span></li><li><a href="#etalase" data-product="engagement-jasmine">Tulip</a><span>Rp3,5 Jt</span></li><li><a href="#etalase" data-product="engagement-rose">Jasmine</a><span>Rp5 Jt</span></li><li><a href="#etalase" data-product="engagement-edelweis">Rose</a><span>Rp8,5 Jt</span></li><li><a href="#etalase" data-product="rumahan-15">Edelweis</a><span>Rp11 Jt</span></li></ul></div></div><div class="kat-box"><button type="button" class="kat-head" data-go="rumahan" aria-label="Lihat menu paket"><span><img loading="lazy" decoding="async" src="assets/asli-12.jpg" alt="Foto asli Alfatih Organizer Wedding Rumahan" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px"><b>Wedding Rumahan</b><small>6 paket rumahan</small></span><span class="kat-plus">Lihat Paket</span></button><div class="kat-panel" hidden><ul><li><a href="#etalase" data-product="rumahan-19">Rumahan Rp15 Juta</a><span>Rp15 Jt</span></li><li><a href="#etalase" data-product="rumahan-hemat">Rumahan Rp19 Juta</a><span>Rp19 Jt</span></li><li><a href="#etalase" data-product="rumahan-standard">Rumahan Hemat</a><span>Rp25 Jt</span></li><li><a href="#etalase" data-product="rumahan-standard-catering">Rumahan Standard</a><span>Rp29 Jt</span></li><li><a href="#etalase" data-product="rumahan-medium-catering">Standard + Catering 500 Pax</a><span>Rp42 Jt</span></li><li><a href="#etalase" data-product="paket-3-0">Medium + Catering 500 Pax</a><span>Rp50 Jt</span></li></ul></div></div><div class="kat-box"><button type="button" class="kat-head" data-go="gedung" aria-label="Lihat menu paket"><span><img loading="lazy" decoding="async" src="assets/asli-20.jpg" alt="Foto asli Alfatih Organizer Wedding Gedung" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px"><b>Wedding Gedung</b><small>Gedung 1 & Gedung 2</small></span><span class="kat-plus">Lihat Paket</span></button><div class="kat-panel" hidden><ul><li><a href="#etalase" data-product="paket-3-1">Gedung 1 Friendly</a><span>mulai Rp49 Jt</span></li><li><a href="#etalase" data-product="paket-3-2">Gedung 1 Regular</a><span>mulai Rp57 Jt</span></li><li><a href="#etalase" data-product="paket-4-0">Gedung 1 Eksklusif</a><span>mulai Rp75 Jt</span></li><li><a href="#etalase" data-product="paket-4-1">Gedung 2 Friendly</a><span>mulai Rp59 Jt</span></li><li><a href="#etalase" data-product="paket-4-2">Gedung 2 Regular</a><span>mulai Rp67 Jt</span></li><li><a href="#etalase" data-product="paket-0-0">Gedung 2 Eksklusif</a><span>mulai Rp80 Jt</span></li></ul></div></div><div class="kat-box"><button type="button" class="kat-head" data-go="ballroom" aria-label="Lihat menu paket"><span><img loading="lazy" decoding="async" src="assets/asli-28.jpg" alt="Foto asli Alfatih Organizer Wedding Ballroom" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px"><b>Wedding Ballroom</b><small>Ballroom & hotel</small></span><span class="kat-plus">Lihat Paket</span></button><div class="kat-panel" hidden><ul><li><a href="#etalase" data-product="paket-0-1">Ballroom 1 Friendly</a><span>mulai Rp53 Jt</span></li><li><a href="#etalase" data-product="paket-0-2">Ballroom 1 Regular</a><span>mulai Rp59 Jt</span></li><li><a href="#etalase" data-product="paket-1-0">Ballroom 1 Eksklusif</a><span>mulai Rp75 Jt</span></li><li><a href="#etalase" data-product="paket-1-1">Ballroom 2 Friendly</a><span>mulai Rp85 Jt</span></li><li><a href="#etalase" data-product="paket-1-2">Ballroom 2 Regular</a><span>mulai Rp90 Jt</span></li><li><a href="#etalase" data-product="paket-2-0">Ballroom 2 Eksklusif</a><span>mulai Rp110 Jt</span></li><li><a href="#etalase" data-product="paket-2-1">Grand Madani Friendly</a><span>mulai Rp70 Jt</span></li><li><a href="#etalase" data-product="paket-2-2">Grand Madani Regular</a><span>mulai Rp75 Jt</span></li><li><a href="#etalase" data-product="wo-ontheday-silver">Grand Madani Eksklusif</a><span>mulai Rp95 Jt</span></li></ul></div></div><div class="kat-box"><button type="button" class="kat-head" data-go="custom" aria-label="Lihat menu paket"><span><img loading="lazy" decoding="async" src="assets/asli-35.jpg" alt="Foto asli Alfatih Organizer Package Custom" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px"><b>Package Custom</b><small>Susun sendiri</small></span><span class="kat-plus">Lihat Paket</span></button><div class="kat-panel" hidden><ul><li>Susun kebutuhanmu sendiri: tanggal, venue, tamu, layanan, anggaran.</li><li><button class="btn btn-maroon" type="button" data-open-custom>Buat Custom Paket</button></li></ul></div></div><div class="kat-box"><button type="button" class="kat-head" data-go="wo" aria-label="Lihat menu paket"><span><img loading="lazy" decoding="async" src="assets/asli-44.jpg" alt="Foto asli Alfatih Organizer WO Only" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px"><b>WO Only</b><small>Jasa tim WO saja</small></span><span class="kat-plus">Lihat Paket</span></button><div class="kat-panel" hidden><ul><li><a href="#etalase" data-product="wo-ontheday-gold">Silver On The Day</a><span>Rp2 Jt</span></li><li><a href="#etalase" data-product="wo-ontheday-platinum">Gold On The Day</a><span>Rp2,7 Jt</span></li><li><a href="#etalase" data-product="wo-silver">Platinum On The Day</a><span>Rp3,8 Jt</span></li><li><a href="#etalase" data-product="wo-gold">Wedding Organizer Silver</a><span>Rp2,5 Jt</span></li><li><a href="#etalase" data-product="wo-platinum">Wedding Organizer Gold</a><span>Rp3,5 Jt</span></li><li><a href="#etalase">Wedding Organizer Platinum</a><span>Rp5 Jt</span></li></ul></div></div><div class="kat-box"><button type="button" class="kat-head" data-go="dekor" aria-label="Lihat menu paket"><span><img loading="lazy" decoding="async" src="assets/asli-50.jpg" alt="Foto asli Alfatih Organizer Decoration Only" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px"><b>Decoration Only</b><small>Ambil dekorasi saja</small></span><span class="kat-plus">Lihat Paket</span></button><div class="kat-panel" hidden><ul><li>Booking dekorasi saja tanpa paket lengkap.</li><li><span>Konsultasi Harga</span></li><li><button class="btn btn-maroon" type="button" data-konsul="dekor">Konsultasi via WhatsApp</button></li></ul></div></div></div>
+<div class="layanan-head"><h2><span class="lh-line"></span>Pilih Layanan<span class="lh-line"></span></h2>
+<p>Tentukan kebutuhan pernikahanmu, lalu lihat pilihan paketnya.</p></div>
+<div class="kat-grid">
+<div class="kat-box kat-top"><button type="button" class="kat-head" data-go="gedung" aria-label="Lihat paket Wedding Gedung"><span class="kat-photo"><img loading="lazy" decoding="async" src="assets/asli-20.jpg" alt="Foto asli Alfatih Organizer Wedding Gedung"></span><span class="kat-body"><span class="kat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 8v.01"/></svg></span><b>Wedding<br>Gedung</b></span><span class="kat-plus">Lihat Paket &rarr;</span></button><div class="kat-panel" hidden><ul><li><a href="#etalase" data-product="paket-3-0">Gedung 1 Friendly</a><span>mulai Rp49 Jt</span></li><li><a href="#etalase" data-product="paket-3-1">Gedung 1 Regular</a><span>mulai Rp57 Jt</span></li><li><a href="#etalase" data-product="paket-3-2">Gedung 1 Eksklusif</a><span>mulai Rp75 Jt</span></li><li><a href="#etalase" data-product="paket-4-0">Gedung 2 Friendly</a><span>mulai Rp59 Jt</span></li><li><a href="#etalase" data-product="paket-4-1">Gedung 2 Regular</a><span>mulai Rp67 Jt</span></li><li><a href="#etalase" data-product="paket-4-2">Gedung 2 Eksklusif</a><span>mulai Rp80 Jt</span></li><li><a href="#etalase" data-product="paket-0-0">Ballroom 1 Friendly</a><span>mulai Rp53 Jt</span></li><li><a href="#etalase" data-product="paket-0-1">Ballroom 1 Regular</a><span>mulai Rp59 Jt</span></li><li><a href="#etalase" data-product="paket-0-2">Ballroom 1 Eksklusif</a><span>mulai Rp75 Jt</span></li><li><a href="#etalase" data-product="paket-1-0">Ballroom 2 Friendly</a><span>mulai Rp85 Jt</span></li><li><a href="#etalase" data-product="paket-1-1">Ballroom 2 Regular</a><span>mulai Rp90 Jt</span></li><li><a href="#etalase" data-product="paket-1-2">Ballroom 2 Eksklusif</a><span>mulai Rp110 Jt</span></li><li><a href="#etalase" data-product="paket-2-0">Grand Madani Friendly</a><span>mulai Rp70 Jt</span></li><li><a href="#etalase" data-product="paket-2-1">Grand Madani Regular</a><span>mulai Rp75 Jt</span></li><li><a href="#etalase" data-product="paket-2-2">Grand Madani Eksklusif</a><span>mulai Rp95 Jt</span></li></ul></div></div>
+<div class="kat-box kat-top"><button type="button" class="kat-head" data-go="rumahan" aria-label="Lihat paket Wedding Rumahan"><span class="kat-photo"><img loading="lazy" decoding="async" src="assets/asli-12.jpg" alt="Foto asli Alfatih Organizer Wedding Rumahan"></span><span class="kat-body"><span class="kat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><b>Wedding<br>Rumahan</b></span><span class="kat-plus">Lihat Paket &rarr;</span></button><div class="kat-panel" hidden><ul><li><a href="#etalase" data-product="rumahan-15">Rumahan Rp15 Juta</a><span>Rp15 Jt</span></li><li><a href="#etalase" data-product="rumahan-19">Rumahan Rp19 Juta</a><span>Rp19 Jt</span></li><li><a href="#etalase" data-product="rumahan-hemat">Rumahan Hemat</a><span>Rp25 Jt</span></li><li><a href="#etalase" data-product="rumahan-standard">Rumahan Standard</a><span>Rp29 Jt</span></li><li><a href="#etalase" data-product="rumahan-standard-catering">Standard + Catering 500 Pax</a><span>Rp42 Jt</span></li><li><a href="#etalase" data-product="rumahan-medium-catering">Medium + Catering 500 Pax</a><span>Rp50 Jt</span></li></ul></div></div>
+<div class="kat-box kat-top"><button type="button" class="kat-head" data-go="engagement" aria-label="Lihat paket Engagement / Lamaran"><span class="kat-photo"><img loading="lazy" decoding="async" src="assets/asli-5.jpg" alt="Foto asli Alfatih Organizer Engagement / Lamaran"></span><span class="kat-body"><span class="kat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="14" r="5.5"/><circle cx="15.5" cy="10" r="5.5"/></svg></span><b>Engagement /<br>Lamaran</b></span><span class="kat-plus">Lihat Paket &rarr;</span></button><div class="kat-panel" hidden><ul><li><a href="#etalase" data-product="engagement-deisy">Deisy</a><span>Rp2 Jt</span></li><li><a href="#etalase" data-product="engagement-tulip">Tulip</a><span>Rp3,5 Jt</span></li><li><a href="#etalase" data-product="engagement-jasmine">Jasmine</a><span>Rp5 Jt</span></li><li><a href="#etalase" data-product="engagement-rose">Rose</a><span>Rp8,5 Jt</span></li><li><a href="#etalase" data-product="engagement-edelweis">Edelweis</a><span>Rp11 Jt</span></li></ul></div></div>
+<div class="kat-box kat-wo"><button type="button" class="kat-head" data-go="wo" aria-label="Lihat paket Wedding Organizer">
+<span class="kat-wo-bg"><img loading="lazy" decoding="async" src="assets/asli-44.jpg" alt="Foto asli Alfatih Organizer Wedding Organizer"></span>
+<span class="kat-wo-in"><span class="kat-ico kat-ico-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 11l1.5 1.5L13 10M9 16l1.5 1.5L13 15M15.5 11H17M15.5 16H17"/></svg></span>
+<span class="kat-wo-txt"><b>Wedding<br>Organizer (WO)</b><small>Pendampingan acara secara menyeluruh &amp; profesional.</small></span></span>
+<span class="kat-plus kat-plus-white">Lihat Paket &rarr;</span></button><div class="kat-panel" hidden><ul><li><a href="#etalase" data-product="wo-ontheday-silver">Silver On The Day</a><span>Rp2 Jt</span></li><li><a href="#etalase" data-product="wo-ontheday-gold">Gold On The Day</a><span>Rp2,7 Jt</span></li><li><a href="#etalase" data-product="wo-ontheday-platinum">Platinum On The Day</a><span>Rp3,8 Jt</span></li><li><a href="#etalase" data-product="wo-silver">Wedding Organizer Silver</a><span>Rp2,5 Jt</span></li><li><a href="#etalase" data-product="wo-gold">Wedding Organizer Gold</a><span>Rp3,5 Jt</span></li><li><a href="#etalase" data-product="wo-platinum">Wedding Organizer Platinum</a><span>Rp5 Jt</span></li></ul></div></div>
+<div class="kat-box kat-dekor"><button type="button" class="kat-head" data-go="dekor" aria-label="Lihat paket Decoration Only"><span class="kat-photo"><img loading="lazy" decoding="async" src="assets/asli-50.jpg" alt="Foto asli Alfatih Organizer Decoration Only"></span><span class="kat-body"><span class="kat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5zm0 0c3 0 5-2 5-5-3 0-5 2-5 5zm0-4c-1.8-1.8-1.8-4.6 0-7 1.8 2.4 1.8 5.2 0 7z"/></svg></span><b>Decoration<br>Only</b></span><span class="kat-plus">Lihat Paket &rarr;</span></button><div class="kat-panel" hidden><ul><li>Booking dekorasi saja tanpa paket lengkap.</li><li><span>Konsultasi Harga</span></li><li><button class="btn btn-maroon" type="button" data-konsul="dekor">Konsultasi via WhatsApp</button></li></ul></div></div>
+</div>
+<div class="reko-strip"><span class="reko-pill">&#9733; Layanan yang Direkomendasikan</span>
+<div class="reko-grid">
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18M12 21L8.5 9 12 3l3.5 6z"/></svg><b>Paket Lengkap<br>&amp; Fleksibel</b></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 15.2c2.3.2 3.7 1.8 4.2 4.3"/></svg><b>Tim<br>Profesional</b></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg><b>Berpengalaman<br>di Lombok</b></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.8-3 8.2-7 10-4-1.8-7-5.2-7-10V5.5z"/><path d="M9 11.5l2 2 4-4"/></svg><b>Terpercaya<br>&amp; Terstruktur</b></div>
+</div></div>
 </div></section>
 <script>
 /* shop58: kotak layanan -> pilihan paket -> langsung paket yang dipilih */
 document.querySelectorAll('.kat-head').forEach(function(b){b.addEventListener('click',function(){
  var panel=b.nextElementSibling,open=panel.hidden;
  document.querySelectorAll('.kat-panel').forEach(function(x){x.hidden=true});
- document.querySelectorAll('.kat-head').forEach(function(x){x.querySelector('.kat-plus').textContent='Lihat Paket'});
+ document.querySelectorAll('.kat-head').forEach(function(x){x.querySelector('.kat-plus').innerHTML='Lihat Paket &rarr;'});
  panel.hidden=!open;
- b.querySelector('.kat-plus').textContent=open?'Tutup':'Lihat Paket';
+ b.querySelector('.kat-plus').innerHTML=open?'Tutup':'Lihat Paket &rarr;';
  if(open)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
 });});
 document.querySelectorAll('.kat-panel [data-product]').forEach(function(a){a.addEventListener('click',function(e){
@@ -1424,11 +1553,11 @@ document.querySelectorAll('.kat-panel [data-product]').forEach(function(a){a.add
 </form>
 </aside>
 <nav class="bottom-nav" aria-label="Navigasi bawah">
-<a href="#beranda" class="active"><span>⌂</span>Beranda</a>
-<a href="#etalase"><span>▦</span>Etalase</a>
-<a href="#" id="bottomCart"><span><svg class="cart-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg></span>Keranjang<span class="cart-count">0</span></a>
-<a href="#custom"><span>＋</span>Custom</a>
-<a href="#" data-konsul="umum"><span><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg></span>Konsultasi</a>
+<a href="#beranda" class="active"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>Beranda</a>
+<a href="#etalase"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>Katalog</a>
+<a href="#custom"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>Custom</a>
+<a href="#portofolio"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3.5 3.5L16 13l4 4"/></svg></span>Galeri</a>
+<a href="#" data-konsul="umum"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg></span>Konsultasi</a>
 </nav>
 <div class="toast" id="toast">Kategori dipilih</div>
 
@@ -1804,7 +1933,7 @@ document.getElementById('coPemesan').addEventListener('input',e=>{e.target.class
 document.getElementById('cartClose').onclick=closeCart;
 document.getElementById('cartOverlay').onclick=closeCart;
 document.getElementById('headerCart').onclick=openCart;
-document.getElementById('bottomCart').onclick=e=>{e.preventDefault();openCart()};
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
 renderCart();
 document.getElementById('modalClose').onclick=()=>document.getElementById('productModal').classList.remove('open');

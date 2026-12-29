@@ -177,6 +177,11 @@ footer{background:#35101E;color:#EADBC7;padding:52px 0 96px}footer h2{font-size:
 .cart-btn{border-color:#DFC491;box-shadow:0 8px 20px rgba(73,38,48,.12);transition:transform .2s}
 .cart-btn:hover{transform:translateY(-1px)}
 .cart-count{transition:transform .2s}
+.fly-clone{position:fixed;z-index:9999;pointer-events:none;border-radius:16px;object-fit:cover;box-shadow:0 18px 40px rgba(61,20,32,.35);border:2px solid #fff;will-change:transform,opacity}
+@keyframes cartBump{0%{transform:scale(1)}35%{transform:scale(1.28) rotate(-6deg)}65%{transform:scale(.94) rotate(4deg)}100%{transform:scale(1)}}
+.cart-btn.bump{animation:cartBump .45s ease}
+.cart-count.bump{animation:cartBump .45s ease}
+@media (prefers-reduced-motion:reduce){.cart-btn.bump,.cart-count.bump{animation:none}}
 .cart-drawer{width:min(500px,100vw)}
 .cart-head{background:linear-gradient(140deg,#7E2C46,var(--maroon2) 72%);border-bottom:3px solid var(--gold);padding:22px 20px 18px}
 .cart-head h3{color:white;font-size:31px}
@@ -1658,7 +1663,7 @@ function openProduct(id){
  <div class="modal-actions" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn btn-line" type="button" data-addcart="${p.id}">+ Keranjang</button><button class="btn btn-maroon" type="button" data-checkout="${p.id}">Checkout</button><button class="btn" type="button" data-tanya="${p.id}" style="grid-column:1/-1;background:#1FA855;color:#fff"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Tanya via WhatsApp</button></div></div>`;
  document.getElementById('productModal').classList.add('open');
  document.querySelectorAll('#modalContent [data-checkout]').forEach(b=>b.onclick=()=>{document.getElementById('productModal').classList.remove('open');openCheckout(id)});
- document.querySelectorAll('#modalContent [data-addcart]').forEach(b=>b.onclick=()=>{addToCart(id);toast('Ditambahkan ke keranjang')});
+ document.querySelectorAll('#modalContent [data-addcart]').forEach(b=>b.onclick=()=>{flyToCart(b);addToCart(id);toast('Ditambahkan ke keranjang')});
  document.querySelectorAll('#modalContent [data-fac]').forEach(b=>b.onclick=()=>{
   const hero=document.getElementById('modalHero'),im=b.querySelector('img');
   if(hero&&im){hero.src=im.src;hero.scrollIntoView({behavior:'smooth',block:'start'});}
@@ -1800,7 +1805,7 @@ function renderProducts(){
  productGrid.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>openProduct(b.dataset.detail));
  productGrid.querySelectorAll('.product').forEach(card=>{card.style.cursor='pointer';card.addEventListener('click',e=>{if(e.target.closest('button,a'))return;var d=card.querySelector('[data-detail]');if(d)openProduct(d.dataset.detail)});});
  productGrid.querySelectorAll('[data-checkout]').forEach(b=>b.onclick=()=>openCheckout(b.dataset.checkout));
- productGrid.querySelectorAll('[data-cart]').forEach(b=>b.onclick=()=>{addToCart(b.dataset.cart);toast('Ditambahkan ke keranjang')});
+ productGrid.querySelectorAll('[data-cart]').forEach(b=>b.onclick=()=>{flyToCart(b);addToCart(b.dataset.cart);toast('Ditambahkan ke keranjang')});
 }
 window.openProduct=openProduct;
 window.goKategori=function(go){
@@ -1830,6 +1835,38 @@ function addToCart(id,pax,increment){
  if(found){if(increment!==false)found.qty++}
  else cart.push({id,pax:px,qty:1});
  saveCart();renderCart();
+}
+/* shop65: animasi fly to cart — foto paket terbang melengkung masuk ikon keranjang header */
+function flyToCart(fromEl){
+ try{
+  const target=document.getElementById('headerCart'); if(!target||!fromEl)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let img=null,node=fromEl;
+  for(let i=0;i<7&&node&&!img;i++){node=node.parentElement;if(node)img=node.querySelector(':scope > img, :scope img');if(img&&img.getBoundingClientRect().width<=40)img=null}
+  const ir=img?img.getBoundingClientRect():null;
+  const imgVisible=ir&&ir.width>40&&ir.top>=60&&ir.top<innerHeight-40;
+  const srcEl=imgVisible?img:fromEl;
+  const r=srcEl.getBoundingClientRect(), t=target.getBoundingClientRect();
+  if(!r.width||!t.width)return;
+  const clone=document.createElement(img?'img':'div');
+  if(clone.tagName==='IMG'){clone.src=img.currentSrc||img.src;clone.alt=''}
+  else clone.style.background='linear-gradient(135deg,var(--maroon),var(--gold))';
+  clone.className='fly-clone';
+  const w=110, h=82, cx=r.left+r.width/2, cy=r.top+r.height/2;
+  clone.style.left=(cx-w/2)+'px';clone.style.top=(cy-h/2)+'px';
+  clone.style.width=w+'px';clone.style.height=h+'px';
+  document.body.appendChild(clone);
+  const dx=(t.left+t.width/2)-cx, dy=(t.top+t.height/2)-cy;
+  const anim=clone.animate([
+   {transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1,offset:0},
+   {transform:'translate('+(dx*0.45)+'px,'+(dy*0.45-70)+'px) scale(.78) rotate(-5deg)',opacity:.95,offset:.55},
+   {transform:'translate('+dx+'px,'+dy+'px) scale(.07) rotate(10deg)',opacity:.25,offset:1}
+  ],{duration:950,easing:'cubic-bezier(.45,.05,.55,.95)'});
+  const done=()=>{clone.remove();target.classList.remove('bump');void target.offsetWidth;target.classList.add('bump');
+   document.querySelectorAll('.cart-count').forEach(el=>{el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')});
+   setTimeout(()=>target.classList.remove('bump'),500)};
+  if(anim&&anim.finished)anim.finished.then(done).catch(done);else setTimeout(done,800);
+ }catch(e){}
 }
 function openCart(){
  renderCart();
@@ -1942,7 +1979,7 @@ function renderFeatured(){
  grid.querySelectorAll('[aria-hidden="true"] button').forEach(b=>b.tabIndex=-1);
  grid.querySelectorAll('[data-feat-detail]').forEach(b=>b.onclick=()=>{openProduct(b.dataset.featDetail);b.blur()});
  grid.querySelectorAll('[data-feat-checkout]').forEach(b=>b.onclick=()=>{openCheckout(b.dataset.featCheckout);b.blur()});
- grid.querySelectorAll('[data-feat-cart]').forEach(b=>b.onclick=()=>{addToCart(b.dataset.featCart);toast('Ditambahkan ke keranjang');b.blur()});
+ grid.querySelectorAll('[data-feat-cart]').forEach(b=>b.onclick=()=>{flyToCart(b);addToCart(b.dataset.featCart);toast('Ditambahkan ke keranjang');b.blur()});
  initUnggulanLoop();
 }
 function initUnggulanLoop(){
@@ -1991,7 +2028,7 @@ renderFeatured();
   +'<button class="btn" type="button" data-tanya="'+p.id+'"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Tanya via WhatsApp</button></div></div></article>';
  }).join('');
  grid.querySelectorAll('[data-wo-detail]').forEach(function(b){b.onclick=function(){openProduct(b.dataset.woDetail)}});
- grid.querySelectorAll('[data-wo-cart]').forEach(function(b){b.onclick=function(){addToCart(b.dataset.woCart);toast('Ditambahkan ke keranjang')}});
+ grid.querySelectorAll('[data-wo-cart]').forEach(function(b){b.onclick=function(){flyToCart(b);addToCart(b.dataset.woCart);toast('Ditambahkan ke keranjang')}});
  grid.querySelectorAll('[data-wo-checkout]').forEach(function(b){b.onclick=function(){openCheckout(b.dataset.woCheckout)}});
  var goldCard=grid.querySelector('.wo-gold');
  if(goldCard)grid.scrollLeft=Math.max(0,goldCard.offsetLeft-(grid.clientWidth-goldCard.offsetWidth)/2);

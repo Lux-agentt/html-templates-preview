@@ -613,14 +613,24 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
 
   /* Kategori paket: pakai field category bila ada; bila tidak, turunkan
      dari nama/deskripsi; selain itu kategori umum paket pernikahan. */
+  var KATEGORI_LAYANAN = ["Engagement Package","Home Package","Gedung Package","Ballroom Package","Package Custom","WO Only","Decoration Only"];
+  /* shop64: kategori dashboard disamakan dengan 7 kotak Pilih Layanan di landing.
+     Nilai lama (Paket Engagement, Rumahan, Wedding Organizer, venue ballroom/gedung)
+     dinormalisasi supaya daftar & editor selalu menampilkan 7 layanan yang sama. */
   function packageCategory(p) {
-    if (p.category) return p.category;
-    var text = ((p.name || "") + " " + (p.description || "")).toLowerCase();
-    if (text.indexOf("lamaran") >= 0) return "Lamaran";
-    if (text.indexOf("dekorasi") >= 0 && text.indexOf("paket") < 0) return "Dekorasi";
-    if (text.indexOf("akad") >= 0 && text.indexOf("resepsi") < 0) return "Akad";
-    if (text.indexOf("intimate") >= 0) return "Intimate";
-    return "Paket Pernikahan";
+    var cat = (p.category || "").trim();
+    if (KATEGORI_LAYANAN.indexOf(cat) >= 0) return cat;
+    if (!cat && !p.slug && !p.name) return KATEGORI_LAYANAN[0];
+    var slug = (p.slug || "").toLowerCase();
+    var text = (cat + " " + (p.venue_name || "") + " " + (p.name || "")).toLowerCase();
+    if (slug.indexOf("engagement") === 0 || /engagement|lamaran/.test(text)) return "Engagement Package";
+    if (slug.indexOf("rumahan") === 0 || /rumahan|home package/.test(text)) return "Home Package";
+    if (/^paket-[0-2]-/.test(slug) || /ballroom|madani/.test(text)) return "Ballroom Package";
+    if (/^paket-[34]-/.test(slug) || /gedung/.test(text)) return "Gedung Package";
+    if (/custom/.test(text)) return "Package Custom";
+    if (/dekorasi saja|decoration only/.test(text)) return "Decoration Only";
+    if (slug.indexOf("wo-") === 0 || /wedding organizer|wo/.test(text)) return "WO Only";
+    return "Package Custom";
   }
 
   /* shop49: 3 foto paket persis landing (utama + galeri). Urutan:
@@ -700,8 +710,10 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       '<h3>' + (p.id ? "Edit Paket" : "Tambah Paket") + '</h3>' +
       '<label>Nama paket</label>' +
       '<input id="pkgName" required value="' + esc(p.name) + '" placeholder="Contoh: Paket Reguler">' +
-      '<label>Kategori <span class="hint">— tampil sebagai filter kategori di etalase</span></label>' +
-      '<input id="pkgCategory" value="' + esc(p.category || "") + '" placeholder="Contoh: Wedding Organizer, Engagement, Rumahan">' +
+      '<label>Kategori Layanan <span class="hint">— sama dengan 7 kotak Pilih Layanan di website</span></label>' +
+      '<select id="pkgCategory">' + KATEGORI_LAYANAN.map(function (k) {
+        return '<option value="' + esc(k) + '"' + (packageCategory(p) === k ? ' selected' : '') + '>' + esc(k) + '</option>';
+      }).join("") + '</select>' +
       '<div class="grid2"><div>' +
         '<label>Harga (Rp) <span class="hint">— kosongkan bila belum ditampilkan</span></label>' +
         '<input id="pkgPrice" type="number" min="0" step="1000" value="' + (p.price == null ? "" : p.price) + '" placeholder="Contoh: 15000000">' +

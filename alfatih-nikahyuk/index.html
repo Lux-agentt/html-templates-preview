@@ -1349,7 +1349,6 @@ document.querySelectorAll('.kat-panel [data-product]').forEach(function(a){a.add
 <div class="summary"><span id="summaryText">Ballroom Mandalika Lombok Vaganza · 500 pax</span><span>Mulai <b id="summaryPrice">Rp53 Jt</b></span></div>
 </div>
 <div class="cards" id="packageCards"></div>
-<div class="request"><div><h3>Belum menemukan yang cocok?</h3><p>Susun kebutuhanmu sendiri lewat Custom Paket. Ceritakan tanggal, lokasi, jumlah tamu, layanan, dan estimasi anggaran.</p></div><button class="btn btn-maroon" type="button" data-open-custom>Buat Custom Paket</button></div>
 </div></section>
 
 <section id="portofolio"><div class="wrap">
@@ -2127,6 +2126,14 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
     // shop29: paket yang baru ditambah di dashboard langsung tampil.
     // Dulu baris tanpa slug lokal dibuang, jadi add paket tidak muncul.
     var catLabel=(r.category||'').trim()||'Paket Alfatih';
+    var _cl=catLabel.toLowerCase(), _slug=(r.slug||'').toLowerCase(), _vn=(r.venue_name||'').toLowerCase();
+    if(/engagement|lamaran/.test(_cl)||_slug.indexOf('engagement')===0)catLabel='Engagement Package';
+    else if(/rumahan|home/.test(_cl)||_slug.indexOf('rumahan')===0)catLabel='Home Package';
+    else if(/ballroom|madani|hotel/.test(_cl+_vn)||/^paket-[0-2]-/.test(_slug))catLabel='Ballroom Package';
+    else if(/gedung/.test(_cl+_vn)||/^paket-[34]-/.test(_slug))catLabel='Gedung Package';
+    else if(/custom/.test(_cl))catLabel='Package Custom';
+    else if(/dekor|decoration/.test(_cl))catLabel='Decoration Only';
+    else if(/wedding organizer|\bwo\b/.test(_cl)||_slug.indexOf('wo-')===0)catLabel='WO Only';
     var catKey=catLabel.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'paket-alfatih';
     p={id:r.slug||('db-'+r.id),type:'db',vi:catKey,badge:catLabel,cat:catLabel,
        name:r.name||'Paket Alfatih',price:r.price?Math.round(Number(r.price)/10000)/100:null,

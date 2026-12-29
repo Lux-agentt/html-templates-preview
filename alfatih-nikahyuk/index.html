@@ -1016,10 +1016,14 @@ footer h2{font-size:clamp(49px,7.5vw,71px)}
 <p class="unggulan-note">Belum cocok? Lihat semua 15 paket venue, 5 paket engagement, 6 paket rumahan, 6 paket wedding organizer + 3 layanan di <a href="#etalase">Etalase Paket</a>, atau jawab 5 langkah <a href="#rekomendasi">Cari Paket Impianmu</a>.</p>
 </div></section>
 <section class="wo-sec" id="paketWO"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow" style="color:#E8CCA0">Wedding Organizer</p><h2>Paket <em>WO</em> Silver · Gold · Platinum</h2></div><p>Sudah punya vendor sendiri? Ambil jasa tim WO saja. Paket On The Day mulai Rp2 juta untuk pendampingan H-1 &amp; Hari H, paket Wedding Organizer mulai Rp2,5 juta untuk pendampingan sejak persiapan. Geser untuk memilih.</p></div>
+<div class="sec-head"><div><p class="eyebrow" style="color:#E8CCA0">Wedding Organizer</p><h2>Paket <em>WO</em></h2></div><p>Sudah punya vendor sendiri? Ambil jasa tim WO saja, mulai Rp2 juta. Ketuk tombol di bawah untuk melihat paket, detail, dan gambarnya.</p></div>
+<button class="btn btn-gold" type="button" id="woToggle" aria-expanded="false" aria-controls="woPanel">Lihat Paket WO</button>
+<div id="woPanel" hidden>
 <p class="unggulan-swipe">Geser untuk memilih paket wedding organizer</p>
 <div class="wo-row" id="woGrid" aria-label="Paket wedding organizer, geser untuk memilih"></div>
+</div>
 </div></section>
+<script>document.getElementById('woToggle').addEventListener('click',function(){var p=document.getElementById('woPanel'),open=p.hidden;p.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');this.textContent=open?'Tutup Paket WO':'Lihat Paket WO';});</script>
 <section class="shop" id="etalase"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">Etalase Paket</p><h2>Produk Paket Pernikahan</h2></div><p>15 paket venue, 5 paket engagement, 6 paket rumahan, 6 paket wedding organizer + 3 layanan. Lihat poin pentingnya, buka detail bila perlu, lalu checkout ke WhatsApp.</p></div>
 <div class="shop-tools">

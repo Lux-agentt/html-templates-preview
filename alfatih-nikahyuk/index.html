@@ -894,6 +894,21 @@ body{padding-bottom:92px}
  .kat-body b{font-size:11px}
  .kat-ico{width:20px;height:20px}.kat-ico svg{width:19px;height:19px}
 }
+
+/* shop61: layout bawah referensi */
+.rencana-banner{background:linear-gradient(140deg,#571B2E,#7E2C46);color:#FBF1DF}
+.rencana-in{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.rencana-in h2{color:#FFF8EC;margin:6px 0 8px}
+.rencana-in h2 em{font-family:"Pinyon Script",cursive;font-style:normal;font-weight:400;font-size:1.3em;color:#E8CCA0}
+.rencana-in p{color:#EFDFC6;max-width:560px;margin:0;line-height:1.65}
+.real4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.real4 figure{margin:0;border-radius:16px;overflow:hidden}
+.real4 img{width:100%;height:220px;object-fit:cover;display:block}
+.galeri-cta{text-align:center;margin:20px 0 0}
+.testi-nav{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.testi-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:#FFFBF2;color:var(--maroon);font-size:19px;cursor:pointer}
+.tentang-sub{font-weight:700;color:var(--maroon);margin:0 0 8px}
+@media(max-width:900px){.real4{grid-template-columns:1fr 1fr}.real4 img{height:160px}.rencana-in{flex-direction:column;align-items:flex-start}}
 </style>
 <style>
 /* shop29: animasi marquee CSS lama menimpa transform JS loop (animation
@@ -1142,30 +1157,17 @@ document.querySelectorAll('.kat-panel [data-product]').forEach(function(a){a.add
 </div>
 </div>
 </div></section>
-<section class="layanan-saja" id="layananSaja"><div class="wrap">
-<div class="layanan-grid">
-<article class="layanan-card layanan-wo" id="woSajaCard">
-<p class="layanan-eyebrow">Sudah Punya Vendor Sendiri?</p>
-<h2 id="woSajaTitle">Jasa Tim <em>WO Saja</em></h2>
-<p class="layanan-desc" id="woSajaDesc">Vendor sudah dipilih dan anggaran sudah disusun sendiri, tapi belum ada yang mengelola acaranya? Tim Alfatih siap membantu mengatur jalannya acara di hari H, supaya pengantin dan keluarga tinggal menikmati momennya.</p>
-<div class="layanan-foot"><div class="layanan-harga"><small>Harga layanan</small><strong id="woSajaPrice">Mulai Rp2 Juta</strong></div>
-<button class="btn btn-gold" type="button" data-konsul="wo"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Konsultasi via WhatsApp</button></div>
-</article>
-<article class="layanan-card layanan-dekor" id="dekorSajaCard">
-<p class="layanan-eyebrow">Tanpa Paket Lengkap</p>
-<h2 id="dekorSajaTitle">Ambil <em>Dekorasi Saja</em></h2>
-<p class="layanan-desc" id="dekorSajaDesc">Sudah punya susunan acara sendiri dan hanya butuh dekorasinya? Client bisa booking dekorasi saja dari Alfatih, tanpa harus mengambil paket lengkap. Harga dekorasi menyesuaikan jenis dekorasi, tanggal, dan lokasi acara — isi form konsultasi, owner langsung bisa kasih harga tanpa tanya-tanya lagi.</p>
-<div class="layanan-foot"><div class="layanan-harga"><small>Harga layanan</small><strong id="dekorSajaPrice">Konsultasi Harga</strong></div>
-<button class="btn btn-maroon" type="button" data-konsul="dekor"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>Konsultasi via WhatsApp</button></div>
-</article>
-</div>
-</div></section>
 <section class="unggulan" id="unggulan"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow" style="color:#E8CCA0">Paket Unggulan</p><h2>Pilihan <em>Unggulan</em> Alfatih</h2></div><p>Tiga pilihan kurasi dari Price List 2027 untuk membantumu mulai: yang paling mewah, yang seimbang dan lengkap, dan yang mulai paling hemat. Semua harga dan fasilitasnya resmi, tinggal sesuaikan venue dan estimasi tamumu.</p></div>
+<div class="sec-head"><div><p class="eyebrow" style="color:#E8CCA0">Paket Unggulan</p><h2>Pilihan <em>Unggulan</em> Alfatih</h2></div><p>Tiga pilihan paket unggulan dari Price List 2027: Friendly, Regular, dan Exclusive. Semua harga dan fasilitasnya resmi, tinggal sesuaikan venue dan estimasi tamumu.</p></div>
 <p class="unggulan-swipe">Geser untuk memilih paket unggulan</p>
 <div class="unggulan-marquee" id="unggulanMarquee"><div class="unggulan-track" id="unggulanGrid" aria-label="Paket unggulan, geser untuk memilih"></div></div>
 <p class="unggulan-note">Belum cocok? Lihat semua 15 paket venue, 5 paket engagement, 6 paket rumahan, 6 paket wedding organizer + 3 layanan di <a href="#etalase">Etalase Paket</a>, atau jawab 5 langkah <a href="#" data-open-wizard>Cari Paket Impianmu</a>.</p>
 </div></section>
+<section class="rencana-banner"><div class="wrap"><div class="rencana-in">
+<div><p class="eyebrow" style="color:#E8CCA0">Mulai dari Sini</p><h2>Rencanakan <em>Pernikahanmu</em></h2>
+<p>Ceritakan tanggal, lokasi, dan estimasi tamumu. Tim Alfatih bantu pilihkan paket yang paling cocok, tanpa harus bingung mulai dari mana.</p></div>
+<button class="btn btn-gold" type="button" data-konsul="umum">Konsultasi via WhatsApp</button>
+</div></div></section>
 <section class="wo-sec" id="paketWO"><div class="wrap">
 <div class="sec-head"><div><p class="eyebrow" style="color:#E8CCA0">Wedding Organizer</p><h2>Paket <em>WO</em></h2></div><p>Sudah punya vendor sendiri? Ambil jasa tim WO saja, mulai Rp2 juta. Ketuk tombol di bawah untuk melihat paket, detail, dan gambarnya.</p></div>
 <button class="btn btn-gold" type="button" id="woToggle" aria-expanded="false" aria-controls="woPanel">Lihat Paket WO</button>
@@ -1367,7 +1369,15 @@ document.querySelectorAll('.kat-panel [data-product]').forEach(function(a){a.add
 </div></section>
 
 <section id="portofolio"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">Real Wedding</p><h2>Suasana acara Alfatih</h2></div><p>Foto dan video asli Alfatih Organizer dari acara pasangan pengantin kami, ditampilkan dalam kualitas HD aslinya. Dokumentasi terbaru juga dibagikan di Instagram @alfatih_organizer dan TikTok @alfatihwo.</p></div>
+<div class="sec-head"><div><p class="eyebrow" style="color:var(--gold)">Real Wedding</p><h2>Real <em>Wedding</em> Alfatih</h2></div><p>Foto dan video asli Alfatih Organizer dari acara pasangan pengantin kami, ditampilkan dalam kualitas HD aslinya. Dokumentasi terbaru juga dibagikan di Instagram @alfatih_organizer dan TikTok @alfatihwo.</p></div>
+<div class="real4">
+<figure><img loading="lazy" decoding="async" src="assets/asli-41.jpg" alt="Foto asli acara Alfatih Organizer"></figure>
+<figure><img loading="lazy" decoding="async" src="assets/asli-20.jpg" alt="Foto asli acara Alfatih Organizer"></figure>
+<figure><img loading="lazy" decoding="async" src="assets/asli-12.jpg" alt="Foto asli acara Alfatih Organizer"></figure>
+<figure><img loading="lazy" decoding="async" src="assets/asli-50.jpg" alt="Foto asli acara Alfatih Organizer"></figure>
+</div>
+<p class="galeri-cta"><button class="btn btn-maroon" type="button" id="galeriToggle" aria-expanded="false" aria-controls="galeriSemua">Lihat Semua Galeri</button></p>
+<div id="galeriSemua" hidden>
 <div class="gallery gallery-single" id="galleryGrid">
 <figure><img loading="lazy" decoding="async" src="assets/gal-4.jpg" alt="Suasana pelaminan dekorasi asli Alfatih Organizer"></figure>
 </div>
@@ -1377,10 +1387,11 @@ document.querySelectorAll('.kat-panel [data-product]').forEach(function(a){a.add
 <p class="porto-note">56 foto asli acara Alfatih. Geser untuk melihat semuanya, ketuk foto untuk memperbesar.</p>
 <h3 class="portfolio-db-title">Video Suasana</h3><div class="vid-row" id="suasanaVideoRow"><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-1.jpg" alt="Video suasana acara Alfatih Organizer 1"><button type="button" class="vid-play" data-drive-video="1qhVMSUhLhOYODTHOvv5HwcOuvL2hw7Gk" aria-label="Putar video suasana 1"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 1<small>Video HD asli &middot; 0:20</small></span></button></figure><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-2.jpg" alt="Video suasana acara Alfatih Organizer 2"><button type="button" class="vid-play" data-drive-video="1rWgr2_FFipXGMJKbNWS6oV8Pe-UQpFQL" aria-label="Putar video suasana 2"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 2<small>Video HD asli &middot; 0:35</small></span></button></figure><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-3.jpg" alt="Video suasana acara Alfatih Organizer 3"><button type="button" class="vid-play" data-drive-video="1qieAfZQ5YV1usIFKHYmDWSJVsuowIBCx" aria-label="Putar video suasana 3"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 3<small>Video HD asli &middot; 0:31</small></span></button></figure><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-4.jpg" alt="Video suasana acara Alfatih Organizer 4"><button type="button" class="vid-play" data-drive-video="1quunE3-nTp-cHs1I_PXO80HEG9Q7oqBi" aria-label="Putar video suasana 4"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 4<small>Video HD asli &middot; 0:44</small></span></button></figure><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-5.jpg" alt="Video suasana acara Alfatih Organizer 5"><button type="button" class="vid-play" data-drive-video="1qi0Qri8FIj61wzDX8PyBDq5qdbUFZlCV" aria-label="Putar video suasana 5"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 5<small>Video HD asli &middot; 0:24</small></span></button></figure><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-6.jpg" alt="Video suasana acara Alfatih Organizer 6"><button type="button" class="vid-play" data-drive-video="1qQwohUR-0CGO2YFbHqSjj8S55SoqiLCh" aria-label="Putar video suasana 6"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 6<small>Video HD asli &middot; 0:26</small></span></button></figure><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-7.jpg" alt="Video suasana acara Alfatih Organizer 7"><button type="button" class="vid-play" data-drive-video="1qb3lSLR4od7y_ATQzKFCmGrGO-TfUbHf" aria-label="Putar video suasana 7"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 7<small>Video HD asli &middot; 1:45</small></span></button></figure><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-8.jpg" alt="Video suasana acara Alfatih Organizer 8"><button type="button" class="vid-play" data-drive-video="1rR2QOmPggVtchO_iXN2KpIme69XHl4zb" aria-label="Putar video suasana 8"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 8<small>Video HD asli &middot; 0:37</small></span></button></figure><figure class="vid-card wide"><img loading="lazy" decoding="async" src="assets/suasana-vid-9.jpg" alt="Video suasana acara Alfatih Organizer 9"><button type="button" class="vid-play" data-drive-video="1raMNGC17mkR9H75Db_5pqvM9bxZvu6t5" aria-label="Putar video suasana 9"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 9<small>Video HD asli &middot; 0:24</small></span></button></figure><figure class="vid-card wide"><img loading="lazy" decoding="async" src="assets/suasana-vid-10.jpg" alt="Video suasana acara Alfatih Organizer 10"><button type="button" class="vid-play" data-drive-video="1rjIKmSWjY4spREdzrAGOOkLRIGH-1EPf" aria-label="Putar video suasana 10"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 10<small>Video HD asli &middot; 0:07</small></span></button></figure><figure class="vid-card wide"><img loading="lazy" decoding="async" src="assets/suasana-vid-11.jpg" alt="Video suasana acara Alfatih Organizer 11"><button type="button" class="vid-play" data-drive-video="1rfrdWQFSIzuuA3KCo16z5U1KwrlBLM3C" aria-label="Putar video suasana 11"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 11<small>Video HD asli &middot; 0:06</small></span></button></figure><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-12.jpg" alt="Video suasana acara Alfatih Organizer 12"><button type="button" class="vid-play" data-drive-video="1qLdecPYq8begmCyKPr7GtJIWKxpLeh2e" aria-label="Putar video suasana 12"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 12<small>Video HD asli &middot; 0:37</small></span></button></figure><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-13.jpg" alt="Video suasana acara Alfatih Organizer 13"><button type="button" class="vid-play" data-drive-video="1qhadD8Uiq5DGjgEp1IhVOkJJwFgXS_hV" aria-label="Putar video suasana 13"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 13<small>Video HD asli &middot; 0:33</small></span></button></figure><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-14.jpg" alt="Video suasana acara Alfatih Organizer 14"><button type="button" class="vid-play" data-drive-video="1qMig-iJtKfu5J9soQPA2uJTU9ROfLSlv" aria-label="Putar video suasana 14"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 14<small>Video HD asli &middot; 0:27</small></span></button></figure><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-15.jpg" alt="Video suasana acara Alfatih Organizer 15"><button type="button" class="vid-play" data-drive-video="1qhA7ia7oR_uOhepysjTxBQAD2tqEmxN1" aria-label="Putar video suasana 15"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 15<small>Video HD asli &middot; 0:38</small></span></button></figure><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-16.jpg" alt="Video suasana acara Alfatih Organizer 16"><button type="button" class="vid-play" data-drive-video="1qdNuTnZo46LIr0QHtDFYw3NW9lQDgrs1" aria-label="Putar video suasana 16"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 16<small>Video HD asli &middot; 0:30</small></span></button></figure><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-17.jpg" alt="Video suasana acara Alfatih Organizer 17"><button type="button" class="vid-play" data-drive-video="1qcpiq5o7X6w1omj7yRY-AvX63FyCC7Bg" aria-label="Putar video suasana 17"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 17<small>Video HD asli &middot; 0:25</small></span></button></figure><figure class="vid-card"><img loading="lazy" decoding="async" src="assets/suasana-vid-18.jpg" alt="Video suasana acara Alfatih Organizer 18"><button type="button" class="vid-play" data-drive-video="1qX1cnsJN-MS2MjL_rSZD0mnI05UMfQhZ" aria-label="Putar video suasana 18"><span class="tri">&#9654;</span><span class="cap">Suasana Acara 18<small>Video HD asli &middot; 0:18</small></span></button></figure></div><p class="porto-note">18 video asli acara Alfatih, diputar dalam kualitas HD aslinya tanpa dikompres. Geser untuk memilih, ketuk untuk memutar.</p>
 </div>
-</div></section>
+</div></div></section>
+<script>document.getElementById('galeriToggle').addEventListener('click',function(){var g=document.getElementById('galeriSemua'),open=g.hidden;g.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');this.textContent=open?'Tutup Galeri':'Lihat Semua Galeri';if(open)g.scrollIntoView({behavior:'smooth',block:'start'});});</script>
 
 <section class="testimoni" id="testimoni"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow">Kata Pengantin Kami</p><h2>Testimoni <em>Pasangan</em> Alfatih</h2></div><p>Video asli dari pasangan pengantin yang acaranya didampingi Alfatih Organizer. Tekan tombol putar untuk mendengar langsung cerita mereka.</p></div>
+<div class="sec-head"><div><p class="eyebrow">Kata Pengantin Kami</p><h2>Testimoni <em>Klien</em> Alfatih</h2></div><p>Video asli dari pasangan pengantin yang acaranya didampingi Alfatih Organizer. Tekan tombol putar untuk mendengar langsung cerita mereka.</p></div>
 <div class="testi-row" id="testiRow">
 <article class="testi-card" data-testi-bawaan="1">
 <div class="testi-media"><img loading="lazy" decoding="async" src="assets/testi-1.jpg" alt="Pasangan pengantin Alfatih Organizer"><span class="testi-chip">Testimoni Video</span><video data-testi-video="assets/testi-1.mp4" data-testi-parts="assets/testi-1.mp4.part1,assets/testi-1.mp4.part2,assets/testi-1.mp4.part3,assets/testi-1.mp4.part4,assets/testi-1.mp4.part5" poster="assets/testi-1.jpg" controls playsinline preload="none"></video><button class="testi-play" type="button" aria-label="Putar video testimoni">&#9654;</button></div>
@@ -1399,12 +1410,14 @@ document.querySelectorAll('.kat-panel [data-product]').forEach(function(a){a.add
 <div class="testi-body"><p class="testi-quote" data-testi-quote>Semuanya keren. Al Fatih, terima kasih telah membantu.</p><div class="testi-name" data-testi-name>Pasangan pengantin Alfatih Organizer</div><div class="testi-event" data-testi-event>Video testimoni asli dari hari bahagia mereka</div></div>
 </article>
 </div>
+<div class="testi-nav"><button type="button" id="testiPrev" aria-label="Testimoni sebelumnya">&larr;</button><button type="button" id="testiNext" aria-label="Testimoni berikutnya">&rarr;</button></div>
 <p class="testi-note">Geser untuk melihat testimoni lainnya.</p>
+<script>(function(){var r=document.getElementById('testiRow');function geser(d){var c=r.querySelector('.testi-card');r.scrollBy({left:d*((c?c.offsetWidth:300)+16),behavior:'smooth'});}document.getElementById('testiPrev').addEventListener('click',function(){geser(-1)});document.getElementById('testiNext').addEventListener('click',function(){geser(1)});})();</script>
 </div></section>
 
 <section style="background:var(--paper);border-block:1px solid var(--line)"><div class="wrap split">
 <img loading="lazy" decoding="async" src="assets/tim-asli.jpg" alt="Tim Alfatih Organizer">
-<div><p class="eyebrow" style="color:var(--gold)">Tentang Alfatih</p><h2>Sahabat calon pengantin sejak 2020</h2><p>Alfatih Organizer mulai melayani pada 22 Februari 2020 dan berbasis di Labuapi, Lombok Barat. Kami membantu wedding planning, konsultasi, dekorasi, dan koordinasi hari-H dalam satu tim.</p><p><strong>#TogetherWeBetter</strong> — elegant, professional, memorable.</p><a class="btn btn-line" href="https://www.instagram.com/alfatih_organizer" target="_blank" rel="noopener">Instagram @alfatih_organizer</a> <a class="btn btn-line" href="https://www.tiktok.com/@alfatihwo" target="_blank" rel="noopener">TikTok @alfatihwo</a></div>
+<div><p class="eyebrow" style="color:var(--gold)">Tentang Alfatih</p><h2>Tentang <em>Alfatih</em></h2><p class="tentang-sub">Sahabat calon pengantin sejak 2020</p><p>Alfatih Organizer mulai melayani pada 22 Februari 2020 dan berbasis di Labuapi, Lombok Barat. Kami membantu wedding planning, konsultasi, dekorasi, dan koordinasi hari-H dalam satu tim.</p><p><strong>#TogetherWeBetter</strong> — elegant, professional, memorable.</p><a class="btn btn-line" href="https://www.instagram.com/alfatih_organizer" target="_blank" rel="noopener">Instagram @alfatih_organizer</a> <a class="btn btn-line" href="https://www.tiktok.com/@alfatihwo" target="_blank" rel="noopener">TikTok @alfatihwo</a></div>
 </div></section>
 
 <section><div class="wrap">
@@ -1931,14 +1944,14 @@ shopVenue.addEventListener('change',()=>{shopFilterSet=null;shopFilter=shopVenue
 
 // Paket Unggulan: kurasi 3 paket dari Price List 2027 (tanpa klaim penjualan/rating)
 const FEATURED=[
- {id:'paket-0-2',label:'Paling Mewah',reason:'Fasilitas terlengkap Alfatih di Ballroom Mandalika Lombok Vaganza: dekorasi eksklusif, band live, 2 MC, dan pendampingan 10 jam.'},
- {id:'paket-2-1',label:'Seimbang & Lengkap',reason:'Nuansa hotel di Grand Madani dengan fasilitas Regular yang lengkap: 8 tim pendamping, lighting, dan foto prewedding termasuk gratis.'},
- {id:'paket-3-0',label:'Mulai Paling Hemat',reason:'Harga mulai terendah di Price List 2027 untuk gedung pilihan, kebutuhan utama acara tetap lengkap dan tertata rapi.'}
+ {id:'paket-0-0',label:'Friendly',reason:'Pilihan Friendly di Ballroom Mandalika Lombok Vaganza, kebutuhan utama acara lengkap dengan harga mulai paling hemat di ballroom ini.'},
+ {id:'paket-0-1',label:'Regular',reason:'Pilihan Regular di Ballroom Mandalika Lombok Vaganza dengan fasilitas lebih lengkap untuk acara yang lebih meriah.'},
+ {id:'paket-0-2',label:'Exclusive',reason:'Fasilitas terlengkap Alfatih di Ballroom Mandalika Lombok Vaganza: dekorasi eksklusif, band live, 2 MC, dan pendampingan 10 jam.'}
 ];
 let featuredOverride=null; // diisi dari dashboard admin (is_featured), urut sort_order
 function renderFeatured(){
  const grid=document.getElementById('unggulanGrid'); if(!grid)return;
- const list=(featuredOverride&&featuredOverride.length)?featuredOverride:FEATURED;
+ const list=FEATURED;
  const cardSet=clone=>list.map((f,fi)=>{
   const p=products.find(x=>x.id===f.id); if(!p)return '';
   return `<article class="product feat-card" style="--i:${fi}"${clone?' aria-hidden="true"':''}>
@@ -2363,6 +2376,7 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{
   AlfatihDB.getSettings().then(function(s){
    if(!s)return;
    var wo=document.getElementById('woSajaCard'),dk=document.getElementById('dekorSajaCard');
+   if(!wo||!dk)return;
    if(s.wo_only_active===false)wo.hidden=true;
    if(s.decor_only_active===false)dk.hidden=true;
    if(s.wo_only_title)document.getElementById('woSajaTitle').textContent=s.wo_only_title;

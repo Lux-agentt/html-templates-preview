@@ -364,7 +364,7 @@ h1{font-size:clamp(38px,11vw,48px)}
 <!-- ============ HARGA ============ -->
 <section id="harga" class="sec">
   <div class="wrap">
-    <div class="sec-head rv"><div><span class="tag">Harga</span><h2>Sekali bayar. <span>Manfaat selamanya.</span></h2></div><p>Rp250.000 sudah termasuk semuanya. Tidak ada biaya bulanan yang mengejar tiap bulan.</p></div>
+    <div class="sec-head rv"><div><span class="tag">Harga</span><h2>Sekali bayar. <span>Manfaat selamanya.</span></h2></div><p>Rp250.000 untuk websitenya, hosting gratis. Domain tidak termasuk — kalau mau domain sendiri, beli sendiri, kami bantu pasang.</p></div>
     <div class="price-grid">
       <div class="card price rv">
         <span class="old">Rp499.000</span>
@@ -374,7 +374,8 @@ h1{font-size:clamp(38px,11vw,48px)}
           <li><i></i>Foto, paket, dan harga dalam satu link</li>
           <li><i></i>Tombol chat WhatsApp</li>
           <li><i></i>Revisi 5× gratis</li>
-          <li><i></i>Alamat usahamu.web.id</li>
+          <li><i></i>Hosting gratis, tanpa biaya bulanan</li>
+          <li><i></i>Domain sendiri beli sendiri, kami bantu pasang</li>
           <li><i></i>Error diperbaiki, selamanya</li>
           <li class="o"><i class="x"></i>Biaya bulanan — tidak ada</li>
         </ul>
@@ -407,10 +408,10 @@ h1{font-size:clamp(38px,11vw,48px)}
     <div class="faq-wrap rv">
       <div class="acc" id="faq-list">
         <details open><summary>Berapa lama sampai jadi?</summary><div class="a">3–5 hari setelah foto, paket, dan harga kami terima.</div></details>
-        <details><summary>Ada biaya bulanan?</summary><div class="a">Tidak ada. Sekali bayar, manfaat selamanya. Kalau mau domain .com sendiri, biayanya sekitar Rp150.000 per tahun, dibicarakan dulu.</div></details>
+        <details><summary>Ada biaya bulanan?</summary><div class="a">Hostingnya gratis, tidak ada biaya bulanan dari kami. Domain tidak termasuk: kalau mau domain sendiri, kamu beli sendiri, kami bantu pasang.</div></details>
         <details><summary>Berapa kali revisi?</summary><div class="a">5× revisi gratis. Kalau ada error, diperbaiki gratis selamanya.</div></details>
         <details><summary>Usahaku beda dari yang di atas, bisa?</summary><div class="a">Bisa. Website-mu dibuat mengikuti foto, paket, harga, dan cara bicara usahamu.</div></details>
-        <details><summary>Sudah termasuk domain?</summary><div class="a">Sudah termasuk alamat usahamu.web.id. Mau domain sendiri juga bisa, kami bantu pasang.</div></details>
+        <details><summary>Sudah termasuk domain?</summary><div class="a">Belum. Hostingnya gratis, tapi domain tidak termasuk. Kalau mau domain sendiri, kamu beli sendiri, kami bantu pasang sampai bisa dibuka.</div></details>
         <details><summary>Data saya belum rapi, gimana?</summary><div class="a">Tidak apa-apa. Kirim apa adanya lewat WhatsApp. Foto dari HP boleh, daftar harga di kertas boleh. Kami yang merapikan.</div></details>
       </div>
       <div class="stage chatcard"><canvas id="cv-faq" role="img" aria-label="Animasi tanya jawab: pertanyaan dikirim, lalu dijawab"></canvas></div>
@@ -5282,7 +5283,7 @@ function drawHarga(c, w, h, t) {
     c.fillStyle = ink; F(c, 500, 10.5); c.textAlign = 'left'; c.fillText('No. Inv', rx + 20, slotY + 74); c.textAlign = 'right'; c.fillText('SW-2026-0421', rx + rw - 20, slotY + 74);
     c.textAlign = 'left'; c.fillText('Klien', rx + 20, slotY + 90); c.textAlign = 'right'; c.fillText('Usahamu', rx + rw - 20, slotY + 90);
     c.strokeStyle = '#0b1220'; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(rx + 20, slotY + 104.5); c.lineTo(rx + rw - 20, slotY + 104.5); c.stroke(); c.setLineDash([]);
-    const items = [['Website khusus usahamu', 'Termasuk'], ['Foto, paket & harga', 'Termasuk'], ['Tombol chat WhatsApp', 'Termasuk'], ['Revisi 5× gratis', 'Termasuk'], ['Alamat usahamu.web.id', 'Gratis'], ['Error diperbaiki', 'Selamanya']];
+    const items = [['Website khusus usahamu', 'Termasuk'], ['Foto, paket & harga', 'Termasuk'], ['Tombol chat WhatsApp', 'Termasuk'], ['Revisi 5× gratis', 'Termasuk'], ['Hosting', 'Gratis'], ['Error diperbaiki', 'Selamanya']];
     let y = slotY + 126; const step = Math.min(26, ph * .075);
     items.forEach((it, i) => { c.fillStyle = ink; F(c, 600, 11.5); c.textAlign = 'left'; c.fillText(it[0], rx + 20, y); c.fillStyle = i >= 4 ? '#0f4c81' : soft; F(c, 700, 11); c.textAlign = 'right'; c.fillText(it[1], rx + rw - 20, y); y += step; });
     y += 4; c.strokeStyle = '#0b1220'; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(rx + 20, y + .5); c.lineTo(rx + rw - 20, y + .5); c.stroke(); c.setLineDash([]); y += 26;
@@ -5366,10 +5367,10 @@ function drawBukti(c, w, h, t) {
    ===================================================================== */
 const FAQS = [
   { q: 'Berapa lama sampai jadi?', a: '3–5 hari setelah foto, paket, dan harga kami terima, Kak.' },
-  { q: 'Ada biaya bulanan?', a: 'Tidak ada. Sekali bayar, manfaat selamanya. Domain .com sendiri sekitar Rp150.000 per tahun, dibicarakan dulu.' },
+  { q: 'Ada biaya bulanan?', a: 'Hosting gratis, Kak. Domain tidak termasuk, beli sendiri, kami bantu pasang.' },
   { q: 'Berapa kali revisi?', a: '5× revisi gratis, Kak. Kalau ada error, diperbaiki gratis selamanya.' },
   { q: 'Usahaku beda dari yang di atas, bisa?', a: 'Bisa. Website-mu dibuat mengikuti foto, paket, harga, dan cara bicara usahamu.' },
-  { q: 'Sudah termasuk domain?', a: 'Sudah termasuk alamat usahamu.web.id. Mau domain sendiri juga bisa, kami bantu pasang.' },
+  { q: 'Sudah termasuk domain?', a: 'Belum, Kak. Hosting gratis, domain beli sendiri, kami bantu pasang.' },
   { q: 'Data saya belum rapi, gimana?', a: 'Tidak apa-apa. Kirim apa adanya lewat WhatsApp. Kami yang merapikan.' }
 ];
 function initFaq() {

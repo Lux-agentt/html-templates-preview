@@ -417,10 +417,10 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
 
   function getPortfolio() {
     if (!CONFIGURED) {
-      return Promise.resolve(loadLocal().portfolio.map(normPortfolio).filter(function (p) { return p.is_active; }).sort(bySort));
+      return Promise.resolve(loadLocal().portfolio.map(normPortfolio).filter(function (p) { return p.is_active && p.category !== SITE_PHOTO_CATEGORY; }).sort(bySort));
     }
     return rest("portfolio?select=*&is_active=eq.true&order=sort_order.asc,created_at.asc")
-      .then(function (rows) { return (rows || []).map(normPortfolio); })
+      .then(function (rows) { return (rows || []).map(normPortfolio).filter(function (r) { return r.category !== SITE_PHOTO_CATEGORY; }); })
       .catch(function (err) { console.error(err); return []; });
   }
 
@@ -431,6 +431,45 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
     return rest("testimonials?select=*&is_active=eq.true&order=sort_order.asc,created_at.asc")
       .then(function (rows) { return (rows || []).map(normTestimonial); })
       .catch(function (err) { console.error(err); return []; });
+  }
+
+  /* shop66: foto website (hero/kategori/banner/logo/tentang/dll) disimpan
+     sebagai baris khusus portfolio kategori __foto_website__, title=kunci
+     slot, url=foto. Tanpa kolom SQL baru; baris ini disembunyikan dari
+     galeri portofolio publik & daftar portofolio dashboard. */
+  var SITE_PHOTO_CATEGORY = "__foto_website__";
+  function getSitePhotos() {
+    function toMap(rows) {
+      var map = {};
+      (rows || []).forEach(function (r) {
+        var n = normPortfolio(r);
+        if (n.category === SITE_PHOTO_CATEGORY && n.is_active && n.title && n.url) map[n.title] = n.url;
+      });
+      return map;
+    }
+    if (!CONFIGURED) return Promise.resolve(toMap(loadLocal().portfolio));
+    return rest("portfolio?select=*&category=eq." + encodeURIComponent(SITE_PHOTO_CATEGORY) + "&is_active=eq.true")
+      .then(toMap).catch(function (err) { console.error(err); return {}; });
+  }
+  function adminSaveSitePhotos(map) {
+    map = map || {};
+    return adminList("portfolio").then(function (rows) {
+      var existing = {};
+      rows.forEach(function (r) { if (r.category === SITE_PHOTO_CATEGORY) existing[r.title] = r; });
+      var jobs = [];
+      Object.keys(map).forEach(function (key, i) {
+        var url = safeUrl(map[key]);
+        var cur = existing[key];
+        if (url && (!cur || cur.url !== url)) {
+          jobs.push(adminSave("portfolio", { id: cur ? cur.id : undefined, title: key,
+            category: SITE_PHOTO_CATEGORY, media_type: "photo", url: url,
+            is_active: true, sort_order: 900 + i }));
+        } else if (!url && cur) {
+          jobs.push(adminDelete("portfolio", cur.id));
+        }
+      });
+      return Promise.all(jobs).then(function () { return getSitePhotos(); });
+    });
   }
 
   function getSettings() {
@@ -821,6 +860,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_HTFFDSYlbtMcjf6XIwVZsg_qVux9Et8";
     getPortfolio: getPortfolio,
     getTestimonials: getTestimonials,
     getSettings: getSettings,
+    getSitePhotos: getSitePhotos, adminSaveSitePhotos: adminSaveSitePhotos,
     /* admin */
     signIn: signIn,
     signUp: signUp,

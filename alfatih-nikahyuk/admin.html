@@ -351,6 +351,11 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
         <textarea id="setAddress" rows="2" placeholder="Contoh: Mataram, Lombok — melayani seluruh Lombok"></textarea>
         <label for="setHours">Jam konsultasi</label>
         <input id="setHours" type="text" placeholder="Contoh: Senin–Sabtu, 09.00–20.00 WITA">
+        <div class="card promo-banner-card" style="margin-top:22px" id="fotoWebsiteCard">
+        <h3 style="margin:0 0 4px">Foto Website — Semua Foto Bisa Diganti</h3>
+        <p class="hint" style="margin:0 0 12px">Unggah foto baru atau tempel URL, lalu tekan <strong>Simpan Kontak &amp; Banner</strong> di bawah. Kosongkan URL untuk kembali ke foto bawaan. Foto paket diganti di menu Paket, foto galeri di menu Portofolio, foto testimoni di menu Testimoni.</p>
+        <div id="sitePhotoGrid" class="grid2"></div>
+        </div>
         <div class="card promo-banner-card" style="margin-top:22px" id="bannerLayananCard">
         <h3 style="margin:0 0 4px">Banner Jasa Tim WO Saja &amp; Ambil Dekorasi Saja — Halaman Utama</h3>
         <p class="hint" style="margin:0 0 10px">Pengaturan dua banner layanan saja di halaman utama website, di bawah Promo Terbaru. Centang untuk menampilkan, hilangkan centang untuk menyembunyikan. Kosongkan judul, isi, atau harga untuk memakai tulisan bawaan website. Contoh harga: Konsultasi Harga, atau Mulai Rp2 Juta. Sesudah diubah tekan tombol Simpan Kontak di bawah.</p>
@@ -818,6 +823,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
   var portfolioRows = [];
   function loadPortfolio() {
     DB.adminList("portfolio").then(function (rows) {
+      rows = rows.filter(function (r) { return r.category !== "__foto_website__"; });
       portfolioRows = rows;
       counts.portfolio = rows.length; renderStats();
       if (!rows.length) {
@@ -1252,7 +1258,65 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
   /* ============================================================
      KONTAK & SOSMED
      ============================================================ */
+  var SITE_PHOTO_SLOTS = [
+    ["hero", "Foto Hero (latar atas)", "assets/asli-41.jpg", "Paling atas website, latar judul “Wujudkan Pernikahan Impianmu”", "#beranda"],
+    ["logo", "Logo Header", "assets/logo-maroon.png", "Pojok kiri atas header, samping tulisan Alfatih", "#beranda"],
+    ["kat-engagement", "Kategori Engagement", "assets/asli-5.jpg", "Kotak pertama “Pilih Layanan” — Engagement Package", "#kotakKategori"],
+    ["kat-home", "Kategori Home", "assets/asli-12.jpg", "Kotak kedua “Pilih Layanan” — Home Package", "#kotakKategori"],
+    ["kat-gedung", "Kategori Gedung", "assets/asli-20.jpg", "Kotak ketiga “Pilih Layanan” — Gedung Package", "#kotakKategori"],
+    ["kat-ballroom", "Kategori Ballroom", "assets/asli-30.jpg", "Kotak keempat “Pilih Layanan” — Ballroom Package", "#kotakKategori"],
+    ["kat-custom", "Kategori Package Custom", "assets/asli-35.jpg", "Kotak kelima “Pilih Layanan” — Package Custom", "#kotakKategori"],
+    ["kat-wo", "Banner / Kategori WO Only", "assets/asli-44.jpg", "Kotak besar maroon “Pilih Layanan” — WO Only", "#kotakKategori"],
+    ["kat-dekor", "Banner / Kategori Decoration Only", "assets/asli-50.jpg", "Kotak terakhir “Pilih Layanan” — Decoration Only", "#kotakKategori"],
+    ["banner-promo", "Foto Banner Promo Terbaru", "", "Banner Promo Terbaru di bawah Pilih Layanan (tampil bila promo aktif)", "#promoTerbaru"],
+    ["real-1", "Real Wedding 1", "assets/asli-41.jpg", "Real Wedding, foto besar pertama (kiri atas)", "#portofolio"],
+    ["real-2", "Real Wedding 2", "assets/asli-20.jpg", "Real Wedding, foto kedua (kanan atas)", "#portofolio"],
+    ["real-3", "Real Wedding 3", "assets/asli-12.jpg", "Real Wedding, foto ketiga (kiri bawah)", "#portofolio"],
+    ["real-4", "Real Wedding 4", "assets/asli-50.jpg", "Real Wedding, foto keempat (kanan bawah)", "#portofolio"],
+    ["galeri-utama", "Foto Utama Galeri", "assets/gal-4.jpg", "Galeri “Lihat Semua Galeri”, foto pembuka", "#portofolio"],
+    ["tentang", "Foto Tentang / Tim", "assets/tim-asli.jpg", "Bagian Tentang Alfatih, foto tim di samping teks", "#kontak"],
+    ["layanan-planner", "Layanan Wedding Planner", "assets/dekor-4.jpg", "Etalase Paket, kartu Wedding Planner", "#etalase"],
+    ["layanan-consultant", "Layanan Wedding Consultant", "assets/kontak-asli.jpg", "Etalase Paket, kartu Wedding Consultant", "#etalase"],
+    ["layanan-organizer", "Layanan Wedding Organizer", "assets/gal-5.jpg", "Etalase Paket, kartu Wedding Organizer", "#etalase"],
+    ["layanan-konsultasi", "Foto Konsultasi", "assets/kontak-asli.jpg", "Form konsultasi umum / kartu Konsultasi Paket", "#etalase"]
+  ];
+  function renderSitePhotos(map) {
+    map = map || {};
+    $("sitePhotoGrid").innerHTML = SITE_PHOTO_SLOTS.map(function (slot) {
+      var key = slot[0], url = map[key] || "";
+      var thumb = url || slot[2];
+      return '<div><label for="sp-' + key + '">' + slot[1] + '</label>' +
+        '<div class="hint" style="margin:2px 0 8px">Lokasi: ' + esc(slot[3] || "") +
+        ' &middot; <a href="index.html' + esc(slot[4] || "") + '" target="_blank" rel="noopener">Lihat lokasi di website</a>' +
+        (url ? ' &middot; <strong>foto sudah diganti</strong>' : ' &middot; masih foto bawaan') + '</div>' +
+        (thumb ? fotoImg(thumb, "thumb", slot[1]) : '<div class="thumb thumb-placeholder">Belum ada foto</div>') +
+        '<input id="sp-' + key + '" type="url" placeholder="URL foto (kosong = bawaan)" value="' + esc(url) + '">' +
+        '<div class="file-row"><span class="hint">atau unggah:</span>' +
+        '<input type="file" accept="image/*" data-sp-file="' + key + '"></div></div>';
+    }).join("");
+    $("sitePhotoGrid").querySelectorAll("[data-sp-file]").forEach(function (input) {
+      input.addEventListener("change", function () {
+        var file = input.files[0]; if (!file) return;
+        var key = input.dataset.spFile;
+        toast("Mengunggah foto...");
+        DB.uploadImage(file).then(function (url) {
+          $("sp-" + key).value = url;
+          toast("Foto siap. Jangan lupa tekan Simpan Kontak & Banner di bawah.");
+        }).catch(fail);
+      });
+    });
+  }
+  function collectSitePhotos() {
+    var map = {};
+    SITE_PHOTO_SLOTS.forEach(function (slot) {
+      var el = $("sp-" + slot[0]);
+      map[slot[0]] = el ? el.value.trim() : "";
+    });
+    return map;
+  }
   function loadSettings() {
+    if (DB.getSitePhotos) DB.getSitePhotos().then(renderSitePhotos).catch(function () { renderSitePhotos({}); });
+    else renderSitePhotos({});
     DB.getSettings().then(function (s) {
       $("setWhatsapp").value = s.whatsapp;
       $("setInstagram").value = s.instagram;
@@ -1282,7 +1346,9 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
     e.preventDefault();
     var btn = $("saveSettingsBtn");
     btn.disabled = true;
-    DB.getSettings().then(function (cur) { return DB.adminSaveSettings(Object.assign({}, cur, {
+    (DB.adminSaveSitePhotos ? DB.adminSaveSitePhotos(collectSitePhotos()) : Promise.resolve())
+    .then(function () { return DB.getSettings(); })
+    .then(function (cur) { return DB.adminSaveSettings(Object.assign({}, cur, {
       whatsapp: $("setWhatsapp").value.trim(),
       instagram: $("setInstagram").value.trim(),
       tiktok: $("setTiktok").value.trim(),
@@ -1299,7 +1365,7 @@ footer.note{text-align:center;font-size:13px;color:#8A7663;padding:0 18px 30px}
       decor_only_title: $("setDecorTitle").value.trim(),
       decor_only_desc: $("setDecorDesc").value.trim(),
       decor_only_price: $("setDecorPrice").value.trim()
-    })); }).then(function () { toast("Kontak & sosmed tersimpan."); })
+    })); }).then(function () { toast("Kontak, banner & foto website tersimpan."); })
       .catch(fail)
       .finally(function () { btn.disabled = false; });
   });
